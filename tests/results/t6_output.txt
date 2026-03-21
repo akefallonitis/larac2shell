@@ -1,0 +1,26 @@
+﻿T6_AMSI_LSASS_COMBINED ==========
+Status: SUCCESS
+ActionID: e74aa2c1-32cc-4662-bac9-b9d5f12b7f99
+--- Output ---
+@{script_name=st3_b64exec.ps1; exit_code=0; script_output=Transcript started, output file is C:\ProgramData\Microsoft\Windows Defender Advanced Threat Protection\Temp\PSScriptOutputs\PSScript_Transcript_{A95E2E98-E796-4C46-9397-B6CD97D0D4AE}.txt
+; script_errors=Invoke-Expression : At line:1 char:1
++ $ErrorActionPreference = "Continue"
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+This script contains malicious content and has been blocked by your antivirus software.
+At C:\ProgramData\Microsoft\Windows Defender Advanced Threat 
+Protection\Downloads\PSScript_{A95E2E98-E796-4C46-9397-B6CD97D0D4AE}.ps1:4 char:1
++ Invoke-Expression $decoded
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ParserError: (:) [Invoke-Expression], ParseException
+    + FullyQualifiedErrorId : ScriptContainedMaliciousContent,Microsoft.PowerShell.Commands.InvokeExpressionCommand
+ 
+}
+--- End T6_AMSI_LSASS_COMBINED ---
+
+========== T7_ALERTS ==========
+ERROR: The remote server returned an error: (400) Bad Request.
+
+========== T8_PROC_EVENTS ==========
+Results: 30 rows
+  Timestamp=2026-03-03T20:35:19.444936Z | FileName=powershell.exe | ProcessCommandLine=powershell.exe -ExecutionPolicy AllSigned -NoProfile -NonInteractive -Command "& {$OutputEncoding = [Console]::OutputEncoding =[System.Text.Encoding]::UTF8;$scriptFileStream = [System.IO.File]::Open('C:\ProgramData\Microsoft\Windows Defender Advanced Threat Protection\DataCollection\8769.14770012.0.14770012-ad599f159b160b4c1aca3de2229d303331863d16\0e3d6d2d-06cc-486d-9465-9ef3bee75444.ps1', [System.IO.FileMode]::Open, [System.IO.FileAccess]::Read, [System.IO.FileShare]::Read);$calculatedHash = Microsoft.PowerShell.Utility\Get-FileHash 'C:\ProgramData\Microsoft\Windows Defender Advanced Threat Protection\DataCollection\8769.14770012.0.14770012-ad599f159b160b4c1aca3de2229d303331863d16\0e3d6d2d-06cc-486d-9465-9ef3bee75444.ps1' -Algorithm SHA256;if (!($calculatedHash.Hash -eq 'd8cdadd6fd05b89e44b6b22662cf0ad51f13ecf19498af34c914f46c0e3a3315')) { exit 323;}; . 'C:\ProgramData\Microsoft\Windows Defender Advanced Threat Protection\DataCollection\8769.14770012.0.14770012-ad599f159b160b4c1aca3de2229d303331863d16\0e3d6d2d-06cc-486d-9465-9ef3bee75444.ps1' }" | InitiatingProcessFileName=senseir.exe | InitiatingProcessCommandLine="SenseIR.exe" "OfflineSenseIR" "1040" "eyJDb21tYW5kSWQiOiIiLCJEb3dubG9hZEZpbGVBY3Rpb25Db25maWciOm51bGwsIkRvd25sb2FkVHJ1c3RlZENlcnRpZmljYXRlc0NoYWlucyI6bnVsbCwiRW5hYmxlU2xlZXBTdXNwZW5zaW9uIjowLCJNYXhXYWl0Rm9yTmV3QWN0aW9uc0luTXMiOjEyNjAwMDAsIk9yZ0lkIjoiIiwiUnVuUHNTY3JpcHRBY3Rpb25Db25maWciOnsiZW5hYmxlIjp0cnVlfSwiYWNjZXB0U2ltdWxhdG9yU2lnbmluZyI6MCwib2ZmbGluZUlyUGlwZUhhbmRsZSI6Mzk4MH0=" | AccountName=system | ProcessIntegrityLevel=System | ProcessTokenElevation=TokenElevationTypeDefault
+  Timestamp=2026-03-03T20:24:49.0815009Z | FileName=powershell.exe | ProcessCommandLine=powershell.exe -ExecutionPolicy AllSig

@@ -1,0 +1,132 @@
+﻿{
+    "S1_T4_SHELL_CMD4":  {
+                             "Output":  "script_name     exit_code script_output                                                                                \r\n-----------     --------- -------------                                                                                \r\nst3_b64exec.ps1         0 Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Thre...",
+                             "Status":  "SUCCESS",
+                             "Timestamp":  "2026-03-04 02:25:57"
+                         },
+    "S5_T3_METHOD_CMD":  {
+                             "Output":  "script_name     exit_code script_output                                                                                \r\n-----------     --------- -------------                                                                                \r\nst3_b64exec.ps1         0 Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Thre...",
+                             "Status":  "SUCCESS",
+                             "Timestamp":  "2026-03-04 02:31:54"
+                         },
+    "S1_T2_SHELL_CMD2":  {
+                             "Output":  "script_name     exit_code script_output                                                                                \r\n-----------     --------- -------------                                                                                \r\nst3_b64exec.ps1         0 Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Thre...",
+                             "Status":  "SUCCESS",
+                             "Timestamp":  "2026-03-04 02:25:01"
+                         },
+    "S6_T5_CONCURRENT_WS2":  {
+                                 "Output":  "script_name     exit_code script_output                                                                                \r\n-----------     --------- -------------                                                                                \r\nst3_b64exec.ps1         0 Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Thre...",
+                                 "Status":  "SUCCESS",
+                                 "Timestamp":  "2026-03-04 02:35:09"
+                             },
+    "S6_T1_RAPID_1":  {
+                          "Output":  "script_name     exit_code script_output                                                                                \r\n-----------     --------- -------------                                                                                \r\nst3_b64exec.ps1         0 Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Thre... elapsed=12.0100709s",
+                          "Status":  "SUCCESS",
+                          "Timestamp":  "2026-03-04 02:34:21"
+                      },
+    "S3_T1_STACK_CMD1":  {
+                             "Output":  "script_name     exit_code script_output                                                                                \r\n-----------     --------- -------------                                                                                \r\nst3_b64exec.ps1         0 Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Thre...",
+                             "Status":  "SUCCESS",
+                             "Timestamp":  "2026-03-04 02:29:02"
+                         },
+    "S2_T2_C2_EXEC":  {
+                          "Output":  "script_name         exit_code script_output                                                                            \r\n-----------         --------- -------------                                                                            \r\niter4_c2_beacon.ps1         0 Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced ...",
+                          "Status":  "SUCCESS",
+                          "Timestamp":  "2026-03-04 02:27:25"
+                      },
+    "S5_T1_METHOD_BARE":  {
+                              "Output":  "script_name  exit_code script_output                                                                                   \r\n-----------  --------- -------------                                                                                   \r\nst3_bare.ps1         0 Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat ...",
+                              "Status":  "SUCCESS",
+                              "Timestamp":  "2026-03-04 02:31:02"
+                          },
+    "S1_T5_SHELL_CMD5":  {
+                             "Output":  "script_name     exit_code script_output                                                                                \r\n-----------     --------- -------------                                                                                \r\nst3_b64exec.ps1         0 Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Thre...",
+                             "Status":  "SUCCESS",
+                             "Timestamp":  "2026-03-04 02:26:32"
+                         },
+    "S2_T3_C2_UPDATE":  {
+                            "Output":  "NewB64Len=440 HTTP=200",
+                            "Status":  "UPDATED",
+                            "Timestamp":  "2026-03-04 02:27:36"
+                        },
+    "S4_T2_FS1_EXEC":  {
+                           "Output":  "script_name     exit_code script_output                                                                                \r\n-----------     --------- -------------                                                                                \r\nst3_b64exec.ps1         0 Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Thre...",
+                           "Status":  "SUCCESS",
+                           "Timestamp":  "2026-03-04 02:30:29"
+                       },
+    "S5_T6_METHOD_TXT":  {
+                             "Output":  "script_name           exit_code script_output                                                                          \r\n-----------           --------- -------------                                                                          \r\ndisguised_ps_test.txt         0 Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advance...",
+                             "Status":  "SUCCESS",
+                             "Timestamp":  "2026-03-04 02:33:25"
+                         },
+    "S1_T1_SHELL_CMD1":  {
+                             "Output":  "script_name     exit_code script_output                                                                                \r\n-----------     --------- -------------                                                                                \r\nst3_b64exec.ps1         0 Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Thre...",
+                             "Status":  "SUCCESS",
+                             "Timestamp":  "2026-03-04 02:24:33"
+                         },
+    "S5_T4_METHOD_ARGS":  {
+                              "Output":  "script_name           exit_code script_output                                                                          \r\n-----------           --------- -------------                                                                          \r\nst3_argsforbidden.ps1         0 Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advance...",
+                              "Status":  "SUCCESS",
+                              "Timestamp":  "2026-03-04 02:32:24"
+                          },
+    "S6_T4_CONCURRENT_WS4":  {
+                                 "Output":  "script_name     exit_code script_output                                                                                \r\n-----------     --------- -------------                                                                                \r\nst3_b64exec.ps1         0 Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Thre...",
+                                 "Status":  "SUCCESS",
+                                 "Timestamp":  "2026-03-04 02:35:07"
+                             },
+    "S4_T1_WS3_EXEC":  {
+                           "Output":  "script_name     exit_code script_output                                                                                \r\n-----------     --------- -------------                                                                                \r\nst3_b64exec.ps1         0 Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Thre...",
+                           "Status":  "SUCCESS",
+                           "Timestamp":  "2026-03-04 02:29:45"
+                       },
+    "S5_T7_METHOD_C2":  {
+                            "Output":  "script_name         exit_code script_output                                                                            \r\n-----------         --------- -------------                                                                            \r\niter4_c2_beacon.ps1         0 Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced ...",
+                            "Status":  "SUCCESS",
+                            "Timestamp":  "2026-03-04 02:33:59"
+                        },
+    "S5_T2_METHOD_B64":  {
+                             "Output":  "script_name     exit_code script_output                                                                                \r\n-----------     --------- -------------                                                                                \r\nst3_b64exec.ps1         0 Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Thre...",
+                             "Status":  "SUCCESS",
+                             "Timestamp":  "2026-03-04 02:31:23"
+                         },
+    "S5_T5_METHOD_PY":  {
+                            "Output":  "script_name          exit_code script_output                                                                           \r\n-----------          --------- -------------                                                                           \r\ndisguised_ps_test.py         0 Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced...",
+                            "Status":  "SUCCESS",
+                            "Timestamp":  "2026-03-04 02:32:55"
+                        },
+    "S2_T4_C2_EXEC2":  {
+                           "Output":  "script_name         exit_code script_output                                                                            \r\n-----------         --------- -------------                                                                            \r\niter4_c2_beacon.ps1         0 Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced ...",
+                           "Status":  "SUCCESS",
+                           "Timestamp":  "2026-03-04 02:28:17"
+                       },
+    "S1_T3_SHELL_CMD3":  {
+                             "Output":  "script_name     exit_code script_output                                                                                \r\n-----------     --------- -------------                                                                                \r\nst3_b64exec.ps1         0 Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Thre...",
+                             "Status":  "SUCCESS",
+                             "Timestamp":  "2026-03-04 02:25:29"
+                         },
+    "S2_T1_C2_UPLOAD":  {
+                            "Output":  "HTTP=200 B64CmdLen=344",
+                            "Status":  "UPLOADED",
+                            "Timestamp":  "2026-03-04 02:26:44"
+                        },
+    "S3_T3_PUTRUN":  {
+                         "Output":  "ERROR: The remote server returned an error: (400) Bad Request.",
+                         "Status":  "FAILED",
+                         "Timestamp":  "2026-03-04 02:29:13"
+                     },
+    "S3_T2_STACK_CMD2":  {
+                             "Output":  "script_name     exit_code script_output                                                                                \r\n-----------     --------- -------------                                                                                \r\nst3_b64exec.ps1         0 Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Thre...",
+                             "Status":  "SUCCESS",
+                             "Timestamp":  "2026-03-04 02:29:02"
+                         },
+    "S6_T3_ACTION_HISTORY":  {
+                                 "Output":  "Total=100\n  c3b0d884... type=LiveResponse status=Succeeded created=2026-03-04T10:34:21.7439247Z\n  c153cf04... type=LiveResponse status=Succeeded created=2026-03-04T10:34:09.7090935Z\n  c0c56fd4... type=LiveResponse status=Succeeded created=2026-03-04T10:33:33.6567923Z\n  169abd22... type=LiveResponse status=Succeeded created=2026-03-04T10:33:03.7080098Z\n  7aae287c... type=LiveResponse status=Succeeded created=2026-03-04T10:32:32.9059947Z",
+                                 "Status":  "SUCCESS",
+                                 "Timestamp":  "2026-03-04 02:34:49"
+                             },
+    "S6_T2_RAPID_2":  {
+                          "Output":  "script_name     exit_code script_output                                                                                \r\n-----------     --------- -------------                                                                                \r\nst3_b64exec.ps1         0 Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Thre... elapsed=22.1499377s",
+                          "Status":  "SUCCESS",
+                          "Timestamp":  "2026-03-04 02:34:43"
+                      }
+}

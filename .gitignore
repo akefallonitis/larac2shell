@@ -1,0 +1,25 @@
+# Credentials and secrets
+config/
+*.config.json
+*.secret
+*.key
+*.pem
+*.pfx
+
+# IDE
+.vs/
+.vscode/
+*.suo
+*.user
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# PowerShell
+*.psm1.bak
+
+# Temp
+*.tmp
+*.log
