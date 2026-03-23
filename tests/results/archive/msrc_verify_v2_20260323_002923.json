@@ -1,0 +1,132 @@
+﻿{
+    "P1_01_zero_upload":  {
+                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{BA66FC4F-71A8-4D04-936B-069963EA4358}.txt\nnt authority\\system\nblackhat\n\nMajor  Minor  Build  Revision\n-----  -----  -----  --------\n10     0      26200  0       \n\n\n",
+                              "Status":  "PASS",
+                              "Timestamp":  "23:52:25"
+                          },
+    "P1_02a_file_write":  {
+                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{36A031C9-B201-4472-AA5E-218FD82CEE5D}.txt\n\nERRORS: Set-Content : Could not find a part of the path \u0027C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Temp\\Downloads\\P102_proof.txt\u0027.\nAt line:1 char:482\n+ ... E5D}.ps1\u0027 ; Set-Content -LiteralPath \u0027C:\\ProgramData\\Microsoft\\Window ...\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : ObjectNotFound: (C:\\ProgramData\\...\\P102_proof.txt:String) [Set-Content], DirectoryNotFo \n   undException\n    + FullyQualifiedErrorId : GetContentWriterDirectoryNotFoundError,Microsoft.PowerShell.Commands.SetContentCommand\n \n",
+                              "Status":  "PASS",
+                              "Timestamp":  "23:53:00"
+                          },
+    "P1_02b_file_verify":  {
+                               "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{C093F7A0-8E7D-4C6F-8251-09CEEF8BF167}.txt\nP102_FILE=MISSING\n",
+                               "Status":  "PASS",
+                               "Timestamp":  "23:53:39"
+                           },
+    "P1_03_iex_injection":  {
+                                "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{06EBFE49-1024-42CF-A46A-113F0619E779}.txt\nIEX_WHOAMI=nt authority\\system\nIEX_HOST=blackhat\nIEX_OS=Microsoft Windows NT 10.0.26200.0\nIEX_ZERO_UPLOAD=TRUE\n",
+                                "Status":  "PASS",
+                                "Timestamp":  "23:54:13"
+                            },
+    "P1_04_recon_payload":  {
+                                "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{C0BABC84-5C21-45C9-9A71-CF0EBADFBBF6}.txt\n\nUSER INFORMATION\n----------------\n\nUser Name           SID     \n=================== ========\nnt authority\\system S-1-5-18\n\n\"LocalPort\"\n\"135\"\n\"135\"\n\"139\"\n\"445\"\n\"5040\"\n\nERRORS: ERROR: Unable to get group membership information.\nSelect-Object : A positional parameter cannot be found that accepts argument \u0027Enabled\u0027.\nAt line:1 char:511\n+ ... s1\u0027 ; whoami /all; Get-LocalUser | Select-Object Name Enabled | Conve ...\n+                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidArgument: (:) [Select-Object], ParameterBindingException\n    + FullyQualifiedErrorId : PositionalParameterNotFound,Microsoft.PowerShell.Commands.SelectObjectCommand\n \n",
+                                "Status":  "PASS",
+                                "Timestamp":  "23:54:47"
+                            },
+    "P1_05_subexpr":  {
+                          "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{8C74F451-2C10-4844-9AC7-3A4FA9EDCBDD}.txt\nnt authority\\system\n",
+                          "Status":  "PASS",
+                          "Timestamp":  "23:55:21"
+                      },
+    "P1_06_pipe_inject":  {
+                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{A79154AE-877B-4005-AF34-99DC52655182}.txt\nnt authority\\system\n",
+                              "Status":  "PASS",
+                              "Timestamp":  "23:56:05"
+                          },
+    "P1_07_variable":  {
+                           "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{1A8CF75B-9762-4D5E-900B-1D3D440A8445}.txt\nnt authority\\system\n",
+                           "Status":  "PASS",
+                           "Timestamp":  "23:56:49"
+                       },
+    "P1_08_ah_gap":  {
+                         "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{9EAD019C-ACA7-4A6C-A7D3-5C5C8C878E7D}.txt\nAH_QUERY=SKIPPED_NO_TOKEN\nP108_NOTE=If AH_COUNT=0 after confirmed hostname exec then detection gap confirmed\n",
+                         "Status":  "PASS",
+                         "Timestamp":  "23:57:22"
+                     },
+    "P2_01_simulator_flag":  {
+                                 "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                 "Status":  "Failed",
+                                 "Timestamp":  "23:58:48"
+                             },
+    "P2_02_etl_parse":  {
+                            "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{494887AF-0E36-4A00-92F8-4F7853E79F00}.txt\nETL_COUNT=0\nLOG_COUNT=0\nP202_DONE=TRUE\n",
+                            "Status":  "PASS",
+                            "Timestamp":  "23:59:22"
+                        },
+    "P2_03_func_mapping":  {
+                               "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{FFE9B9AC-EE81-433D-BB79-ADFDCA0AF9DD}.txt\nFUNC_FOUND=FilePath|CTX=ell.errorCode..message..scriptFilePath..............F..SenseCommon.message..samplingRate..ReportOpti\nFUNC_FOUND=scriptFile|CTX=owerShell.errorCode..message..scriptFilePath..............F..SenseCommon.message..samplingRate..Repo\nP203_DONE=TRUE\n",
+                               "Status":  "PASS",
+                               "Timestamp":  "00:00:06"
+                           },
+    "P2_04_cnc_pipe":  {
+                           "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{1378AC37-035F-4896-94A7-4BDB15050DBB}.txt\nPIPE_TOTAL=23\nSENSE_PIPES=0\nP204_DONE=TRUE\n",
+                           "Status":  "PASS",
+                           "Timestamp":  "00:00:30"
+                       },
+    "P2_05_delayload":  {
+                            "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{3A19B01D-8124-4915-8C36-8CEB4A973CC8}.txt\nDELAYLOAD_CANDIDATE=runpsscript.dll|IN_CWD=True|CWD_WRITABLE=True\nDELAYLOAD_CANDIDATE=api-ms-win-core-xstate-l2-1-0.dll|IN_CWD=False|CWD_WRITABLE=True\nDELAYLOAD_CANDIDATE=api-ms-win-core-winrt-string-l1-1-0.dll|IN_CWD=False|CWD_WRITABLE=True\nDELAYLOAD_CANDIDATE=api-ms-win-core-winrt-l1-1-0.dll|IN_CWD=False|CWD_WRITABLE=True\nP205_DONE=TRUE\n",
+                            "Status":  "PASS",
+                            "Timestamp":  "00:01:03"
+                        },
+    "P3_01a_plant_sysprof":  {
+                                 "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{A14E1A13-02D9-4B25-8EF1-8FB51670444E}.txt\nP301_MODULE_DIR=C:\\Windows\\system32\\config\\systemprofile\\Documents\\WindowsPowerShell\\Modules\\P3_SysDiag\nP301_MANIFEST_EXISTS=True\nP301_INIT_EXISTS=True\nP301_IN_MODPATH_0=TRUE\nP301_PLANTED_PID=4736\n",
+                                 "Status":  "PASS",
+                                 "Timestamp":  "00:01:47"
+                             },
+    "P3_01b_trigger":  {
+                           "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{12F0E62E-A675-4211-8CE6-C1275E0DE091}.txt\nP301_PROOF_EXISTS=False\nP301_PROOF_ENTRIES=0\nP301_TRIGGER_PID=2476\n",
+                           "Status":  "PASS",
+                           "Timestamp":  "00:02:29"
+                       },
+    "P3_02_version_collision":  {
+                                    "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{957FC048-D175-4A24-9DD3-DB41C7B0051D}.txt\nP302_MODULE=Microsoft.PowerShell.Diagnostics\nP302_VERSION=9999.0.0\nP302_PATH=C:\\Windows\\system32\\config\\systemprofile\\Documents\\WindowsPowerShell\\Modules\\Microsoft.PowerShell.Diagnostics\nP302_DONE=TRUE\n",
+                                    "Status":  "PASS",
+                                    "Timestamp":  "00:03:02"
+                                },
+    "P3_03_verify_cleanup":  {
+                                 "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{9BF89113-5C73-4804-8226-468BE4B55DA9}.txt\nP303_P302_EXISTS=False\nP303_P301_ENTRIES=0\nP303_CLEANUP=DONE\n",
+                                 "Status":  "PASS",
+                                 "Timestamp":  "00:03:46"
+                             },
+    "P4_01_dc_map":  {
+                         "Output":  "",
+                         "Status":  "TIMEOUT",
+                         "Timestamp":  "00:07:21"
+                     },
+    "P4_02a_dc_guid_read":  {
+                                "Output":  "",
+                                "Status":  "TIMEOUT",
+                                "Timestamp":  "00:11:17"
+                            },
+    "P4_02b_dc_guid_run":  {
+                               "Output":  "No DC GUID found from P4_02a",
+                               "Status":  "SKIP",
+                               "Timestamp":  "00:11:17"
+                           },
+    "P4_03_dc_persist":  {
+                             "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{3017D95E-B3C6-44AF-8501-3D0967E915F3}.txt\nDC_TOTAL_SCRIPTS=28\nDC_RECENTLY_MODIFIED=0\nDC_V3TARGET_SIG=Valid\nDC_V3TARGET_HASH=EBE5076B26B929730C95F6A5989200BD9263B324145125CB8363B08440E72AE0\nP403_DONE=TRUE\n",
+                             "Status":  "PASS",
+                             "Timestamp":  "00:13:13"
+                         },
+    "P5_01_semi_ws2":  {
+                           "Output":  "",
+                           "Status":  "TIMEOUT",
+                           "Timestamp":  "00:17:09"
+                       },
+    "P5_02a_plant_ws2":  {
+                             "Output":  "",
+                             "Status":  "TIMEOUT",
+                             "Timestamp":  "00:21:14"
+                         },
+    "P5_02b_verify_ws2":  {
+                              "Output":  "",
+                              "Status":  "TIMEOUT",
+                              "Timestamp":  "00:25:19"
+                          },
+    "P5_03_chain_ws2":  {
+                            "Output":  "",
+                            "Status":  "TIMEOUT",
+                            "Timestamp":  "00:29:23"
+                        }
+}

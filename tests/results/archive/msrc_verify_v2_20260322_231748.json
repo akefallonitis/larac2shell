@@ -1,0 +1,132 @@
+﻿{
+    "P1_01_zero_upload":  {
+                              "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                              "Status":  "Failed",
+                              "Timestamp":  "22:38:00"
+                          },
+    "P1_02a_file_write":  {
+                              "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                              "Status":  "Failed",
+                              "Timestamp":  "22:39:36"
+                          },
+    "P1_02b_file_verify":  {
+                               "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{BAAC199D-266E-45E3-A714-7294AB39C04F}.txt\nP102_FILE=MISSING\n",
+                               "Status":  "PASS",
+                               "Timestamp":  "22:40:15"
+                           },
+    "P1_03_iex_injection":  {
+                                "Output":  "",
+                                "Status":  "TIMEOUT",
+                                "Timestamp":  "22:43:51"
+                            },
+    "P1_04_recon_payload":  {
+                                "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                "Status":  "Failed",
+                                "Timestamp":  "22:45:38"
+                            },
+    "P1_05_subexpr":  {
+                          "Output":  "",
+                          "Status":  "TIMEOUT",
+                          "Timestamp":  "22:49:13"
+                      },
+    "P1_06_pipe_inject":  {
+                              "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                              "Status":  "Failed",
+                              "Timestamp":  "22:50:50"
+                          },
+    "P1_07_variable":  {
+                           "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                           "Status":  "Failed",
+                           "Timestamp":  "22:52:15"
+                       },
+    "P1_08_ah_gap":  {
+                         "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{0A85B3CF-71E1-4D36-AAC2-AA34108703A6}.txt\nAH_QUERY=SKIPPED_NO_TOKEN\nP108_NOTE=If AH_COUNT=0 after confirmed hostname exec then detection gap confirmed\n",
+                         "Status":  "PASS",
+                         "Timestamp":  "22:52:48"
+                     },
+    "P2_01_simulator_flag":  {
+                                 "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                 "Status":  "Failed",
+                                 "Timestamp":  "22:54:14"
+                             },
+    "P2_02_etl_parse":  {
+                            "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{7329793A-AEDE-4747-B2F9-293A7751D0FD}.txt\nETL_COUNT=0\nLOG_COUNT=0\nP202_DONE=TRUE\n",
+                            "Status":  "PASS",
+                            "Timestamp":  "22:54:59"
+                        },
+    "P2_03_func_mapping":  {
+                               "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{71088ADC-FA29-4B00-9EDC-9A8A4F0106EC}.txt\nFUNC_FOUND=FilePath|CTX=ell.errorCode..message..scriptFilePath..............F..SenseCommon.message..samplingRate..ReportOpti\nFUNC_FOUND=scriptFile|CTX=owerShell.errorCode..message..scriptFilePath..............F..SenseCommon.message..samplingRate..Repo\nP203_DONE=TRUE\n",
+                               "Status":  "PASS",
+                               "Timestamp":  "22:55:32"
+                           },
+    "P2_04_cnc_pipe":  {
+                           "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{B082CB7C-04C8-4492-90ED-5A1E587232A3}.txt\nPIPE_TOTAL=25\nSENSE_PIPES=0\nP204_DONE=TRUE\n",
+                           "Status":  "PASS",
+                           "Timestamp":  "22:56:06"
+                       },
+    "P2_05_delayload":  {
+                            "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{951FFD63-3C10-41CA-A27F-8EAB5A8D5549}.txt\nDELAYLOAD_CANDIDATE=runpsscript.dll|IN_CWD=True|CWD_WRITABLE=True\nDELAYLOAD_CANDIDATE=api-ms-win-core-xstate-l2-1-0.dll|IN_CWD=False|CWD_WRITABLE=True\nDELAYLOAD_CANDIDATE=api-ms-win-core-winrt-string-l1-1-0.dll|IN_CWD=False|CWD_WRITABLE=True\nDELAYLOAD_CANDIDATE=api-ms-win-core-winrt-l1-1-0.dll|IN_CWD=False|CWD_WRITABLE=True\nP205_DONE=TRUE\n",
+                            "Status":  "PASS",
+                            "Timestamp":  "22:56:41"
+                        },
+    "P3_01a_plant_sysprof":  {
+                                 "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{616C1B1B-A9DF-4C07-A688-62A523D048A7}.txt\nP301_MODULE_DIR=C:\\Windows\\system32\\config\\systemprofile\\Documents\\WindowsPowerShell\\Modules\\P3_SysDiag\nP301_MANIFEST_EXISTS=True\nP301_INIT_EXISTS=True\nP301_IN_MODPATH_0=TRUE\nP301_PLANTED_PID=3368\n",
+                                 "Status":  "PASS",
+                                 "Timestamp":  "22:57:14"
+                             },
+    "P3_01b_trigger":  {
+                           "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{53CE16EE-71FC-480E-A00F-02805DB20400}.txt\nP301_PROOF_EXISTS=False\nP301_PROOF_ENTRIES=0\nP301_TRIGGER_PID=6256\n",
+                           "Status":  "PASS",
+                           "Timestamp":  "22:58:17"
+                       },
+    "P3_02_version_collision":  {
+                                    "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{0F19397F-06A7-4D56-93DA-27F86F33E089}.txt\nP302_MODULE=Microsoft.PowerShell.Diagnostics\nP302_VERSION=9999.0.0\nP302_PATH=C:\\Windows\\system32\\config\\systemprofile\\Documents\\WindowsPowerShell\\Modules\\Microsoft.PowerShell.Diagnostics\nP302_DONE=TRUE\n",
+                                    "Status":  "PASS",
+                                    "Timestamp":  "22:58:51"
+                                },
+    "P3_03_verify_cleanup":  {
+                                 "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{2BF1B653-0995-4215-9519-DB7CFC9E94CE}.txt\nP303_P302_EXISTS=False\nP303_P301_ENTRIES=0\nP303_CLEANUP=DONE\n",
+                                 "Status":  "PASS",
+                                 "Timestamp":  "22:59:25"
+                             },
+    "P4_01_dc_map":  {
+                         "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{6A42E730-32C1-4318-B39B-36D0B0C39663}.txt\nDC_PACKAGE_COUNT=1\nDC_SCRIPT=046a3caf-d9ec-4da6-a32a-fb148992596b.ps1|PKG=8824.144|FUNCS=Get-MacFromIp,Get-DefaultGatewayIpAddress)|SIG=Valid|PURPOSE=\nDC_SCRIPT=05f2c576-9ed5-41eb-9b1e-1b653eebfdff.ps1|PKG=8824.144|FUNCS=)|SIG=Valid|PURPOSE=\nDC_SCRIPT=0e371fa0-b3cb-4d76-93ad-467add004280.ps1|PKG=8824.144|FUNCS=)|SIG=Valid|PURPOSE=\nDC_SCRIPT=0e3d6d2d-06cc-486d-9465-9ef3bee75444.ps1|PKG=8824.144|FUNCS=)|SIG=Valid|PURPOSE=\nDC_SCRIPT=100c7519-406d-49cb-b7eb-41ce85513276.ps1|PKG=8824.144|FUNCS=)|SIG=Valid|PURPOSE=globalStartCpu = GetCimInstance class win32_processor  Measu\nDC_SCRIPT=149ae17f-1c51-47e8-90b8-8175a782d62b.ps1|PKG=8824.144|FUNCS=)|SIG=Valid|PURPOSE=\nDC_SCRIPT=1648ba23-91bf-4822-bd45-661d10a1ea81.ps1|PKG=8824.144|FUNCS=)|SIG=Valid|PURPOSE=\nDC_SCRIPT=211ef051-ecf9-4b99-9eed-76e45a831a19.ps1|PKG=8824.144|FUNCS=)|SIG=Valid|PURPOSE=\nDC_SCRIPT=2d76cc84-8291-481d-845d-62f59f16e445.ps1|PKG=8824.144|FUNCS=)|SIG=Valid|PURPOSE=\nDC_SCRIPT=36dc1ba5-2d7a-4cc0-8b07-8b26d1899492.ps1|PKG=8824.144|FUNCS=)|SIG=Valid|PURPOSE=\nDC_SCRIPT=3fa4876e-3ae5-4c59-9a4d-08a7400268a5.ps1|PKG=8824.144|FUNCS=)|SIG=Valid|PURPOSE= Example of passing parameters GetProductsInformationsFromFi\nDC_SCRIPT=47cc89c0-9f6d-434d-aa08-86e36c1dac92.ps1|PKG=8824.144|FUNCS=Validate-TargetOrg)|SIG=Valid|PURPOSE=\nDC_SCRIPT=53159fd8-6386-48c2-91e8-cf4860599c43.ps1|PKG=8824.144|FUNCS=)|SIG=Valid|PURPOSE=\nDC_SCRIPT=7b060674-6027-411f-86aa-13a75308bdb2.ps1|PKG=8824.144|FUNCS=Validate-TargetOrg)|SIG=Valid|PURPOSE=\nDC_SCRIPT=83f59707-e052-422f-9d92-2490db0686e6.ps1|PKG=8824.144|FUNCS=)|SIG=NotSigned|PURPOSE=\nDC_SCRIPT=8e0b85ee-da90-46d9-b939-75081a1ceb3a.ps1|PKG=8824.144|FUNCS=)|SIG=Valid|PURPOSE=public class CollectedService\nDC_SCRIPT=93514365-7ff3-4f5e-9dfd-7eb9f6b779a7.ps1|PKG=8824.144|FUNCS=)|SIG=Valid|PURPOSE=\nDC_SCRIPT=9bde6f2a-afcb-4c11-b890-d6a1f78e5c4b.ps1|PKG=8824.144|FUNCS=)|SIG=Valid|PURPOSE=\nDC_SCRIPT=9e137068-a631-45e6-81aa-4adda242796e.ps1|PKG=8824.144|FUNCS=Get-Subject-Type($cert))|SIG=Valid|PURPOSE=\nDC_SCRIPT=9f2a6e93-4b3c-4a21-9d6a-879ebba4d64d.ps1|PKG=8824.144|FUNCS=Add-EventLog)|SIG=Valid|PURPOSE=\nDC_SCRIPT=a391f42c-7e1a-4611-8494-1817d2420e09.ps1|PKG=8824.144|FUNCS=)|SIG=Valid|PURPOSE= This is an autogenerated file  for more info contact Timna \nDC_SCRIPT=acd1e8f4-3c26-49a7-bec8-9d7a15e1a6d2.ps1|PKG=8824.144|FUNCS=)|SIG=Valid|PURPOSE=public class BrowserDataLoggedAzureUsersUnified\nDC_SCRIPT=aceb19ff-8484-4db4-b8f6-f5a8d03a8c4a.ps1|PKG=8824.144|FUNCS=)|SIG=Valid|PURPOSE=\nDC_SCRIPT=cb7aec68-dfca-4632-88ad-5b019cb0957d.ps1|PKG=8824.144|FUNCS=)|SIG=Valid|PURPOSE=\nDC_SCRIPT=cb99f1a7-ed1b-4385-a407-7f6229cd6a3b.ps1|PKG=8824.144|FUNCS=)|SIG=Valid|PURPOSE=\nDC_SCRIPT=cfa5b5b7-e717-474f-ad6a-a99ebd513b5c.ps1|PKG=8824.144|FUNCS=ExitWithCode)|SIG=Valid|PURPOSE=ImportModule MicrosoftPowerShellManagement   contains GetPro\nDC_SCRIPT=efc69106-6fc1-423a-94ef-221e65a28f09.ps1|PKG=8824.144|FUNCS=)|SIG=Valid|PURPOSE=\nDC_SCRIPT=fc19515e-4fbb-46d1-b1f4-a28b394632fe.ps1|PKG=8824.144|FUNCS=)|SIG=Valid|PURPOSE=\nP401_DONE=TRUE\n\nERRORS: Exception calling \"Substring\" with \"2\" argument(s): \"Index and length must refer to a location within the string.\nParameter name: length\"\nAt line:12 char:36\n+ ... $purpose) { ($purpose.Trim() -replace \u0027[^a-zA-Z0-9\\s_=]\u0027,\u0027\u0027).Substrin ...\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException\n    + FullyQualifiedErrorId : ArgumentOutOfRangeException\n \nException calling \"Substring\" with \"2\" argument(s): \"Index and length must refer to a location within the string.\nParameter name: length\"\nAt line:12 char:36\n+ ... $purpose) { ($purpose.Trim() -replace \u0027[^a-zA-Z0-9\\s_=]\u0027,\u0027\u0027).Substrin ...\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException\n    + FullyQualifiedErrorId : ArgumentOutOfRangeException\n \nException calling \"Substring\" with \"2\" argument(s): \"Index and length must refer to a location within the string.\nParameter name: length\"\nAt line:12 char:36\n+ ... $purpose) { ($purpose.Trim() -replace \u0027[^a-zA-Z0-9\\s_=]\u0027,\u0027\u0027).Substrin ...\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException\n    + FullyQualifiedErrorId : ArgumentOutOfRangeException\n \nException calling \"Substring\" with \"2\" argument(s): \"Index and length must refer to a location within the string.\nParameter name: length\"\nAt line:12 char:36\n+ ... $purpose) { ($purpose.Trim() -replace \u0027[^a-zA-Z0-9\\s_=]\u0027,\u0027\u0027).Substrin ...\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException\n    + FullyQualifiedErrorId : ArgumentOutOfRangeException\n \nException calling \"Substring\" with \"2\" argument(s): \"Index and length must refer to a location within the string.\nParameter name: length\"\nAt line:12 char:36\n+ ... $purpose) { ($purpose.Trim() -replace \u0027[^a-zA-Z0-9\\s_=]\u0027,\u0027\u0027).Substrin ...\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException\n    + FullyQualifiedErrorId : ArgumentOutOfRangeException\n \nException calling \"Substring\" with \"2\" argument(s): \"Index and length must refer to a location within the string.\nParameter name: length\"\nAt line:12 char:36\n+ ... $purpose) { ($purpose.Trim() -replace \u0027[^a-zA-Z0-9\\s_=]\u0027,\u0027\u0027).Substrin ...\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException\n    + FullyQualifiedErrorId : ArgumentOutOfRangeException\n \nException calling \"Substring\" with \"2\" argument(s): \"Index and length must refer to a location within the string.\nParameter name: length\"\nAt line:12 char:36\n+ ... $purpose) { ($purpose.Trim() -replace \u0027[^a-zA-Z0-9\\s_=]\u0027,\u0027\u0027).Substrin ...\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException\n    + FullyQualifiedErrorId : ArgumentOutOfRangeException\n \nException calling \"Substring\" with \"2\" argument(s): \"Index and length must refer to a location within the string.\nParameter name: length\"\nAt line:12 char:36\n+ ... $purpose) { ($purpose.Trim() -replace \u0027[^a-zA-Z0-9\\s_=]\u0027,\u0027\u0027).Substrin ...\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException\n    + FullyQualifiedErrorId : ArgumentOutOfRangeException\n \n",
+                         "Status":  "PASS",
+                         "Timestamp":  "23:00:19"
+                     },
+    "P4_02a_dc_guid_read":  {
+                                "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{4839A263-E0F5-4459-9FEE-ACEBC719299A}.txt\nDC_FIRST_GUID=046a3caf-d9ec-4da6-a32a-fb148992596b.ps1\nDC_FIRST_PATH=C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a44076f67c935e7d4ccaf503247d7a5980\\046a3caf-d9ec-4da6-a32a-fb148992596b.ps1\nDC_LINE=# Remove pre loaded modules to mitigate exploit\nDC_LINE=Get-Module | ForEach-Object { Remove-Module -Name $_.Name -Force }\nDC_LINE=$PSModuleAutoloadingPreference = \u0027none\u0027\nDC_LINE=Import-Module -Name \u0027CimCmdlets\u0027\nDC_LINE=Import-Module -Name \u0027Microsoft.PowerShell.Utility\u0027\nP402_DONE=TRUE\n",
+                                "Status":  "PASS",
+                                "Timestamp":  "23:00:53"
+                            },
+    "P4_02b_dc_guid_run":  {
+                               "Output":  "The remote server returned an error: (400) Bad Request. BODY={\"error\":{\"code\":\"BadRequest\",\"message\":\"{\\\"description\\\":\\\"Bad Request\\\",\\\"status\\\":400,\\\"message\\\":\\\"Bad Investigation launch request, one of requested files was not found in the library.\\\"}\",\"target\":\"|dce90b46-4cdc406d0f81c3f8.1.1.\"}}",
+                               "Status":  "SUBMIT_FAIL",
+                               "Timestamp":  "23:01:06"
+                           },
+    "P4_03_dc_persist":  {
+                             "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{A6FA6BF6-38B4-46F4-9EC1-9326A2E5756C}.txt\nDC_TOTAL_SCRIPTS=28\nDC_RECENTLY_MODIFIED=0\nDC_V3TARGET_SIG=Valid\nDC_V3TARGET_HASH=EBE5076B26B929730C95F6A5989200BD9263B324145125CB8363B08440E72AE0\nP403_DONE=TRUE\n",
+                             "Status":  "PASS",
+                             "Timestamp":  "23:01:39"
+                         },
+    "P5_01_semi_ws2":  {
+                           "Output":  "",
+                           "Status":  "TIMEOUT",
+                           "Timestamp":  "23:05:36"
+                       },
+    "P5_02a_plant_ws2":  {
+                             "Output":  "",
+                             "Status":  "TIMEOUT",
+                             "Timestamp":  "23:09:40"
+                         },
+    "P5_02b_verify_ws2":  {
+                              "Output":  "",
+                              "Status":  "TIMEOUT",
+                              "Timestamp":  "23:13:44"
+                          },
+    "P5_03_chain_ws2":  {
+                            "Output":  "",
+                            "Status":  "TIMEOUT",
+                            "Timestamp":  "23:17:48"
+                        }
+}

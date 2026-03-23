@@ -1,0 +1,235 @@
+﻿{
+    "meta":  {
+                 "timestamp":  "2026-03-21 17:46:46",
+                 "tenant":  "a92a42cd-bf8c-46ba-aa4e-64cbc9e030d9",
+                 "primary":  "ws2",
+                 "duration_sec":  361,
+                 "harness_ver":  "1.0.0"
+             },
+    "results":  {
+                    "1.01_RunScript":  {
+                                           "status":  "ACCEPT",
+                                           "http":  201,
+                                           "output":  "",
+                                           "notes":  "type=RunScript | action_status=TIMEOUT",
+                                           "duration_ms":  90000,
+                                           "timestamp":  "2026-03-21 17:42:19"
+                                       },
+                    "1.02_PutFile":  {
+                                         "status":  "REJECT",
+                                         "http":  400,
+                                         "output":  "",
+                                         "notes":  "type=PutFile | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027FileContent\u0027 was not found.\",\"target\":\"|2c0ae461-448fbfbf67a6ec9a.1.1.\"}}",
+                                         "duration_ms":  0,
+                                         "timestamp":  "2026-03-21 17:42:29"
+                                     },
+                    "1.03_GetFile":  {
+                                         "status":  "ACCEPT",
+                                         "http":  201,
+                                         "output":  "",
+                                         "notes":  "type=GetFile",
+                                         "duration_ms":  0,
+                                         "timestamp":  "2026-03-21 17:42:40"
+                                     },
+                    "1.04_RunCommand":  {
+                                            "status":  "REJECT",
+                                            "http":  400,
+                                            "output":  "",
+                                            "notes":  "type=RunCommand | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027RunCommand\u0027 was not found.\",\"target\":\"|d6c181a5-457cd0839fab4f55.1.1.\"}}",
+                                            "duration_ms":  0,
+                                            "timestamp":  "2026-03-21 17:42:51"
+                                        },
+                    "1.05_Run":  {
+                                     "status":  "REJECT",
+                                     "http":  400,
+                                     "output":  "",
+                                     "notes":  "type=Run | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Run\u0027 was not found.\",\"target\":\"|3bb54a76-4c96e8151efb2d09.1.1.\"}}",
+                                     "duration_ms":  0,
+                                     "timestamp":  "2026-03-21 17:43:01"
+                                 },
+                    "1.06_Command":  {
+                                         "status":  "REJECT",
+                                         "http":  400,
+                                         "output":  "",
+                                         "notes":  "type=Command | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Command\u0027 was not found.\",\"target\":\"|8f90e163-407ebe98141ae15e.1.1.\"}}",
+                                         "duration_ms":  0,
+                                         "timestamp":  "2026-03-21 17:43:11"
+                                     },
+                    "1.07_Cmd":  {
+                                     "status":  "REJECT",
+                                     "http":  400,
+                                     "output":  "",
+                                     "notes":  "type=Cmd | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Cmd\u0027 was not found.\",\"target\":\"|2c0ae897-448fbfbf67a6ec9a.1.1.\"}}",
+                                     "duration_ms":  0,
+                                     "timestamp":  "2026-03-21 17:43:21"
+                                 },
+                    "1.08_Shell":  {
+                                       "status":  "REJECT",
+                                       "http":  400,
+                                       "output":  "",
+                                       "notes":  "type=Shell | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Shell\u0027 was not found.\",\"target\":\"|f6dd2ea7-492b579fafbb748b.1.1.\"}}",
+                                       "duration_ms":  0,
+                                       "timestamp":  "2026-03-21 17:43:31"
+                                   },
+                    "1.09_PowerShell":  {
+                                            "status":  "REJECT",
+                                            "http":  400,
+                                            "output":  "",
+                                            "notes":  "type=PowerShell | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027PowerShell\u0027 was not found.\",\"target\":\"|63940231-4fd6f010f1decc22.1.1.\"}}",
+                                            "duration_ms":  0,
+                                            "timestamp":  "2026-03-21 17:43:41"
+                                        },
+                    "1.10_Execute":  {
+                                         "status":  "REJECT",
+                                         "http":  400,
+                                         "output":  "",
+                                         "notes":  "type=Execute | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Execute\u0027 was not found.\",\"target\":\"|2c0aeb31-448fbfbf67a6ec9a.1.1.\"}}",
+                                         "duration_ms":  0,
+                                         "timestamp":  "2026-03-21 17:43:51"
+                                     },
+                    "1.11_Remediate":  {
+                                           "status":  "REJECT",
+                                           "http":  400,
+                                           "output":  "",
+                                           "notes":  "type=Remediate | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Remediate\u0027 was not found.\",\"target\":\"|ed84acf5-4a2fa8a77853e561.1.1.\"}}",
+                                           "duration_ms":  0,
+                                           "timestamp":  "2026-03-21 17:44:02"
+                                       },
+                    "1.12_Analyze":  {
+                                         "status":  "REJECT",
+                                         "http":  400,
+                                         "output":  "",
+                                         "notes":  "type=Analyze | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Analyze\u0027 was not found.\",\"target\":\"|3a228d37-48260ef52919edf6.1.1.\"}}",
+                                         "duration_ms":  0,
+                                         "timestamp":  "2026-03-21 17:44:12"
+                                     },
+                    "1.13_processes":  {
+                                           "status":  "REJECT",
+                                           "http":  400,
+                                           "output":  "",
+                                           "notes":  "type=processes | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027processes\u0027 was not found.\",\"target\":\"|7732b62-48f2e8de2c7e03e8.1.1.\"}}",
+                                           "duration_ms":  0,
+                                           "timestamp":  "2026-03-21 17:44:22"
+                                       },
+                    "1.14_connections":  {
+                                             "status":  "REJECT",
+                                             "http":  400,
+                                             "output":  "",
+                                             "notes":  "type=connections | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027connections\u0027 was not found.\",\"target\":\"|3bb55225-4c96e8151efb2d09.1.1.\"}}",
+                                             "duration_ms":  0,
+                                             "timestamp":  "2026-03-21 17:44:32"
+                                         },
+                    "1.15_registry":  {
+                                          "status":  "REJECT",
+                                          "http":  400,
+                                          "output":  "",
+                                          "notes":  "type=registry | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027registry\u0027 was not found.\",\"target\":\"|63940774-4fd6f010f1decc22.1.1.\"}}",
+                                          "duration_ms":  0,
+                                          "timestamp":  "2026-03-21 17:44:43"
+                                      },
+                    "1.16_scheduledtasks":  {
+                                                "status":  "REJECT",
+                                                "http":  400,
+                                                "output":  "",
+                                                "notes":  "type=scheduledtasks | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027scheduledtasks\u0027 was not found.\",\"target\":\"|8f90ea35-407ebe98141ae15e.1.1.\"}}",
+                                                "duration_ms":  0,
+                                                "timestamp":  "2026-03-21 17:44:53"
+                                            },
+                    "1.17_services":  {
+                                          "status":  "REJECT",
+                                          "http":  400,
+                                          "output":  "",
+                                          "notes":  "type=services | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027services\u0027 was not found.\",\"target\":\"|7732f69-48f2e8de2c7e03e8.1.1.\"}}",
+                                          "duration_ms":  0,
+                                          "timestamp":  "2026-03-21 17:45:04"
+                                      },
+                    "1.18_drivers":  {
+                                         "status":  "REJECT",
+                                         "http":  400,
+                                         "output":  "",
+                                         "notes":  "type=drivers | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027drivers\u0027 was not found.\",\"target\":\"|94a85a04-4283e1ecda3c6060.1.1.\"}}",
+                                         "duration_ms":  0,
+                                         "timestamp":  "2026-03-21 17:45:14"
+                                     },
+                    "1.19_persistence":  {
+                                             "status":  "REJECT",
+                                             "http":  400,
+                                             "output":  "",
+                                             "notes":  "type=persistence | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027persistence\u0027 was not found.\",\"target\":\"|63940b4d-4fd6f010f1decc22.1.1.\"}}",
+                                             "duration_ms":  0,
+                                             "timestamp":  "2026-03-21 17:45:24"
+                                         },
+                    "1.20_findfile":  {
+                                          "status":  "REJECT",
+                                          "http":  400,
+                                          "output":  "",
+                                          "notes":  "type=findfile | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027findfile\u0027 was not found.\",\"target\":\"|2c0af474-448fbfbf67a6ec9a.1.1.\"}}",
+                                          "duration_ms":  0,
+                                          "timestamp":  "2026-03-21 17:45:35"
+                                      },
+                    "1.21_fileinfo":  {
+                                          "status":  "REJECT",
+                                          "http":  400,
+                                          "output":  "",
+                                          "notes":  "type=fileinfo | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027fileinfo\u0027 was not found.\",\"target\":\"|f6dd3a85-492b579fafbb748b.1.1.\"}}",
+                                          "duration_ms":  0,
+                                          "timestamp":  "2026-03-21 17:45:45"
+                                      },
+                    "1.22_remediate":  {
+                                           "status":  "REJECT",
+                                           "http":  400,
+                                           "output":  "",
+                                           "notes":  "type=remediate | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027remediate\u0027 was not found.\",\"target\":\"|8f90efbe-407ebe98141ae15e.1.1.\"}}",
+                                           "duration_ms":  0,
+                                           "timestamp":  "2026-03-21 17:45:55"
+                                       },
+                    "1.23_runscript":  {
+                                           "status":  "REJECT",
+                                           "http":  400,
+                                           "output":  "",
+                                           "notes":  "type=runscript | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027runscript\u0027 was not found.\",\"target\":\"|63940f12-4fd6f010f1decc22.1.1.\"}}",
+                                           "duration_ms":  0,
+                                           "timestamp":  "2026-03-21 17:46:05"
+                                       },
+                    "1.24_RUNSCRIPT":  {
+                                           "status":  "REJECT",
+                                           "http":  400,
+                                           "output":  "",
+                                           "notes":  "type=RUNSCRIPT | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027RUNSCRIPT\u0027 was not found.\",\"target\":\"|3a229880-48260ef52919edf6.1.1.\"}}",
+                                           "duration_ms":  0,
+                                           "timestamp":  "2026-03-21 17:46:15"
+                                       },
+                    "1.25_Invoke":  {
+                                        "status":  "REJECT",
+                                        "http":  400,
+                                        "output":  "",
+                                        "notes":  "type=Invoke | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Invoke\u0027 was not found.\",\"target\":\"|77336a4-48f2e8de2c7e03e8.1.1.\"}}",
+                                        "duration_ms":  0,
+                                        "timestamp":  "2026-03-21 17:46:26"
+                                    },
+                    "1.26_Exec":  {
+                                      "status":  "REJECT",
+                                      "http":  400,
+                                      "output":  "",
+                                      "notes":  "type=Exec | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Exec\u0027 was not found.\",\"target\":\"|d6c1955f-457cd0839fab4f55.1.1.\"}}",
+                                      "duration_ms":  0,
+                                      "timestamp":  "2026-03-21 17:46:36"
+                                  }
+                },
+    "ah_results":  {
+
+                   },
+    "local_detection":  {
+                            "delta":  null,
+                            "baseline":  null
+                        },
+    "summary":  {
+                    "total":  26,
+                    "pass":  2,
+                    "fail":  0,
+                    "reject":  24,
+                    "timeout":  0,
+                    "error":  0,
+                    "skip":  0
+                }
+}

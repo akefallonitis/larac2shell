@@ -1,0 +1,127 @@
+﻿{
+    "S6A_psscript_disk":  {
+                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{13888BBB-93F9-4140-93BA-01602EFD96F9}.txt\nRE_PSSCRIPT_COUNT=28\nRE_FILE=C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a44076f67c935e7d4ccaf503247d7a5980\\046a3caf-d9ec-4da6-a32a-fb148992596b.ps1 SIZE=20204\nRE_FILE=C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a44076f67c935e7d4ccaf503247d7a5980\\05f2c576-9ed5-41eb-9b1e-1b653eebfdff.ps1 SIZE=15049\nRE_FILE=C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a44076f67c935e7d4ccaf503247d7a5980\\0e371fa0-b3cb-4d76-93ad-467add004280.ps1 SIZE=44727\nRE_FILE=C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a44076f67c935e7d4ccaf503247d7a5980\\0e3d6d2d-06cc-486d-9465-9ef3bee75444.ps1 SIZE=96596\nRE_FILE=C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a44076f67c935e7d4ccaf503247d7a5980\\100c7519-406d-49cb-b7eb-41ce85513276.ps1 SIZE=23711\n",
+                              "Status":  "PASS",
+                              "Timestamp":  "00:18:50"
+                          },
+    "S6A_transcript":  {
+                           "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{8AB3046E-58DE-4DC5-900F-992A6ABC8201}.txt\nRE_TRANSCRIPT_PATH=C:\\Windows\\system32\\config\\systemprofile\\Documents\\PowerShell_transcript* COUNT=0\nRE_TRANSCRIPT_PATH=C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\* COUNT=17\nRE_TRANSCRIPT_FILE=PSScript_Output_{06959263-E872-45B1-801B-2ACB6B3A9ECC}.txt\nRE_TRANSCRIPT_FILE=PSScript_Output_{0BDFC681-8B9C-4742-9BED-C01792300805}.txt\n",
+                           "Status":  "PASS",
+                           "Timestamp":  "00:19:27"
+                       },
+    "S6A_own_cmdline":  {
+                            "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{2809D312-E8AC-4CD6-9697-86B23A81AF53}.txt\nRE_CMDLINE=C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe -ExecutionPolicy Bypass -NoProfile -NonInteractive -Command \"\u0026 {if ($ExecutionContext.SessionState.LanguageMode -eq \u0027FullLanguage\u0027) {$OutputEncoding = [Console]::OutputEncoding =[System.Text.Encoding]::UTF8}else {chcp 65001};Start-Transcript -Path \u0027C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{2809D312-E8AC-4CD6-9697-86B23A81AF53}.txt\u0027; \u0026  \u0027C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Downloads\\PSScript_{2809D312-E8AC-4CD6-9697-86B23A81AF53}.ps1\u0027 JABwAHIAbwBjACAAPQAgAEcAZQB0AC0AQwBpAG0ASQBuAHMAdABhAG4AYwBlACAAVwBpAG4AMwAyAF8AUAByAG8AYwBlAHMAcwAgAC0ARgBpAGwAdABlAHIAIAAiAFAAcgBvAGMAZQBzAHMASQBkAD0AJABQAEkARAAiAAoAVwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAiAFIARQBfAEMATQBEAEwASQBOAEUAPQAkACgAJABwAHIAbwBjAC4AQwBvAG0AbQBhAG4AZABMAGkAbgBlACkAIgAKAFcAcgBpAHQAZQAtAE8AdQB0AHAAdQB0ACAAIgBSAEUAXwBQAFIATwBDAE4AQQBNAEUAPQAkACgAJABwAHIAbwBjAC4ATgBhAG0AZQApACIACgBXAHIAaQB0AGUALQBPAHUAdABwAHUAdAAgACIAUgBFAF8ARQBYAEUAQwBQAEEAVABIAD0AJAAoACQAcAByAG8AYwAuAEUAeABlAGMAdQB0AGEAYgBsAGUAUABhAHQAaAApACIA}\"\nRE_PROCNAME=powershell.exe\nRE_EXECPATH=C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe\n",
+                            "Status":  "PASS",
+                            "Timestamp":  "00:20:04"
+                        },
+    "S6A_parent_cmdline":  {
+                               "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{AA907A90-B01A-49C5-81A5-2DAC1195C72F}.txt\nRE_PARENT_PID=12004\nRE_PARENT_NAME=SenseIR.exe\nRE_PARENT_CMD=\n",
+                               "Status":  "PASS",
+                               "Timestamp":  "00:20:40"
+                           },
+    "S6A_myinvocation":  {
+                             "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{DA0DC5E7-6DE9-4FBC-9B48-22A1934D9361}.txt\nRE_INVOCATION_CMD=Write-Output \"RE_INVOCATION_CMD=$($MyInvocation.MyCommand)\"\nWrite-Output \"RE_INVOCATION_LINE=$($MyInvocation.Line)\"\nWrite-Output \"RE_INVOCATION_SCRIPT=$($MyInvocation.ScriptName)\"\nWrite-Output \"RE_INVOCATION_OFFSET=$($MyInvocation.OffsetInLine)\"\nWrite-Output \"RE_INVOCATION_HISTORY=$($MyInvocation.HistoryId)\"\nRE_INVOCATION_LINE=\u0026 $sb\n\nRE_INVOCATION_SCRIPT=C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Downloads\\PSScript_{DA0DC5E7-6DE9-4FBC-9B48-22A1934D9361}.ps1\nRE_INVOCATION_OFFSET=1\nRE_INVOCATION_HISTORY=1\n",
+                             "Status":  "PASS",
+                             "Timestamp":  "00:21:17"
+                         },
+    "S6A_langmode":  {
+                         "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{E618D7C8-2592-4996-9007-78FE6EFAEE8C}.txt\nRE_LANGMODE=FullLanguage\nRE_LOCKDOWN=\nRE_APPLOCKER_KEYS=0\nRE_WDAC=False\n",
+                         "Status":  "PASS",
+                         "Timestamp":  "00:21:43"
+                     },
+    "S6A_ps_outputs":  {
+                           "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{3BD66ED5-7EF3-4C9A-943D-816C7661EE9B}.txt\nRE_OUTPUTS_COUNT=10\nRE_OUTPUT=PSScript_Transcript_{3BD66ED5-7EF3-4C9A-943D-816C7661EE9B}.txt SIZE=2429 TIME=23:22:40\nRE_OUTPUT=PSScript_Output_{3BD66ED5-7EF3-4C9A-943D-816C7661EE9B}.txt SIZE=0 TIME=23:22:39\nRE_OUTPUT=PSScript_Stderr_{3BD66ED5-7EF3-4C9A-943D-816C7661EE9B}.txt SIZE=0 TIME=23:22:39\nRE_OUTPUT=PSScript_Stderr_{C36A73B0-534E-4B77-84DF-A36228EC0AE3}.txt SIZE=777 TIME=05:17:51\nRE_OUTPUT=PSScript_Output_{C36A73B0-534E-4B77-84DF-A36228EC0AE3}.txt SIZE=38 TIME=05:17:26\nRE_OUTPUT=PSScript_Output_{C7E2AB97-F41B-4CFA-B0E5-9E4B29A6C830}.txt SIZE=0 TIME=12:09:29\nRE_OUTPUT=PSScript_Stderr_{C7E2AB97-F41B-4CFA-B0E5-9E4B29A6C830}.txt SIZE=0 TIME=12:09:29\nRE_OUTPUT=PSScript_Stderr_{0BDFC681-8B9C-4742-9BED-C01792300805}.txt SIZE=0 TIME=07:21:43\nRE_OUTPUT=PSScript_Stderr_{FF7F548E-D3ED-4B39-80BF-BFFCCB5FE108}.txt SIZE=0 TIME=07:21:43\nRE_OUTPUT=PSScript_Output_{FF7F548E-D3ED-4B39-80BF-BFFCCB5FE108}.txt SIZE=0 TIME=07:21:43\n",
+                           "Status":  "PASS",
+                           "Timestamp":  "00:22:21"
+                       },
+    "S6A_envvars":  {
+                        "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{2FF58D94-2228-40E8-A806-B26D371E5BB6}.txt\nRE_ENV_USERNAME=WS3$\nRE_ENV_COMPUTERNAME=WS3\nRE_ENV_USERDOMAIN=BALLPIT\nRE_ENV_PROCESSOR_ARCHITECTURE=AMD64\nRE_ENV_TEMP=C:\\Windows\\TEMP\nRE_ENV_ProgramData=C:\\ProgramData\nRE_ENV_SystemRoot=C:\\Windows\nRE_ENV___PSLockdownPolicy=\nRE_ENV_PSModulePath=C:\\Program Files\\WindowsPowerShell\\Modules;C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\Modules\n",
+                        "Status":  "PASS",
+                        "Timestamp":  "00:22:58"
+                    },
+    "S6B_job_object":  {
+                           "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{42C88A8D-8F9A-4834-8D2D-C8F54FCB7FE1}.txt\nSB_IN_JOB=False\nSB_PID=12668\n",
+                           "Status":  "PASS",
+                           "Timestamp":  "00:23:25"
+                       },
+    "S6B_write_access":  {
+                             "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{F0B72242-4D56-4A8F-8F89-EA8A264939D3}.txt\nSB_DIR=C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection EXISTS=True WRITE=True\nSB_DIR=C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp EXISTS=True WRITE=True\nSB_DIR=C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Downloads EXISTS=True WRITE=True\nSB_DIR=C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection EXISTS=True WRITE=True\nSB_DIR=C:\\ProgramData\\Microsoft\\Windows Defender EXISTS=True WRITE=False\nSB_DIR=C:\\Program Files\\Windows Defender Advanced Threat Protection EXISTS=True WRITE=True\nSB_DIR=C:\\Program Files\\Windows Defender EXISTS=True WRITE=False\n",
+                             "Status":  "PASS",
+                             "Timestamp":  "00:23:52"
+                         },
+    "S6B_lb_amsi":  {
+                        "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{572F7773-EC53-4ACB-A4A6-EDCC18C83B7A}.txt\nSB_AMSI_EXISTS=False\n",
+                        "Status":  "PASS",
+                        "Timestamp":  "00:24:19"
+                    },
+    "S6B_lb_cmd_diag":  {
+                            "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{6D43D6EF-1008-4D8B-A77A-24D617307359}.txt\nSB_DIAG_EXISTS=False\n",
+                            "Status":  "PASS",
+                            "Timestamp":  "00:25:16"
+                        },
+    "S6B_runpsscript":  {
+                            "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{20D0E313-5AAF-4A31-B49F-C74C76B5885D}.txt\nSB_BINARY=RunPsScript.dll SIZE=1369480 VER=10.8804.27858.1000 (4fd1f10721aaac7d6e596063c37f9376e5d0da47) (WinBuild.160101.0800)\nSB_BINARY=SenseIR.exe SIZE=5625176 VER=10.8804.27858.1000 (4fd1f10721aaac7d6e596063c37f9376e5d0da47) (WinBuild.160101.0800)\nSB_BINARY=MsSense.exe SIZE=803064 VER=10.8804.27858.1000 (4fd1f10721aaac7d6e596063c37f9376e5d0da47) (GitEnlistment(ContainerAdministrator).160101.0800)\n",
+                            "Status":  "PASS",
+                            "Timestamp":  "00:26:03"
+                        },
+    "S6B_datacollection":  {
+                               "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{BE179F79-9017-4B27-B84F-70840E1B4872}.txt\nSB_DATACOL_COUNT=30\nSB_DATACOL=C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a44076f67c935e7d4ccaf503247d7a5980 SIZE=1\nSB_DATACOL=C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a44076f67c935e7d4ccaf503247d7a5980\\046a3caf-d9ec-4da6-a32a-fb148992596b.ps1 SIZE=20204\nSB_DATACOL=C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a44076f67c935e7d4ccaf503247d7a5980\\05f2c576-9ed5-41eb-9b1e-1b653eebfdff.ps1 SIZE=15049\nSB_DATACOL=C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a44076f67c935e7d4ccaf503247d7a5980\\0e371fa0-b3cb-4d76-93ad-467add004280.ps1 SIZE=44727\nSB_DATACOL=C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a44076f67c935e7d4ccaf503247d7a5980\\0e3d6d2d-06cc-486d-9465-9ef3bee75444.ps1 SIZE=96596\nSB_DATACOL=C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a44076f67c935e7d4ccaf503247d7a5980\\100c7519-406d-49cb-b7eb-41ce85513276.ps1 SIZE=23711\nSB_DATACOL=C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a44076f67c935e7d4ccaf503247d7a5980\\149ae17f-1c51-47e8-90b8-8175a782d62b.ps1 SIZE=20049\nSB_DATACOL=C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a44076f67c935e7d4ccaf503247d7a5980\\1648ba23-91bf-4822-bd45-661d10a1ea81.ps1 SIZE=17313\nSB_DATACOL=C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a44076f67c935e7d4ccaf503247d7a5980\\211ef051-ecf9-4b99-9eed-76e45a831a19.ps1 SIZE=35274\nSB_DATACOL=C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a44076f67c935e7d4ccaf503247d7a5980\\2d76cc84-8291-481d-845d-62f59f16e445.ps1 SIZE=25007\n",
+                               "Status":  "PASS",
+                               "Timestamp":  "00:26:40"
+                           },
+    "S6B_downloads":  {
+                          "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{66264E94-8587-45F0-8EDB-E8EE6632EE09}.txt\nSB_DOWNLOADS_COUNT=13\nSB_DOWNLOAD=$PROGRAMDATA SIZE=1\nSB_DOWNLOAD=dbutil_2_3.sys SIZE=14840\nSB_DOWNLOAD=larabond_enc.bin SIZE=689440\nSB_DOWNLOAD=larabond_main.ps1 SIZE=689412\nSB_DOWNLOAD=larabond_output.txt SIZE=1081\nSB_DOWNLOAD=larabond_runner.ps1 SIZE=1947\nSB_DOWNLOAD=larabond_sentinel.txt SIZE=72\nSB_DOWNLOAD=larabond_status.txt SIZE=61\nSB_DOWNLOAD=OpenHandleCollector.exe.lock SIZE=0\nSB_DOWNLOAD=PSScript_{66264E94-8587-45F0-8EDB-E8EE6632EE09}.ps1 SIZE=268\n",
+                          "Status":  "PASS",
+                          "Timestamp":  "00:27:18"
+                      },
+    "S6B_network":  {
+                        "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{1150A2E5-DF29-4F17-B810-4198825C2E57}.txt\nSB_DNS=True\nSB_TCP443=True\n",
+                        "Status":  "PASS",
+                        "Timestamp":  "00:27:55"
+                    },
+    "S6B_senseir_ver":  {
+                            "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{E10E71D5-BFFA-4E3F-8E87-21CF35D06718}.txt\nSB_SENSE=SenseIR.exe VER=10.8804.27858.1000 (4fd1f10721aaac7d6e596063c37f9376e5d0da47) (WinBuild.160101.0800) PROD=10.8804.27858.1000\nSB_SENSE=MsSense.exe VER=10.8804.27858.1000 (4fd1f10721aaac7d6e596063c37f9376e5d0da47) (GitEnlistment(ContainerAdministrator).160101.0800) PROD=10.8804.27858.1000\nSB_SENSE=SenseSampleUploader.exe VER=10.8804.27858.1000 (4fd1f10721aaac7d6e596063c37f9376e5d0da47) (WinBuild.160101.0800) PROD=10.8804.27858.1000\nSB_SENSE=SenseCM.exe VER=2.1037.0.0 PROD=2.1037.0.0\n",
+                            "Status":  "PASS",
+                            "Timestamp":  "00:28:31"
+                        },
+    "S6B_defender_config":  {
+                                "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{7179B494-3F0C-4AE2-998B-B9DC1B5D8F3D}.txt\nSB_DEF_RTPROT=False\nSB_DEF_BEHAVIOR=False\nSB_DEF_IOAV=False\nSB_DEF_NIS=False\nSB_DEF_SIGVER=1.445.687.0\nSB_DEF_EXCL_PATH=\nSB_DEF_EXCL_EXT=\nSB_DEF_EXCL_PROC=\nSB_DEF_ASR=2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2\n",
+                                "Status":  "PASS",
+                                "Timestamp":  "00:29:08"
+                            },
+    "S6C_kernel32_dll":  {
+                             "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{1167EBE5-60D0-441B-921C-A92F08F135BA}.txt\nKERNEL32_DLL=EXECUTED\n",
+                             "Status":  "PASS",
+                             "Timestamp":  "00:29:58"
+                         },
+    "S6C_overwrite_exec":  {
+                               "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{3F1595B3-04B5-4080-ACDA-5F26414494F8}.txt\nCHAIN_EXEC=OK\n",
+                               "Status":  "PASS",
+                               "Timestamp":  "00:30:37"
+                           },
+    "S6C_chain_delete":  {
+                             "Output":  "File deleted successfully",
+                             "Status":  "PASS",
+                             "Timestamp":  "00:30:52"
+                         },
+    "S6C_write_downloads":  {
+                                "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{24B8CD67-DB62-445C-BE1C-8E5691F09009}.txt\nWRITE_OK=C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Downloads\\v4_test_written.ps1\n",
+                                "Status":  "PASS",
+                                "Timestamp":  "00:31:04"
+                            },
+    "S6C_read_datacollection":  {
+                                    "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{EBB341B4-AB43-4611-A57D-72508103F4D1}.txt\nDC_SCRIPTS=28\nDC_FILE=046a3caf-d9ec-4da6-a32a-fb148992596b.ps1\n  # Remove pre loaded modules to mitigate exploit\n  Get-Module | ForEach-Object { Remove-Module -Name $_.Name -Force }\n  $PSModuleAutoloadingPreference = \u0027none\u0027\n  Import-Module -Name \u0027CimCmdlets\u0027\n  Import-Module -Name \u0027Microsoft.PowerShell.Utility\u0027\n  Import-Module -Name \u0027Microsoft.PowerShell.Management\u0027\n  Import-Module -name \u0027NetConnection\u0027\n  Import-Module -name \u0027NetTCPIP\u0027\n  \n  function Get-MacFromIp\nDC_FILE=05f2c576-9ed5-41eb-9b1e-1b653eebfdff.ps1\n  Get-Module | ForEach-Object { Remove-Module -Name $_.Name -Force }\n  $PSModuleAutoloadingPreference = \u0027none\u0027\n  Import-Module Microsoft.PowerShell.Utility\n  Import-Module Microsoft.Powershell.Management\n  \n  $GuidStr = [guid]::NewGuid().ToString()\n  Set-ItemProperty -Path \"HKLM:\\Software\\Policies\\Microsoft\\Windows\\DataCollection\" -Name \"LastUpdate\" -Value $GuidStr\n  # SIG # Begin signature block\n  # MIIoTQYJKoZIhvcNAQcCoIIoPjCCKDoCAQExDzANBglghkgBZQMEAgEFADB5Bgor\n  # BgEEAYI3AgEEoGswaTA0BgorBgEEAYI3AgEeMCYCAwEAAAQQH8w7YFlLCE63JNLG\nDC_FILE=0e371fa0-b3cb-4d76-93ad-467add004280.ps1\n  # Remove pre loaded modules to mitigate exploit\n  Get-Module | ForEach-Object { Remove-Module -Name $_.Name -Force }\n  $PSModuleAutoloadingPreference = \u0027none\u0027\n  Import-Module Microsoft.PowerShell.Utility\n  \n  [string]$ScriptName = \"UsersInfoCollector\"\n  [string]$ScriptVersion = \"V1.0.0\"\n  [array]$UserRights = @(\n  \"SeRemoteInteractiveLogonRight\",\n      \"SeInteractiveLogonRight\",\n",
+                                    "Status":  "PASS",
+                                    "Timestamp":  "00:31:40"
+                                },
+    "S6C_multi_ext_batch":  {
+                                "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{996BA06A-3219-428C-A386-4D2FB769210D}.txt\nMULTIEXT_PY=OK\n",
+                                "Status":  "PASS",
+                                "Timestamp":  "00:32:41"
+                            },
+    "S6C_nested_executor":  {
+                                "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{8674EEA6-CF0C-42B2-BDCB-0E8967110608}.txt\nNESTED_OUTER=OK\nNESTED_INNER=OK PID=360\n",
+                                "Status":  "PASS",
+                                "Timestamp":  "00:33:18"
+                            }
+}

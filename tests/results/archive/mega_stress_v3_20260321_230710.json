@@ -1,0 +1,169 @@
+﻿{
+    "meta":  {
+                 "timestamp":  "2026-03-21 23:07:10",
+                 "target":  "ws3",
+                 "duration_sec":  210,
+                 "ver":  "3.0"
+             },
+    "results":  {
+                    "J_param_ScriptContent":  {
+                                                  "status":  "REJECT",
+                                                  "http":  400,
+                                                  "output":  "",
+                                                  "notes":  "{\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027ScriptContent\u0027 was not found.\",\"target\":\"|986c8a40-40592cf2bee30730.1.1.\"}}",
+                                                  "duration_ms":  0,
+                                                  "ts":  "23:03:42"
+                                              },
+                    "J_param_Code":  {
+                                         "status":  "REJECT",
+                                         "http":  400,
+                                         "output":  "",
+                                         "notes":  "{\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Code\u0027 was not found.\",\"target\":\"|986c8b7d-40592cf2bee30730.1.1.\"}}",
+                                         "duration_ms":  0,
+                                         "ts":  "23:03:53"
+                                     },
+                    "J_param_Command":  {
+                                            "status":  "REJECT",
+                                            "http":  400,
+                                            "output":  "",
+                                            "notes":  "{\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Command\u0027 was not found.\",\"target\":\"|64f01de5-4152e7cb1aec0a1c.1.1.\"}}",
+                                            "duration_ms":  0,
+                                            "ts":  "23:04:03"
+                                        },
+                    "J_param_Input":  {
+                                          "status":  "REJECT",
+                                          "http":  400,
+                                          "output":  "",
+                                          "notes":  "{\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Input\u0027 was not found.\",\"target\":\"|986c8dcb-40592cf2bee30730.1.1.\"}}",
+                                          "duration_ms":  0,
+                                          "ts":  "23:04:13"
+                                      },
+                    "J_param_Script":  {
+                                           "status":  "REJECT",
+                                           "http":  400,
+                                           "output":  "",
+                                           "notes":  "{\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Script\u0027 was not found.\",\"target\":\"|ec436b1f-4eba865193b60267.1.1.\"}}",
+                                           "duration_ms":  0,
+                                           "ts":  "23:04:23"
+                                       },
+                    "J_param_Body":  {
+                                         "status":  "ERROR",
+                                         "http":  0,
+                                         "output":  "",
+                                         "notes":  "429_RETRY_FAIL",
+                                         "duration_ms":  0,
+                                         "ts":  "23:04:48"
+                                     },
+                    "J_param_Payload":  {
+                                            "status":  "REJECT",
+                                            "http":  400,
+                                            "output":  "",
+                                            "notes":  "{\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Payload\u0027 was not found.\",\"target\":\"|f7354e3d-49bcdc68e3ef32f6.1.1.\"}}",
+                                            "duration_ms":  0,
+                                            "ts":  "23:04:58"
+                                        },
+                    "J_args_only":  {
+                                        "status":  "REJECT",
+                                        "http":  400,
+                                        "output":  "",
+                                        "notes":  "{\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid command, the parameter ScriptName is required for RunScript command type.\",\"target\":\"|b403046a-4e8c252a8d7260f3.1.1.\"}}",
+                                        "duration_ms":  0,
+                                        "ts":  "23:05:08"
+                                    },
+                    "J_type_RunCommand":  {
+                                              "status":  "REJECT",
+                                              "http":  400,
+                                              "output":  "",
+                                              "notes":  "{\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027RunCommand\u0027 was not found.\",\"target\":\"|ec4370d2-4eba865193b60267.1.1.\"}}",
+                                              "duration_ms":  0,
+                                              "ts":  "23:05:19"
+                                          },
+                    "J_type_Exec":  {
+                                        "status":  "REJECT",
+                                        "http":  400,
+                                        "output":  "",
+                                        "notes":  "{\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Exec\u0027 was not found.\",\"target\":\"|e85ba644-4ab3014bb40f7e82.1.1.\"}}",
+                                        "duration_ms":  0,
+                                        "ts":  "23:05:29"
+                                    },
+                    "J_type_Execute":  {
+                                           "status":  "REJECT",
+                                           "http":  400,
+                                           "output":  "",
+                                           "notes":  "{\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Execute\u0027 was not found.\",\"target\":\"|b40307a3-4e8c252a8d7260f3.1.1.\"}}",
+                                           "duration_ms":  0,
+                                           "ts":  "23:05:39"
+                                       },
+                    "J_type_Shell":  {
+                                         "status":  "REJECT",
+                                         "http":  400,
+                                         "output":  "",
+                                         "notes":  "{\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Shell\u0027 was not found.\",\"target\":\"|b40308c0-4e8c252a8d7260f3.1.1.\"}}",
+                                         "duration_ms":  0,
+                                         "ts":  "23:05:49"
+                                     },
+                    "J_type_Invoke":  {
+                                          "status":  "REJECT",
+                                          "http":  400,
+                                          "output":  "",
+                                          "notes":  "{\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Invoke\u0027 was not found.\",\"target\":\"|b40309d7-4e8c252a8d7260f3.1.1.\"}}",
+                                          "duration_ms":  0,
+                                          "ts":  "23:05:59"
+                                      },
+                    "J_type_PS":  {
+                                      "status":  "REJECT",
+                                      "http":  400,
+                                      "output":  "",
+                                      "notes":  "{\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027PS\u0027 was not found.\",\"target\":\"|aa832c8c-47b0e1b6c1ac9b46.1.1.\"}}",
+                                      "duration_ms":  0,
+                                      "ts":  "23:06:09"
+                                  },
+                    "J_type_Cmd":  {
+                                       "status":  "REJECT",
+                                       "http":  400,
+                                       "output":  "",
+                                       "notes":  "{\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Cmd\u0027 was not found.\",\"target\":\"|306bbf99-40d8741bb40c0bcc.1.1.\"}}",
+                                       "duration_ms":  0,
+                                       "ts":  "23:06:19"
+                                   },
+                    "J_type_Process":  {
+                                           "status":  "REJECT",
+                                           "http":  400,
+                                           "output":  "",
+                                           "notes":  "{\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Process\u0027 was not found.\",\"target\":\"|64f02d8c-4152e7cb1aec0a1c.1.1.\"}}",
+                                           "duration_ms":  0,
+                                           "ts":  "23:06:30"
+                                       },
+                    "J_type_Launch":  {
+                                          "status":  "REJECT",
+                                          "http":  400,
+                                          "output":  "",
+                                          "notes":  "{\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Launch\u0027 was not found.\",\"target\":\"|ec4379a5-4eba865193b60267.1.1.\"}}",
+                                          "duration_ms":  0,
+                                          "ts":  "23:06:40"
+                                      },
+                    "J_type_Start":  {
+                                         "status":  "REJECT",
+                                         "http":  400,
+                                         "output":  "",
+                                         "notes":  "{\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Start\u0027 was not found.\",\"target\":\"|64f02f90-4152e7cb1aec0a1c.1.1.\"}}",
+                                         "duration_ms":  0,
+                                         "ts":  "23:06:50"
+                                     },
+                    "J_type_Call":  {
+                                        "status":  "REJECT",
+                                        "http":  400,
+                                        "output":  "",
+                                        "notes":  "{\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Call\u0027 was not found.\",\"target\":\"|55467966-4fee0843810e4c90.1.1.\"}}",
+                                        "duration_ms":  0,
+                                        "ts":  "23:07:00"
+                                    }
+                },
+    "summary":  {
+                    "total":  19,
+                    "pass":  0,
+                    "fail":  0,
+                    "reject":  18,
+                    "timeout":  0
+                }
+}

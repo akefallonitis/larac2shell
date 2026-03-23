@@ -1,0 +1,7 @@
+﻿  Action: 80d207d6-a53c-433b-a777-e23ea196cee5
+
+script_name           exit_code script_output                                                                          
+-----------           --------- -------------                                                                          
+iter8_lsass_dump.ps1 3221225477 Transcript started, output file is C:\ProgramData\Microsoft\Windows Defender Advance...
+
+

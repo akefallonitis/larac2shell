@@ -1,0 +1,131 @@
+﻿{
+    "meta":  {
+                 "timestamp":  "2026-03-21 18:38:06",
+                 "tenant":  "a92a42cd-bf8c-46ba-aa4e-64cbc9e030d9",
+                 "primary":  "ws1",
+                 "duration_sec":  523,
+                 "harness_ver":  "1.0.0"
+             },
+    "results":  {
+                    "6.01_M_DIRECT":  {
+                                          "status":  "PASS",
+                                          "http":  201,
+                                          "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{770A958D-8965-4A84-9DD5-83B2001C7D52}.txt\nMETHOD=DirectInline\nUSER=nt authority\\system\nHOST=WS1\nPID=4840\nLANG=FullLanguage\n\u0000\u0000\u0000\u0000\u0000\u0000",
+                                          "notes":  "method=M_DIRECT | method_reported=DirectInline | user=nt authority\\system | is_system=True | pid=4840",
+                                          "duration_ms":  21070,
+                                          "timestamp":  "2026-03-21 18:29:46"
+                                      },
+                    "6.02_M_SCRIPTBLOCK":  {
+                                               "status":  "PASS",
+                                               "http":  201,
+                                               "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{DB58B372-0636-443E-8787-A331D85CC9A6}.txt\nMETHOD=ScriptBlockCreate\nUSER=nt authority\\system\nPID=7148\n\u0000\u0000\u0000\u0000",
+                                               "notes":  "method=M_SCRIPTBLOCK | method_reported=ScriptBlockCreate | user=nt authority\\system | is_system=True | pid=7148",
+                                               "duration_ms":  20836,
+                                               "timestamp":  "2026-03-21 18:30:23"
+                                           },
+                    "6.03_M_IEX":  {
+                                       "status":  "PASS",
+                                       "http":  201,
+                                       "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{E8556BA4-BC1C-4045-9507-0651EC49E959}.txt\nMETHOD=InvokeExpression\nUSER=nt authority\\system\nPID=1640\n\u0000\u0000\u0000\u0000",
+                                       "notes":  "method=M_IEX | method_reported=InvokeExpression | user=nt authority\\system | is_system=True | pid=1640",
+                                       "duration_ms":  40926,
+                                       "timestamp":  "2026-03-21 18:31:20"
+                                   },
+                    "6.04_M_DOTSOURCE_SB":  {
+                                                "status":  "PASS",
+                                                "http":  201,
+                                                "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{8D0F6E3C-2B90-41E6-9EBB-96EDCCA767A9}.txt\nMETHOD=DotSourceSB\nUSER=nt authority\\system\nPID=5504\n\u0000\u0000\u0000\u0000",
+                                                "notes":  "method=M_DOTSOURCE_SB | method_reported=DotSourceSB | user=nt authority\\system | is_system=True | pid=5504",
+                                                "duration_ms":  20647,
+                                                "timestamp":  "2026-03-21 18:31:57"
+                                            },
+                    "6.05_M_FILE_DOTSOURCE":  {
+                                                  "status":  "PASS",
+                                                  "http":  201,
+                                                  "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{562B11F2-2564-492D-AA14-B95ABD1D7006}.txt\nMETHOD=FileDotSource\nUSER=nt authority\\system\nPID=5932\n\u0000\u0000\u0000\u0000",
+                                                  "notes":  "method=M_FILE_DOTSOURCE | method_reported=FileDotSource | user=nt authority\\system | is_system=True | pid=5932",
+                                                  "duration_ms":  10420,
+                                                  "timestamp":  "2026-03-21 18:32:23"
+                                              },
+                    "6.06_M_ADDTYPE_CSHARP":  {
+                                                  "status":  "PASS",
+                                                  "http":  201,
+                                                  "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{6184A23B-A403-403D-9496-B28DBE1DDE23}.txt\nMETHOD=AddTypeCSharp|USER=SYSTEM|PID=3940\n\u0000\u0000",
+                                                  "notes":  "method=M_ADDTYPE_CSHARP | method_reported=AddTypeCSharp | user=SYSTEM|PID=3940 | is_system=True | pid=3940",
+                                                  "duration_ms":  20606,
+                                                  "timestamp":  "2026-03-21 18:33:00"
+                                              },
+                    "6.07_M_PINVOKE_K32":  {
+                                               "status":  "PASS",
+                                               "http":  201,
+                                               "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{CA41E50F-FB8A-49E4-B828-E091FEC0CFCD}.txt\nMETHOD=PInvokeKernel32\nPINVOKE_PID=3132\nPS_PID=3132\nUSER=nt authority\\system\n\u0000\u0000\u0000\u0000\u0000",
+                                               "notes":  "method=M_PINVOKE_K32 | method_reported=PInvokeKernel32 | user=nt authority\\system | is_system=True | pid=3132 | pinvoke_pid=3132",
+                                               "duration_ms":  21361,
+                                               "timestamp":  "2026-03-21 18:33:37"
+                                           },
+                    "6.08_M_PINVOKE_NTDLL":  {
+                                                 "status":  "FAIL",
+                                                 "http":  201,
+                                                 "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{F370D80E-CB23-49A9-9053-7EDE57A06C91}.txt\nMETHOD=PInvokeNtdll\nNTDLL_TYPE=Cat6.MegaNtdll_608\nUSER=nt authority\\system\n\u0000\u0000\u0000\u0000",
+                                                 "notes":  "method=M_PINVOKE_NTDLL | method_reported=PInvokeNtdll | user=nt authority\\system | is_system=True",
+                                                 "duration_ms":  31039,
+                                                 "timestamp":  "2026-03-21 18:34:24"
+                                             },
+                    "6.09_M_ASSEMBLY_LOAD":  {
+                                                 "status":  "PASS",
+                                                 "http":  201,
+                                                 "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{48355748-607C-431D-BE8D-955D4A98A24E}.txt\nMETHOD=AssemblyLoad|USER=SYSTEM\n\u0000\u0000",
+                                                 "notes":  "method=M_ASSEMBLY_LOAD | method_reported=AssemblyLoad | user=SYSTEM | is_system=True",
+                                                 "duration_ms":  21147,
+                                                 "timestamp":  "2026-03-21 18:35:02"
+                                             },
+                    "6.10_M_CMD_EXE":  {
+                                           "status":  "FAIL",
+                                           "http":  201,
+                                           "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{243A351F-02F8-4F73-96B5-DD7AB88F3951}.txt\nMETHOD=CmdExe\nCMD_OUT=nt authority\\system\nCMD_OUT=PID=%PID%\n\u0000\u0000\u0000\u0000",
+                                           "notes":  "method=M_CMD_EXE | method_reported=CmdExe | child_output=True",
+                                           "duration_ms":  30642,
+                                           "timestamp":  "2026-03-21 18:35:49"
+                                       },
+                    "6.11_M_PS_NESTED":  {
+                                             "status":  "FAIL",
+                                             "http":  201,
+                                             "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{A60FA65A-D945-4EBC-83F2-9C4AEBBF9469}.txt\nMETHOD=PSNested\nNESTED_OUT=NESTED_USER=nt\nNESTED_OUT=authority\\system\nNESTED_OUT=NESTED_PID=4712\n\u0000\u0000\u0000\u0000\u0000",
+                                             "notes":  "method=M_PS_NESTED | method_reported=PSNested | user=nt | is_system=False | pid=4712 | child_output=True",
+                                             "duration_ms":  20745,
+                                             "timestamp":  "2026-03-21 18:36:26"
+                                         },
+                    "6.12_M_ENCODED_CMD":  {
+                                               "status":  "PASS",
+                                               "http":  201,
+                                               "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{831DD3CA-3370-41FE-AF52-C6846BAF7001}.txt\nMETHOD=EncodedCommand\nENC_OUT=ENCODED_USER=nt authority\\system\nENC_OUT=ENCODED_PID=4684\n\u0000\u0000\u0000\u0000",
+                                               "notes":  "method=M_ENCODED_CMD | method_reported=EncodedCommand | user=nt authority\\system | is_system=True | pid=4684 | child_output=True",
+                                               "duration_ms":  30962,
+                                               "timestamp":  "2026-03-21 18:37:13"
+                                           },
+                    "6.13_M_PROCESS_START":  {
+                                                 "status":  "FAIL",
+                                                 "http":  201,
+                                                 "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{80FC9256-DF27-42A0-8A94-08FF34F883E6}.txt\nMETHOD=ProcessStart\nPROC_OUT=nt authority\\system\n\nPROC_PID=5764\nPROC_EXIT=0\n\u0000\u0000\u0000\u0000\u0000\u0000",
+                                                 "notes":  "method=M_PROCESS_START | method_reported=ProcessStart | pid=5764 | child_output=True",
+                                                 "duration_ms":  20762,
+                                                 "timestamp":  "2026-03-21 18:37:51"
+                                             }
+                },
+    "ah_results":  {
+
+                   },
+    "local_detection":  {
+                            "delta":  null,
+                            "baseline":  null
+                        },
+    "summary":  {
+                    "total":  13,
+                    "pass":  9,
+                    "fail":  4,
+                    "reject":  0,
+                    "timeout":  0,
+                    "error":  0,
+                    "skip":  0
+                }
+}

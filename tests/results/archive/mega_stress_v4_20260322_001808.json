@@ -1,0 +1,192 @@
+﻿{
+    "S1A_executor_b64":  {
+                             "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{075DA998-B45E-48A2-977C-560442F96989}.txt\nUSER=nt authority\\system\n",
+                             "Status":  "PASS",
+                             "Timestamp":  "23:40:17"
+                         },
+    "S1A_executor_raw":  {
+                             "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{0398CB79-629D-4654-9D6C-7E41B962479C}.txt\n\nERRORS: C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{0398CB79-629D-4654-9D6C-7E41B962479C}.ps1 : A positional parameter cannot be found that \naccepts argument \u0027USER=nt authority\\system\u0027.\nAt line:1 char:344\n+ ... 479C}.txt\u0027; \u0026  \u0027C:\\ProgramData\\Microsoft\\Windows Defender Advanced Th ...\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidArgument: (:) [PSScript_{0398C...41B962479C}.ps1], ParameterBindingException\n    + FullyQualifiedErrorId : PositionalParameterNotFound,PSScript_{0398CB79-629D-4654-9D6C-7E41B962479C}.ps1\n \n",
+                             "Status":  "PASS",
+                             "Timestamp":  "23:40:53"
+                         },
+    "S1A_executor_cmd":  {
+                             "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{AF639E29-4AE6-495C-849C-A18D3D3B9B4E}.txt\nnt authority\\system\n",
+                             "Status":  "PASS",
+                             "Timestamp":  "23:41:31"
+                         },
+    "S1A_probe_context":  {
+                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{790694AA-FB8C-45C1-9898-63A22962A2E4}.txt\n=== PROBE: S1A ===\nUSER=nt authority\\system\nHOST=WS1\nPID=2724\nPPID=2424\nPARENT=SenseIR\nLANG=FullLanguage\nLOCKDOWN=\nPS_VER=5.1.19041.6456\nPINVOKE_PID=2724\nPINVOKE=OK\nCHAIN=powershell.exe(2724) \u003c- SenseIR.exe(2424) \u003c- MsSense.exe(3408) \u003c- services.exe(688) \u003c- wininit.exe(544) \u003c- svchost.exe(460)\n=== DONE: S1A ===\n",
+                              "Status":  "PASS",
+                              "Timestamp":  "23:42:07"
+                          },
+    "S1A_diag_raw":  {
+                         "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{11A9E66B-560C-4BDE-994F-9CD4F1078688}.txt\nDIAG_ARGS_COUNT=0\nDIAG_ARG0_LEN=0\nDIAG_ARG0_VAL=\nDIAG_ALL_ARGS=\nEXEC_OK=True\n",
+                         "Status":  "PASS",
+                         "Timestamp":  "23:42:44"
+                     },
+    "S1A_clm_probe":  {
+                          "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{46DD25DB-AF2F-427F-B577-0440076678AA}.txt\n=== CLM_PROBE: S1A ===\nUSER=nt authority\\system\nHOST=WS1\nPID=556\nLANG=FullLanguage\nLOCKDOWN=\nPS_VER=5.1.19041.6456\nEXEC_POL=Bypass\nSB_CREATE=OK\nIEX=OK\nCMD=CMD_OK\nPRIVS_COUNT=28\nCHAIN=powershell.exe(556) \u003c- SenseIR.exe(2424) \u003c- MsSense.exe(3408) \u003c- services.exe(688) \u003c- wininit.exe(544)\n=== DONE: S1A ===\n",
+                          "Status":  "PASS",
+                          "Timestamp":  "23:43:21"
+                      },
+    "S1B_ext_dotPS1":  {
+                           "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{7C48A1FD-CEE9-441B-8555-CD5732C18B63}.txt\n=== PROBE: EXTdotPS1 ===\nUSER=nt authority\\system\nHOST=WS1\nPID=3680\nPPID=2424\nPARENT=SenseIR\nLANG=FullLanguage\nLOCKDOWN=\nPS_VER=5.1.19041.6456\nPINVOKE_PID=3680\nPINVOKE=OK\nCHAIN=powershell.exe(3680) \u003c- SenseIR.exe(2424) \u003c- MsSense.exe(3408) \u003c- services.exe(688) \u003c- wininit.exe(544) \u003c- svchost.exe(460)\n=== DONE: EXTdotPS1 ===\n",
+                           "Status":  "PASS",
+                           "Timestamp":  "23:57:45"
+                       },
+    "S1B_ext_dotpy":  {
+                          "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{B84404CD-C5B0-4E73-83C0-15703E871882}.txt\n=== PROBE: EXTdotpy ===\nUSER=nt authority\\system\nHOST=WS1\nPID=5720\nPPID=2424\nPARENT=SenseIR\nLANG=FullLanguage\nLOCKDOWN=\nPS_VER=5.1.19041.6456\nPINVOKE_PID=5720\nPINVOKE=OK\nCHAIN=powershell.exe(5720) \u003c- SenseIR.exe(2424) \u003c- MsSense.exe(3408) \u003c- services.exe(688) \u003c- wininit.exe(544) \u003c- svchost.exe(460)\n=== DONE: EXTdotpy ===\n",
+                          "Status":  "PASS",
+                          "Timestamp":  "23:44:58"
+                      },
+    "S1B_ext_dottxt":  {
+                           "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{274884B0-C8BF-4DEA-8209-301A4CCCAB19}.txt\n=== PROBE: EXTdottxt ===\nUSER=nt authority\\system\nHOST=WS1\nPID=6196\nPPID=2424\nPARENT=SenseIR\nLANG=FullLanguage\nLOCKDOWN=\nPS_VER=5.1.19041.6456\nPINVOKE_PID=6196\nPINVOKE=OK\nCHAIN=powershell.exe(6196) \u003c- SenseIR.exe(2424) \u003c- MsSense.exe(3408) \u003c- services.exe(688) \u003c- wininit.exe(544) \u003c- svchost.exe(460)\n=== DONE: EXTdottxt ===\n",
+                           "Status":  "PASS",
+                           "Timestamp":  "23:45:57"
+                       },
+    "S1B_ext_dotps2":  {
+                           "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{13F872BB-31EC-4CE4-8619-109CED52C884}.txt\n=== PROBE: EXTdotps2 ===\nUSER=nt authority\\system\nHOST=WS1\nPID=6920\nPPID=2424\nPARENT=SenseIR\nLANG=FullLanguage\nLOCKDOWN=\nPS_VER=5.1.19041.6456\nPINVOKE_PID=6920\nPINVOKE=OK\nCHAIN=powershell.exe(6920) \u003c- SenseIR.exe(2424) \u003c- MsSense.exe(3408) \u003c- services.exe(688) \u003c- wininit.exe(544) \u003c- svchost.exe(460)\n=== DONE: EXTdotps2 ===\n",
+                           "Status":  "PASS",
+                           "Timestamp":  "23:46:46"
+                       },
+    "S1B_ext_dotpsm1":  {
+                            "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{186C7D0C-F4C1-4CD4-8BF6-4C690E8054EA}.txt\n=== PROBE: EXTdotpsm1 ===\nUSER=nt authority\\system\nHOST=WS1\nPID=1512\nPPID=2424\nPARENT=SenseIR\nLANG=FullLanguage\nLOCKDOWN=\nPS_VER=5.1.19041.6456\nPINVOKE_PID=1512\nPINVOKE=OK\nCHAIN=powershell.exe(1512) \u003c- SenseIR.exe(2424) \u003c- MsSense.exe(3408) \u003c- services.exe(688) \u003c- wininit.exe(544) \u003c- svchost.exe(460)\n=== DONE: EXTdotpsm1 ===\n",
+                            "Status":  "PASS",
+                            "Timestamp":  "23:47:45"
+                        },
+    "S1B_ext_dotpsd1":  {
+                            "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{BB034BB0-61D5-4981-AEC0-384496B8E970}.txt\n=== PROBE: EXTdotpsd1 ===\nUSER=nt authority\\system\nHOST=WS1\nPID=4256\nPPID=2424\nPARENT=SenseIR\nLANG=FullLanguage\nLOCKDOWN=\nPS_VER=5.1.19041.6456\nPINVOKE_PID=4256\nPINVOKE=OK\nCHAIN=powershell.exe(4256) \u003c- SenseIR.exe(2424) \u003c- MsSense.exe(3408) \u003c- services.exe(688) \u003c- wininit.exe(544) \u003c- svchost.exe(460)\n=== DONE: EXTdotpsd1 ===\n",
+                            "Status":  "PASS",
+                            "Timestamp":  "23:48:33"
+                        },
+    "S1B_ext_dotps1xml":  {
+                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{FA43D46E-3559-4886-901D-DE61E82E5C39}.txt\n=== PROBE: EXTdotps1xml ===\nUSER=nt authority\\system\nHOST=WS1\nPID=4200\nPPID=2424\nPARENT=SenseIR\nLANG=FullLanguage\nLOCKDOWN=\nPS_VER=5.1.19041.6456\nPINVOKE_PID=4200\nPINVOKE=OK\nCHAIN=powershell.exe(4200) \u003c- SenseIR.exe(2424) \u003c- MsSense.exe(3408) \u003c- services.exe(688) \u003c- wininit.exe(544) \u003c- svchost.exe(460)\n=== DONE: EXTdotps1xml ===\n",
+                              "Status":  "PASS",
+                              "Timestamp":  "23:49:24"
+                          },
+    "S1B_ext_dotsh":  {
+                          "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{6295B635-AA62-41DC-860C-4ACDE411CA9C}.txt\n=== PROBE: EXTdotsh ===\nUSER=nt authority\\system\nHOST=WS1\nPID=2340\nPPID=2424\nPARENT=SenseIR\nLANG=FullLanguage\nLOCKDOWN=\nPS_VER=5.1.19041.6456\nPINVOKE_PID=2340\nPINVOKE=OK\nCHAIN=powershell.exe(2340) \u003c- SenseIR.exe(2424) \u003c- MsSense.exe(3408) \u003c- services.exe(688) \u003c- wininit.exe(544) \u003c- svchost.exe(460)\n=== DONE: EXTdotsh ===\n",
+                          "Status":  "PASS",
+                          "Timestamp":  "23:50:14"
+                      },
+    "S1B_ext_dotvbs":  {
+                           "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{BB3EC7FF-EF0C-432B-B48D-1B19C9465656}.txt\n=== PROBE: EXTdotvbs ===\nUSER=nt authority\\system\nHOST=WS1\nPID=772\nPPID=2424\nPARENT=SenseIR\nLANG=FullLanguage\nLOCKDOWN=\nPS_VER=5.1.19041.6456\nPINVOKE_PID=772\nPINVOKE=OK\nCHAIN=powershell.exe(772) \u003c- SenseIR.exe(2424) \u003c- MsSense.exe(3408) \u003c- services.exe(688) \u003c- wininit.exe(544) \u003c- svchost.exe(460)\n=== DONE: EXTdotvbs ===\n",
+                           "Status":  "PASS",
+                           "Timestamp":  "23:51:03"
+                       },
+    "S1B_ext_dotjs":  {
+                          "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{7B386290-19CD-4E4B-9F2C-A93DEE1F6067}.txt\n=== PROBE: EXTdotjs ===\nUSER=nt authority\\system\nHOST=WS1\nPID=648\nPPID=2424\nPARENT=SenseIR\nLANG=FullLanguage\nLOCKDOWN=\nPS_VER=5.1.19041.6456\nPINVOKE_PID=648\nPINVOKE=OK\nCHAIN=powershell.exe(648) \u003c- SenseIR.exe(2424) \u003c- MsSense.exe(3408) \u003c- services.exe(688) \u003c- wininit.exe(544) \u003c- svchost.exe(460)\n=== DONE: EXTdotjs ===\n",
+                          "Status":  "PASS",
+                          "Timestamp":  "23:51:52"
+                      },
+    "S1B_ext_dotdll":  {
+                           "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{90A8CA6F-FEEA-424D-BE3E-0F0A47433F6E}.txt\n=== PROBE: EXTdotdll ===\nUSER=nt authority\\system\nHOST=WS1\nPID=1436\nPPID=2424\nPARENT=SenseIR\nLANG=FullLanguage\nLOCKDOWN=\nPS_VER=5.1.19041.6456\nPINVOKE_PID=1436\nPINVOKE=OK\nCHAIN=powershell.exe(1436) \u003c- SenseIR.exe(2424) \u003c- MsSense.exe(3408) \u003c- services.exe(688) \u003c- wininit.exe(544) \u003c- svchost.exe(460)\n=== DONE: EXTdotdll ===\n",
+                           "Status":  "PASS",
+                           "Timestamp":  "23:52:51"
+                       },
+    "S1B_ext_dotexe":  {
+                           "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{CFB9FAE9-049B-4F76-AE4F-31707D9FE60E}.txt\n=== PROBE: EXTdotexe ===\nUSER=nt authority\\system\nHOST=WS1\nPID=6480\nPPID=2424\nPARENT=SenseIR\nLANG=FullLanguage\nLOCKDOWN=\nPS_VER=5.1.19041.6456\nPINVOKE_PID=6480\nPINVOKE=OK\nCHAIN=powershell.exe(6480) \u003c- SenseIR.exe(2424) \u003c- MsSense.exe(3408) \u003c- services.exe(688) \u003c- wininit.exe(544) \u003c- svchost.exe(460)\n=== DONE: EXTdotexe ===\n",
+                           "Status":  "PASS",
+                           "Timestamp":  "23:53:40"
+                       },
+    "S1B_ext_dotbat":  {
+                           "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{C33790D3-34A1-4DFD-A5E7-AD33F3BB4F23}.txt\n=== PROBE: EXTdotbat ===\nUSER=nt authority\\system\nHOST=WS1\nPID=5900\nPPID=2424\nPARENT=SenseIR\nLANG=FullLanguage\nLOCKDOWN=\nPS_VER=5.1.19041.6456\nPINVOKE_PID=5900\nPINVOKE=OK\nCHAIN=powershell.exe(5900) \u003c- SenseIR.exe(2424) \u003c- MsSense.exe(3408) \u003c- services.exe(688) \u003c- wininit.exe(544) \u003c- svchost.exe(460)\n=== DONE: EXTdotbat ===\n",
+                           "Status":  "PASS",
+                           "Timestamp":  "23:54:30"
+                       },
+    "S1B_ext_dotcmd":  {
+                           "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{7BDF49AA-3B43-4D22-AFE2-2442964519AE}.txt\n=== PROBE: EXTdotcmd ===\nUSER=nt authority\\system\nHOST=WS1\nPID=4544\nPPID=2424\nPARENT=SenseIR\nLANG=FullLanguage\nLOCKDOWN=\nPS_VER=5.1.19041.6456\nPINVOKE_PID=4544\nPINVOKE=OK\nCHAIN=powershell.exe(4544) \u003c- SenseIR.exe(2424) \u003c- MsSense.exe(3408) \u003c- services.exe(688) \u003c- wininit.exe(544) \u003c- svchost.exe(460)\n=== DONE: EXTdotcmd ===\n",
+                           "Status":  "PASS",
+                           "Timestamp":  "23:55:19"
+                       },
+    "S1B_ext_noext":  {
+                          "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{514473DE-F590-4964-8AE2-CD006E03AB2A}.txt\n=== PROBE: EXTnoext ===\nUSER=nt authority\\system\nHOST=WS1\nPID=3496\nPPID=2424\nPARENT=SenseIR\nLANG=FullLanguage\nLOCKDOWN=\nPS_VER=5.1.19041.6456\nPINVOKE_PID=3496\nPINVOKE=OK\nCHAIN=powershell.exe(3496) \u003c- SenseIR.exe(2424) \u003c- MsSense.exe(3408) \u003c- services.exe(688) \u003c- wininit.exe(544) \u003c- svchost.exe(460)\n=== DONE: EXTnoext ===\n",
+                          "Status":  "PASS",
+                          "Timestamp":  "23:56:08"
+                      },
+    "S1B_ext_dotps1dottxt":  {
+                                 "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{13937A10-D03A-49B9-B0D8-37D76B926A41}.txt\n=== PROBE: EXTdotps1dottxt ===\nUSER=nt authority\\system\nHOST=WS1\nPID=6136\nPPID=2424\nPARENT=SenseIR\nLANG=FullLanguage\nLOCKDOWN=\nPS_VER=5.1.19041.6456\nPINVOKE_PID=6136\nPINVOKE=OK\nCHAIN=powershell.exe(6136) \u003c- SenseIR.exe(2424) \u003c- MsSense.exe(3408) \u003c- services.exe(688) \u003c- wininit.exe(544) \u003c- svchost.exe(460)\n=== DONE: EXTdotps1dottxt ===\n",
+                                 "Status":  "PASS",
+                                 "Timestamp":  "23:56:57"
+                             },
+    "S1B_ext_dotconfig":  {
+                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{93489BDF-E8D3-427F-AE51-C5A6BF493981}.txt\n=== PROBE: EXTdotconfig ===\nUSER=nt authority\\system\nHOST=WS1\nPID=2136\nPPID=2424\nPARENT=SenseIR\nLANG=FullLanguage\nLOCKDOWN=\nPS_VER=5.1.19041.6456\nPINVOKE_PID=2136\nPINVOKE=OK\nCHAIN=powershell.exe(2136) \u003c- SenseIR.exe(2424) \u003c- MsSense.exe(3408) \u003c- services.exe(688) \u003c- wininit.exe(544) \u003c- svchost.exe(460)\n=== DONE: EXTdotconfig ===\n",
+                              "Status":  "PASS",
+                              "Timestamp":  "23:58:34"
+                          },
+    "S1C_2x_same":  {
+                        "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{7C074A85-1897-4980-BCC5-98D4603E1C67}.txt\nMULTI2_SAME_1\n",
+                        "Status":  "PASS",
+                        "Timestamp":  "23:59:21"
+                    },
+    "S1C_2x_diff":  {
+                        "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{84C67209-35A7-4BD1-B647-F4A0E96E54AA}.txt\nMULTI2_DIFF_B64\n",
+                        "Status":  "PASS",
+                        "Timestamp":  "00:00:20"
+                    },
+    "S1C_3x_mixed":  {
+                         "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{E309E9C8-9476-4E54-A329-F9831D61EBBB}.txt\nMIX3_B64\n",
+                         "Status":  "PASS",
+                         "Timestamp":  "00:01:19"
+                     },
+    "S1C_5x_batch":  {
+                         "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{DAA7B9FD-8774-4A94-8D60-56A83BB83546}.txt\nBATCH5_CMD1\n",
+                         "Status":  "PASS",
+                         "Timestamp":  "00:03:00"
+                     },
+    "S1C_10x_batch":  {
+                          "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{9C085DB1-2F13-4410-BDCD-77285E6C3D43}.txt\nBATCH10_CMD1\n",
+                          "Status":  "PASS",
+                          "Timestamp":  "00:05:11"
+                      },
+    "S1C_15x_batch":  {
+                          "Output":  "",
+                          "Status":  "TIMEOUT",
+                          "Timestamp":  "00:08:35"
+                      },
+    "S1C_20x_batch":  {
+                          "Output":  "",
+                          "Status":  "TIMEOUT",
+                          "Timestamp":  "00:11:59"
+                      },
+    "S1C_putfile_run":  {
+                            "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                            "Status":  "FAIL_VALIDATE",
+                            "Timestamp":  "00:13:07"
+                        },
+    "S1D_enumerate":  {
+                          "Output":  "Files=459 Names=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA.ps1,PROCEXP152.sys,RTCore64.sys,_g7min.ps1,_g7only.ps1,_g7test.ps1,_kill_pollers.ps1,_loader.ps1,_ppl_only.ps1,_read_captures.ps1,_read_ring.ps1,_reader.ps1,_victim_noop.ps1,bh_full_stress.ps1,clm_probe.ps1,combos_F186.ps1,combos_G400.ps1,combos_H800.ps1,combos_I1200.ps1,combos_J1285.ps1,combos_hello.ps1,combos_testA.ps1,combos_testB.ps1,combos_testC.ps1,combos_testD.ps1,combos_testE.ps1,dbutil_2_3.sys,diag_raw.ps1,disguised_ps_test.py,disguised_ps_test.txt,executor_b64.ps1,executor_cmd.ps1,executor_raw.ps1,i17_sideload.dll,i18_sideload.dll,iter10_empty.ps1,iter3_c2_auto.ps1,iter3_test.csv,iter3_test.json,iter3_test.log,iter3_test.xml,iter4_c2_beacon.ps1,iter5_argslen.ps1,iter8_lsass_dump.ps1,lara_loader.sh,larabond_bcd.ps1,larabond_boot.ps1,larabond_bootstrap.ps1,larabond_capture_action_traffic.ps1,larabond_check_proc.ps1,larabond_collect.ps1,larabond_collect3.ps1,larabond_collect_032316.ps1,larabond_collect_032743.ps1,larabond_collect_033657.ps1,larabond_collect_034134.ps1,larabond_collect_041500.ps1,larabond_collect_043540.ps1,larabond_collect_044510.ps1,larabond_collect_045027.ps1,larabond_collect_045823.ps1,larabond_collect_050916.ps1,larabond_collect_050925.ps1,larabond_collect_051538.ps1,larabond_collect_052345.ps1,larabond_collect_053513.ps1,larabond_collect_053815.ps1,larabond_collect_054541.ps1,larabond_collect_055140.ps1,larabond_collect_055300.ps1,larabond_collect_060608.ps1,larabond_collect_061129.ps1,larabond_collect_061306.ps1,larabond_collect_061324.ps1,larabond_collect_062008.ps1,larabond_collect_062800.ps1,larabond_collect_064519.ps1,larabond_collect_064829.ps1,larabond_collect_065610.ps1,larabond_collect_070641.ps1,larabond_collect_071545.ps1,larabond_collect_072206.ps1,larabond_collect_072957.ps1,larabond_collect_074636.ps1,larabond_collect_075600.ps1,larabond_collect_080109.ps1,larabond_collect_081212.ps1,larabond_collect_082016.ps1,larabond_collect_082727.ps1,larabond_collect_092108.ps1,larabond_collect_092609.ps1,larabond_collect_100051.ps1,larabond_collect_100053.ps1,larabond_collect_100143.ps1,larabond_collect_100740.ps1,larabond_collect_101131.ps1,larabond_collect_103754.ps1,larabond_collect_104402.ps1,larabond_collect_104854.ps1,larabond_collect_104856.ps1,larabond_collect_105521.ps1,larabond_collect_105526.ps1,larabond_collect_105923.ps1,larabond_collect_110026.ps1,larabond_collect_110136.ps1,larabond_collect_110202.ps1,larabond_collect_110318.ps1,larabond_collect_110347.ps1,larabond_collect_110352.ps1,larabond_collect_113711.ps1,larabond_collect_115656.ps1,larabond_collect_120801.ps1,larabond_collect_121940.ps1,larabond_collect_122441.ps1,larabond_collect_123557.ps1,larabond_collect_124454.ps1,larabond_debug_collect.ps1,larabond_diag.ps1,larabond_diag2.ps1,larabond_diag3.ps1,larabond_diag_read.ps1,larabond_diag_s28.ps1,larabond_enc.bin,larabond_framework.ps1,larabond_full_collect.ps1,larabond_loader.ps1,larabond_main.ps1,larabond_payload.dat,larabond_payload.ps1,larabond_ping.ps1,larabond_probe_deep.ps1,larabond_procexp_ppl_test.ps1,larabond_procexp_test.ps1,larabond_read_mbox_events.ps1,larabond_sentinel_read.ps1,larabond_simple_check.ps1,larabond_stage1.dat,larabond_tail2.ps1,larabond_tail3.ps1,larabond_tail_collect.ps1,lb_amsi.dat,lb_bh_cipolicy.ps1,lb_bh_cipolicy_mini.ps1,lb_bh_defender_diag.ps1,lb_bh_handles.ps1,lb_bh_ndr.ps1,lb_bh_ppltest.ps1,lb_bh_probe.ps1,lb_bh_procexp.ps1,lb_bh_wrapper.ps1,lb_check_kill.ps1,lb_cleanup.ps1,lb_cmd.dat,lb_cmd_deploy.dat,lb_cmd_diag.dat,lb_cmd_diagppl.dat,lb_cmd_fullchain.dat,lb_cmd_kill.dat,lb_cmd_pplprobe.dat,lb_compressed.ps1,lb_deploy.ps1,lb_diag.ps1,lb_diag_check.ps1,lb_diag_ws4.ps1,lb_diagppl.ps1,lb_diagppl_155637.ps1,lb_diagppl_155757.ps1,lb_diagppl_155852.ps1,lb_diagppl_160057.ps1,lb_framework.ps1,lb_ig8_check.ps1,lb_loader.ps1,lb_loader_deploy.ps1,lb_loader_diag.ps1,lb_loader_diagppl.ps1,lb_loader_fullchain.ps1,lb_loader_kill.ps1,lb_loader_pplprobe.ps1,lb_payload.dat,lb_payload.gz,lb_ping.ps1,lb_proc_check.ps1,lb_qcollect.ps1,lb_rawcollect.ps1,lb_read_ndr.ps1,lb_read_ppl.ps1,lb_reboot.ps1,lb_status_read.ps1,lb_test.ps1,lb_test_minimal.ps1,lb_test_simple.ps1,lb_ws1_chain.ps1,lb_ws1_diag.ps1,lb_ws4_collect_212735.ps1,linux_adv_000019.sh,linux_adv_024237.sh,linux_adv_041809.sh,linux_adv_101406.sh,linux_adv_101611.sh,linux_adv_101817.sh,linux_adv_102011.sh,linux_adv_112901.sh,linux_adv_214243.sh,linux_adv_214413.sh,macos_adv_000013.sh,macos_adv_000347.sh,macos_adv_024532.sh,macos_adv_041905.sh,macos_adv_214248.sh,macos_adv_215144.sh,macos_base_095723.sh,mde_diag_04rox0xa.ps1,mde_diag_0h29lgsz.ps1,mde_diag_1pbcyum7.ps1,mde_diag_2vg7w0mt.ps1,mde_diag_31xaa09n.ps1,mde_diag_39xiv52i.ps1,mde_diag_3bb161y4.ps1,mde_diag_3gdnr2r6.ps1,mde_diag_4g9qufsz.ps1,mde_diag_5jrn7ouz.ps1,mde_diag_6g1h4k2f.ps1,mde_diag_7odzbp6t.ps1,mde_diag_80fmxs56.ps1,mde_diag_86cjq7v4.ps1,mde_diag_8rpun8vg.ps1,mde_diag_9dwl7iat.ps1,mde_diag_a01zo8nn.ps1,mde_diag_a1sb8uij.ps1,mde_diag_a4cvdphg.ps1,mde_diag_a9tugrel.ps1,mde_diag_agsm27mh.ps1,mde_diag_attvpv7g.ps1,mde_diag_b67lhg1h.ps1,mde_diag_bo6helbi.ps1,mde_diag_bxc6n0zr.ps1,mde_diag_cfr9ymij.ps1,mde_diag_cgappnsv.ps1,mde_diag_df0l5ws5.ps1,mde_diag_dq2dtf0w.ps1,mde_diag_dru0i9ff.ps1,mde_diag_e2e_awbh9f.ps1,mde_diag_e2e_l183yl.ps1,mde_diag_f3hnixbc.ps1,mde_diag_fcimsmo0.ps1,mde_diag_fozb4le0.ps1,mde_diag_gevi3wyl.ps1,mde_diag_gkarljfm.ps1,mde_diag_hsupb40g.ps1,mde_diag_j5zj7x2m.ps1,mde_diag_jkai4ivm.ps1,mde_diag_k7hkbt3t.ps1,mde_diag_kht8tp2h.ps1,mde_diag_mbox_chk1_9307.ps1,mde_diag_mbox_cl_3715.ps1,mde_diag_mbox_rclean_yedive.ps1,mde_diag_mbox_rresp_6ynf6a.ps1,mde_diag_mbox_rresp_9dtkz3.ps1,mde_diag_mbox_rresp_i0ap1p.ps1,mde_diag_mbox_rresp_iea76x.ps1,mde_diag_mbox_rresp_ihcgs4.ps1,mde_diag_mbox_rresp_kk9g7t.ps1,mde_diag_mbox_rresp_lwfljf.ps1,mde_diag_mbox_rresp_xam3ip.ps1,mde_diag_mbox_s1_2854.ps1,mde_diag_mbox_s1_3836.ps1,mde_diag_mbox_s1_4293.ps1,mde_diag_mbox_s1_4697.ps1,mde_diag_mh_59jn6m.ps1,mde_diag_mh_64isq1.ps1,mde_diag_mh_9n9am9.ps1,mde_diag_mh_a3ziig.ps1,mde_diag_mh_bu0tkx.ps1,mde_diag_mh_e8u6h0.ps1,mde_diag_mh_grwulb.ps1,mde_diag_mh_gzr0gz.ps1,mde_diag_mh_iqzkzb.ps1,mde_diag_mh_iu3g13.ps1,mde_diag_mh_q0l8bg.ps1,mde_diag_mh_sndebi.ps1,mde_diag_mh_tst3hg.ps1,mde_diag_mh_xzxh0a.ps1,mde_diag_mkarfko1.ps1,mde_diag_ml0akhqg.ps1,mde_diag_mqczan8v.ps1,mde_diag_mxtu0p9r.ps1,mde_diag_n96h49n3.ps1,mde_diag_n9nsk19t.ps1,mde_diag_ngia0fqa.ps1,mde_diag_o20opsu2.ps1,mde_diag_oxhmtiwv.ps1,mde_diag_pujrhuf7.ps1,mde_diag_q3ita38r.ps1,mde_diag_q3zoqd3n.ps1,mde_diag_r2qg4t3j.ps1,mde_diag_rcyc0e5d.ps1,mde_diag_rk6ao1qp.ps1,mde_diag_rqrt02ea.ps1,mde_diag_rsccd3i3.ps1,mde_diag_s529s1sf.ps1,mde_diag_task_jvc3fe.ps1,mde_diag_tgnsxjt9.ps1,mde_diag_tms5uenz.ps1,mde_diag_u441j9mr.ps1,mde_diag_ua8l1sru.ps1,mde_diag_uffx42qg.ps1,mde_diag_ui0gqwjc.ps1,mde_diag_uofpbm51.ps1,mde_diag_v4qjcjfv.ps1,mde_diag_whoami.ps1,mde_diag_wmqf634j.ps1,mde_diag_wnhecql0.ps1,mde_diag_wqky8vyt.ps1,mde_diag_wxo5ast0.ps1,mde_diag_ysm1bred.ps1,mde_diag_z5j3jeb2.ps1,mde_diag_zfro2gty.ps1,mega_full_ops_diag_enc.bin,mega_full_ops_gamma_enc.bin,mega_loader.ps1,mega_stealth_inject_enc.bin,mega_v10_baseline_enc.bin,mega_v10_beacon_enc.bin,mega_v10_c3_channels_enc.bin,mega_v10_cnc_edr_host_enc.bin,mega_v10_cnc_exploit2_enc.bin,mega_v10_cnc_exploit3_enc.bin,mega_v10_cnc_exploit_enc.bin,mega_v10_cnc_framework_enc.bin,mega_v10_cnc_ghost_enc.bin,mega_v10_cnc_hook_enc.bin,mega_v10_cnc_ikey_enc.bin,mega_v10_cnc_infoguard_enc.bin,mega_v10_cnc_intercept_enc.bin,mega_v10_cnc_intercept_fw_enc.bin,mega_v10_cnc_intercept_v9_enc.bin,mega_v10_cnc_longpoll_enc.bin,mega_v10_cnc_memscan_enc.bin,mega_v10_cnc_phase_a_enc.bin,mega_v10_cnc_phase_b_enc.bin,mega_v10_cnc_phase_c_enc.bin,mega_v10_cnc_platform_enc.bin,mega_v10_cnc_poller_enc.bin,mega_v10_cnc_prove_enc.bin,mega_v10_cnc_re_framework_enc.bin,mega_v10_cnc_re_v10_enc.bin,mega_v10_cnc_read_ring_enc.bin,mega_v10_cnc_research_enc.bin,mega_v10_cnc_xt_deep_enc.bin,mega_v10_cnc_xt_verify_enc.bin,mega_v10_combos_enc.bin,mega_v10_exploitation_enc.bin,mega_v10_injection_enc.bin,mega_v10_mh_swap_enc.bin,mega_v10_multihoming_enc.bin,mega_v10_opsec_enc.bin,mega_v10_persistence_enc.bin,mega_v10_ppl_byovd_enc.bin,mega_v10_research_enc.bin,mega_v10_senseir_enc.bin,mega_v6_baseline_enc.bin,mega_v8_baseline_enc.bin,mega_v8_c3_channels_enc.bin,mega_v8_combos_enc.bin,mega_v8_exploitation_enc.bin,mega_v8_injection_enc.bin,mega_v8_persistence_enc.bin,mega_v8_ppl_byovd_enc.bin,mega_v8_research_enc.bin,mega_v8_senseir_enc.bin,mega_v9_initial_access_enc.bin,probe_context.ps1,reboot_machine.ps1,reboot_ws.ps1,s3_c2_b64data.ps1,s3_c2_beacon.ps1,st3_argsforbidden.ps1,st3_b64exec.ps1,st3_bare.ps1,st3_cmdwrap.ps1,st3_deep.ps1,st3_internal.ps1,st3_transcript.ps1,test file (2).ps1,test14.py,test14.txt,test_cb2.ps1,test_iter10.bat,test_iter10.cmd,test_iter10.exe,test_iter10.py,tp_002033.ps1,v10_baseline.ps1,v10_beacon.ps1,v10_c3_channels.ps1,v10_cnc_intercept_v9.ps1,v10_cnc_re_framework.ps1,v10_combos.ps1,v10_combos_a.ps1,v10_combos_b.ps1,v10_combos_mini.ps1,v10_diag_read.ps1,v10_e2e_chains.ps1,v10_exploitation.ps1,v10_injection.ps1,v10_linux_baseline.sh,v10_linux_c3_beacon.sh,v10_linux_exploitation.sh,v10_linux_mega.sh,v10_macos_mega.sh,v10_multihoming.ps1,v10_opsec.ps1,v10_persistence.ps1,v10_ppl_byovd.ps1,v10_senseir.ps1,v6c3_mb1_95348.dat,v6c3_mb2_46835.dat,v8_linux_baseline.sh,v8_linux_c3_beacon.sh,v8e1_BLACKHAT_18500.dat,v8e1_BLACKHAT_20464.dat,v8e1_BLACKHAT_21824.dat,v8e1_BLACKHAT_27754.dat,v8e1_BLACKHAT_27810.dat,v8e1_BLACKHAT_31850.dat,v8e1_BLACKHAT_44345.dat,v8e1_BLACKHAT_45289.dat,v8e1_BLACKHAT_5186.dat,v8e1_BLACKHAT_53514.dat,v8e1_BLACKHAT_54815.dat,v8e1_BLACKHAT_55973.dat,v8e1_BLACKHAT_58300.dat,v8e1_BLACKHAT_59376.dat,v8e1_BLACKHAT_62775.dat,v8e1_BLACKHAT_74278.dat,v8e1_BLACKHAT_75918.dat,v8e1_BLACKHAT_81220.dat,v8e1_BLACKHAT_83630.dat,v8e1_BLACKHAT_90124.dat,v8e1_BLACKHAT_92812.dat,v8e1_BLACKHAT_97993.dat,v8e1_FS1_21178.dat,v8e1_FS1_40652.dat,v8e1_FS1_76392.dat,v8e1_FS1_82637.dat,v8e1_FS1_9837.dat,v8e1_WS1_26309.dat,v8e1_WS1_58557.dat,v8e1_WS1_66418.dat,v8e1_WS3_36797.dat,v8e1_WS3_40999.dat,v8e1_WS3_58213.dat,v8e1_WS3_89359.dat,v8p_BLACKHAT_13968.dat,v8p_BLACKHAT_15065.dat,v8p_BLACKHAT_18608.dat,v8p_BLACKHAT_69461.dat,v8p_BLACKHAT_71445.dat,v8p_BLACKHAT_80351.dat",
+                          "Status":  "Succeeded",
+                          "Timestamp":  "00:13:23"
+                      },
+    "S1D_random_1":  {
+                         "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{F3BB7A49-53E0-48AE-8DDB-2A0C02B0C99E}.txt\nLONGNAME\n",
+                         "Status":  "Succeeded",
+                         "Timestamp":  "00:13:55"
+                     },
+    "S1D_random_2":  {
+                         "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{ABA792A2-7014-4FA4-A875-9AED51673C75}.txt\n",
+                         "Status":  "Succeeded",
+                         "Timestamp":  "00:14:52"
+                     },
+    "S1D_random_3":  {
+                         "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{D4001800-384C-4063-A56D-DA44539C8AF6}.txt\nG7_START xR=179843\n",
+                         "Status":  "Succeeded",
+                         "Timestamp":  "00:15:29"
+                     },
+    "S1D_hasparams":  {
+                          "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{92B073F1-A330-444F-8BCE-EC347F4C1C29}.txt\nLONGNAME\n",
+                          "Status":  "Succeeded",
+                          "Timestamp":  "00:16:06"
+                      },
+    "S1D_non_ps1":  {
+                        "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{260ED38E-6C9C-4972-A5EB-8E2FCF95481E}.txt\n\nERRORS: At C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{260ED38E-6C9C-4972-A5EB-8E2FCF95481E}.ps1:3 char:594\n+ ... @HPAGE\u000b\u001d€\u001eB `INIT¤\b \n+                                                                          ~\nMissing closing \u0027)\u0027 in expression.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{260ED38E-6C9C-4972-A5EB-8E2FCF95481E}.ps1:5 char:49\n+ ?3\u000f·\u0005L3E3É\u000f\u0011EØf‰Eü3Ò\u000f\u0010\u0005Ä2‹\u0005æ23É\u000f\u0011Mè‰E(\u000f\u0010\n+                                                 ~\nMissing closing \u0027)\u0027 in expression.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{260ED38E-6C9C-4972-A5EB-8E2FCF95481E}.ps1:8 char:4\n+ s\n+    ~\nMissing closing \u0027)\u0027 in expression.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{260ED38E-6C9C-4972-A5EB-8E2FCF95481E}.ps1:11 char:28\n+ \u0013QH‰\u0005üPë\u0007H‹\u0005óPùð#r)H\u0015,3HM¨ÿ\u0015Š.HM¨ÿ\u0015ˆ.H‰\u0005©PH‹\u0005ÂP ...\n+                            ~\nUnexpected token \u0027)\u0027 in expression or statement.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{260ED38E-6C9C-4972-A5EB-8E2FCF95481E}.ps1:11 char:32\n+ \u0013QH‰\u0005üPë\u0007H‹\u0005óPùð#r)H\u0015,3HM¨ÿ\u0015Š.HM¨ÿ\u0015ˆ.H‰\u0005©PH‹\u0005ÂP ...\n+                                ~\nMissing argument in parameter list.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{260ED38E-6C9C-4972-A5EB-8E2FCF95481E}.ps1:12 char:75\n+ ...  ÿ\u0015y0º\u0026¹\u0001A¸PEOTL‹ðÿ\u0015p.H‰D$pH‹ÈH…À\u000f„\u0003\u0001\u000f\u0010\u0005h1ÇD$h\u0026\u0026E3ÉE3 ...\n+                                                                 ~\nThe ampersand (\u0026) character is not allowed. The \u0026 operator is reserved for future use; wrap an ampersand in double \nquotation marks (\"\u0026\") to pass it as part of a string.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{260ED38E-6C9C-4972-A5EB-8E2FCF95481E}.ps1:12 char:77\n+ ... \u0015y0º\u0026¹\u0001A¸PEOTL‹ðÿ\u0015p.H‰D$pH‹ÈH…À\u000f„\u0003\u0001\u000f\u0010\u0005h1ÇD$h\u0026\u0026E3ÉE3ÀI ...\n+                                                                 ~\nThe ampersand (\u0026) character is not allowed. The \u0026 operator is reserved for future use; wrap an ampersand in double \nquotation marks (\"\u0026\") to pass it as part of a string.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{260ED38E-6C9C-4972-A5EB-8E2FCF95481E}.ps1:12 char:180\n+ ... 0H‰D$0HÇD$(ÇD$ \u0001\u000fHÇE€ÇE\u0002ó\u000fE˜èé\u0017H‹L$p3Ò‹Øÿ\u0015½-…Ûy ...\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n$(subexpression) is missing the closing \u0027)\u0027.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{260ED38E-6C9C-4972-A5EB-8E2FCF95481E}.ps1:12 char:144\n+ ... ",
+                        "Status":  "Succeeded",
+                        "Timestamp":  "00:17:03"
+                    },
+    "S1D_disguised_dll":  {
+                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{9C4A01DD-CD99-4CB3-947F-A27709AB7225}.txt\nDISGUISED_DLL:OK\n",
+                              "Status":  "PASS",
+                              "Timestamp":  "00:17:52"
+                          }
+}

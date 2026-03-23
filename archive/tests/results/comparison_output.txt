@@ -1,0 +1,29 @@
+﻿CONTEXT COMPARISON ANALYSIS
+================================================================
+
+  | Metric            | NoParam(T1)      | Param(T2)        | B64(T3)          | Proven(T4)       |
+  |-------------------|------------------|------------------|------------------|------------------|
+  | PPL Self          | 0x00             | 0x00             | NOT_FOUND        | 0x00             |
+  | PPL LSASS         | 0x41             | 0x41             | NOT_FOUND        | NOT_FOUND        |
+  | LSASS VM_READ     | FAIL(err=5)      | FAIL(err=5)      | FAIL(5)          | FAIL(err=5)      |
+  | LSASS ALL_ACCESS  | FAIL(err=5)      | FAIL(err=5)      | NOT_FOUND        | FAIL(err=5)      |
+  | SeDebug           | Enabled          | Enabled          | Enabled          | Enabled          |
+  | Parent Process    | SenseIR.exe      | SenseIR.exe      | NOT_FOUND        | NOT_FOUND        |
+  | Parent CMD        | GRANDPARENT: PID | GRANDPARENT: PID | NOT_FOUND        | NOT_FOUND        |
+
+[PHASE 5] Cleanup...
+
+  Deleted iter4_ctx_noparam.ps1
+
+  Deleted iter4_ctx_param.ps1
+
+  Deleted iter4_proven_lsass.ps1
+
+  Deleted iter4_events.ps1
+
+================================================================
+  ITERATION 4 COMPLETE
+  Duration: 4.7 minutes
+  Time: 2026-03-03 12:59:30
+================================================================
+

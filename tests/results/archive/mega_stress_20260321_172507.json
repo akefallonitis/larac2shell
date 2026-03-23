@@ -1,0 +1,235 @@
+﻿{
+    "meta":  {
+                 "timestamp":  "2026-03-21 17:25:07",
+                 "tenant":  "a92a42cd-bf8c-46ba-aa4e-64cbc9e030d9",
+                 "primary":  "ws2",
+                 "duration_sec":  431,
+                 "harness_ver":  "1.0.0"
+             },
+    "results":  {
+                    "1.01_RunScript":  {
+                                           "status":  "ACCEPT",
+                                           "http":  201,
+                                           "output":  "",
+                                           "notes":  "type=RunScript | action_status=TIMEOUT",
+                                           "duration_ms":  300000,
+                                           "timestamp":  "2026-03-21 17:23:46"
+                                       },
+                    "1.02_PutFile":  {
+                                         "status":  "REJECT",
+                                         "http":  400,
+                                         "output":  "",
+                                         "notes":  "type=PutFile | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027FileContent\u0027 was not found.\",\"target\":\"|3063ee93-40d8741bb40c0bcc.1.1.\"}}",
+                                         "duration_ms":  0,
+                                         "timestamp":  "2026-03-21 17:23:49"
+                                     },
+                    "1.03_GetFile":  {
+                                         "status":  "REJECT",
+                                         "http":  400,
+                                         "output":  "",
+                                         "notes":  "type=GetFile | {\"error\":{\"code\":\"ActiveRequestAlreadyExists\",\"message\":\"Action is already in progress, active action id: 84a20146-c304-41da-ae23-ffc21bdd5d23\",\"target\":\"|ec3ba6ee-4eba865193b60267.1.1.\"}}",
+                                         "duration_ms":  0,
+                                         "timestamp":  "2026-03-21 17:23:52"
+                                     },
+                    "1.04_RunCommand":  {
+                                            "status":  "REJECT",
+                                            "http":  400,
+                                            "output":  "",
+                                            "notes":  "type=RunCommand | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027RunCommand\u0027 was not found.\",\"target\":\"|aa7b5d50-47b0e1b6c1ac9b46.1.1.\"}}",
+                                            "duration_ms":  0,
+                                            "timestamp":  "2026-03-21 17:23:55"
+                                        },
+                    "1.05_Run":  {
+                                     "status":  "REJECT",
+                                     "http":  400,
+                                     "output":  "",
+                                     "notes":  "type=Run | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Run\u0027 was not found.\",\"target\":\"|192454cd-415793cb8d745586.1.1.\"}}",
+                                     "duration_ms":  0,
+                                     "timestamp":  "2026-03-21 17:23:58"
+                                 },
+                    "1.06_Command":  {
+                                         "status":  "REJECT",
+                                         "http":  400,
+                                         "output":  "",
+                                         "notes":  "type=Command | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Command\u0027 was not found.\",\"target\":\"|f72d8783-49bcdc68e3ef32f6.1.1.\"}}",
+                                         "duration_ms":  0,
+                                         "timestamp":  "2026-03-21 17:24:02"
+                                     },
+                    "1.07_Cmd":  {
+                                     "status":  "REJECT",
+                                     "http":  400,
+                                     "output":  "",
+                                     "notes":  "type=Cmd | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Cmd\u0027 was not found.\",\"target\":\"|64e85d2a-4152e7cb1aec0a1c.1.1.\"}}",
+                                     "duration_ms":  0,
+                                     "timestamp":  "2026-03-21 17:24:05"
+                                 },
+                    "1.08_Shell":  {
+                                       "status":  "REJECT",
+                                       "http":  400,
+                                       "output":  "",
+                                       "notes":  "type=Shell | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Shell\u0027 was not found.\",\"target\":\"|64e85d80-4152e7cb1aec0a1c.1.1.\"}}",
+                                       "duration_ms":  0,
+                                       "timestamp":  "2026-03-21 17:24:08"
+                                   },
+                    "1.09_PowerShell":  {
+                                            "status":  "REJECT",
+                                            "http":  400,
+                                            "output":  "",
+                                            "notes":  "type=PowerShell | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027PowerShell\u0027 was not found.\",\"target\":\"|aa7b5eec-47b0e1b6c1ac9b46.1.1.\"}}",
+                                            "duration_ms":  0,
+                                            "timestamp":  "2026-03-21 17:24:11"
+                                        },
+                    "1.10_Execute":  {
+                                         "status":  "REJECT",
+                                         "http":  400,
+                                         "output":  "",
+                                         "notes":  "type=Execute | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Execute\u0027 was not found.\",\"target\":\"|9864ccea-40592cf2bee30730.1.1.\"}}",
+                                         "duration_ms":  0,
+                                         "timestamp":  "2026-03-21 17:24:14"
+                                     },
+                    "1.11_Remediate":  {
+                                           "status":  "REJECT",
+                                           "http":  429,
+                                           "output":  "",
+                                           "notes":  "type=Remediate | {\"error\":{\"code\":\"TooManyRequests\",\"message\":\"API calls quota exceeded! Maximum allowed 10 per 00:01:00 for the key Destination+TenantID+AppID. You can send requests again in 33 seconds.\",\"target\":\"|ba618c39-484b8c1b43bf6208.1.1.1.\"}}",
+                                           "duration_ms":  0,
+                                           "timestamp":  "2026-03-21 17:24:17"
+                                       },
+                    "1.12_Analyze":  {
+                                         "status":  "REJECT",
+                                         "http":  429,
+                                         "output":  "",
+                                         "notes":  "type=Analyze | {\"error\":{\"code\":\"TooManyRequests\",\"message\":\"API calls quota exceeded! Maximum allowed 10 per 00:01:00 for the key Destination+TenantID+AppID. You can send requests again in 30 seconds.\",\"target\":\"|72c6dd97-4552aab9adb7a465.1.1.1.\"}}",
+                                         "duration_ms":  0,
+                                         "timestamp":  "2026-03-21 17:24:20"
+                                     },
+                    "1.13_processes":  {
+                                           "status":  "REJECT",
+                                           "http":  429,
+                                           "output":  "",
+                                           "notes":  "type=processes | {\"error\":{\"code\":\"TooManyRequests\",\"message\":\"API calls quota exceeded! Maximum allowed 10 per 00:01:00 for the key Destination+TenantID+AppID. You can send requests again in 27 seconds.\",\"target\":\"|64e85ef6-4152e7cb1aec0a1c.1.1.1.\"}}",
+                                           "duration_ms":  0,
+                                           "timestamp":  "2026-03-21 17:24:23"
+                                       },
+                    "1.14_connections":  {
+                                             "status":  "REJECT",
+                                             "http":  429,
+                                             "output":  "",
+                                             "notes":  "type=connections | {\"error\":{\"code\":\"TooManyRequests\",\"message\":\"API calls quota exceeded! Maximum allowed 10 per 00:01:00 for the key Destination+TenantID+AppID. You can send requests again in 24 seconds.\",\"target\":\"|ec3baa67-4eba865193b60267.1.1.1.\"}}",
+                                             "duration_ms":  0,
+                                             "timestamp":  "2026-03-21 17:24:26"
+                                         },
+                    "1.15_registry":  {
+                                          "status":  "REJECT",
+                                          "http":  429,
+                                          "output":  "",
+                                          "notes":  "type=registry | {\"error\":{\"code\":\"TooManyRequests\",\"message\":\"API calls quota exceeded! Maximum allowed 10 per 00:01:00 for the key Destination+TenantID+AppID. You can send requests again in 21 seconds.\",\"target\":\"|aa7b60c8-47b0e1b6c1ac9b46.1.1.1.\"}}",
+                                          "duration_ms":  0,
+                                          "timestamp":  "2026-03-21 17:24:30"
+                                      },
+                    "1.16_scheduledtasks":  {
+                                                "status":  "REJECT",
+                                                "http":  429,
+                                                "output":  "",
+                                                "notes":  "type=scheduledtasks | {\"error\":{\"code\":\"TooManyRequests\",\"message\":\"API calls quota exceeded! Maximum allowed 10 per 00:01:00 for the key Destination+TenantID+AppID. You can send requests again in 18 seconds.\",\"target\":\"|ec3baaef-4eba865193b60267.1.1.1.\"}}",
+                                                "duration_ms":  0,
+                                                "timestamp":  "2026-03-21 17:24:33"
+                                            },
+                    "1.17_services":  {
+                                          "status":  "REJECT",
+                                          "http":  429,
+                                          "output":  "",
+                                          "notes":  "type=services | {\"error\":{\"code\":\"TooManyRequests\",\"message\":\"API calls quota exceeded! Maximum allowed 10 per 00:01:00 for the key Destination+TenantID+AppID. You can send requests again in 14 seconds.\",\"target\":\"|f72d8ad3-49bcdc68e3ef32f6.1.1.1.\"}}",
+                                          "duration_ms":  0,
+                                          "timestamp":  "2026-03-21 17:24:36"
+                                      },
+                    "1.18_drivers":  {
+                                         "status":  "REJECT",
+                                         "http":  429,
+                                         "output":  "",
+                                         "notes":  "type=drivers | {\"error\":{\"code\":\"TooManyRequests\",\"message\":\"API calls quota exceeded! Maximum allowed 10 per 00:01:00 for the key Destination+TenantID+AppID. You can send requests again in 12 seconds.\",\"target\":\"|ba618e3e-484b8c1b43bf6208.1.1.1.\"}}",
+                                         "duration_ms":  0,
+                                         "timestamp":  "2026-03-21 17:24:39"
+                                     },
+                    "1.19_persistence":  {
+                                             "status":  "REJECT",
+                                             "http":  429,
+                                             "output":  "",
+                                             "notes":  "type=persistence | {\"error\":{\"code\":\"TooManyRequests\",\"message\":\"API calls quota exceeded! Maximum allowed 10 per 00:01:00 for the key Destination+TenantID+AppID. You can send requests again in 8 seconds.\",\"target\":\"|e853dff6-4ab3014bb40f7e82.1.1.1.\"}}",
+                                             "duration_ms":  0,
+                                             "timestamp":  "2026-03-21 17:24:42"
+                                         },
+                    "1.20_findfile":  {
+                                          "status":  "REJECT",
+                                          "http":  429,
+                                          "output":  "",
+                                          "notes":  "type=findfile | {\"error\":{\"code\":\"TooManyRequests\",\"message\":\"API calls quota exceeded! Maximum allowed 10 per 00:01:00 for the key Destination+TenantID+AppID. You can send requests again in 5 seconds.\",\"target\":\"|f72d8b84-49bcdc68e3ef32f6.1.1.1.\"}}",
+                                          "duration_ms":  0,
+                                          "timestamp":  "2026-03-21 17:24:45"
+                                      },
+                    "1.21_fileinfo":  {
+                                          "status":  "REJECT",
+                                          "http":  429,
+                                          "output":  "",
+                                          "notes":  "type=fileinfo | {\"error\":{\"code\":\"TooManyRequests\",\"message\":\"API calls quota exceeded! Maximum allowed 10 per 00:01:00 for the key Destination+TenantID+AppID. You can send requests again in 2 seconds.\",\"target\":\"|553ea9ba-4fee0843810e4c90.1.1.1.\"}}",
+                                          "duration_ms":  0,
+                                          "timestamp":  "2026-03-21 17:24:48"
+                                      },
+                    "1.22_remediate":  {
+                                           "status":  "REJECT",
+                                           "http":  400,
+                                           "output":  "",
+                                           "notes":  "type=remediate | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027remediate\u0027 was not found.\",\"target\":\"|9864d012-40592cf2bee30730.1.1.\"}}",
+                                           "duration_ms":  0,
+                                           "timestamp":  "2026-03-21 17:24:51"
+                                       },
+                    "1.23_runscript":  {
+                                           "status":  "REJECT",
+                                           "http":  400,
+                                           "output":  "",
+                                           "notes":  "type=runscript | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027runscript\u0027 was not found.\",\"target\":\"|e853e0e0-4ab3014bb40f7e82.1.1.\"}}",
+                                           "duration_ms":  0,
+                                           "timestamp":  "2026-03-21 17:24:54"
+                                       },
+                    "1.24_RUNSCRIPT":  {
+                                           "status":  "REJECT",
+                                           "http":  400,
+                                           "output":  "",
+                                           "notes":  "type=RUNSCRIPT | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027RUNSCRIPT\u0027 was not found.\",\"target\":\"|72c6e0b2-4552aab9adb7a465.1.1.\"}}",
+                                           "duration_ms":  0,
+                                           "timestamp":  "2026-03-21 17:24:57"
+                                       },
+                    "1.25_Invoke":  {
+                                        "status":  "REJECT",
+                                        "http":  400,
+                                        "output":  "",
+                                        "notes":  "type=Invoke | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Invoke\u0027 was not found.\",\"target\":\"|aa7b633c-47b0e1b6c1ac9b46.1.1.\"}}",
+                                        "duration_ms":  0,
+                                        "timestamp":  "2026-03-21 17:25:00"
+                                    },
+                    "1.26_Exec":  {
+                                      "status":  "REJECT",
+                                      "http":  400,
+                                      "output":  "",
+                                      "notes":  "type=Exec | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Exec\u0027 was not found.\",\"target\":\"|553eab4b-4fee0843810e4c90.1.1.\"}}",
+                                      "duration_ms":  0,
+                                      "timestamp":  "2026-03-21 17:25:04"
+                                  }
+                },
+    "ah_results":  {
+
+                   },
+    "local_detection":  {
+                            "delta":  null,
+                            "baseline":  null
+                        },
+    "summary":  {
+                    "total":  26,
+                    "pass":  6,
+                    "fail":  0,
+                    "reject":  25,
+                    "timeout":  0,
+                    "error":  0,
+                    "skip":  0
+                }
+}

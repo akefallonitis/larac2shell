@@ -1,0 +1,190 @@
+﻿{
+    "meta":  {
+                 "timestamp":  "2026-03-21 21:27:15",
+                 "target":  "ws1",
+                 "duration_sec":  819,
+                 "ver":  "2.0"
+             },
+    "results":  {
+                    "C1.01_whoami":  {
+                                         "status":  "PASS",
+                                         "http":  201,
+                                         "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{83B66260-2418-4691-9762-5A4EADCE8091}.txt\nUSER=nt authority\\system\n\u0000\u0000",
+                                         "notes":  "action=Succeeded|exit=0|USER=SYSTEM",
+                                         "duration_ms":  41042,
+                                         "timestamp":  "2026-03-21 21:15:11"
+                                     },
+                    "C1.02_process_tree":  {
+                                               "status":  "PASS",
+                                               "http":  201,
+                                               "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{03C6EDB2-9005-4883-92D7-603A4BE4F07A}.txt\nPPID=5600 PARENT=SenseIR\n\u0000\u0000",
+                                               "notes":  "action=Succeeded|exit=0|CHAIN=SenseIR",
+                                               "duration_ms":  20482,
+                                               "timestamp":  "2026-03-21 21:15:47"
+                                           },
+                    "C1.03_pinvoke":  {
+                                          "status":  "PASS",
+                                          "http":  201,
+                                          "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{0DAC9C34-3C06-486D-9FF3-990711A4A22E}.txt\nPINVOKE_PID=6352 PS_PID=6352\n\u0000\u0000",
+                                          "notes":  "action=Succeeded|exit=0",
+                                          "duration_ms":  20534,
+                                          "timestamp":  "2026-03-21 21:16:24"
+                                      },
+                    "C1.04_langmode":  {
+                                           "status":  "PASS",
+                                           "http":  201,
+                                           "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{95AADE13-5AAE-4310-B788-E4F8C830DA11}.txt\nLANG=FullLanguage\n\u0000\u0000",
+                                           "notes":  "action=Succeeded|exit=0",
+                                           "duration_ms":  20647,
+                                           "timestamp":  "2026-03-21 21:17:01"
+                                       },
+                    "C1.05_privileges":  {
+                                             "status":  "PASS",
+                                             "http":  201,
+                                             "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{B0BDE0C0-ADFC-44DC-9817-B979A0FFF764}.txt\n\nSeDebugPrivilege                          Debug programs                                                     Enabled \n\n\n\u0000\u0000\u0000\u0000\u0000",
+                                             "notes":  "action=Succeeded|exit=0",
+                                             "duration_ms":  30809,
+                                             "timestamp":  "2026-03-21 21:17:47"
+                                         },
+                    "C1.06_full_probe":  {
+                                             "status":  "PASS",
+                                             "http":  201,
+                                             "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{1645E3BB-B5DD-492A-AA6A-50C11178351A}.txt\nUSER=nt authority\\system\nHOST=WS1\nPID=4764\nCHAIN=powershell.exe(4764) \u003c- SenseIR.exe(5600) \u003c- MsSense.exe(3408) \u003c- services.exe(688) \u003c- wininit.exe(544)\n\u0000\u0000\u0000\u0000\u0000",
+                                             "notes":  "action=Succeeded|exit=0|USER=SYSTEM|CHAIN=SenseIR",
+                                             "duration_ms":  20801,
+                                             "timestamp":  "2026-03-21 21:18:24"
+                                         },
+                    "C2.01_whoami":  {
+                                         "status":  "PASS",
+                                         "http":  201,
+                                         "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{E2321231-CC94-4180-9E58-290CC0800848}.txt\nnt authority\\system\n\u0000\u0000",
+                                         "notes":  "action=Succeeded|exit=0|USER=SYSTEM",
+                                         "duration_ms":  30869,
+                                         "timestamp":  "2026-03-21 21:19:11"
+                                     },
+                    "C2.02_hostname":  {
+                                           "status":  "PASS",
+                                           "http":  201,
+                                           "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{CA45BFDA-2002-4740-B5F5-FE1CA7D4DABE}.txt\nws1\n\u0000\u0000",
+                                           "notes":  "action=Succeeded|exit=0",
+                                           "duration_ms":  21473,
+                                           "timestamp":  "2026-03-21 21:19:49"
+                                       },
+                    "C2.03_ipconfig":  {
+                                           "status":  "PASS",
+                                           "http":  201,
+                                           "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{CEE2A908-F325-4DD7-896A-51BF48571EC8}.txt\n\nWindows IP Configuration\n\n\nEthernet adapter Ethernet:\n\n   Connection-specific DNS Suffix  . : \n   Link-local IPv6 Address . . . . . : fe80::4352:498e:b94a:4bb3%13\n   IPv4 Address. . . . . . . . . . . : 10.93.4.50\n   Subnet Mask . . . . . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . . . . . : 10.93.4.1\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+                                           "notes":  "action=Succeeded|exit=0",
+                                           "duration_ms":  20797,
+                                           "timestamp":  "2026-03-21 21:20:29"
+                                       },
+                    "C2.04_get_process":  {
+                                              "status":  "PASS",
+                                              "http":  201,
+                                              "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{8611FA36-1E47-479F-89BA-F9433DC079DB}.txt\n\nHandles  NPM(K)    PM(K)      WS(K)     CPU(s)     Id  SI ProcessName                                                  \n-------  ------    -----      -----     ------     --  -- -----------                                                  \n    121       7     2756       8108       5.00   5404   0 AggregatorHost                                               \n   1010      11     1816       9800       0.06   2904   0 AzureMonitorAgentService                                     \n    168      10     6696      14036       0.27   4848   0 conhost                                                      \n    108       7     6300      11164       0.02   6864   0 conhost                                                      \n    645      22     1964       5700       4.84    468   0 csrss                                                        \n    169      10     1576       5036       0.31    552   1 csrss                                                        \n    267      14     3892      14748       0.38   4240   0 dllhost                                                      \n    217      20     4324      13144       0.20   5052   0 dllhost                                                      \n    697      25    16644      41588       0.34   1364   1 dwm                                                          \n     50       6     1580       4760       0.02    856   1 fontdrvhost                                                  \n     50       6     1644       4896       0.08    864   0 fontdrvhost                                                  \n      0       0       60          8                 0   0 Idle                                                         \n    622      33    15100      52964       0.53   1180   1 LogonUI                                                      \n   1442      32     9492      25692     300.19    696   0 lsass                                                        \n      0       0      412      62544      28.98   1940   0 Memory Compression                                           \n    669      30    20508      36960       1.59   3120   0 MicrosoftSearchInBing                                        \n    602      35    17280      35044      31.06   4596   0 MonAgentCore                                                 \n    128       8     1744       8256       0.08   4960   0 MonAgentHost                                                 \n     87       5      908       4416       0.02   4832   0 MonAgentLauncher                                             \n    379      24    12256      30356      10.03   5024   0 MonAgentManager                                              \n    445      20    20232      37712      13.33   7156   0 MoUsoCoreWorker                                              \n    501      17    10384      22184       4.19   3096   0 MpDefenderCoreService                                        \n    231      13     2860      11268       0.09   6544   0 msdtc                                                        \n   1009     443   618552     428984   7,395.98   3424   0 MsMpEng                                                      \n    971      77   313832     286212  27,072.36   3408   0 MsSense                                                      \n    349      18    13984      30336     267.17    784   0 NisSrv                                                       \n    663      25    17236      44972       7.31   2952   0 OfficeClickToRun                                             \n    562      38    53548      65948       3.70   2220   0 powershell                                                   \n    180      11     2260      12948       0.05   3232   0 qemu-ga                                                      \n      0       8     6088      75948       4.52    108   0 Registry                         ...[TRUNC]",
+                                              "notes":  "action=Succeeded|exit=0|USER=SYSTEM|CHAIN=SenseIR",
+                                              "duration_ms":  20999,
+                                              "timestamp":  "2026-03-21 21:21:05"
+                                          },
+                    "C2.05_range":  {
+                                        "status":  "PASS",
+                                        "http":  201,
+                                        "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{0D45DD59-E9D6-407F-B8A5-941692D72E5F}.txt\n1\n2\n3\n4\n5\n\u0000\u0000\u0000\u0000\u0000\u0000",
+                                        "notes":  "action=Succeeded|exit=0",
+                                        "duration_ms":  20850,
+                                        "timestamp":  "2026-03-21 21:21:42"
+                                    },
+                    "C2.06_path_backslash":  {
+                                                 "status":  "PASS",
+                                                 "http":  201,
+                                                 "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{01F3C527-8E88-4AA0-B01F-9FD9B6A2A731}.txt\n\u0000",
+                                                 "notes":  "action=Succeeded|exit=0|errors= | script_errors=C:\\Windows : The term \u0027C:\\Windows\u0027 is not recognized as the name of a cmdlet, function, script file, or operable \nprogram. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.\nAt line:1 char:1\n+ C:\\Windows\n+ ~~~~~~~~~~\n    + CategoryInfo          : ObjectNotFound: (C:\\Windows:String) [], CommandNotFoundException\n    + FullyQualifiedErrorId : CommandNotFoundException\n \n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+                                                 "duration_ms":  31041,
+                                                 "timestamp":  "2026-03-21 21:22:29"
+                                             },
+                    "C3.01_whoami":  {
+                                         "status":  "PASS",
+                                         "http":  201,
+                                         "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{69F1D7D6-A14D-4889-ACCD-030938590D96}.txt\nnt authority\\system\n\u0000\u0000",
+                                         "notes":  "action=Succeeded|exit=0|USER=SYSTEM",
+                                         "duration_ms":  30915,
+                                         "timestamp":  "2026-03-21 21:23:16"
+                                     },
+                    "C3.02_hostname":  {
+                                           "status":  "PASS",
+                                           "http":  201,
+                                           "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{E2ECF495-EAB9-4531-8039-3AA6E5C1D843}.txt\nws1\n\u0000\u0000",
+                                           "notes":  "action=Succeeded|exit=0",
+                                           "duration_ms":  10413,
+                                           "timestamp":  "2026-03-21 21:23:42"
+                                       },
+                    "C3.03_dir":  {
+                                      "status":  "PASS",
+                                      "http":  201,
+                                      "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{6C2246E3-2C84-43EB-97A4-9225C544B1B1}.txt\n Volume in drive C has no label.\n Volume Serial Number is 6C03-A423\n\n Directory of C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Downloads\n\n03/21/2026  08:24 PM    \u003cDIR\u003e          .\n03/21/2026  08:24 PM    \u003cDIR\u003e          ..\n03/18/2026  08:05 PM            14,840 dbutil_2_3.sys\n03/17/2026  03:20 PM           810,616 larabond_captures.txt\n03/20/2026  10:59 AM            29,027 larabond_checkpoint.txt\n03/20/2026  10:59 AM                42 larabond_debug.txt\n03/19/2026  05:24 PM               298 larabond_hook_state.json\n03/20/2026  10:59 AM             1,878 larabond_manifest.json\n03/19/2026  06:45 PM         5,251,634 larabond_output.1.jsonl\n03/19/2026  06:06 PM         5,258,504 larabond_output.2.jsonl\n03/19/2026  05:35 PM         5,294,908 larabond_output.3.jsonl\n03/20/2026  11:28 AM         1,406,542 larabond_output.jsonl\n03/20/2026  10:59 AM               357 larabond_phase_result.json\n03/20/2026  11:28 AM               169 larabond_status.txt\n03/20/2026  06:29 PM             5,120 lb_amsi.dat\n03/20/2026  05:15 PM            21,281 lb_cmd_deploy.dat\n03/20/2026  06:30 PM            21,281 lb_cmd_diag.dat\n03/20/2026  06:29 PM           333,597 lb_payload.gz\n05/16/2023  08:16 AM                 0 OpenHandleCollector.exe.lock\n03/18/2026  08:05 PM            38,448 PROCEXP152.sys\n03/21/2026  08:24 PM               131 PSScript_{6C2246E3-2C84-43EB-97A4-9225C544B1B1}.ps1\n03/18/2026  08:05 PM            24,000 RTCore64.sys\n02/22/2026  04:24 AM             7,057 ws_loader_ext.ps1\n02/22/2026  04:24 AM            12,896 ws_stress_enc.bin\n              22 File(s)     18,532,626 bytes\n               2 Dir(s)  46,480,789,504 bytes free\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+                                      "notes":  "action=Succeeded|exit=0",
+                                      "duration_ms":  20764,
+                                      "timestamp":  "2026-03-21 21:24:19"
+                                  },
+                    "C3.04_echo_space":  {
+                                             "status":  "PASS",
+                                             "http":  201,
+                                             "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{0F8511AE-2816-4057-A6D9-79DABA3E76CA}.txt\n\u0000",
+                                             "notes":  "action=Succeeded|exit=0|errors= | script_errors=C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{0F8511AE-2816-4057-A6D9-79DABA3E76CA}.ps1 : A positional parameter cannot be found that \naccepts argument \u0027test\u0027.\nAt line:1 char:344\n+ ... 76CA}.txt\u0027; \u0026  \u0027C:\\ProgramData\\Microsoft\\Windows Defender Advanced Th ...\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidArgument: (:) [PSScript_{0F851...DABA3E76CA}.ps1], ParameterBindingException\n    + FullyQualifiedErrorId : PositionalParameterNotFound,PSScript_{0F8511AE-2816-4057-A6D9-79DABA3E76CA}.ps1\n \n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+                                             "duration_ms":  31416,
+                                             "timestamp":  "2026-03-21 21:25:09"
+                                         },
+                    "C3.05_set_var":  {
+                                          "status":  "PASS",
+                                          "http":  201,
+                                          "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{8736F447-88D4-4496-8457-731D021C02FD}.txt\n\u0000",
+                                          "notes":  "action=Succeeded|exit=0|errors= | script_errors=C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{8736F447-88D4-4496-8457-731D021C02FD}.ps1 : A positional parameter cannot be found that \naccepts argument \u0027COMPUTERNAME\u0027.\nAt line:1 char:344\n+ ... 02FD}.txt\u0027; \u0026  \u0027C:\\ProgramData\\Microsoft\\Windows Defender Advanced Th ...\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidArgument: (:) [PSScript_{8736F...1D021C02FD}.ps1], ParameterBindingException\n    + FullyQualifiedErrorId : PositionalParameterNotFound,PSScript_{8736F447-88D4-4496-8457-731D021C02FD}.ps1\n \n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+                                          "duration_ms":  20498,
+                                          "timestamp":  "2026-03-21 21:25:46"
+                                      },
+                    "C4.01_standalone":  {
+                                             "status":  "PASS",
+                                             "http":  201,
+                                             "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{8139D6C0-5A96-401B-8420-0FFEA7114BD9}.txt\n=== PROBE: UNTAGGED ===\nUSER=nt authority\\system\nHOST=WS1\nPID=6148\nPPID=5600\nPARENT=SenseIR\nLANG=FullLanguage\nLOCKDOWN=\nPS_VER=5.1.19041.6456\nPINVOKE_PID=6148\nPINVOKE=OK\nCHAIN=powershell.exe(6148) \u003c- SenseIR.exe(5600) \u003c- MsSense.exe(3408) \u003c- services.exe(688) \u003c- wininit.exe(544) \u003c- svchost.exe(460)\n=== DONE: UNTAGGED ===\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+                                             "notes":  "action=Succeeded|exit=0|USER=SYSTEM|CHAIN=SenseIR",
+                                             "duration_ms":  20500,
+                                             "timestamp":  "2026-03-21 21:26:22"
+                                         },
+                    "C4.02_with_tag":  {
+                                           "status":  "PASS",
+                                           "http":  201,
+                                           "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{03C866D7-B9D8-4519-AE02-BDEFDD856B95}.txt\n=== PROBE: V2_TAG_TEST ===\nUSER=nt authority\\system\nHOST=WS1\nPID=3948\nPPID=5600\nPARENT=SenseIR\nLANG=FullLanguage\nLOCKDOWN=\nPS_VER=5.1.19041.6456\nPINVOKE_PID=3948\nPINVOKE=OK\nCHAIN=powershell.exe(3948) \u003c- SenseIR.exe(5600) \u003c- MsSense.exe(3408) \u003c- services.exe(688) \u003c- wininit.exe(544) \u003c- svchost.exe(460)\n=== DONE: V2_TAG_TEST ===\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+                                           "notes":  "action=Succeeded|exit=0|USER=SYSTEM|CHAIN=SenseIR",
+                                           "duration_ms":  20849,
+                                           "timestamp":  "2026-03-21 21:27:00"
+                                       }
+                },
+    "timestamps":  {
+                       "C2.06_path_backslash":  "2026-03-21T19:21:57Z",
+                       "C2.02_hostname":  "2026-03-21T19:19:26Z",
+                       "C4.02_with_tag":  "2026-03-21T19:26:37Z",
+                       "C1.03_pinvoke":  "2026-03-21T19:16:02Z",
+                       "C3.02_hostname":  "2026-03-21T19:23:31Z",
+                       "C4.01_standalone":  "2026-03-21T19:26:01Z",
+                       "C1.01_whoami":  "2026-03-21T19:14:29Z",
+                       "C1.04_langmode":  "2026-03-21T19:16:39Z",
+                       "C3.01_whoami":  "2026-03-21T19:22:44Z",
+                       "C3.05_set_var":  "2026-03-21T19:25:24Z",
+                       "C2.04_get_process":  "2026-03-21T19:20:44Z",
+                       "C2.05_range":  "2026-03-21T19:21:20Z",
+                       "C1.02_process_tree":  "2026-03-21T19:15:26Z",
+                       "C1.05_privileges":  "2026-03-21T19:17:16Z",
+                       "C3.04_echo_space":  "2026-03-21T19:24:34Z",
+                       "C1.06_full_probe":  "2026-03-21T19:18:02Z",
+                       "C2.03_ipconfig":  "2026-03-21T19:20:04Z",
+                       "C3.03_dir":  "2026-03-21T19:23:57Z",
+                       "C2.01_whoami":  "2026-03-21T19:18:39Z"
+                   },
+    "summary":  {
+                    "total":  19,
+                    "pass":  19,
+                    "fail":  0,
+                    "reject":  0,
+                    "timeout":  0
+                }
+}

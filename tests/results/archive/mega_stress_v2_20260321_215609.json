@@ -1,0 +1,52 @@
+﻿{
+    "meta":  {
+                 "timestamp":  "2026-03-21 21:56:09",
+                 "target":  "ws1",
+                 "duration_sec":  14,
+                 "ver":  "2.0"
+             },
+    "results":  {
+                    "E_ProcessEvents":  {
+                                            "status":  "PASS",
+                                            "http":  0,
+                                            "output":  "",
+                                            "notes":  "rows=2",
+                                            "duration_ms":  0,
+                                            "timestamp":  "2026-03-21 21:55:57"
+                                        },
+                    "E_DeviceEvents":  {
+                                           "status":  "PASS",
+                                           "http":  0,
+                                           "output":  "",
+                                           "notes":  "rows=7",
+                                           "duration_ms":  0,
+                                           "timestamp":  "2026-03-21 21:56:00"
+                                       },
+                    "E_FileEvents":  {
+                                         "status":  "PASS",
+                                         "http":  0,
+                                         "output":  "",
+                                         "notes":  "rows=4",
+                                         "duration_ms":  0,
+                                         "timestamp":  "2026-03-21 21:56:03"
+                                     },
+                    "E_AmsiEvents":  {
+                                         "status":  "PASS",
+                                         "http":  0,
+                                         "output":  "",
+                                         "notes":  "rows=0",
+                                         "duration_ms":  0,
+                                         "timestamp":  "2026-03-21 21:56:06"
+                                     }
+                },
+    "timestamps":  {
+
+                   },
+    "summary":  {
+                    "total":  4,
+                    "pass":  4,
+                    "fail":  0,
+                    "reject":  0,
+                    "timeout":  0
+                }
+}

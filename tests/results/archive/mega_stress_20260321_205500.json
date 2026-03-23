@@ -1,0 +1,123 @@
+﻿{
+    "meta":  {
+                 "timestamp":  "2026-03-21 20:55:00",
+                 "tenant":  "a92a42cd-bf8c-46ba-aa4e-64cbc9e030d9",
+                 "primary":  "ws1",
+                 "duration_sec":  108,
+                 "harness_ver":  "1.0.0"
+             },
+    "results":  {
+                    "9.01_hasparams_true":  {
+                                                "status":  "PASS",
+                                                "http":  200,
+                                                "output":  "",
+                                                "notes":  "",
+                                                "duration_ms":  0,
+                                                "timestamp":  "2026-03-21 20:53:15"
+                                            },
+                    "9.02_hasparams_false":  {
+                                                 "status":  "PASS",
+                                                 "http":  200,
+                                                 "output":  "",
+                                                 "notes":  "",
+                                                 "duration_ms":  0,
+                                                 "timestamp":  "2026-03-21 20:53:25"
+                                             },
+                    "9.03_desc_code":  {
+                                           "status":  "PASS",
+                                           "http":  200,
+                                           "output":  "",
+                                           "notes":  "",
+                                           "duration_ms":  0,
+                                           "timestamp":  "2026-03-21 20:53:36"
+                                       },
+                    "9.04_params_description":  {
+                                                    "status":  "PASS",
+                                                    "http":  200,
+                                                    "output":  "",
+                                                    "notes":  "",
+                                                    "duration_ms":  0,
+                                                    "timestamp":  "2026-03-21 20:53:46"
+                                                },
+                    "9.05_overwrite":  {
+                                           "status":  "PASS",
+                                           "http":  200,
+                                           "output":  "",
+                                           "notes":  "",
+                                           "duration_ms":  0,
+                                           "timestamp":  "2026-03-21 20:53:56"
+                                       },
+                    "9.06_delete":  {
+                                        "status":  "PASS",
+                                        "http":  204,
+                                        "output":  "",
+                                        "notes":  "",
+                                        "duration_ms":  0,
+                                        "timestamp":  "2026-03-21 20:54:06"
+                                    },
+                    "9.07_empty_file":  {
+                                            "status":  "PASS",
+                                            "http":  200,
+                                            "output":  "",
+                                            "notes":  "",
+                                            "duration_ms":  0,
+                                            "timestamp":  "2026-03-21 20:54:17"
+                                        },
+                    "9.08_whitespace":  {
+                                            "status":  "PASS",
+                                            "http":  200,
+                                            "output":  "",
+                                            "notes":  "",
+                                            "duration_ms":  0,
+                                            "timestamp":  "2026-03-21 20:54:27"
+                                        },
+                    "9.09_large_file":  {
+                                            "status":  "SKIP",
+                                            "http":  0,
+                                            "output":  "",
+                                            "notes":  "skipped_250MB_upload_impractical_for_stress_run",
+                                            "duration_ms":  0,
+                                            "timestamp":  "2026-03-21 20:54:37"
+                                        },
+                    "9.10_no_override_conflict":  {
+                                                      "status":  "PASS",
+                                                      "http":  400,
+                                                      "output":  "",
+                                                      "notes":  "expected_conflict | The remote server returned an error: (400) Bad Request.",
+                                                      "duration_ms":  0,
+                                                      "timestamp":  "2026-03-21 20:54:37"
+                                                  },
+                    "9.11_long_description":  {
+                                                  "status":  "FAIL",
+                                                  "http":  400,
+                                                  "output":  "",
+                                                  "notes":  "desc_len=10240",
+                                                  "duration_ms":  0,
+                                                  "timestamp":  "2026-03-21 20:54:47"
+                                              },
+                    "9.12_odata_queries":  {
+                                               "status":  "PASS",
+                                               "http":  200,
+                                               "output":  "",
+                                               "notes":  "top5=OK(count=5) | filter_name=OK(count=1) | select_fields=FAIL",
+                                               "duration_ms":  0,
+                                               "timestamp":  "2026-03-21 20:54:59"
+                                           }
+                },
+    "ah_results":  {
+
+                   },
+    "local_detection":  {
+                            "delta":  null,
+                            "baseline":  null
+                        },
+    "summary":  {
+                    "total":  12,
+                    "pass":  10,
+                    "fail":  6,
+                    "reject":  0,
+                    "timeout":  0,
+                    "error":  0,
+                    "skip":  6
+                }
+}

@@ -1,0 +1,132 @@
+﻿{
+    "P1_01_zero_upload":  {
+                              "Output":  "The remote server returned an error: (400) Bad Request. BODY={\"error\":{\"code\":\"InvalidRequestBody\",\"message\":\"Request body is incorrect\",\"target\":\"|2c2fed1e-448fbfbf67a6ec9a.1.1.\"}}",
+                              "Status":  "SUBMIT_FAIL",
+                              "Timestamp":  "21:59:49"
+                          },
+    "P1_02a_file_write":  {
+                              "Output":  "The remote server returned an error: (400) Bad Request. BODY={\"error\":{\"code\":\"InvalidRequestBody\",\"message\":\"Request body is incorrect\",\"target\":\"|3bda51bb-4c96e8151efb2d09.1.1.\"}}",
+                              "Status":  "SUBMIT_FAIL",
+                              "Timestamp":  "22:00:01"
+                          },
+    "P1_02b_file_verify":  {
+                               "Output":  "The remote server returned an error: (400) Bad Request. BODY={\"error\":{\"code\":\"InvalidRequestBody\",\"message\":\"Request body is incorrect\",\"target\":\"|3a4790a7-48260ef52919edf6.1.1.\"}}",
+                               "Status":  "SUBMIT_FAIL",
+                               "Timestamp":  "22:00:20"
+                           },
+    "P1_03_iex_injection":  {
+                                "Output":  "The remote server returned an error: (400) Bad Request. BODY={\"error\":{\"code\":\"InvalidRequestBody\",\"message\":\"Request body is incorrect\",\"target\":\"|120c85de-458cdd26cc01ce06.1.1.\"}}",
+                                "Status":  "SUBMIT_FAIL",
+                                "Timestamp":  "22:00:32"
+                            },
+    "P1_04_recon_payload":  {
+                                "Output":  "The remote server returned an error: (400) Bad Request. BODY={\"error\":{\"code\":\"InvalidRequestBody\",\"message\":\"Request body is incorrect\",\"target\":\"|d6e68e61-457cd0839fab4f55.1.1.\"}}",
+                                "Status":  "SUBMIT_FAIL",
+                                "Timestamp":  "22:00:44"
+                            },
+    "P1_05_subexpr":  {
+                          "Output":  "The remote server returned an error: (400) Bad Request. BODY={\"error\":{\"code\":\"InvalidRequestBody\",\"message\":\"Request body is incorrect\",\"target\":\"|8fb5ee0f-407ebe98141ae15e.1.1.\"}}",
+                          "Status":  "SUBMIT_FAIL",
+                          "Timestamp":  "22:00:57"
+                      },
+    "P1_06_pipe_inject":  {
+                              "Output":  "The remote server returned an error: (400) Bad Request. BODY={\"error\":{\"code\":\"InvalidRequestBody\",\"message\":\"Request body is incorrect\",\"target\":\"|3a47965f-48260ef52919edf6.1.1.\"}}",
+                              "Status":  "SUBMIT_FAIL",
+                              "Timestamp":  "22:01:09"
+                          },
+    "P1_07_variable":  {
+                           "Output":  "The remote server returned an error: (400) Bad Request. BODY={\"error\":{\"code\":\"InvalidRequestBody\",\"message\":\"Request body is incorrect\",\"target\":\"|8fb5f0f3-407ebe98141ae15e.1.1.\"}}",
+                           "Status":  "SUBMIT_FAIL",
+                           "Timestamp":  "22:01:21"
+                       },
+    "P1_08_ah_gap":  {
+                         "Output":  "The remote server returned an error: (400) Bad Request. BODY={\"error\":{\"code\":\"InvalidRequestBody\",\"message\":\"Request body is incorrect\",\"target\":\"|3a47992d-48260ef52919edf6.1.1.\"}}",
+                         "Status":  "SUBMIT_FAIL",
+                         "Timestamp":  "22:01:34"
+                     },
+    "P2_01_simulator_flag":  {
+                                 "Output":  "The remote server returned an error: (400) Bad Request. BODY={\"error\":{\"code\":\"InvalidRequestBody\",\"message\":\"Request body is incorrect\",\"target\":\"|d6e69574-457cd0839fab4f55.1.1.\"}}",
+                                 "Status":  "SUBMIT_FAIL",
+                                 "Timestamp":  "22:01:46"
+                             },
+    "P2_02_etl_parse":  {
+                            "Output":  "The remote server returned an error: (400) Bad Request. BODY={\"error\":{\"code\":\"InvalidRequestBody\",\"message\":\"Request body is incorrect\",\"target\":\"|eda9bcdd-4a2fa8a77853e561.1.1.\"}}",
+                            "Status":  "SUBMIT_FAIL",
+                            "Timestamp":  "22:01:58"
+                        },
+    "P2_03_func_mapping":  {
+                               "Output":  "The remote server returned an error: (400) Bad Request. BODY={\"error\":{\"code\":\"InvalidRequestBody\",\"message\":\"Request body is incorrect\",\"target\":\"|94cd64d2-4283e1ecda3c6060.1.1.\"}}",
+                               "Status":  "SUBMIT_FAIL",
+                               "Timestamp":  "22:02:10"
+                           },
+    "P2_04_cnc_pipe":  {
+                           "Output":  "The remote server returned an error: (400) Bad Request. BODY={\"error\":{\"code\":\"InvalidRequestBody\",\"message\":\"Request body is incorrect\",\"target\":\"|8fb5f824-407ebe98141ae15e.1.1.\"}}",
+                           "Status":  "SUBMIT_FAIL",
+                           "Timestamp":  "22:02:22"
+                       },
+    "P2_05_delayload":  {
+                            "Output":  "The remote server returned an error: (400) Bad Request. BODY={\"error\":{\"code\":\"InvalidRequestBody\",\"message\":\"Request body is incorrect\",\"target\":\"|a53699af-4f1bcb2b452a4a81.1.1.\"}}",
+                            "Status":  "SUBMIT_FAIL",
+                            "Timestamp":  "22:02:34"
+                        },
+    "P3_01a_plant_sysprof":  {
+                                 "Output":  "The remote server returned an error: (400) Bad Request. BODY={\"error\":{\"code\":\"InvalidRequestBody\",\"message\":\"Request body is incorrect\",\"target\":\"|3bda6494-4c96e8151efb2d09.1.1.\"}}",
+                                 "Status":  "SUBMIT_FAIL",
+                                 "Timestamp":  "22:02:46"
+                             },
+    "P3_01b_trigger":  {
+                           "Output":  "The remote server returned an error: (400) Bad Request. BODY={\"error\":{\"code\":\"InvalidRequestBody\",\"message\":\"Request body is incorrect\",\"target\":\"|eda9c4a9-4a2fa8a77853e561.1.1.\"}}",
+                           "Status":  "SUBMIT_FAIL",
+                           "Timestamp":  "22:03:07"
+                       },
+    "P3_02_version_collision":  {
+                                    "Output":  "The remote server returned an error: (400) Bad Request. BODY={\"error\":{\"code\":\"InvalidRequestBody\",\"message\":\"Request body is incorrect\",\"target\":\"|3bda6850-4c96e8151efb2d09.1.1.\"}}",
+                                    "Status":  "SUBMIT_FAIL",
+                                    "Timestamp":  "22:03:19"
+                                },
+    "P3_03_verify_cleanup":  {
+                                 "Output":  "The remote server returned an error: (400) Bad Request. BODY={\"error\":{\"code\":\"InvalidRequestBody\",\"message\":\"Request body is incorrect\",\"target\":\"|eda9c6e8-4a2fa8a77853e561.1.1.\"}}",
+                                 "Status":  "SUBMIT_FAIL",
+                                 "Timestamp":  "22:03:31"
+                             },
+    "P4_01_dc_map":  {
+                         "Output":  "The remote server returned an error: (400) Bad Request. BODY={\"error\":{\"code\":\"InvalidRequestBody\",\"message\":\"Request body is incorrect\",\"target\":\"|2c300727-448fbfbf67a6ec9a.1.1.\"}}",
+                         "Status":  "SUBMIT_FAIL",
+                         "Timestamp":  "22:03:43"
+                     },
+    "P4_02a_dc_guid_read":  {
+                                "Output":  "The remote server returned an error: (400) Bad Request. BODY={\"error\":{\"code\":\"InvalidRequestBody\",\"message\":\"Request body is incorrect\",\"target\":\"|a536a255-4f1bcb2b452a4a81.1.1.\"}}",
+                                "Status":  "SUBMIT_FAIL",
+                                "Timestamp":  "22:03:55"
+                            },
+    "P4_02b_dc_guid_run":  {
+                               "Output":  "No DC GUID found from P4_02a",
+                               "Status":  "SKIP",
+                               "Timestamp":  "22:03:55"
+                           },
+    "P4_03_dc_persist":  {
+                             "Output":  "The remote server returned an error: (400) Bad Request. BODY={\"error\":{\"code\":\"InvalidRequestBody\",\"message\":\"Request body is incorrect\",\"target\":\"|3bda6d6f-4c96e8151efb2d09.1.1.\"}}",
+                             "Status":  "SUBMIT_FAIL",
+                             "Timestamp":  "22:04:07"
+                         },
+    "P5_01_semi_ws2":  {
+                           "Output":  "The remote server returned an error: (400) Bad Request. BODY={\"error\":{\"code\":\"InvalidRequestBody\",\"message\":\"Request body is incorrect\",\"target\":\"|d6e6a68d-457cd0839fab4f55.1.1.\"}}",
+                           "Status":  "SUBMIT_FAIL",
+                           "Timestamp":  "22:04:20"
+                       },
+    "P5_02a_plant_ws2":  {
+                             "Output":  "The remote server returned an error: (400) Bad Request. BODY={\"error\":{\"code\":\"InvalidRequestBody\",\"message\":\"Request body is incorrect\",\"target\":\"|3a47ad8a-48260ef52919edf6.1.1.\"}}",
+                             "Status":  "SUBMIT_FAIL",
+                             "Timestamp":  "22:04:40"
+                         },
+    "P5_02b_verify_ws2":  {
+                              "Output":  "The remote server returned an error: (400) Bad Request. BODY={\"error\":{\"code\":\"InvalidRequestBody\",\"message\":\"Request body is incorrect\",\"target\":\"|3bda729a-4c96e8151efb2d09.1.1.\"}}",
+                              "Status":  "SUBMIT_FAIL",
+                              "Timestamp":  "22:05:00"
+                          },
+    "P5_03_chain_ws2":  {
+                            "Output":  "The remote server returned an error: (400) Bad Request. BODY={\"error\":{\"code\":\"InvalidRequestBody\",\"message\":\"Request body is incorrect\",\"target\":\"|120ca5a4-458cdd26cc01ce06.1.1.\"}}",
+                            "Status":  "SUBMIT_FAIL",
+                            "Timestamp":  "22:05:20"
+                        }
+}

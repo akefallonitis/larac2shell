@@ -1,0 +1,67 @@
+﻿{
+    "S5A_direct":  {
+                       "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{0279B3FB-D132-464D-B6F6-27BF44007DDF}.txt\nMETHOD=Direct\nUSER=nt authority\\system\nPID=9832\n",
+                       "Status":  "PASS",
+                       "Timestamp":  "23:38:54"
+                   },
+    "S5A_scriptblock":  {
+                            "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{E77BC081-F631-4375-934C-C980DF92C873}.txt\nMETHOD=ScriptBlock\nUSER=nt authority\\system\nPID=9008\n",
+                            "Status":  "PASS",
+                            "Timestamp":  "23:39:31"
+                        },
+    "S5A_iex":  {
+                    "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{1B894399-D268-4BF5-826F-EAB64C4F459D}.txt\nMETHOD=IEX\nUSER=nt authority\\system\nPID=13788\n",
+                    "Status":  "PASS",
+                    "Timestamp":  "23:40:08"
+                },
+    "S5A_dot_sb":  {
+                       "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{FC23681A-0856-4D25-B5F8-D9AC94564556}.txt\nMETHOD=DotSB\nUSER=nt authority\\system\nPID=10388\n",
+                       "Status":  "PASS",
+                       "Timestamp":  "23:40:44"
+                   },
+    "S5A_file_dot":  {
+                         "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{5C182F51-4018-4B06-9E37-38E0F657CD67}.txt\nMETHOD=FileDot\nUSER=nt authority\\system\nPID=10324\n",
+                         "Status":  "PASS",
+                         "Timestamp":  "23:41:22"
+                     },
+    "S5A_csharp":  {
+                       "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{42BBFCD2-B900-4813-956F-49F6B899305D}.txt\nMETHOD=CSharp USER=NT AUTHORITY\\SYSTEM PID=11480\n",
+                       "Status":  "PASS",
+                       "Timestamp":  "23:41:59"
+                   },
+    "S5A_pinvoke_k32":  {
+                            "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{C32A92CB-F7A9-4E93-B86E-452814F0571D}.txt\nMETHOD=PInvoke_K32\nUSER=nt authority\\system\nPID=4048\n",
+                            "Status":  "PASS",
+                            "Timestamp":  "23:42:25"
+                        },
+    "S5A_pinvoke_ntdll":  {
+                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{5D607515-3BD7-4F39-9678-9B286E182CE3}.txt\nMETHOD=PInvoke_NTDLL\nUSER=nt authority\\system\nPID=10640\n",
+                              "Status":  "PASS",
+                              "Timestamp":  "23:43:02"
+                          },
+    "S5A_assembly_load":  {
+                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{91CDC65E-7629-4317-9EC1-9E28CE51FDC4}.txt\nMETHOD=AssemblyLoad\nUSER=nt authority\\system\nASM=System\nPID=10244\n",
+                              "Status":  "PASS",
+                              "Timestamp":  "23:43:39"
+                          },
+    "S5B_cmd_exe":  {
+                        "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{3F7D1DDB-9783-4858-A9EC-895057D54439}.txt\nCHILD=METHOD=CmdExe \nCHILD=nt authority\\system\nCHILD=PID=%PROCESS_ID%\nUSER=nt authority\\system\nPID=14140\n",
+                        "Status":  "PASS",
+                        "Timestamp":  "23:44:15"
+                    },
+    "S5B_nested_ps":  {
+                          "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{0AC83CBF-0A9A-40B6-B79E-8B1C83A98CF1}.txt\nCHILD=METHOD=NestedPS\nCHILD=USER=NT\nCHILD=AUTHORITY\\SYSTEM\nCHILD=PID=1324\n",
+                          "Status":  "PASS",
+                          "Timestamp":  "23:44:52"
+                      },
+    "S5B_encoded_cmd":  {
+                            "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{E13B713E-8B9D-4D29-A8F4-FBA6AE3A3E24}.txt\nCHILD=METHOD=EncodedCmd\nCHILD=USER=NT AUTHORITY\\SYSTEM\nCHILD=PID=6900\n",
+                            "Status":  "PASS",
+                            "Timestamp":  "23:45:31"
+                        },
+    "S5B_proc_start":  {
+                           "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{AA0CB8E8-52AC-46A7-A1A7-3D37CE9B151A}.txt\nCHILD=METHOD=ProcStart \nCHILD=nt authority\\system\nCHILD=\nPID=4540\n",
+                           "Status":  "PASS",
+                           "Timestamp":  "23:46:08"
+                       }
+}

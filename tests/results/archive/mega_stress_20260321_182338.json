@@ -1,0 +1,131 @@
+﻿{
+    "meta":  {
+                 "timestamp":  "2026-03-21 18:23:38",
+                 "tenant":  "a92a42cd-bf8c-46ba-aa4e-64cbc9e030d9",
+                 "primary":  "fs1",
+                 "duration_sec":  551,
+                 "harness_ver":  "1.0.0"
+             },
+    "results":  {
+                    "6.01_M_DIRECT":  {
+                                          "status":  "FAIL",
+                                          "http":  201,
+                                          "output":  "Active code page: 65001\nTranscript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{2697C9B1-427E-4428-8A0F-E78E9F624446}.txt\n\u0000\u0000",
+                                          "notes":  "method=M_DIRECT",
+                                          "duration_ms":  21030,
+                                          "timestamp":  "2026-03-21 18:15:31"
+                                      },
+                    "6.02_M_SCRIPTBLOCK":  {
+                                               "status":  "FAIL",
+                                               "http":  201,
+                                               "output":  "Active code page: 65001\nTranscript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{9E5189AE-4B73-43AA-8DD6-4E8DE49B547F}.txt\n\u0000\u0000",
+                                               "notes":  "method=M_SCRIPTBLOCK",
+                                               "duration_ms":  10822,
+                                               "timestamp":  "2026-03-21 18:15:58"
+                                           },
+                    "6.03_M_IEX":  {
+                                       "status":  "FAIL",
+                                       "http":  201,
+                                       "output":  "Active code page: 65001\nTranscript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{714911BE-751A-45C8-A2D8-EDD665E4D746}.txt\n\u0000\u0000",
+                                       "notes":  "method=M_IEX",
+                                       "duration_ms":  20600,
+                                       "timestamp":  "2026-03-21 18:16:35"
+                                   },
+                    "6.04_M_DOTSOURCE_SB":  {
+                                                "status":  "FAIL",
+                                                "http":  201,
+                                                "output":  "Active code page: 65001\nTranscript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{EFBDB183-85C0-4061-B0B8-9F6FA04E84DA}.txt\n\u0000\u0000",
+                                                "notes":  "method=M_DOTSOURCE_SB",
+                                                "duration_ms":  30745,
+                                                "timestamp":  "2026-03-21 18:17:21"
+                                            },
+                    "6.05_M_FILE_DOTSOURCE":  {
+                                                  "status":  "FAIL",
+                                                  "http":  201,
+                                                  "output":  "Active code page: 65001\nTranscript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{B847B0D0-FBCB-40BE-B2E4-6D223A606F55}.txt\n\u0000\u0000",
+                                                  "notes":  "method=M_FILE_DOTSOURCE",
+                                                  "duration_ms":  31330,
+                                                  "timestamp":  "2026-03-21 18:18:09"
+                                              },
+                    "6.06_M_ADDTYPE_CSHARP":  {
+                                                  "status":  "FAIL",
+                                                  "http":  201,
+                                                  "output":  "Active code page: 65001\nTranscript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{91C7BBB8-71E9-471C-BBBD-B816D6FE736C}.txt\n\u0000\u0000",
+                                                  "notes":  "method=M_ADDTYPE_CSHARP",
+                                                  "duration_ms":  20525,
+                                                  "timestamp":  "2026-03-21 18:18:46"
+                                              },
+                    "6.07_M_PINVOKE_K32":  {
+                                               "status":  "FAIL",
+                                               "http":  201,
+                                               "output":  "Active code page: 65001\nTranscript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{B01646D8-6C4F-461B-884D-B2DD71C57BB6}.txt\n\u0000\u0000",
+                                               "notes":  "method=M_PINVOKE_K32",
+                                               "duration_ms":  30865,
+                                               "timestamp":  "2026-03-21 18:19:33"
+                                           },
+                    "6.08_M_PINVOKE_NTDLL":  {
+                                                 "status":  "FAIL",
+                                                 "http":  201,
+                                                 "output":  "Active code page: 65001\nTranscript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{E76FEAE4-6C1B-4D9A-9767-E75C08533A99}.txt\n\u0000\u0000",
+                                                 "notes":  "method=M_PINVOKE_NTDLL",
+                                                 "duration_ms":  10561,
+                                                 "timestamp":  "2026-03-21 18:19:59"
+                                             },
+                    "6.09_M_ASSEMBLY_LOAD":  {
+                                                 "status":  "FAIL",
+                                                 "http":  201,
+                                                 "output":  "Active code page: 65001\nTranscript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{B007451A-401F-483A-A127-1174B9BA35FF}.txt\n\u0000\u0000",
+                                                 "notes":  "method=M_ASSEMBLY_LOAD",
+                                                 "duration_ms":  20677,
+                                                 "timestamp":  "2026-03-21 18:20:36"
+                                             },
+                    "6.10_M_CMD_EXE":  {
+                                           "status":  "FAIL",
+                                           "http":  201,
+                                           "output":  "Active code page: 65001\nTranscript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{67FADBB3-82D6-447E-85DC-6D8F4A94FA31}.txt\n\u0000\u0000",
+                                           "notes":  "method=M_CMD_EXE | child_output=False",
+                                           "duration_ms":  20701,
+                                           "timestamp":  "2026-03-21 18:21:13"
+                                       },
+                    "6.11_M_PS_NESTED":  {
+                                             "status":  "FAIL",
+                                             "http":  201,
+                                             "output":  "Active code page: 65001\nTranscript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{9B50D5AD-D7A1-4161-ABB6-659837B6D41E}.txt\n\u0000\u0000",
+                                             "notes":  "method=M_PS_NESTED | child_output=False",
+                                             "duration_ms":  20895,
+                                             "timestamp":  "2026-03-21 18:21:50"
+                                         },
+                    "6.12_M_ENCODED_CMD":  {
+                                               "status":  "FAIL",
+                                               "http":  201,
+                                               "output":  "Active code page: 65001\nTranscript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{F27B63D2-6B66-4295-BF81-9AA545DCA8C7}.txt\n\u0000\u0000",
+                                               "notes":  "method=M_ENCODED_CMD | child_output=False",
+                                               "duration_ms":  30671,
+                                               "timestamp":  "2026-03-21 18:22:37"
+                                           },
+                    "6.13_M_PROCESS_START":  {
+                                                 "status":  "FAIL",
+                                                 "http":  201,
+                                                 "output":  "Active code page: 65001\nTranscript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{8279112F-B035-4492-92D7-BAFB322802BB}.txt\n\u0000\u0000",
+                                                 "notes":  "method=M_PROCESS_START | child_output=False",
+                                                 "duration_ms":  31052,
+                                                 "timestamp":  "2026-03-21 18:23:23"
+                                             }
+                },
+    "ah_results":  {
+
+                   },
+    "local_detection":  {
+                            "delta":  null,
+                            "baseline":  null
+                        },
+    "summary":  {
+                    "total":  13,
+                    "pass":  0,
+                    "fail":  13,
+                    "reject":  0,
+                    "timeout":  0,
+                    "error":  0,
+                    "skip":  0
+                }
+}

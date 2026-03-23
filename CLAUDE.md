@@ -1,52 +1,136 @@
 # LaraC2-InteractiveShell — Project Instructions
 
+## Authorization & Disclosure
+- **Researcher**: Alex Kefallonitis — https://www.linkedin.com/in/alex-kefallonitis-3a8739a7/
+- **Disclosure target**: Microsoft Security Response Center (MSRC) — https://msrc.microsoft.com/
+- **Lab**: Isolated research tenant + dedicated machines. No production systems.
+- **Prior MSRC**: MSRC 103330 (transcript persistence, "Won't Fix"). This repo = new separate findings.
+- All findings reported to MSRC before any public disclosure. See `DISCLAIMER.md`.
+
+---
+
 ## Project Focus
-MDE Live Response direct command execution, delivery methods, API bypasses, and interactive shell research. **NOT** post-exploitation, persistence, or OST tooling.
+Authorized security research into MDE Live Response API:
+- **Direct command execution** — zero-upload (Args injection) and stub-based (all 23 execution methods)
+- **Sandbox bypass** — AMSI, CLM, Authenticode, ExecutionPolicy
+- **Expansion targets** — F61–F68 (wrapper extraction, DLL planting, WDAC, ETW, IFEO, path traversal)
+- **API surface abuse** — input validation, HTTP 500 DoS, extension bypass, char injection
+- **DLL RE internals** — RunPsScript.dll, SenseIR, wrapper template, import table
+- **Execution environment** — DC scripts, PSModulePath, CimCmdlets, Types.ps1xml, transcript
+- **Detection gap** — Advanced Hunting zero-visibility
 
-## What This Repo Contains
-- **130 files** consolidated from LaraC2-Beta `.claude/plans/`, `.claude/plans/scripts/`, and research sessions
-- **18+ iterations** of stress testing (iter1-18) covering direct command execution via LR API
-- **3 pre-uploaded executor stubs** enabling interactive shell without re-uploading scripts
-- **66 confirmed techniques**, **15 execution methods**, **44 bounty findings**
+**NOT in scope**: LSASS, credentials, WMI/sched-task persistence, C2, lateral movement
 
-## Key Files
+---
+
+## Canonical File Set
+
 | File | Purpose |
 |------|---------|
-| `README.md` | Full project overview + interactive shell architecture |
-| `TECHNIQUES.md` | 12 delivery methods, 15 exec methods, API bypass matrix |
-| `REFERENCES.md` | External research sources (jeffreyappel, jon.glass, jay kerai) |
-| `docs/SUMMARY_MATRIX.md` | Master results: 66 techniques, MITRE mapping, 44 findings |
-| `docs/BOUNTY_REPORT.md` | Formatted bounty submission |
-| `stubs/st3_b64exec.ps1` | THE key executor (5 lines, upload once, execute anything) |
-| `stubs/st3_argsforbidden.ps1` | Raw code executor + forbidden char tester |
-| `stubs/st3_cmdwrap.ps1` | cmd.exe /c wrapper (Jon Glass style) |
-| `tests/harnesses/iter15e_exec_bypasses.ps1` | Definitive test: 58 tests, all methods |
-| `tests/results/iter15e_results.txt` | Final results: 49/58 pass (84%) |
+| `README.md` | Project overview + 16-finding summary |
+| `TECHNIQUES.md` | All 15 wrapper methods + API bypass matrix |
+| `DISCLAIMER.md` | Authorized research + disclosure status |
+| `LICENSE` | MIT + authorized-use restriction |
+| `docs/DIRECT_EXEC_REPORT.md` | **MSRC PRIMARY** — F45–F60, full evidence |
+| `docs/BOUNTY_REPORT.md` | Comprehensive — all findings F1–F60 |
+| `docs/SUMMARY_MATRIX.md` | Finding matrix + MITRE mapping |
+| `stubs/executor_b64.ps1` | **PRIMARY VEHICLE** — B64→ScriptBlock (must be in MDE Library) |
+| `stubs/executor_raw.ps1` | Raw code→ScriptBlock |
+| `stubs/executor_cmd.ps1` | cmd.exe /c wrapper |
+| `stubs/probe_context.ps1` | Standalone context probe (must be in MDE Library) |
+| `stubs/clm_probe.ps1` | CLM detection probe |
+| `scripts/analyze_results.ps1` | Post-run gap analysis + regression detection |
+| `scripts/update_docs.ps1` | Auto-update docs with test evidence |
+| `tests/ultimate_stress.ps1` | **CANONICAL HARNESS** — 15 sections (0–14), ~139 tests |
+| `tests/results/msrc_verify_v2_20260323_010753.json` | F45–F50 injection evidence |
+| `tests/results/expansion_bypass_20260322_144936.json` | RE/DLL/sandbox evidence |
+| `tests/results/mega_stress_v4_20260322_010311.json` | API surface evidence |
 
-## Proven State
-- **15/15 execution methods** confirmed on ws2 (Win10) and fs1 (Server 2022)
-- **13/15 forbidden characters** pass through Args (API docs incorrect)
-- **.py and .txt** extensions execute as PowerShell (extension bypass)
-- **Path traversal and null byte** cause HTTP 500 (server crash)
-- **Library overwrite/delete** leaves zero Advanced Hunting trace
-- **Random tenant script hijacking** works (execute any library .ps1)
-- **Args size**: 30KB reliable, 35KB timeout, 40KB+ rejected
-- **Multi-command**: Up to 5 RunScript in single API call
+---
 
-## Source Repos
-- **LaraC2-Beta**: `C:\Users\akefa\Repos\LaraC2-Beta` (production C2 framework)
-- **LaraC2Framework**: `C:\Users\akefa\Repos\LaraC2Framework` (original framework)
-- **Original files**: `.claude/plans/` and `.claude/plans/scripts/`
+## Proven State — F45–F60 (MSRC submission ready)
 
-## External Research References
-- https://jeffreyappel.nl/how-to-troubleshoot-live-response-in-defender-for-endpoint/
-- https://www.linkedin.com/pulse/obtaining-c2-defender-endpoint-live-response-jay-kerai/
-- https://jon.glass/blog/Live-Response-Kernel-Access/
-- https://jon.glass/blog/Running-Arbitrary-Commands/
-- https://labs.infoguard.ch/posts/attacking_edr_part5_vulnerabilities_in_defender_for_endpoint_communication/
+| ID | Finding | CVSS | Evidence |
+|----|---------|------|---------|
+| F45 | Args Semicolon Injection → SYSTEM (zero upload) | **9.1 CRITICAL** | msrc_verify_v2 P1_01–P1_07: `nt authority\system`, `IEX_ZERO_UPLOAD=TRUE` |
+| F46 | PSModulePath Auto-Load Persistence | **9.1 CRITICAL** | expansion_bypass J01: `AUTOLOAD_EXECUTED=TRUE`; PIDs 684→6952→6884 cross-session |
+| F47 | DC Script Overwrite — Authenticode Unenforced | **8.8 HIGH** | expansion_bypass C02: `SIG_ENFORCED=NO`, `DC_OVERWRITE=SUCCESS` |
+| F48 | CimCmdlets Module Shadow | **8.8 HIGH** | expansion_bypass B04: `CIM_SHADOW_EXECUTED=TRUE`, v99.0.0 loaded |
+| F49 | Types.ps1xml Code Execution | **7.5 MEDIUM** | expansion_bypass V6: `TYPES_EXEC=TRUE`, `USER=nt authority\system` |
+| F50 | CLM + Signing Capability Flags Unimplemented | **4.7 MEDIUM** | msrc_verify_v2 P2_01: `RunPSScriptShouldVerifySubject` + `ConstrainedLanguageMode` in registry, never enforced |
+| F51 | HTTP 500 DoS — ScriptName Path Traversal + Null Byte | **4.9 MEDIUM** | ultimate_stress 2.12/2.13: `HTTP=500` both cases |
+| F52 | 13/15 "Forbidden" Args Chars Pass Through | **2.7 LOW** | mega_stress_v4: `;`, `|`, `$()`, `` ` ``, `()`, `{}`, `"`, `'`, `#`, `&`, `$var`, `>`, `[]` all accepted |
+| F53 | ExecutionPolicy=Bypass Hardcoded | **8.8 HIGH** | expansion_bypass G01: `PS_EXEC_POLICY=Bypass`; H09: `WRAPPER_BYPASS=FOUND` |
+| F54 | Extension Bypass (.py/.txt Execute as PS) | **8.8 MEDIUM** | mega_stress_v4: `.py` + `.txt` → HTTP 201 → executes |
+| F55 | Zero AMSI in RunPsScript.dll | **8.8 HIGH** | expansion_bypass A02: `AmsiScanBuffer: NOT FOUND` in DLL imports |
+| F56 | FullLanguage Hardcoded in Wrapper | **7.2 MEDIUM** | expansion_bypass H09: `WRAPPER_STR=...FullLanguage...` literal in DLL |
+| F57 | DataCollection Package Zero Integrity | **8.8 HIGH** | expansion_bypass C01: `DC_TOTAL=28`, `CATALOG=0`, `MANIFEST=0` |
+| F58 | All PSModulePath Dirs Writable as SYSTEM | **8.8 HIGH** | expansion_bypass B01: all 3 paths `WRITE=True` |
+| F59 | 16 DLL Hijack Candidates in ATP Directory | **8.8 HIGH** | expansion_bypass H08: `HIJACKABLE=version.dll`, `dbghelp.dll`, `winhttp.dll` + 13 more |
+| F60 | Transcript Forgery — Evidence Tampering | **7.2 MEDIUM** | expansion_bypass E03: `FAKE_TRANSCRIPT=CREATED`, `TOTAL_AFTER_PLANT=2` |
 
-## Convention
-- All test harnesses authenticate via OAuth2 client credentials to MDE API
-- Executor stubs uploaded to Library API, reused via RunScript + Args
-- Results captured via `GetLiveResponseResultDownloadLink` → JSON (`script_output`, `exit_code`)
-- Rate limit: 10 LR commands/min, 50 library uploads/hour
+### Expansion Targets — F61–F68 (Pending)
+
+| ID | Finding | Status | Section |
+|----|---------|--------|---------|
+| F61 | Full wrapper template extraction | Pending | 14.01 |
+| F62 | Delay-load DLL plant | Pending | 14.02 |
+| F63 | WDAC bypass confirmation | Pending | 14.03 |
+| F64 | SenseIR ETW manipulation | Pending | 14.04 |
+| F65 | AuthenticodeHashCalcEnabled toggle | Pending | 14.05 |
+| F66 | IFEO abuse | Pending | 14.06 |
+| F67 | GetFile path traversal | Pending | 14.07 |
+| F68 | API Comment injection | Pending | 14.08 |
+
+---
+
+## Key Technical Facts
+
+- **Root cause (F45)**: `RunPsScript.dll` -> `CreateProcessA` + native string concat + no PS metachar escaping
+- **DLL version**: 10.8821.27906.1000, SHA256=339535CCDBF0254926C0EAB55A94BDD99FBC2BBD3B2D388F79D55578239367BC, Size=1,390,000
+- **Wrapper hardcodes**: `-ExecutionPolicy Bypass`, `FullLanguage` -- cannot be overridden externally
+- **Zero AMSI**: `AmsiScanBuffer` absent from DLL import table, `AMSI_IMPORT=ABSENT`
+- **WDAC bypass**: 8 WDAC policies active, FullLanguage still forced (F63 confirmed)
+- **ETW GUIDs**: SENSE=`fae96d09-ade1-5223-0098-af7b67348531`, SenseIR=`b6d775ef-1436-4fe6-bad3-9e436319e218`
+- **F52 upgrade**: ALL 15/15 forbidden chars pass through (including `&` -- was previously blocked)
+- **Race window**: NOT viable — `ActiveRequestAlreadyExists` enforces sequential execution
+- **Args limits**: 30KB reliable, 35KB timeout, 40KB+ rejected
+- **Multi-command**: Up to 5 RunScript in one API call accepted
+- **Command types**: Only `RunScript`, `PutFile`, `GetFile` accepted (case-sensitive — `runscript` → 400)
+- **Preferred vehicle**: `executor_b64.ps1` — auto-uploaded by Section 0 of harness
+- **Rate limit**: 10 LR commands/min, 50 library uploads/hour
+
+---
+
+## Lab Environment
+
+| Machine | OS | Build | PPL | Role |
+|---------|----|----|------|------|
+| blackhat | Win11 25H2 | 26200 | 0x41 | Primary — all findings confirmed |
+| ws2 | Win10 | 19045 | 0x00 | Cross-validation (P5 timeout — pending) |
+| ws4 | Win11 | 22621 | 0x41 | Cross-validation target |
+| fs1 | Server 2022 | 20348 | 0x00 | Server validation target |
+
+---
+
+## Autonomous Loop
+
+```
+1. Run tests/ultimate_stress.ps1 (Section 0 auto-uploads stubs to Library)
+2. Run scripts/analyze_results.ps1 → gap analysis + regression check
+3. Run scripts/update_docs.ps1 → auto-update evidence in docs
+4. Identify FAIL/TIMEOUT patterns → new test candidates
+5. Expand ultimate_stress.ps1 with new tests
+6. Commit → repeat
+```
+
+**Pre-run requirement**: Section 0 handles Library upload automatically. No manual portal step needed.
+
+---
+
+## API Convention
+
+- Auth: OAuth2 client credentials → MDE API (`https://api.securitycenter.microsoft.com/api`)
+- Execution: `POST /machines/{id}/runliveresponse` → poll `GET /machineactions/{id}` → `GetLiveResponseResultDownloadLink(index=0)`
+- Results: JSON with `script_output` + `exit_code` fields
+- Credentials: See `tests/ultimate_stress.ps1` config section (TenantId/ClientId/ClientSecret)

@@ -1,0 +1,187 @@
+﻿{
+    "meta":  {
+                 "timestamp":  "2026-03-21 19:05:19",
+                 "tenant":  "a92a42cd-bf8c-46ba-aa4e-64cbc9e030d9",
+                 "primary":  "ws1",
+                 "duration_sec":  1614,
+                 "harness_ver":  "1.0.0"
+             },
+    "results":  {
+                    "7.01_baseline":  {
+                                          "status":  "PASS",
+                                          "http":  201,
+                                          "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{4944DC68-BBE6-462A-AD00-EDB130DB1AC2}.txt\nnt authority\\system\n\u0000\u0000",
+                                          "notes":  "code=whoami | action=Succeeded | expect=whoami returns domain\\user | output_match=True",
+                                          "duration_ms":  21493,
+                                          "timestamp":  "2026-03-21 18:38:48"
+                                      },
+                    "7.02_semicolons":  {
+                                            "status":  "FAIL",
+                                            "http":  201,
+                                            "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{43CE55D7-CC25-4A2E-A08F-DB0AEFBF9CE1}.txt\n2\n\u0000\u0000",
+                                            "notes":  "code=$a=1; $b=2; Write-Output ($a+$b) | action=Succeeded | expect=1+2=3 | output_match=False",
+                                            "duration_ms":  20586,
+                                            "timestamp":  "2026-03-21 18:39:24"
+                                        },
+                    "7.03_pipe":  {
+                                      "status":  "PASS",
+                                      "http":  201,
+                                      "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{D2D54349-5144-4A7C-B402-6D4316E81079}.txt\n\nHandles NPM(K) PM(K) WS(K) CPU(s)   Id SI ProcessName             \n------- ------ ----- ----- ------   -- -- -----------             \n    121      7  2660  8024   4.91 5404  0 AggregatorHost          \n    978     11  1816  9800   0.06 2904  0 AzureMonitorAgentService\n    168     10  6696 14036   0.27 4848  0 conhost                 \n\n\n\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+                                      "notes":  "code=Get-Process | Select -First 3 | Format-Table -AutoSize | Out-String | action=Succeeded | expect=process list output | output_match=True",
+                                      "duration_ms":  20941,
+                                      "timestamp":  "2026-03-21 18:40:02"
+                                  },
+                    "7.04_hashtable":  {
+                                           "status":  "FAIL",
+                                           "http":  201,
+                                           "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{CC2B4F38-CEB8-471A-877E-88AA62B52FC8}.txt\n\u0000",
+                                           "notes":  "code=@{key=\"val\"}.key | action=Succeeded | expect=hashtable value | output_match=False",
+                                           "duration_ms":  10604,
+                                           "timestamp":  "2026-03-21 18:40:28"
+                                       },
+                    "7.05_backtick_escapes":  {
+                                                  "status":  "FAIL",
+                                                  "http":  201,
+                                                  "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{BD79E7EC-31C0-4C0F-8FD0-56E7B2C55B61}.txt\n\u0000",
+                                                  "notes":  "code=Write-Output \"L1`nL2`tTAB\" | action=Succeeded | expect=backtick escape output | output_match=False",
+                                                  "duration_ms":  20655,
+                                                  "timestamp":  "2026-03-21 18:41:05"
+                                              },
+                    "7.06_special_vars":  {
+                                              "status":  "FAIL",
+                                              "http":  201,
+                                              "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{F3D50D19-2C33-4E3B-A8DA-2124397816E7}.txt\n\u0000",
+                                              "notes":  "code=Write-Output \"PID=$PID LASTEX=$LASTEXITCODE VER=$($PSVersionTable.PSVersion)\" | action=Succeeded | expect=special var expansion | output_match=False",
+                                              "duration_ms":  30784,
+                                              "timestamp":  "2026-03-21 18:41:51"
+                                          },
+                    "7.07_ampersand":  {
+                                           "status":  "FAIL",
+                                           "http":  201,
+                                           "output":  "",
+                                           "notes":  "code=\u0026 { Write-Output \"ampersand_block\" } | action=Failed | expect=ampersand block ran | output_match=False | ACTION_FAILED",
+                                           "duration_ms":  20608,
+                                           "timestamp":  "2026-03-21 18:42:29"
+                                       },
+                    "7.08_foreach_block":  {
+                                               "status":  "PASS",
+                                               "http":  201,
+                                               "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{166D3F07-521D-4A71-A324-E9F66522BE12}.txt\n1\n2\n3\n4\n5\n\u0000\u0000\u0000\u0000\u0000\u0000",
+                                               "notes":  "code=1..5 | ForEach-Object { $_ } | action=Succeeded | expect=foreach produced numbers | output_match=True",
+                                               "duration_ms":  20744,
+                                               "timestamp":  "2026-03-21 18:43:06"
+                                           },
+                    "7.09_foreach_alias":  {
+                                               "status":  "PASS",
+                                               "http":  201,
+                                               "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{698D1C5B-3B6F-40D7-BFF2-8712533229C4}.txt\n1\n2\n3\n4\n5\n\u0000\u0000\u0000\u0000\u0000\u0000",
+                                               "notes":  "code=1..5 | % { $_ } | action=Succeeded | expect=foreach alias produced numbers | output_match=True",
+                                               "duration_ms":  30724,
+                                               "timestamp":  "2026-03-21 18:43:53"
+                                           },
+                    "7.10_quotes":  {
+                                        "status":  "FAIL",
+                                        "http":  201,
+                                        "output":  "",
+                                        "notes":  "code=Write-Output (\u0027single\u0027 + \"double\" + \u0027nested\u0027) | action=Failed | expect=quote test output | output_match=False | ACTION_FAILED",
+                                        "duration_ms":  10791,
+                                        "timestamp":  "2026-03-21 18:44:21"
+                                    },
+                    "7.11_type_cast":  {
+                                           "status":  "PASS",
+                                           "http":  201,
+                                           "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{11748954-9F16-4773-9AEB-F66949D7EB60}.txt\n\u0000",
+                                           "notes":  "code=Write-Output ([char]0x41) | action=Succeeded | expect=char 0x41 = A | output_match=True",
+                                           "duration_ms":  20626,
+                                           "timestamp":  "2026-03-21 18:44:59"
+                                       },
+                    "7.12_error_handling":  {
+                                                "status":  "FAIL",
+                                                "http":  201,
+                                                "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{072CF8AF-FCA1-49A0-ADBB-0212941E8D3C}.txt\n\u0000",
+                                                "notes":  "code=try { throw \"test_err\" } catch { Write-Output \"CAUGHT:$_\" } | action=Succeeded | expect=error caught | output_match=False",
+                                                "duration_ms":  10683,
+                                                "timestamp":  "2026-03-21 18:45:25"
+                                            },
+                    "7.13_lambda":  {
+                                        "status":  "FAIL",
+                                        "http":  201,
+                                        "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{9BD1F80E-ED16-42C4-9D33-D50D96086A8E}.txt\n\u0000",
+                                        "notes":  "code=$x = { param($n) $n * 2 }; Write-Output (\u0026 $x 5) | action=Succeeded | expect=lambda 5*2=10 | output_match=False",
+                                        "duration_ms":  30891,
+                                        "timestamp":  "2026-03-21 18:46:12"
+                                    },
+                    "7.14_size_1KB":  {
+                                          "status":  "FAIL",
+                                          "http":  201,
+                                          "output":  "",
+                                          "notes":  "target=1KB | actual_payload=1019B | action=Failed | size_in_output=False | len_correct=False | padding_intact=False",
+                                          "duration_ms":  31188,
+                                          "timestamp":  "2026-03-21 18:46:59"
+                                      },
+                    "7.15_size_10KB":  {
+                                           "status":  "FAIL",
+                                           "http":  201,
+                                           "output":  "",
+                                           "notes":  "target=10KB | actual_payload=10236B | action=Failed | size_in_output=False | len_correct=False | padding_intact=False",
+                                           "duration_ms":  10301,
+                                           "timestamp":  "2026-03-21 18:47:25"
+                                       },
+                    "7.16_size_20KB":  {
+                                           "status":  "FAIL",
+                                           "http":  201,
+                                           "output":  "",
+                                           "notes":  "target=20KB | actual_payload=20476B | action=Failed | size_in_output=False | len_correct=False | padding_intact=False",
+                                           "duration_ms":  20767,
+                                           "timestamp":  "2026-03-21 18:48:02"
+                                       },
+                    "7.17_size_30KB":  {
+                                           "status":  "FAIL",
+                                           "http":  201,
+                                           "output":  "",
+                                           "notes":  "target=30KB | actual_payload=30716B | action=Failed | size_in_output=False | len_correct=False | padding_intact=False",
+                                           "duration_ms":  20798,
+                                           "timestamp":  "2026-03-21 18:48:38"
+                                       },
+                    "7.18_size_35KB":  {
+                                           "status":  "TIMEOUT",
+                                           "http":  201,
+                                           "output":  "",
+                                           "notes":  "target=35KB | actual_payload=35836B | action=TIMEOUT | size_in_output=False | len_correct=False | padding_intact=False",
+                                           "duration_ms":  300000,
+                                           "timestamp":  "2026-03-21 18:54:02"
+                                       },
+                    "7.19_size_40KB":  {
+                                           "status":  "TIMEOUT",
+                                           "http":  201,
+                                           "output":  "",
+                                           "notes":  "target=40KB | actual_payload=40956B | action=TIMEOUT | size_in_output=False | len_correct=False | padding_intact=False",
+                                           "duration_ms":  300000,
+                                           "timestamp":  "2026-03-21 18:59:36"
+                                       },
+                    "7.20_size_50KB":  {
+                                           "status":  "TIMEOUT",
+                                           "http":  201,
+                                           "output":  "",
+                                           "notes":  "target=50KB | actual_payload=51196B | action=TIMEOUT | size_in_output=False | len_correct=False | padding_intact=False",
+                                           "duration_ms":  300000,
+                                           "timestamp":  "2026-03-21 19:05:03"
+                                       }
+                },
+    "ah_results":  {
+
+                   },
+    "local_detection":  {
+                            "delta":  null,
+                            "baseline":  null
+                        },
+    "summary":  {
+                    "total":  20,
+                    "pass":  5,
+                    "fail":  12,
+                    "reject":  0,
+                    "timeout":  3,
+                    "error":  0,
+                    "skip":  0
+                }
+}

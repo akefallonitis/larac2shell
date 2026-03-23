@@ -1,0 +1,81 @@
+﻿{
+    "meta":  {
+                 "timestamp":  "2026-03-21 22:44:35",
+                 "target":  "ws1",
+                 "duration_sec":  412,
+                 "ver":  "3.0"
+             },
+    "results":  {
+                    "RE.08_script_on_disk":  {
+                                                 "status":  "PASS",
+                                                 "http":  201,
+                                                 "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{76B489AE-44B8-4EF8-B760-49CF7FA2FAC2}.txt\nSCRIPT=PSScript_{76B489AE-44B8-4EF8-B760-49CF7FA2FAC2}.ps1 SIZE=268 MOD=03/21/2026 21:40:37\nCONTENT_FIRST200=param([Parameter(Position=0)][string]$EncodedCommand)\nif (-not $EncodedCommand -and $args[0]) { $EncodedCommand = $args[0] }\n$decoded = [System.Text.Encoding]::Unicode.GetString([Convert]::FromBase64S\n\u0000\u0000\u0000",
+                                                 "notes":  "action=Succeeded|exit=0|USER=SYSTEM",
+                                                 "duration_ms":  71718,
+                                                 "ts":  "22:40:12"
+                                             },
+                    "RE.09_transcript":  {
+                                             "status":  "PASS",
+                                             "http":  201,
+                                             "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{7A342F9A-6C12-4313-9961-81E17245D17D}.txt\nTRANSCRIPT=PSScript_Transcript_{7A342F9A-6C12-4313-9961-81E17245D17D}.txt SIZE=2868 MOD=03/21/2026 21:41:08\nTRANSCRIPT_FIRST500=**********************\nWindows PowerShell transcript start\nStart time: 20260321214107\nUsername: BALLPIT\\SYSTEM\nRunAs User: BALLPIT\\SYSTEM\nConfiguration Name: \nMachine: WS1 (Microsoft Windows NT 10.0.19045.0)\nHost Application: C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe -ExecutionPolicy Bypass -NoProfile -NonInteractive -Command \u0026 {if ($ExecutionContext.SessionState.LanguageMode -eq \u0027FullLanguage\u0027) {$OutputEncoding = [Console]::OutputEncoding =[System.Text.Encoding]::UTF8}els\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+                                             "notes":  "action=Succeeded|exit=0|USER=SYSTEM",
+                                             "duration_ms":  20738,
+                                             "ts":  "22:40:49"
+                                         },
+                    "RE.12_senseir_cmdline":  {
+                                                  "status":  "PASS",
+                                                  "http":  201,
+                                                  "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{5AF22EA2-35C3-416A-82CC-E887B22E4F19}.txt\nMY_CMDLINE=C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe -ExecutionPolicy Bypass -NoProfile -NonInteractive -Command \"\u0026 {if ($ExecutionContext.SessionState.LanguageMode -eq \u0027FullLanguage\u0027) {$OutputEncoding = [Console]::OutputEncoding =[System.Text.Encoding]::UTF8}else {chcp 65001};Start-Transcript -Path \u0027C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{5AF22EA2-35C3-416A-82CC-E887B22E4F19}.txt\u0027; \u0026  \u0027C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Downloads\\PSScript_{5AF22EA2-35C3-416A-82CC-E887B22E4F19}.ps1\u0027 JABtAHkAUAByAG8AYwAgAD0AIABHAGUAdAAtAEMAaQBtAEkAbgBzAHQAYQBuAGMAZQAgAFcAaQBuADMAMgBfAFAAcgBvAGMAZQBzAHMAIAAtAEYAaQBsAHQAZQByACAAIgBQAHIAbwBjAGUAcwBzAEkAZAA9ACQAUABJAEQAIgAKAFcAcgBpAHQAZQAtAE8AdQB0AHAAdQB0ACAAIgBNAFkAXwBDAE0ARABMAEkATgBFAD0AJAAoACQAbQB5AFAAcgBvAGMALgBDAG8AbQBtAGEAbgBkAEwAaQBuAGUAKQAiAAoAVwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAiAE0AWQBfAE4AQQBNAEUAPQAkACgAJABtAHkAUAByAG8AYwAuAE4AYQBtAGUAKQAiAAoAJABwAGEAcgBlAG4AdAAgAD0AIABHAGUAdAAtAEMAaQBtAEkAbgBzAHQAYQBuAGMAZQAgAFcAaQBuADMAMgBfAFAAcgBvAGMAZQBzAHMAIAAtAEYAaQBsAHQAZQByACAAIgBQAHIAbwBjAGUAcwBzAEkAZAA9ACQAKAAkAG0AeQBQAHIAbwBjAC4AUABhAHIAZQBuAHQAUAByAG8AYwBlAHMAcwBJAGQAKQAiAAoAVwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAiAFAAQQBSAEUATgBUAF8ATgBBAE0ARQA9ACQAKAAkAHAAYQByAGUAbgB0AC4ATgBhAG0AZQApACIACgBXAHIAaQB0AGUALQBPAHUAdABwAHUAdAAgACIAUABBAFIARQBOAFQAXwBDAE0ARABMAEkATgBFAD0AJAAoACQAcABhAHIAZQBuAHQALgBDAG8AbQBtAGEAbgBkAEwAaQBuAGUAKQAiAAoAVwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAiAFAAQQBSAEUATgBUAF8AUABBAFQASAA9ACQAKAAkAHAAYQByAGUAbgB0AC4ARQB4AGUAYwB1AHQAYQBiAGwAZQBQAGEAdABoACkAIgAKACQAZwByAGEAbgBkACAAPQAgAEcAZQB0AC0AQwBpAG0ASQBuAHMAdABhAG4AYwBlACAAVwBpAG4AMwAyAF8AUAByAG8AYwBlAHMAcwAgAC0ARgBpAGwAdABlAHIAIAAiAFAAcgBvAGMAZQBzAHMASQBkAD0AJAAoACQAcABhAHIAZQBuAHQALgBQAGEAcgBlAG4AdABQAHIAbwBjAGUAcwBzAEkAZAApACIACgBXAHIAaQB0AGUALQBPAHUAdABwAHUAdAAgACIARwBSAEEATgBEAF8ATgBBAE0ARQA9ACQAKAAkAGcAcgBhAG4AZAAuAE4AYQBtAGUAKQAiAAoAVwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAiAEcAUgBBAE4ARABfAEMATQBEAEwASQBOAEUAPQAkACgAJABnAHIAYQBuAGQALgBDAG8AbQBtAGEAbgBkAEwAaQBuAGUAKQAiAA==}\"\nMY_NAME=powershell.exe\nPARENT_NAME=SenseIR.exe\nPARENT_CMDLINE=\nPARENT_PATH=\nGRAND_NAME=MsSense.exe\nGRAND_CMDLINE=\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+                                                  "notes":  "action=Succeeded|exit=0|USER=SYSTEM|CHAIN=SenseIR",
+                                                  "duration_ms":  20634,
+                                                  "ts":  "22:41:27"
+                                              },
+                    "RE.06_args_analysis":  {
+                                                "status":  "PASS",
+                                                "http":  201,
+                                                "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{A1EFD254-0E79-4371-85AC-5D46E3166754}.txt\nARGS_COUNT=0\nPSBOUND=0\nMYINVOCATION_LINE=\u0026 $sb\n\nPSCOMMANDPATH=\nSCRIPTNAME=\nINVOCATION_NAME=\u0026\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+                                                "notes":  "action=Succeeded|exit=0",
+                                                "duration_ms":  10468,
+                                                "ts":  "22:41:53"
+                                            },
+                    "RE.13_langmode_detail":  {
+                                                  "status":  "PASS",
+                                                  "http":  201,
+                                                  "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{72784802-8311-4A8B-A45E-806DB88B580F}.txt\nLANG=FullLanguage\nLOCKDOWN=\nAPPLOCKER=\u003cAppLockerPolicy Version=\"1\" /\u003e\nWDAC=\nSB_CREATE=OK\nWARNING: The generated type defines no public methods or properties.\nADDTYPE=OK\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+                                                  "notes":  "action=Succeeded|exit=0",
+                                                  "duration_ms":  20802,
+                                                  "ts":  "22:42:30"
+                                              },
+                    "RE.11_history":  {
+                                          "status":  "PASS",
+                                          "http":  201,
+                                          "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{830A0B2B-7947-4BB8-9F45-5493F81BE19F}.txt\nTOTAL_FILES=3\nOLDEST=03/21/2026 21:43:24\nNEWEST=03/21/2026 21:43:25\nEXT=.txt COUNT=3\n\u0000\u0000\u0000\u0000\u0000",
+                                          "notes":  "action=Succeeded|exit=0",
+                                          "duration_ms":  21035,
+                                          "ts":  "22:43:07"
+                                      },
+                    "RE.15_exec_mode":  {
+                                            "status":  "PASS",
+                                            "http":  201,
+                                            "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{E17F2DE5-015F-4A39-9B6C-53BDB08973A5}.txt\nHOST_PS=ConsoleHost\nHOST_VER=5.1.19041.6456\nRUNSPACE=Opened\nIS_ISE=False\nINVOCATION=Script\nINPUT_OBJECT=\nPROFILE_LOADED=\nMODULE_PATH=C:\\Program Files\\WindowsPowerShell\\Modules;C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\Modules\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+                                            "notes":  "action=Succeeded|exit=0|err= | Test-Path : Cannot bind argument to parameter \u0027Path\u0027 because it is an empty string.\nAt line:7 char:42\n+ Write-Output \"PROFILE_LOADED=$(Test-Path $PROFILE)\"\n+                                        |USER=SYSTEM",
+                                            "duration_ms":  20485,
+                                            "ts":  "22:43:43"
+                                        },
+                    "RE.16_senseir_env":  {
+                                              "status":  "PASS",
+                                              "http":  201,
+                                              "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{594CE487-582D-406E-8C3E-5F310513CF79}.txt\nALL_ENV_COUNT=33\nTEMP=C:\\Windows\\TEMP\nUSERPROFILE=C:\\Windows\\system32\\config\\systemprofile\nPWD=C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Downloads\nSYSTEMROOT=C:\\Windows\n\u0000\u0000\u0000\u0000\u0000\u0000",
+                                              "notes":  "action=Succeeded|exit=0|USER=SYSTEM",
+                                              "duration_ms":  20667,
+                                              "ts":  "22:44:20"
+                                          }
+                },
+    "summary":  {
+                    "total":  8,
+                    "pass":  8,
+                    "fail":  0,
+                    "reject":  0,
+                    "timeout":  0
+                }
+}

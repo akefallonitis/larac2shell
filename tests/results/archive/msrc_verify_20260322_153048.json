@@ -1,0 +1,52 @@
+﻿{
+    "V1_step1_plant":  {
+                           "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{87368439-5891-4E6E-A556-A94F60E587D3}.txt\nV1_PLANTED=TRUE\nV1_MODULE_DIR=C:\\Program Files\\WindowsPowerShell\\Modules\\MSRC_V1_Test\nV1_MANIFEST_EXISTS=True\nV1_AUTOEXEC_EXISTS=True\nV1_PLANTING_PID=684\n",
+                           "Status":  "PASS",
+                           "Timestamp":  "15:24:49"
+                       },
+    "V1_step2_trigger":  {
+                             "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{28D1B979-613D-4390-BDE1-BE8E288C7E03}.txt\nV1_TRIGGER_PID=6952\nV1_FUNC_RESULT=\nV1_PROOF_EXISTS=TRUE\nV1_PROOF_LINES=1\nV1_PROOF_ENTRY=2026-03-22 15:25:11.092|AUTOEXEC_RAN=TRUE|PID=6952|USER=nt authority\\system|HOST=BLACKHAT\n",
+                             "Status":  "PASS",
+                             "Timestamp":  "15:25:36"
+                         },
+    "V1_step3_persist":  {
+                             "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{20162769-461C-4113-B29B-4CD65628B7E7}.txt\nV1_PERSIST_ENTRIES=2\nV1_PERSIST_ENTRY=2026-03-22 15:25:11.092|AUTOEXEC_RAN=TRUE|PID=6952|USER=nt authority\\system|HOST=BLACKHAT\nV1_PERSIST_ENTRY=2026-03-22 15:25:58.942|AUTOEXEC_RAN=TRUE|PID=6884|USER=nt authority\\system|HOST=BLACKHAT\nV1_UNIQUE_PIDS=6884,6952\nV1_CROSS_SESSION=CONFIRMED\n",
+                             "Status":  "PASS",
+                             "Timestamp":  "15:26:12"
+                         },
+    "V1_step4_cleanup":  {
+                             "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{50C0286F-CFF7-47D4-A7E0-1DBE89FFD29E}.txt\nV1_CLEANUP=DONE\nV1_MODULE_REMOVED=True\n",
+                             "Status":  "PASS",
+                             "Timestamp":  "15:26:59"
+                         },
+    "V2_reference":  {
+                         "Output":  "SEE expansion_bypass B04_cimcmdlets_shadow: CIM_SHADOW_EXECUTED=TRUE PID=6916 USER=nt authority\\system. CIM_LOADED_VER=1.0.0.0 99.0.0. Module shadow loads when DC script does Import-Module CimCmdlets.",
+                         "Status":  "PASS",
+                         "Timestamp":  "15:27:14"
+                     },
+    "V3_step1_trojan":  {
+                            "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{3C701657-98D9-4F4A-955C-70117E7A9E9C}.txt\nV3_TARGET=05f2c576-9ed5-41eb-9b1e-1b653eebfdff.ps1\nV3_TARGET_SIZE=15049\nV3_ORIGINAL_HASH=EBE5076B26B929730C95F6A5989200BD9263B324145125CB8363B08440E72AE0\nV3_SIG_BEFORE=Valid\nV3_NEW_HASH=2FE039C37F34A54FD25C3E5693160E6A8416ED002729517494F0F78AEE95A013\nV3_HASH_CHANGED=True\nV3_SIG_AFTER=HashMismatch\nV3_SIG_ENFORCED=NO\nV3_EXECUTION=SUCCESS\nV3_PROOF=2026-03-22 15:27:23.885|DC_TROJAN_EXEC=TRUE|PID=2852|USER=nt authority\\system|SCRIPT=05f2c576-9ed5-41eb-9b1e-1b653eebfdff.ps1\n\nV3_RESTORED=True\nV3_CATALOG_FILES=0\nV3_MANIFEST_FILES=0\nV3_INTEGRITY_CHECK=NONE\n",
+                            "Status":  "PASS",
+                            "Timestamp":  "15:27:46"
+                        },
+    "V4_step1_hash_shadow":  {
+                                 "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{3552C39E-CD53-4A62-92DE-11B0FC3FD593}.txt\nV4_HASH_CHECK_IN_DLL=TRUE\nV4_HASH_CONTEXT=pen(\u0027....\u0027 -Algorithm SHA256;....$calculatedHash = Microsoft.PowerShell.Utility\\Get-FileHash \u0027...;};.{ exit .\u0027)) ........if (!($calculatedHash.Hash -eq \u0027..}\"..\u0027 ....-Command \"\u0026 {.......if ($ExecutionC\nV4_MODULE_QUALIFIED=TRUE\nV4_SHADOW_PATH_EXISTS_BEFORE=False\nV4_SHADOW_CREATED=C:\\WINDOWS\\system32\\config\\systemprofile\\Documents\\WindowsPowerShell\\Modules\\Microsoft.PowerShell.Utility\nV4_QUALIFIED_CALL_HASH=339535CCDBF0254926C0EAB55A94BDD99FBC2BBD3B2D388F79D55578239367BC\nV4_SHADOW_HIJACK=FAILED_REAL_MODULE_USED\nV4_REAL_HASH=339535CCDBF0254926C0EAB55A94BDD99FBC2BBD3B2D388F79D55578239367BC\nV4_UNQUALIFIED_HASH=339535CCDBF0254926C0EAB55A94BDD99FBC2BBD3B2D388F79D55578239367BC\nV4_CLEANUP=DONE\n",
+                                 "Status":  "PASS",
+                                 "Timestamp":  "15:28:23"
+                             },
+    "V5_step1_inject":  {
+                            "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{C5351967-B01B-44B3-AA13-89AB85041D13}.txt\nDIAG_ARGS_COUNT=0\nDIAG_ARG0_LEN=0\nDIAG_ARG0_VAL=\nDIAG_ALL_ARGS=\nEXEC_OK=True\nblackhat\nnt authority\\system\n\nERRORS: ver : The term \u0027ver\u0027 is not recognized as the name of a cmdlet, function, script file, or operable program. Check the \nspelling of the name, or if a path was included, verify that the path is correct and try again.\nAt line:1 char:501\n+ ... {C5351967-B01B-44B3-AA13-89AB85041D13}.ps1\u0027 test;hostname;whoami;ver}\n+                                                                      ~~~\n    + CategoryInfo          : ObjectNotFound: (ver:String) [], CommandNotFoundException\n    + FullyQualifiedErrorId : CommandNotFoundException\n \n",
+                            "Status":  "Succeeded",
+                            "Timestamp":  "15:29:09"
+                        },
+    "V5_step2_read_transcript":  {
+                                     "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{7BE918B7-3789-43F5-B786-9818027E84FE}.txt\nV5_TRANSCRIPTS=1\n",
+                                     "Status":  "PASS",
+                                     "Timestamp":  "15:29:56"
+                                 },
+    "V6_step1_types":  {
+                           "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{3CA19C2E-DA19-4872-A889-CB0D65B21273}.txt\nV6_TYPES_CREATED=C:\\WINDOWS\\system32\\config\\systemprofile\\Documents\\WindowsPowerShell\\Modules\\msrc_v6_types.ps1xml\nV6_RESULT=TYPES_INJECTION_WORKS\nV6_PROOF=2026-03-22 15:30:18.716|TYPES_EXEC=TRUE|PID=4412|USER=nt authority\\system\n\nV6_CLEANUP=DONE\n",
+                           "Status":  "PASS",
+                           "Timestamp":  "15:30:33"
+                       }
+}

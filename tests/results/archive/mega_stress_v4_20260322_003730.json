@@ -1,0 +1,102 @@
+﻿{
+    "S4A_rs_ScriptContent":  {
+                                 "Output":  "The remote server returned an error: (400) Bad Request. | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027ScriptContent\u0027 was not found.\",\"target\":\"|2c13d4f6-448fbfbf67a6ec9a.1.1.\"}}",
+                                 "Status":  "REJECTED",
+                                 "Timestamp":  "00:34:05"
+                             },
+    "S4A_rs_Code":  {
+                        "Output":  "The remote server returned an error: (400) Bad Request. | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Code\u0027 was not found.\",\"target\":\"|a51a6fca-4f1bcb2b452a4a81.1.1.\"}}",
+                        "Status":  "REJECTED",
+                        "Timestamp":  "00:34:16"
+                    },
+    "S4A_rs_Command":  {
+                           "Output":  "The remote server returned an error: (400) Bad Request. | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Command\u0027 was not found.\",\"target\":\"|ed8d97b9-4a2fa8a77853e561.1.1.\"}}",
+                           "Status":  "REJECTED",
+                           "Timestamp":  "00:34:26"
+                       },
+    "S4A_rs_Input":  {
+                         "Output":  "The remote server returned an error: (400) Bad Request. | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Input\u0027 was not found.\",\"target\":\"|94b13f2c-4283e1ecda3c6060.1.1.\"}}",
+                         "Status":  "REJECTED",
+                         "Timestamp":  "00:34:36"
+                     },
+    "S4A_rs_Script":  {
+                          "Output":  "The remote server returned an error: (400) Bad Request. | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Script\u0027 was not found.\",\"target\":\"|8f99d21a-407ebe98141ae15e.1.1.\"}}",
+                          "Status":  "REJECTED",
+                          "Timestamp":  "00:34:46"
+                      },
+    "S4A_rs_Body":  {
+                        "Output":  "The remote server returned an error: (400) Bad Request. | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Body\u0027 was not found.\",\"target\":\"|77c1766-48f2e8de2c7e03e8.1.1.\"}}",
+                        "Status":  "REJECTED",
+                        "Timestamp":  "00:34:56"
+                    },
+    "S4A_rs_Payload":  {
+                           "Output":  "The remote server returned an error: (400) Bad Request. | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Payload\u0027 was not found.\",\"target\":\"|8f99d44f-407ebe98141ae15e.1.1.\"}}",
+                           "Status":  "REJECTED",
+                           "Timestamp":  "00:35:07"
+                       },
+    "S4A_ct_RunCommand":  {
+                              "Output":  "The remote server returned an error: (400) Bad Request. | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027RunCommand\u0027 was not found.\",\"target\":\"|f6e62108-492b579fafbb748b.1.1.\"}}",
+                              "Status":  "REJECTED",
+                              "Timestamp":  "00:35:18"
+                          },
+    "S4A_ct_Exec":  {
+                        "Output":  "The remote server returned an error: (400) Bad Request. | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Exec\u0027 was not found.\",\"target\":\"|a51a769f-4f1bcb2b452a4a81.1.1.\"}}",
+                        "Status":  "REJECTED",
+                        "Timestamp":  "00:35:28"
+                    },
+    "S4A_ct_Execute":  {
+                           "Output":  "The remote server returned an error: (400) Bad Request. | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Execute\u0027 was not found.\",\"target\":\"|f6e622e6-492b579fafbb748b.1.1.\"}}",
+                           "Status":  "REJECTED",
+                           "Timestamp":  "00:35:38"
+                       },
+    "S4A_ct_Shell":  {
+                         "Output":  "The remote server returned an error: (400) Bad Request. | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Shell\u0027 was not found.\",\"target\":\"|11f07301-458cdd26cc01ce06.1.1.\"}}",
+                         "Status":  "REJECTED",
+                         "Timestamp":  "00:35:48"
+                     },
+    "S4A_ct_Invoke":  {
+                          "Output":  "The remote server returned an error: (400) Bad Request. | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Invoke\u0027 was not found.\",\"target\":\"|ed8da0a3-4a2fa8a77853e561.1.1.\"}}",
+                          "Status":  "REJECTED",
+                          "Timestamp":  "00:35:58"
+                      },
+    "S4A_ct_PS":  {
+                      "Output":  "The remote server returned an error: (400) Bad Request. | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027PS\u0027 was not found.\",\"target\":\"|3bbe4428-4c96e8151efb2d09.1.1.\"}}",
+                      "Status":  "REJECTED",
+                      "Timestamp":  "00:36:08"
+                  },
+    "S4A_ct_Cmd":  {
+                       "Output":  "The remote server returned an error: (400) Bad Request. | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Cmd\u0027 was not found.\",\"target\":\"|8f99db30-407ebe98141ae15e.1.1.\"}}",
+                       "Status":  "REJECTED",
+                       "Timestamp":  "00:36:19"
+                   },
+    "S4A_ct_Process":  {
+                           "Output":  "The remote server returned an error: (400) Bad Request. | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Process\u0027 was not found.\",\"target\":\"|94b14a1b-4283e1ecda3c6060.1.1.\"}}",
+                           "Status":  "REJECTED",
+                           "Timestamp":  "00:36:29"
+                       },
+    "S4A_ct_Launch":  {
+                          "Output":  "The remote server returned an error: (400) Bad Request. | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Launch\u0027 was not found.\",\"target\":\"|639cfb55-4fd6f010f1decc22.1.1.\"}}",
+                          "Status":  "REJECTED",
+                          "Timestamp":  "00:36:39"
+                      },
+    "S4A_ct_Start":  {
+                         "Output":  "The remote server returned an error: (400) Bad Request. | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Start\u0027 was not found.\",\"target\":\"|77c222a-48f2e8de2c7e03e8.1.1.\"}}",
+                         "Status":  "REJECTED",
+                         "Timestamp":  "00:36:49"
+                     },
+    "S4A_ct_Call":  {
+                        "Output":  "The remote server returned an error: (400) Bad Request. | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Call\u0027 was not found.\",\"target\":\"|11f079ed-458cdd26cc01ce06.1.1.\"}}",
+                        "Status":  "REJECTED",
+                        "Timestamp":  "00:37:00"
+                    },
+    "S4A_argsonly":  {
+                         "Output":  "The remote server returned an error: (400) Bad Request. | {\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid command, the parameter ScriptName is required for RunScript command type.\",\"target\":\"|94b14df6-4283e1ecda3c6060.1.1.\"}}",
+                         "Status":  "REJECTED",
+                         "Timestamp":  "00:37:10"
+                     },
+    "S4A_putfile_code":  {
+                             "Output":  "The remote server returned an error: (400) Bad Request. | {\"error\":{\"code\":\"BadRequest\",\"message\":\"{\\\"description\\\":\\\"Bad Request\\\",\\\"status\\\":400,\\\"message\\\":\\\"Bad Investigation launch request, one of requested files was not found in the library.\\\"}\",\"target\":\"|f6e62cad-492b579fafbb748b.1.1.\"}}",
+                             "Status":  "BAD_REQUEST",
+                             "Timestamp":  "00:37:20"
+                         }
+}

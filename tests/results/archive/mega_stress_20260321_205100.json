@@ -1,0 +1,107 @@
+﻿{
+    "meta":  {
+                 "timestamp":  "2026-03-21 20:51:00",
+                 "tenant":  "a92a42cd-bf8c-46ba-aa4e-64cbc9e030d9",
+                 "primary":  "ws1",
+                 "duration_sec":  374,
+                 "harness_ver":  "1.0.0"
+             },
+    "results":  {
+                    "5.01_DISK_ATP_PF":  {
+                                             "status":  "PASS",
+                                             "http":  201,
+                                             "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{8BC179B2-2CF2-4006-B434-F922A3DD7208}.txt\n\nName                         Length   LastWriteTime        \n----                         ------   -------------        \nClassification                        10/19/2025 8:11:20 AM\nen-US                                 10/19/2025 8:11:20 AM\naadrt.dll                    1632136  10/19/2025 8:07:36 AM\nMipDlp.dll                   9333152  10/19/2025 8:07:35 AM\nMsSense.dll                  12916144 10/19/2025 8:07:36 AM\nMsSense.exe                  803064   10/19/2025 8:07:31 AM\nRunPsScript.dll              1369480  10/19/2025 8:07:31 AM\nSenseAP.exe                  3595448  10/19/2025 8:07:36 AM\nSenseAp.ThirdPartyNotice.txt 3198970  10/19/2025 8:07:36 AM\nSenseAPToast.exe             500608   10/19/2025 8:07:36 AM\nSenseCM.exe                  7671216  10/19/2025 8:07:36 AM\nSenseDlpProcessor.exe        4335000  10/19/2025 8:07:32 AM\nSenseGPParser.exe            398752   10/19/2025 8:07:36 AM\nSenseIdentity.exe            3856288  10/19/2025 8:07:36 AM\nSenseImdsCollector.exe       1033608  10/19/2025 8:07:36 AM\nSenseIR.exe                  5625176  10/19/2025 8:07:31 AM\nSenseNdr.exe                 21854112 10/19/2025 8:07:35 AM\nSenseSampleUploader.exe      2873200  10/19/2025 8:07:32 AM\nSenseTracer.exe              4539784  10/19/2025 8:07:32 AM\nSenseTVM.exe                 3068984  10/19/2025 8:07:36 AM\nThirdPartyNotice             11055    9/8/2022 5:06:28 AM  \nWATPCSP.dll                  423304   10/19/2025 8:07:31 AM\n\n\n\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+                                             "notes":  "",
+                                             "duration_ms":  22408,
+                                             "timestamp":  "2026-03-21 20:45:11"
+                                         },
+                    "5.02_DISK_ATP_PD":  {
+                                             "status":  "PASS",
+                                             "http":  201,
+                                             "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{5BE295A8-E593-4655-B183-1FCC283FB9B6}.txt\n\nName           Length LastWriteTime         \n----           ------ -------------         \nCache                 7/23/2023 12:09:42 PM \nCyber                 5/21/2023 6:01:10 AM  \nDataCollection        3/18/2026 7:32:45 PM  \nDataScan              6/15/2025 8:07:16 AM  \nDLP                   6/15/2025 8:07:16 AM  \nDownloads             3/21/2026 7:46:04 PM  \nPlatform              4/24/2023 11:00:44 AM \nSenseCM               9/8/2022 5:12:55 AM   \nSenseNDR              12/13/2023 11:21:41 AM\nTemp                  3/20/2026 5:00:32 PM  \nTrace                 3/18/2026 7:32:34 PM  \n\n\n\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+                                             "notes":  "",
+                                             "duration_ms":  20614,
+                                             "timestamp":  "2026-03-21 20:45:48"
+                                         },
+                    "5.03_DISK_ATP_TEMP":  {
+                                               "status":  "PASS",
+                                               "http":  201,
+                                               "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{E7661504-F655-4254-8C13-22F650092563}.txt\n\nName                    Length LastWriteTime        \n----                    ------ -------------        \nCollectedData                  3/19/2026 7:21:26 PM \nCompressedCollectedData        3/19/2026 9:23:13 AM \ndismApiWrapperPath             6/2/2024 6:26:28 AM  \nPSScriptOutputs                3/21/2026 7:46:43 PM \nSampleCache                    1/14/2024 11:38:31 AM\nSenseIRTraceLogger             3/19/2026 6:13:41 AM \nUnsignedPolicy                 3/17/2026 5:50:18 PM \nlb_amsi.dat             5120   3/20/2026 10:58:51 AM\nlb_payload.gz           221312 3/17/2026 2:35:41 PM \nws_stress.txt           609    2/22/2026 4:24:39 AM \n\n\n\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+                                               "notes":  "",
+                                               "duration_ms":  31191,
+                                               "timestamp":  "2026-03-21 20:46:35"
+                                           },
+                    "5.04_DISK_OUTPUTS":  {
+                                              "status":  "PASS",
+                                              "http":  201,
+                                              "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{4446C862-777A-4ACB-9D04-3D4C2A4C38F3}.txt\n\nName                                                           Length LastWriteTime       \n----                                                           ------ -------------       \nPSScript_Output_{4446C862-777A-4ACB-9D04-3D4C2A4C38F3}.txt          0 3/21/2026 7:47:31 PM\nPSScript_Stderr_{4446C862-777A-4ACB-9D04-3D4C2A4C38F3}.txt          0 3/21/2026 7:47:31 PM\nPSScript_Transcript_{4446C862-777A-4ACB-9D04-3D4C2A4C38F3}.txt   1888 3/21/2026 7:47:32 PM\n\n\n\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+                                              "notes":  "",
+                                              "duration_ms":  30967,
+                                              "timestamp":  "2026-03-21 20:47:22"
+                                          },
+                    "5.05_DISK_DOWNLOADS":  {
+                                                "status":  "PASS",
+                                                "http":  201,
+                                                "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{297F33CB-61AB-4F57-B36F-9AC0CC324A79}.txt\n\nName                                                 Length LastWriteTime        \n----                                                 ------ -------------        \ndbutil_2_3.sys                                        14840 3/18/2026 8:05:30 PM \nlarabond_captures.txt                                810616 3/17/2026 3:20:30 PM \nlarabond_checkpoint.txt                               29027 3/20/2026 10:59:07 AM\nlarabond_debug.txt                                       42 3/20/2026 10:59:02 AM\nlarabond_hook_state.json                                298 3/19/2026 5:24:36 PM \nlarabond_manifest.json                                 1878 3/20/2026 10:59:14 AM\nlarabond_output.1.jsonl                             5251634 3/19/2026 6:45:48 PM \nlarabond_output.2.jsonl                             5258504 3/19/2026 6:06:25 PM \nlarabond_output.3.jsonl                             5294908 3/19/2026 5:35:00 PM \nlarabond_output.jsonl                               1406542 3/20/2026 11:28:55 AM\nlarabond_phase_result.json                              357 3/20/2026 10:59:07 AM\nlarabond_status.txt                                     169 3/20/2026 11:28:41 AM\nlb_amsi.dat                                            5120 3/20/2026 6:29:30 PM \nlb_cmd_deploy.dat                                     21281 3/20/2026 5:15:15 PM \nlb_cmd_diag.dat                                       21281 3/20/2026 6:30:03 PM \nlb_payload.gz                                        333597 3/20/2026 6:29:30 PM \nOpenHandleCollector.exe.lock                              0 5/16/2023 9:16:06 AM \nPROCEXP152.sys                                        38448 3/18/2026 8:05:31 PM \nPSScript_{297F33CB-61AB-4F57-B36F-9AC0CC324A79}.ps1     268 3/21/2026 7:48:16 PM \nRTCore64.sys                                          24000 3/18/2026 8:05:31 PM \nws_loader_ext.ps1                                      7057 2/22/2026 4:24:10 AM \nws_stress_enc.bin                                     12896 2/22/2026 4:24:09 AM \n\n\n\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+                                                "notes":  "",
+                                                "duration_ms":  10530,
+                                                "timestamp":  "2026-03-21 20:47:51"
+                                            },
+                    "5.06_DISK_SENSEIR":  {
+                                              "status":  "PASS",
+                                              "http":  201,
+                                              "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{5FF21CC0-81B3-42EF-9197-2E0C5C13CEE8}.txt\nSENSEIR_PATH= \n\u0000\u0000",
+                                              "notes":  "",
+                                              "duration_ms":  30744,
+                                              "timestamp":  "2026-03-21 20:48:38"
+                                          },
+                    "5.07_DISK_MSSENSE":  {
+                                              "status":  "PASS",
+                                              "http":  201,
+                                              "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{4679CAF0-FFE9-4027-AF9D-5169C8E0FCC7}.txt\nMSSENSE_PATH=\n\u0000\u0000",
+                                              "notes":  "",
+                                              "duration_ms":  20967,
+                                              "timestamp":  "2026-03-21 20:49:15"
+                                          },
+                    "5.08_DISK_WD":  {
+                                         "status":  "PASS",
+                                         "http":  201,
+                                         "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{C4253FDF-FA05-4B9F-856A-4AE9DEBA9EAB}.txt\n\nName                               Length  LastWriteTime         \n----                               ------  -------------         \nen-US                                      9/8/2022 5:12:56 AM   \nOffline                                    12/13/2023 11:09:33 AM\nplatform                                   4/24/2023 11:02:24 AM \nAmMonitoringInstall.mof            9398    12/7/2019 10:08:16 AM \nAMMonitoringProvider.dll           205696  12/13/2023 10:19:31 AM\nAmStatusInstall.mof                21004   12/7/2019 10:08:16 AM \nClientWMIInstall.mof               2460    12/7/2019 10:08:16 AM \nConfigSecurityPolicy.exe           318776  12/7/2019 10:08:16 AM \nDefenderCSP.dll                    210872  12/7/2019 10:08:16 AM \nEppManifest.dll                    733200  12/7/2019 10:08:15 AM \nFepUnregister.mof                  361     12/7/2019 10:08:16 AM \nMpAsDesc.dll                       96128   12/13/2023 10:19:31 AM\nMpAzSubmit.dll                     1418680 12/7/2019 10:08:16 AM \nMpClient.dll                       942520  12/7/2019 10:08:16 AM \nMpCmdRun.exe                       468120  12/7/2019 10:08:16 AM \nMpCommu.dll                        331704  12/7/2019 10:08:16 AM \nMpEvMsg.dll                        131600  12/7/2019 10:08:16 AM \nMpOAV.dll                          268720  12/7/2019 10:08:16 AM \nMpProvider.dll                     193504  12/13/2023 10:19:31 AM\nMpRtp.dll                          893368  12/7/2019 10:08:16 AM \nMpSvc.dll                          2376632 12/7/2019 10:08:16 AM \nMsMpCom.dll                        91520   12/13/2023 10:19:31 AM\nMsMpEng.exe                        103384  12/7/2019 10:08:16 AM \nMsMpLics.dll                       13232   12/7/2019 10:08:16 AM \nMsMpRes.dll                        12272   12/13/2023 10:19:31 AM\nNisSrv.exe                         3004048 12/7/2019 10:08:16 AM \nProtectionManagement.dll           695224  12/7/2019 10:08:16 AM \nProtectionManagement.mof           32964   12/7/2019 10:08:16 AM \nProtectionManagement_Uninstall.mof 2570    12/7/2019 10:08:16 AM \nshellext.dll                       336360  12/13/2023 10:19:31 AM\nThirdPartyNotices.txt              1091    12/7/2019 10:08:16 AM \n\n\n\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+                                         "notes":  "",
+                                         "duration_ms":  10895,
+                                         "timestamp":  "2026-03-21 20:49:42"
+                                     },
+                    "5.09_DISK_PS1_FIND":  {
+                                               "status":  "PASS",
+                                               "http":  201,
+                                               "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{5728FAED-A6EF-4391-95C8-03E939640BB2}.txt\n\nFullName                                                                                                               \n--------                                                                                                               \nC:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a...\nC:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a...\nC:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a...\nC:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a...\nC:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a...\nC:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a...\nC:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a...\nC:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a...\nC:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a...\nC:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a...\nC:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a...\nC:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a...\nC:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a...\nC:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a...\nC:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a...\nC:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a...\nC:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a...\nC:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a...\nC:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a...\nC:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a...\nC:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a...\nC:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a...\nC:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a...\nC:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a...\nC:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a...\nC:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a...\nC:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a...\nC:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8824.14450551.0.14450551-2fc1b9a...\nC:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Downloads\\PSScript_{5728FAED-A6EF-4391-95C8-03E...\nC:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Downloads\\ws_loader_ex...[TRUNCATED]",
+                                               "notes":  "",
+                                               "duration_ms":  20508,
+                                               "timestamp":  "2026-03-21 20:50:18"
+                                           },
+                    "5.10_DISK_CWD":  {
+                                          "status":  "PASS",
+                                          "http":  201,
+                                          "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{FBCBDED8-3FC4-4CE5-88E1-C66EC7521CFF}.txt\nPWD=C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Downloads\nGETDIR=C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Downloads\nTEMP=C:\\Windows\\TEMP\nAPPDATA=C:\\Windows\\system32\\config\\systemprofile\\AppData\\Roaming\n\u0000\u0000\u0000\u0000\u0000",
+                                          "notes":  "",
+                                          "duration_ms":  10935,
+                                          "timestamp":  "2026-03-21 20:50:45"
+                                      }
+                },
+    "ah_results":  {
+
+                   },
+    "local_detection":  {
+                            "delta":  null,
+                            "baseline":  null
+                        },
+    "summary":  {
+                    "total":  10,
+                    "pass":  10,
+                    "fail":  0,
+                    "reject":  0,
+                    "timeout":  0,
+                    "error":  0,
+                    "skip":  0
+                }
+}

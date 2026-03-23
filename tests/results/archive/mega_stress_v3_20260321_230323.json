@@ -1,0 +1,65 @@
+﻿{
+    "meta":  {
+                 "timestamp":  "2026-03-21 23:03:23",
+                 "target":  "ws1",
+                 "duration_sec":  476,
+                 "ver":  "3.0"
+             },
+    "results":  {
+                    "K.01_baseline":  {
+                                          "status":  "TIMEOUT",
+                                          "http":  201,
+                                          "output":  "",
+                                          "notes":  "action=TIMEOUT|exit=-1",
+                                          "duration_ms":  180000,
+                                          "ts":  "22:58:32"
+                                      },
+                    "K.14_pipeline_b64":  {
+                                              "status":  "PASS",
+                                              "http":  201,
+                                              "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{D3AF2753-5397-4C7F-944F-155903A7C77C}.txt\n\nName                       Id\n----                       --\nAggregatorHost           5404\nAzureMonitorAgentService 2904\nconhost                  4848\n\n\n\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+                                              "notes":  "action=Succeeded|exit=0",
+                                              "duration_ms":  92281,
+                                              "ts":  "23:00:21"
+                                          },
+                    "K.15_multi_stmt_b64":  {
+                                                "status":  "FAIL",
+                                                "http":  201,
+                                                "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{F41C53DE-3DCD-44F0-9C17-6A5EDD964539}.txt\nCOMMANDPATH=\nSCRIPTROOT=\nMYCOMMAND=Write-Output \"COMMANDPATH=$PSCommandPath\"\nWrite-Output \"SCRIPTROOT=$PSScriptRoot\"\nWrite-Output \"MYCOMMAND=$($MyInvocation.MyCommand)\"\nWrite-Output \"MYCOMMAND_PATH=$($MyInvocation.MyCommand.Path)\"\nWrite-Output \"MYCOMMAND_DEFN=$($MyInvocation.MyCommand.Definition.Substring(0,[Math]::Min(200,$MyInvocation.MyCommand.Definition.Length)))\"\nWrite-Output \"CWD=$(Get-Location)\"\nWrite-Output \"SCRIPT_DIR=$([IO.Path]::GetDirectoryName($MyInvocation.MyCommand.Path))\"\nMYCOMMAND_PATH=\nMYCOMMAND_DEFN=Write-Output \"COMMANDPATH=$PSCommandPath\"\nWrite-Output \"SCRIPTROOT=$PSScriptRoot\"\nWrite-Output \"MYCOMMAND=$($MyInvocation.MyCommand)\"\nWrite-Output \"MYCOMMAND_PATH=$($MyInvocation.MyCommand.Path)\"\nWrit\nCWD=C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Downloads\nSCRIPT_DIR=\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+                                                "notes":  "action=Succeeded|exit=0|err= | Exception calling \"GetDirectoryName\" with \"1\" argument(s): \"The path is not of a legal form.\"\nAt line:7 char:28\n+ ... CRIPT_DIR=$([IO.Path]::GetDirectoryName($MyInvocation.MyCommand.Path) ...\n+    ",
+                                                "duration_ms":  41032,
+                                                "ts":  "23:01:18"
+                                            },
+                    "K.09_long_token":  {
+                                            "status":  "PASS",
+                                            "http":  201,
+                                            "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{75B7E8A5-3FE6-482F-84F9-A5CDC9EB8BFB}.txt\nDIAG_ARGS_COUNT=0\nDIAG_ARG0_LEN=0\nDIAG_ARG0_VAL=\nDIAG_ALL_ARGS=\nEXEC_OK=True\n\u0000\u0000\u0000\u0000\u0000\u0000",
+                                            "notes":  "token_len=18000|action=Succeeded",
+                                            "duration_ms":  21063,
+                                            "ts":  "23:01:55"
+                                        },
+                    "K.10_b64_special":  {
+                                             "status":  "FAIL",
+                                             "http":  201,
+                                             "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{A2AFC8D3-79D4-455F-A90C-4323F425AE2E}.txt\nPARENT_PID=2424\nPARENT_NAME=SenseIR.exe\nPARENT_PATH=\nPARENT_CMDLINE=\nPARENT_CREATION=03/21/2026 21:40:34\n\u0000\u0000\u0000\u0000\u0000\u0000",
+                                             "notes":  "action=Succeeded|exit=0|CHAIN=SenseIR",
+                                             "duration_ms":  20637,
+                                             "ts":  "23:02:31"
+                                         },
+                    "K.02_double_b64":  {
+                                            "status":  "PASS",
+                                            "http":  201,
+                                            "output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{38D88C09-63D1-4C37-A15C-2F728DAB89F9}.txt\nDOUBLE_B64_OK\n\u0000\u0000",
+                                            "notes":  "action=Succeeded",
+                                            "duration_ms":  20874,
+                                            "ts":  "23:03:08"
+                                        }
+                },
+    "summary":  {
+                    "total":  6,
+                    "pass":  3,
+                    "fail":  2,
+                    "reject":  0,
+                    "timeout":  6
+                }
+}
