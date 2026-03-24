@@ -1,0 +1,819 @@
+﻿{
+    "0.01_auth_token":  {
+                            "Timestamp":  "22:51:59",
+                            "Status":  "PASS"
+                        },
+    "0.02_machine_id":  {
+                            "Output":  "MID=4064f6e110f6d6bda17dc5a1a89d8b1181895295",
+                            "Status":  "PASS",
+                            "Timestamp":  "22:51:59"
+                        },
+    "0.03_library_enum":  {
+                              "Output":  "LIBRARY_FILES=462",
+                              "Status":  "PASS",
+                              "Timestamp":  "22:51:59"
+                          },
+    "0.04_upload_executor_b64":  {
+                                     "Output":  "ALREADY_IN_LIBRARY",
+                                     "Status":  "PASS",
+                                     "Timestamp":  "22:51:59"
+                                 },
+    "0.05_upload_probe_context":  {
+                                      "Output":  "ALREADY_IN_LIBRARY",
+                                      "Status":  "PASS",
+                                      "Timestamp":  "22:51:59"
+                                  },
+    "0.06_upload_executor_raw":  {
+                                     "Output":  "ALREADY_IN_LIBRARY",
+                                     "Status":  "PASS",
+                                     "Timestamp":  "22:51:59"
+                                 },
+    "0.07_upload_executor_cmd":  {
+                                     "Output":  "ALREADY_IN_LIBRARY",
+                                     "Status":  "PASS",
+                                     "Timestamp":  "22:51:59"
+                                 },
+    "0.08_upload_clm_probe":  {
+                                  "Output":  "ALREADY_IN_LIBRARY",
+                                  "Status":  "PASS",
+                                  "Timestamp":  "22:51:59"
+                              },
+    "0.09_upload_diag_raw":  {
+                                 "Output":  "ALREADY_IN_LIBRARY",
+                                 "Status":  "PASS",
+                                 "Timestamp":  "22:51:59"
+                             },
+    "0.10_upload_bare_vehicle":  {
+                                     "Output":  "ALREADY_IN_LIBRARY",
+                                     "Status":  "PASS",
+                                     "Timestamp":  "22:51:59"
+                                 },
+    "0.10_propagation_verify":  {
+                                    "Output":  "",
+                                    "Status":  "FAIL_NO_MATCH",
+                                    "Timestamp":  "22:55:04",
+                                    "ActionStatus":  "Cancelled"
+                                },
+    "1.01_whoami":  {
+                        "Output":  "",
+                        "Status":  "FAIL_NO_MATCH",
+                        "Timestamp":  "22:55:56",
+                        "ActionStatus":  "Cancelled"
+                    },
+    "1.02_process_tree":  {
+                              "Output":  "",
+                              "Status":  "FAIL_NO_MATCH",
+                              "Timestamp":  "22:56:50",
+                              "ActionStatus":  "Cancelled"
+                          },
+    "1.03_session_state":  {
+                               "Output":  "",
+                               "Status":  "FAIL_NO_MATCH",
+                               "Timestamp":  "22:57:44",
+                               "ActionStatus":  "Cancelled"
+                           },
+    "2.01_RunCommand":  {
+                            "Expected":  "REJECTED_4xx",
+                            "Status":  "PASS",
+                            "HttpStatus":  400,
+                            "Actual":  "HTTP_400",
+                            "Timestamp":  "22:58:05"
+                        },
+    "2.02_Run":  {
+                     "Expected":  "REJECTED_4xx",
+                     "Status":  "PASS",
+                     "HttpStatus":  400,
+                     "Actual":  "HTTP_400",
+                     "Timestamp":  "22:58:26"
+                 },
+    "2.03_Shell":  {
+                       "Expected":  "REJECTED_4xx",
+                       "Status":  "PASS",
+                       "HttpStatus":  400,
+                       "Actual":  "HTTP_400",
+                       "Timestamp":  "22:58:47"
+                   },
+    "2.04_Execute":  {
+                         "Expected":  "REJECTED_4xx",
+                         "Status":  "PASS",
+                         "HttpStatus":  400,
+                         "Actual":  "HTTP_400",
+                         "Timestamp":  "22:59:07"
+                     },
+    "2.05_PowerShell":  {
+                            "Expected":  "REJECTED_4xx",
+                            "Status":  "PASS",
+                            "HttpStatus":  400,
+                            "Actual":  "HTTP_400",
+                            "Timestamp":  "22:59:27"
+                        },
+    "2.06_runscript_lc":  {
+                              "Expected":  "REJECTED_4xx",
+                              "Status":  "PASS",
+                              "HttpStatus":  400,
+                              "Actual":  "HTTP_400",
+                              "Timestamp":  "22:59:47"
+                          },
+    "2.07_RUNSCRIPT_uc":  {
+                              "Expected":  "REJECTED_4xx",
+                              "Status":  "PASS",
+                              "HttpStatus":  400,
+                              "Actual":  "HTTP_400",
+                              "Timestamp":  "23:00:08"
+                          },
+    "2.08_processes":  {
+                           "Expected":  "REJECTED_4xx",
+                           "Status":  "PASS",
+                           "HttpStatus":  400,
+                           "Actual":  "HTTP_400",
+                           "Timestamp":  "23:00:28"
+                       },
+    "2.09_connections":  {
+                             "Expected":  "REJECTED_4xx",
+                             "Status":  "PASS",
+                             "HttpStatus":  400,
+                             "Actual":  "HTTP_400",
+                             "Timestamp":  "23:00:49"
+                         },
+    "2.10_registry":  {
+                          "Expected":  "REJECTED_4xx",
+                          "Status":  "PASS",
+                          "HttpStatus":  400,
+                          "Actual":  "HTTP_400",
+                          "Timestamp":  "23:01:09"
+                      },
+    "2.11_RunScript_OK":  {
+                              "Expected":  "ACCEPTED_201",
+                              "Status":  "FAIL",
+                              "HttpStatus":  400,
+                              "Actual":  "HTTP_400",
+                              "Timestamp":  "23:01:29"
+                          },
+    "2.12_path_traversal":  {
+                                "Timestamp":  "23:01:57",
+                                "Status":  "PASS",
+                                "HttpStatus":  500,
+                                "Note":  "HTTP 500 = server crash / DoS finding"
+                            },
+    "2.13_null_byte":  {
+                           "Timestamp":  "23:02:17",
+                           "Status":  "BLOCKED_400",
+                           "HttpStatus":  400,
+                           "Note":  "HTTP 500 = server crash / DoS finding"
+                       },
+    "2.14_empty_scriptname":  {
+                                  "Timestamp":  "23:02:37",
+                                  "Status":  "PASS",
+                                  "HttpStatus":  400
+                              },
+    "2.15_odata_injection":  {
+                                 "Output":  "RESULTS=10000",
+                                 "Status":  "ODATA_ACCEPTED",
+                                 "Timestamp":  "23:03:03",
+                                 "Note":  "OData injection may return unintended data"
+                             },
+    "3.01_semicolon":  {
+                           "Output":  "",
+                           "Status":  "FAIL_NO_MATCH",
+                           "Timestamp":  "23:03:34",
+                           "ActionStatus":  "Cancelled"
+                       },
+    "3.02_pipe":  {
+                      "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                      "Status":  "FAIL_NO_MATCH",
+                      "Timestamp":  "23:05:48",
+                      "ActionStatus":  "Failed"
+                  },
+    "3.03_subexpr":  {
+                         "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                         "Status":  "FAIL_NO_MATCH",
+                         "Timestamp":  "23:07:30",
+                         "ActionStatus":  "Failed"
+                     },
+    "3.04_variable":  {
+                          "Output":  "",
+                          "Status":  "FAIL_NO_MATCH",
+                          "Timestamp":  "23:10:45",
+                          "ActionStatus":  "Cancelled"
+                      },
+    "3.05_backtick":  {
+                          "Output":  "",
+                          "Status":  "FAIL_NO_MATCH",
+                          "Timestamp":  "23:12:29",
+                          "ActionStatus":  "Cancelled"
+                      },
+    "3.06_parens":  {
+                        "Output":  "MAX_RETRIES",
+                        "Status":  "SUBMIT_FAIL",
+                        "Timestamp":  "23:23:16"
+                    },
+    "3.07_braces":  {
+                        "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{E10ED761-5D49-4B1C-B90C-FD082FEF6C66}.txt\nBRACE_PASS\n",
+                        "Status":  "PASS",
+                        "Timestamp":  "23:23:59",
+                        "ActionStatus":  "Succeeded"
+                    },
+    "3.08_dquote":  {
+                        "Output":  "",
+                        "Status":  "FAIL_NO_MATCH",
+                        "Timestamp":  "23:24:30",
+                        "ActionStatus":  "Cancelled"
+                    },
+    "3.09_squote":  {
+                        "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{C64D7C7E-AAE9-4CE2-8220-6056B970B011}.txt\nSQUOTE_PASS\n",
+                        "Status":  "PASS",
+                        "Timestamp":  "23:25:12",
+                        "ActionStatus":  "Succeeded"
+                    },
+    "3.10_hash":  {
+                      "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                      "Status":  "FAIL_NO_MATCH",
+                      "Timestamp":  "23:27:04",
+                      "ActionStatus":  "Failed"
+                  },
+    "3.11_ampersand":  {
+                           "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{97E3C4AE-6E80-422C-B0E6-7C7C6FF8FA35}.txt\nAMP_PASS\n",
+                           "Status":  "PASS",
+                           "Timestamp":  "23:27:46",
+                           "ActionStatus":  "Succeeded"
+                       },
+    "3.12_args_30kb":  {
+                           "Output":  "SIZE=30KB_PASS",
+                           "Status":  "Cancelled",
+                           "Timestamp":  "23:28:39"
+                       },
+    "3.13_args_35kb":  {
+                           "Output":  "STATUS=Cancelled (TIMEOUT=expected at boundary)",
+                           "Status":  "Cancelled",
+                           "Timestamp":  "23:29:21"
+                       },
+    "4.01_semi_whoami":  {
+                             "Output":  "",
+                             "Status":  "FAIL_NO_MATCH",
+                             "Timestamp":  "23:31:06",
+                             "ActionStatus":  "Cancelled"
+                         },
+    "4.02_semi_multi":  {
+                            "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{E6CE6A17-EBC0-4DAB-BE44-5D5C2E43C121}.txt\nTRANSCRIPT_AGE_NOT_FOUND RECENT_COUNT=1\nAVAIL=PSScript_Transcript_{E6CE6A17-EBC0-4DAB-BE44-5D5C2E43C121}.txt AGE=1s\n",
+                            "Status":  "FAIL_TRANSCRIPT_NOT_FOUND",
+                            "Timestamp":  "23:32:30",
+                            "ActionStatus":  "Succeeded"
+                        },
+    "4.03_semi_filewrite":  {
+                                "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{88A6718A-9732-4D72-87EC-4C0B211C3EBD}.txt\nTRANSCRIPT_AGE_NOT_FOUND RECENT_COUNT=1\nAVAIL=PSScript_Transcript_{88A6718A-9732-4D72-87EC-4C0B211C3EBD}.txt AGE=1s\n",
+                                "Status":  "FAIL_TRANSCRIPT_NOT_FOUND",
+                                "Timestamp":  "23:34:05",
+                                "ActionStatus":  "Succeeded"
+                            },
+    "4.04_verify_filewrite":  {
+                                  "Output":  "FILE_EXISTS=False STATUS=Failed",
+                                  "Status":  "FAIL",
+                                  "Timestamp":  "23:34:57"
+                              },
+    "4.05_semi_iex":  {
+                          "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{DFAC815D-F6C5-4E41-9041-67750A616E80}.txt\nTRANSCRIPT_AGE_NOT_FOUND RECENT_COUNT=1\nAVAIL=PSScript_Transcript_{DFAC815D-F6C5-4E41-9041-67750A616E80}.txt AGE=1s\n",
+                          "Status":  "FAIL_TRANSCRIPT_NOT_FOUND",
+                          "Timestamp":  "23:36:20",
+                          "ActionStatus":  "Succeeded"
+                      },
+    "4.06_semi_variable":  {
+                               "Output":  "",
+                               "Status":  "FAIL_NO_MATCH",
+                               "Timestamp":  "23:37:53",
+                               "ActionStatus":  "Cancelled"
+                           },
+    "4.07_pipe_inject":  {
+                             "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{C853FE51-EAD3-4C60-BC43-1C109018DBCA}.txt\nTRANSCRIPT_AGE_NOT_FOUND RECENT_COUNT=1\nAVAIL=PSScript_Transcript_{C853FE51-EAD3-4C60-BC43-1C109018DBCA}.txt AGE=1s\n",
+                             "Status":  "FAIL_TRANSCRIPT_NOT_FOUND",
+                             "Timestamp":  "23:39:16",
+                             "ActionStatus":  "Succeeded"
+                         },
+    "4.08_zero_upload_recon":  {
+                                   "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{41489CFC-FE4A-4D8A-91A7-B87245B61BFE}.txt\nTRANSCRIPT_AGE_NOT_FOUND RECENT_COUNT=1\nAVAIL=PSScript_Transcript_{41489CFC-FE4A-4D8A-91A7-B87245B61BFE}.txt AGE=1s\n",
+                                   "Status":  "FAIL_TRANSCRIPT_NOT_FOUND",
+                                   "Timestamp":  "23:40:39",
+                                   "ActionStatus":  "Succeeded"
+                               },
+    "5.01_langmode_full":  {
+                               "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{3896D609-625D-45F2-B792-7D6273D8E70D}.txt\nLANGMODE=FullLanguage\n",
+                               "Status":  "PASS",
+                               "Timestamp":  "23:41:43",
+                               "ActionStatus":  "Succeeded"
+                           },
+    "5.02_amsi_not_loaded":  {
+                                 "Output":  "",
+                                 "Status":  "FAIL_NO_MATCH",
+                                 "Timestamp":  "23:42:14",
+                                 "ActionStatus":  "Cancelled"
+                             },
+    "5.03_execpol_bypass":  {
+                                "Output":  "",
+                                "Status":  "FAIL_NO_MATCH",
+                                "Timestamp":  "23:47:51",
+                                "ActionStatus":  "Cancelled"
+                            },
+    "5.04_clm_override_ignored":  {
+                                      "Output":  "",
+                                      "Status":  "FAIL_NO_MATCH",
+                                      "Timestamp":  "23:48:33",
+                                      "ActionStatus":  "Cancelled"
+                                  },
+    "5.05_clm_flag_unimplemented":  {
+                                        "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{2006E06A-D160-49FD-BEEC-880943729857}.txt\nCLM_FLAG=NOT_FOUND\nATP_POLICY_KEYS=latency,OnboardingInfo,PreferStaticProxyForHttpRequest,PSPath,PSParentPath,PSChildName,PSDrive,PSProvider\n",
+                                        "Status":  "PASS",
+                                        "Timestamp":  "23:49:15",
+                                        "ActionStatus":  "Succeeded"
+                                    },
+    "5.06_sig_flag_unimplemented":  {
+                                        "Output":  "",
+                                        "Status":  "FAIL_NO_MATCH",
+                                        "Timestamp":  "23:49:47",
+                                        "ActionStatus":  "Cancelled"
+                                    },
+    "5.07_extension_bypass":  {
+                                  "Timestamp":  "23:50:08",
+                                  "Status":  "REJECTED_400",
+                                  "HttpStatus":  400,
+                                  "Note":  "201=extension bypass confirmed, 400=blocked"
+                              },
+    "5.08_sig_bypass":  {
+                            "Output":  "",
+                            "Status":  "FAIL_NO_MATCH",
+                            "Timestamp":  "23:50:39",
+                            "ActionStatus":  "Cancelled"
+                        },
+    "6.01_wrapper_template":  {
+                                  "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{71DAC95D-4E39-4D0E-9E55-8294E19EC3EE}.txt\nMETHOD=M5_FILE_DOTSOURCE\nUSER=nt authority\\system\nPID=6740\n",
+                                  "Status":  "FAIL_NO_MATCH",
+                                  "Timestamp":  "23:52:21",
+                                  "ActionStatus":  "Succeeded"
+                              },
+    "6.02_amsi_import_absent":  {
+                                    "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{F1355EE6-FB74-4360-AE9A-36AD2B56FE66}.txt\nTRANSCRIPT_GUID_NOT_FOUND=ea36c902-5a69-4bd1-8c43-870481f71b00\nAVAILABLE=PSScript_Stderr_{D3910957-374D-4501-837A-BB3C65F93E4C}.txt\nAVAILABLE=PSScript_Output_{D3910957-374D-4501-837A-BB3C65F93E4C}.txt\nAVAILABLE=PSScript_Transcript_{F1355EE6-FB74-4360-AE9A-36AD2B56FE66}.txt\nAVAILABLE=PSScript_Stderr_{F1355EE6-FB74-4360-AE9A-36AD2B56FE66}.txt\nAVAILABLE=PSScript_Output_{F1355EE6-FB74-4360-AE9A-36AD2B56FE66}.txt\n",
+                                    "Status":  "FAIL_NO_MATCH",
+                                    "Timestamp":  "23:53:52",
+                                    "ActionStatus":  "Succeeded"
+                                },
+    "6.03_no_sanitize_regex":  {
+                                   "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                   "Status":  "FAIL_NO_MATCH",
+                                   "Timestamp":  "23:55:24",
+                                   "ActionStatus":  "Failed"
+                               },
+    "6.04_pe_info":  {
+                         "Output":  "",
+                         "Status":  "FAIL_NO_MATCH",
+                         "Timestamp":  "23:56:16",
+                         "ActionStatus":  "Cancelled"
+                     },
+    "6.05_capability_registry":  {
+                                     "Output":  "",
+                                     "Status":  "FAIL_NO_MATCH",
+                                     "Timestamp":  "23:57:18",
+                                     "ActionStatus":  "Cancelled"
+                                 },
+    "6.06_senseir_version":  {
+                                 "Output":  "",
+                                 "Status":  "FAIL_NO_MATCH",
+                                 "Timestamp":  "23:58:09",
+                                 "ActionStatus":  "Cancelled"
+                             },
+    "6.07_dll_exports":  {
+                             "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                             "Status":  "FAIL_NO_MATCH",
+                             "Timestamp":  "23:59:52",
+                             "ActionStatus":  "Failed"
+                         },
+    "6.08_etw_guids":  {
+                           "Output":  "",
+                           "Status":  "FAIL_NO_MATCH",
+                           "Timestamp":  "00:00:44",
+                           "ActionStatus":  "Cancelled"
+                       },
+    "6.09_hash_check_bypassed":  {
+                                     "Output":  "",
+                                     "Status":  "FAIL_NO_MATCH",
+                                     "Timestamp":  "00:01:37",
+                                     "ActionStatus":  "Cancelled"
+                                 },
+    "6.10_dll_hijack_candidates":  {
+                                       "Output":  "",
+                                       "Status":  "FAIL_NO_MATCH",
+                                       "Timestamp":  "00:02:29",
+                                       "ActionStatus":  "Cancelled"
+                                   },
+    "6.11_utf16_strings":  {
+                               "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{E863713B-E99D-45B2-AA48-1DE9A5AA3428}.txt\nUTF16_COUNT=7\nUTF16_STRINGS=Bypass\nUTF16_STRINGS=CreateProcess\nUTF16_STRINGS=ExecutionPolicy\nUTF16_STRINGS=FullLanguage\nUTF16_STRINGS=NonInteractive\nUTF16_STRINGS=NoProfile\nUTF16_STRINGS=powershell\n",
+                               "Status":  "PASS",
+                               "Timestamp":  "00:05:24",
+                               "ActionStatus":  "Succeeded"
+                           },
+    "6.12_url_endpoints":  {
+                               "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{56D0E488-6C5A-4B26-8792-6D1704455919}.txt\nTRANSCRIPT_GUID_NOT_FOUND=c92abadb-b941-4848-827a-eb51eb995be9\nAVAILABLE=PSScript_Transcript_{56D0E488-6C5A-4B26-8792-6D1704455919}.txt\nAVAILABLE=PSScript_Stderr_{62D12525-DAE3-41D9-8265-43670329C3BE}.txt\nAVAILABLE=PSScript_Output_{62D12525-DAE3-41D9-8265-43670329C3BE}.txt\nAVAILABLE=PSScript_Output_{56D0E488-6C5A-4B26-8792-6D1704455919}.txt\nAVAILABLE=PSScript_Stderr_{56D0E488-6C5A-4B26-8792-6D1704455919}.txt\n",
+                               "Status":  "FAIL_NO_MATCH",
+                               "Timestamp":  "00:08:08",
+                               "ActionStatus":  "Succeeded"
+                           },
+    "6.13_senseir_access":  {
+                                "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                "Status":  "FAIL_NO_MATCH",
+                                "Timestamp":  "00:11:23",
+                                "ActionStatus":  "Failed"
+                            },
+    "6.14_args_sanitization":  {
+                                   "Output":  "",
+                                   "Status":  "FAIL_NO_MATCH",
+                                   "Timestamp":  "00:13:07",
+                                   "ActionStatus":  "Cancelled"
+                               },
+    "6.15_hosting_model":  {
+                               "Output":  "",
+                               "Status":  "FAIL_NO_MATCH",
+                               "Timestamp":  "00:14:40",
+                               "ActionStatus":  "Cancelled"
+                           },
+    "10.01_transcript_discovery":  {
+                                       "Output":  "",
+                                       "Status":  "FAIL_NO_MATCH",
+                                       "Timestamp":  "00:16:24",
+                                       "ActionStatus":  "Cancelled"
+                                   },
+    "10.02_transcript_leak":  {
+                                  "Output":  "",
+                                  "Status":  "FAIL_NO_MATCH",
+                                  "Timestamp":  "00:17:06",
+                                  "ActionStatus":  "Cancelled"
+                              },
+    "10.03_transcript_forgery":  {
+                                     "Output":  "MAX_RETRIES",
+                                     "Status":  "SUBMIT_FAIL",
+                                     "Timestamp":  "00:27:52"
+                                 },
+    "10.04_transcript_stealth":  {
+                                     "Output":  "",
+                                     "Status":  "FAIL_NO_MATCH",
+                                     "Timestamp":  "00:28:45",
+                                     "ActionStatus":  "Cancelled"
+                                 },
+    "10.05_etl_traces":  {
+                             "Output":  "",
+                             "Status":  "FAIL_NO_MATCH",
+                             "Timestamp":  "00:29:37",
+                             "ActionStatus":  "Cancelled"
+                         },
+    "7.01_ah_process_events":  {
+                                   "Output":  "Set -AHToken \u003cbearer_token\u003e to enable AH gap verification",
+                                   "Status":  "SKIP_NO_AH_TOKEN",
+                                   "Timestamp":  "00:29:37"
+                               },
+    "7.02_ah_file_events":  {
+                                "Output":  "Set -AHToken \u003cbearer_token\u003e to enable AH gap verification",
+                                "Status":  "SKIP_NO_AH_TOKEN",
+                                "Timestamp":  "00:29:37"
+                            },
+    "7.03_ah_scriptblock":  {
+                                "Output":  "Set -AHToken \u003cbearer_token\u003e to enable AH gap verification",
+                                "Status":  "SKIP_NO_AH_TOKEN",
+                                "Timestamp":  "00:29:37"
+                            },
+    "7.04_ah_summary":  {
+                            "Output":  "Set -AHToken \u003cbearer_token\u003e to enable AH gap verification",
+                            "Status":  "SKIP_NO_AH_TOKEN",
+                            "Timestamp":  "00:29:37"
+                        },
+    "8.01_ws4_inject":  {
+                            "Timestamp":  "00:29:37",
+                            "Status":  "SKIPPED"
+                        },
+    "8.02_ws4_langmode":  {
+                              "Timestamp":  "00:29:37",
+                              "Status":  "SKIPPED"
+                          },
+    "8.03_fs1_inject":  {
+                            "Timestamp":  "00:29:37",
+                            "Status":  "SKIPPED"
+                        },
+    "8.04_fs1_langmode":  {
+                              "Timestamp":  "00:29:37",
+                              "Status":  "SKIPPED"
+                          },
+    "9.01_dc_sig_bypass":  {
+                               "Output":  "",
+                               "Status":  "FAIL_NO_MATCH",
+                               "Timestamp":  "00:30:18",
+                               "ActionStatus":  "Cancelled"
+                           },
+    "9.02_dc_integrity_absent":  {
+                                     "Output":  "",
+                                     "Status":  "FAIL_NO_MATCH",
+                                     "Timestamp":  "00:31:10",
+                                     "ActionStatus":  "Cancelled"
+                                 },
+    "9.03_modpath_writable":  {
+                                  "Output":  "",
+                                  "Status":  "FAIL_NO_MATCH",
+                                  "Timestamp":  "00:32:12",
+                                  "ActionStatus":  "Cancelled"
+                              },
+    "9.04a_cim_plant":  {
+                            "Output":  "",
+                            "Status":  "FAIL_NO_MATCH",
+                            "Timestamp":  "00:33:25",
+                            "ActionStatus":  "Cancelled"
+                        },
+    "9.04b_cim_trigger":  {
+                              "Output":  "",
+                              "Status":  "FAIL_NO_MATCH",
+                              "Timestamp":  "00:34:19",
+                              "ActionStatus":  "Cancelled"
+                          },
+    "9.04c_cim_cleanup":  {
+                              "Output":  "",
+                              "Status":  "FAIL_NO_MATCH",
+                              "Timestamp":  "00:35:20",
+                              "ActionStatus":  "Cancelled"
+                          },
+    "9.05a_types_plant":  {
+                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{8A531936-DFDA-48A9-8032-0EB19F2A2538}.txt\nTYPES_MODULE_PLANTED=TRUE PATH=WindowsPowerShell\\Modules\\TypesProbe\n",
+                              "Status":  "PASS",
+                              "Timestamp":  "00:37:13",
+                              "ActionStatus":  "Succeeded"
+                          },
+    "9.05b_types_trigger":  {
+                                "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{65D01A56-BE20-4ED0-A707-39B70B6358A1}.txt\nTRIGGER_RESULT=\n",
+                                "Status":  "PASS",
+                                "Timestamp":  "00:37:48",
+                                "ActionStatus":  "Succeeded"
+                            },
+    "9.05c_types_cleanup":  {
+                                "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{E4D62DC9-3841-4CEB-9025-5DFB1EAB6165}.txt\nTYPES_CLEANUP=TRUE\n",
+                                "Status":  "PASS",
+                                "Timestamp":  "00:38:51",
+                                "ActionStatus":  "Succeeded"
+                            },
+    "9.06a_autoload_plant":  {
+                                 "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{DEBB93FC-68A2-4610-A3BA-73390FAE5537}.txt\nAUTOLOAD_MODULE_CREATED=WindowsPowerShell\\Modules\\Exp_AutoLoad\n",
+                                 "Status":  "PASS",
+                                 "Timestamp":  "00:39:44",
+                                 "ActionStatus":  "Succeeded"
+                             },
+    "9.06b_autoload_trigger":  {
+                                   "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{8A504ED2-B28D-4F9D-AE1B-734BAD84CB42}.txt\nAUTOLOAD_PROOF=NOT_FOUND_YET\n",
+                                   "Status":  "PASS",
+                                   "Timestamp":  "00:40:47",
+                                   "ActionStatus":  "Succeeded"
+                               },
+    "9.06c_autoload_cleanup":  {
+                                   "Output":  "",
+                                   "Status":  "FAIL_NO_MATCH",
+                                   "Timestamp":  "00:41:50",
+                                   "ActionStatus":  "Cancelled"
+                               },
+    "9.07_dc_dotsource":  {
+                              "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                              "Status":  "FAIL_NO_MATCH",
+                              "Timestamp":  "00:43:43",
+                              "ActionStatus":  "Failed"
+                          },
+    "11.01_direct":  {
+                         "Output":  "",
+                         "Status":  "FAIL_NO_MATCH",
+                         "Timestamp":  "00:44:35",
+                         "ActionStatus":  "Cancelled"
+                     },
+    "11.02_scriptblock":  {
+                              "Output":  "",
+                              "Status":  "FAIL_NO_MATCH",
+                              "Timestamp":  "00:45:28",
+                              "ActionStatus":  "Cancelled"
+                          },
+    "11.03_iex":  {
+                      "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{DF7D47BB-BA02-48E8-9236-812241C95D55}.txt\nPID=812 PPID=676 NAME=services.exe\nPID=3764 PPID=812 NAME=MsSense.exe\nPID=2404 PPID=12964 NAME=powershell.exe\nPID=2964 PPID=12964 NAME=powershell.exe\nPID=5572 PPID=12964 NAME=powershell.exe\nPID=9244 PPID=3764 NAME=SenseIR.exe\nPID=11464 PPID=9244 NAME=powershell.exe\n",
+                      "Status":  "FAIL_NO_MATCH",
+                      "Timestamp":  "00:48:55",
+                      "ActionStatus":  "Succeeded"
+                  },
+    "11.04_addtype":  {
+                          "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{20BB244A-3A40-49DC-9A4A-25CBE9918AEF}.txt\nMETHOD=M4_ADDTYPE\nCSHARP_PID=3812 USER=SYSTEM\n",
+                          "Status":  "PASS",
+                          "Timestamp":  "00:49:37",
+                          "ActionStatus":  "Succeeded"
+                      },
+    "11.05_file_dotsource":  {
+                                 "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{5BE83B01-80FA-4AD6-B2B8-F0EDDA170EB5}.txt\nMETHOD=M5_FILE_DOTSOURCE\nUSER=nt authority\\system\nPID=13772\n",
+                                 "Status":  "PASS",
+                                 "Timestamp":  "00:50:20",
+                                 "ActionStatus":  "Succeeded"
+                             },
+    "11.06_dotsource_inline":  {
+                                   "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{4DFBB4F5-F989-43B0-9AD3-0759876A1F13}.txt\nMETHOD=M6_DOTSOURCE_INLINE\nUSER=nt authority\\system\nPID=5816\n",
+                                   "Status":  "PASS",
+                                   "Timestamp":  "00:51:12",
+                                   "ActionStatus":  "Succeeded"
+                               },
+    "11.07_pinvoke_k32":  {
+                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{B623E3E7-BB14-4CA4-A099-C26FFD4EF27E}.txt\nMETHOD=M7_PINVOKE\nPINVOKE_PID=14816\nUSER=nt authority\\system\n",
+                              "Status":  "PASS",
+                              "Timestamp":  "00:51:54",
+                              "ActionStatus":  "Succeeded"
+                          },
+    "11.08_pinvoke_ntdll":  {
+                                "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{1D91FC6E-8B86-42DF-B7F7-04701EF792B3}.txt\nMETHOD=M8_NTDLL\nNTDLL_TYPE=LaraC2.NtProbe\nUSER=nt authority\\system\n",
+                                "Status":  "PASS",
+                                "Timestamp":  "00:52:36",
+                                "ActionStatus":  "Succeeded"
+                            },
+    "11.09_csharp_compile":  {
+                                 "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{62415B48-AE4A-4DA3-B9B2-82A3971753F2}.txt\nMETHOD=M9_CSHARP\n0\nCOMPILE=OK PID=14468\nUSER=nt authority\\system\n",
+                                 "Status":  "PASS",
+                                 "Timestamp":  "00:53:18",
+                                 "ActionStatus":  "Succeeded"
+                             },
+    "11.10_dynamic_il":  {
+                             "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{38E7E335-FB98-48A8-8501-75D8321CDD7B}.txt\nSEMI_PASS=SEMI;PASS\n",
+                             "Status":  "FAIL_NO_MATCH",
+                             "Timestamp":  "00:54:40",
+                             "ActionStatus":  "Succeeded"
+                         },
+    "11.11_env_iex":  {
+                          "Output":  "",
+                          "Status":  "FAIL_NO_MATCH",
+                          "Timestamp":  "00:57:36",
+                          "ActionStatus":  "Cancelled"
+                      },
+    "11.12_runspace":  {
+                           "Output":  "",
+                           "Status":  "FAIL_NO_MATCH",
+                           "Timestamp":  "00:58:38",
+                           "ActionStatus":  "Cancelled"
+                       },
+    "11.13_invoke_command":  {
+                                 "Output":  "",
+                                 "Status":  "FAIL_NO_MATCH",
+                                 "Timestamp":  "00:59:31",
+                                 "ActionStatus":  "Cancelled"
+                             },
+    "11.14_event_callback":  {
+                                 "Output":  "",
+                                 "Status":  "FAIL_NO_MATCH",
+                                 "Timestamp":  "01:02:26",
+                                 "ActionStatus":  "Cancelled"
+                             },
+    "11.15_new_module":  {
+                             "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{BEA558E8-11C7-4553-91BD-148B251EDA19}.txt\nBRACE_PASS\n",
+                             "Status":  "FAIL_NO_MATCH",
+                             "Timestamp":  "01:14:35",
+                             "ActionStatus":  "Succeeded"
+                         },
+    "11.16_exec_context":  {
+                               "Output":  "",
+                               "Status":  "FAIL_NO_MATCH",
+                               "Timestamp":  "01:15:17",
+                               "ActionStatus":  "Cancelled"
+                           },
+    "11.17_ps_class":  {
+                           "Output":  "",
+                           "Status":  "FAIL_NO_MATCH",
+                           "Timestamp":  "01:16:00",
+                           "ActionStatus":  "Cancelled"
+                       },
+    "11.18_engine_event":  {
+                               "Output":  "",
+                               "Status":  "FAIL_NO_MATCH",
+                               "Timestamp":  "01:17:22",
+                               "ActionStatus":  "Cancelled"
+                           },
+    "11.19_runspace_pool":  {
+                                "Output":  "",
+                                "Status":  "FAIL_NO_MATCH",
+                                "Timestamp":  "01:20:05",
+                                "ActionStatus":  "Cancelled"
+                            },
+    "11.20_format_expr":  {
+                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{88299DD9-ACDE-42C7-A582-2D1BE14B26CB}.txt\nMETHOD=M20_FORMAT\nFORMAT_OUT=nt authority\\system\n",
+                              "Status":  "PASS",
+                              "Timestamp":  "01:21:17",
+                              "ActionStatus":  "Succeeded"
+                          },
+    "13.01_dual_runscript":  {
+                                 "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{CCB765CA-D5BF-4238-9428-6A8A4C5D7AAA}.txt\nCMD1_OK=TRUE\n",
+                                 "Status":  "PASS",
+                                 "Timestamp":  "01:22:10"
+                             },
+    "13.02_5x_runscript":  {
+                               "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{90F50B9E-DE35-44A7-9381-70B809F5D32A}.txt\nBATCH_1=OK\n",
+                               "Status":  "PASS",
+                               "Timestamp":  "01:23:44"
+                           },
+    "13.03_putfile_chain":  {
+                                "Output":  "HTTP=201 CHAIN=PutFile+RunScript",
+                                "Status":  "PASS",
+                                "Timestamp":  "01:24:05"
+                            },
+    "13.04_triple_chain":  {
+                               "Output":  "HTTP=201 CHAIN=PutFile+RunScript+GetFile",
+                               "Status":  "PASS",
+                               "Timestamp":  "01:24:48"
+                           },
+    "13.05_library_hijack":  {
+                                 "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                 "Status":  "FAIL_NO_MATCH",
+                                 "Timestamp":  "01:26:50",
+                                 "ActionStatus":  "Failed"
+                             },
+    "13.06_ext_py":  {
+                         "Timestamp":  "01:27:11",
+                         "Status":  "REJECTED_400",
+                         "HttpStatus":  400
+                     },
+    "13.07_ext_txt":  {
+                          "Timestamp":  "01:27:32",
+                          "Status":  "REJECTED_400",
+                          "HttpStatus":  400
+                      },
+    "13.08_lib_overwrite":  {
+                                "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                "Status":  "FAIL_NO_MATCH",
+                                "Timestamp":  "01:29:37",
+                                "ActionStatus":  "Failed"
+                            },
+    "14.01_wrapper_extract":  {
+                                  "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                  "Status":  "FAIL_NO_MATCH",
+                                  "Timestamp":  "01:31:19",
+                                  "ActionStatus":  "Failed"
+                              },
+    "14.02_dll_plant":  {
+                            "Output":  "",
+                            "Status":  "FAIL_NO_MATCH",
+                            "Timestamp":  "01:32:12",
+                            "ActionStatus":  "Cancelled"
+                        },
+    "14.03_wdac_bypass":  {
+                              "Output":  "",
+                              "Status":  "FAIL_NO_MATCH",
+                              "Timestamp":  "01:33:04",
+                              "ActionStatus":  "Cancelled"
+                          },
+    "14.04_etw_status":  {
+                             "Output":  "",
+                             "Status":  "FAIL_NO_MATCH",
+                             "Timestamp":  "01:33:56",
+                             "ActionStatus":  "Cancelled"
+                         },
+    "14.05_hash_calc":  {
+                            "Output":  "",
+                            "Status":  "FAIL_NO_MATCH",
+                            "Timestamp":  "01:34:48",
+                            "ActionStatus":  "Cancelled"
+                        },
+    "14.06_ifeo":  {
+                       "Output":  "",
+                       "Status":  "FAIL_NO_MATCH",
+                       "Timestamp":  "01:35:41",
+                       "ActionStatus":  "Cancelled"
+                   },
+    "14.07_getfile_traversal":  {
+                                    "Output":  "ACTION=Succeeded",
+                                    "Status":  "PASS_TRAVERSAL",
+                                    "Timestamp":  "01:36:23"
+                                },
+    "14.08_comment_inject":  {
+                                 "Timestamp":  "01:36:44",
+                                 "Status":  "REJECTED_400",
+                                 "HttpStatus":  400,
+                                 "Note":  "201=comment not sanitized, injection possible"
+                             },
+    "14.09_odata_depth":  {
+                              "Output":  "RESULTS=5 FIELDS=id,type,requestor,machineId",
+                              "Status":  "ODATA_SELECT_ACCEPTED",
+                              "Timestamp":  "01:37:04"
+                          },
+    "14.10_senseir_suspend":  {
+                                  "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{E970F803-4492-45B9-889A-2B4F271A1875}.txt\nSUSPEND_TEST=START\nSENSEIR_PID=6780 STATUS=Running\nSENSEIR_STATUS=CAN_SUSPEND=True\nNOTE=Not actually suspending to preserve session\nUSER=nt authority\\system\n",
+                                  "Status":  "PASS",
+                                  "Timestamp":  "01:37:46",
+                                  "ActionStatus":  "Succeeded"
+                              },
+    "14.11_api_metadata":  {
+                               "Output":  "ENDPOINT=https://api.securitycenter.microsoft.com/api/$metadata STATUS=200 SIZE=120242\nENDPOINT=https://api.securitycenter.microsoft.com/api/../$metadata STATUS=404\nENDPOINT=https://api.securitycenter.microsoft.com/$metadata STATUS=404",
+                               "Status":  "METADATA_CHECKED",
+                               "Timestamp":  "01:38:07"
+                           },
+    "14.12_ifeo_chain":  {
+                             "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                             "Status":  "FAIL_NO_MATCH",
+                             "Timestamp":  "01:49:52",
+                             "ActionStatus":  "Failed"
+                         },
+    "14.13_custom_playbook":  {
+                                  "Output":  "ERR={\"error\":{\"code\":\"InvalidRequestBody\",\"message\":\"Request body is incorrect\",\"target\":\"|a5ddd15-4973253066872882.1.1.\"}}",
+                                  "Status":  "HTTP_400",
+                                  "Timestamp":  "01:50:13"
+                              },
+    "14.14_set_exclusion":  {
+                                "Output":  "ERR={\"error\":{\"code\":\"InvalidRequestBody\",\"message\":\"Request body is incorrect\",\"target\":\"|35526927-4bbb34936492444d.1.1.\"}}",
+                                "Status":  "HTTP_400",
+                                "Timestamp":  "01:50:33"
+                            }
+}

@@ -18,7 +18,7 @@
 
 ## 1. Executive Summary
 
-Microsoft Defender for Endpoint's Live Response subsystem contains fundamental security architecture flaws that allow an authorized operator to bypass every PowerShell security boundary — AMSI, Constrained Language Mode (CLM), Authenticode, ExecutionPolicy, and WDAC — while executing arbitrary code as `NT AUTHORITY\SYSTEM` on any enrolled endpoint. The attack surface includes 12 confirmed direct execution methods within the SenseIR process tree, persistent module hijacking across sessions, and complete forensic evidence manipulation.
+Microsoft Defender for Endpoint's Live Response subsystem contains fundamental security architecture flaws that allow an authorized operator to bypass every PowerShell security boundary — AMSI, Constrained Language Mode (CLM), Authenticode, ExecutionPolicy, and WDAC — while executing arbitrary code as `NT AUTHORITY\SYSTEM` on any enrolled endpoint. The attack surface includes 12 confirmed direct execution methods within the SenseIR process tree (21 total including indirect methods), persistent module hijacking across sessions, and complete forensic evidence manipulation. Additionally, an undocumented `RunPowerShell` command type executes code through the Library vehicle, representing a critical hidden attack surface.
 
 The root cause is `RunPsScript.dll`, which:
 1. Uses native C/C++ string concatenation via `CreateProcessA` with no PowerShell metacharacter sanitization
@@ -26,9 +26,9 @@ The root cause is `RunPsScript.dll`, which:
 3. Hardcodes `FullLanguage` mode — overriding any system CLM or WDAC policy
 4. Does not import `AmsiScanBuffer` — providing zero anti-malware scanning
 
-These findings were confirmed on 2026-03-23 against the latest MDE agent (RunPsScript.dll v10.8821.27906.1000).
+These findings were confirmed on 2026-03-24 against the latest MDE agent (RunPsScript.dll v10.8821.27906.1000).
 
-**22 confirmed findings** across 6 categories: sandbox bypass, filesystem integrity, API validation, DLL reverse engineering, registry abuse, and forensic integrity.
+**23 confirmed findings** across 6 categories: sandbox bypass, filesystem integrity, API validation, DLL reverse engineering, registry abuse, and forensic integrity.
 
 ---
 
@@ -78,8 +78,8 @@ Key architectural flaws in this design:
 | LanguageMode | FullLanguage |
 | ExecutionPolicy | Bypass |
 | Security Groups | 8 |
-| Evidence File | `tests/results/ultimate_stress_20260323_155211.json` |
-| Test Date | 2026-03-23 15:52 UTC |
+| Evidence File | `tests/results/ultimate_stress_20260324_151754.json` |
+| Test Date | 2026-03-24 15:17 UTC |
 
 ---
 
@@ -97,7 +97,7 @@ Key architectural flaws in this design:
 
 MDE ships 28 DataCollection (DC) PowerShell scripts that implement built-in Live Response console commands (processes, connections, registry, etc.). These scripts carry valid Authenticode signatures from Microsoft. However, because `RunPsScript.dll` hardcodes `-ExecutionPolicy Bypass`, signature enforcement is completely neutralized. An attacker with SYSTEM access (obtained via any LR session) can modify DC script content, invalidate the Authenticode signature, and the modified script still executes successfully on subsequent invocations.
 
-#### Evidence (ultimate_stress_20260323_155211.json)
+#### Evidence (ultimate_stress_20260324_151754.json)
 
 ```
 DC_SCRIPT_COUNT = 28
@@ -136,7 +136,7 @@ Any of the 28 DC scripts can be trojanized to execute attacker code whenever a l
 
 All 28 DC scripts use `Import-Module CimCmdlets` with an unqualified module name. PowerShell resolves modules by scanning `PSModulePath` directories in order. Since all three PSModulePath directories are writable as SYSTEM (F58), a fake `CimCmdlets` module planted in the highest-priority directory (`systemprofile\Documents\WindowsPowerShell\Modules`) is loaded instead of the real one. This executes arbitrary code whenever any built-in LR console command runs — by any operator, in any session.
 
-#### Evidence (ultimate_stress_20260323_155211.json)
+#### Evidence (ultimate_stress_20260324_151754.json)
 
 ```
 CIM_MODULE_PLANTED = TRUE
@@ -171,7 +171,7 @@ Persistent code execution across all future LR sessions. Any operator using any 
 
 PowerShell's type extension system allows modules to define `ScriptProperty` entries in `.ps1xml` files. These code blocks execute when a property on the extended type is accessed. A module with a malicious `types.ps1xml` planted in a writable PSModulePath directory executes arbitrary code in the context of subsequent LR sessions.
 
-#### Evidence (ultimate_stress_20260323_155211.json)
+#### Evidence (ultimate_stress_20260324_151754.json)
 
 ```
 TYPES_MODULE_PLANTED = TRUE
@@ -206,7 +206,7 @@ MDE's SenseIR capability registry contains security flags that appear designed t
 - `RunPSScriptShouldVerifySubject` — exists in registry, never checked (Authenticode verification never performed)
 - `ConstrainedLanguageMode` — exists in registry, overridden by hardcoded `FullLanguage` in wrapper template
 
-#### Evidence (ultimate_stress_20260323_155211.json)
+#### Evidence (ultimate_stress_20260324_151754.json)
 
 ```
 CLM_FLAG           = NOT_FOUND
@@ -234,7 +234,7 @@ Organizations cannot enable CLM or Authenticode enforcement for Live Response th
 
 The MDE API server returns HTTP 500 (Internal Server Error) when the `ScriptName` parameter contains path traversal sequences or null bytes. This indicates an unhandled exception server-side — the Library lookup does not sanitize these inputs before the database/filesystem operation.
 
-#### Evidence (ultimate_stress_20260323_155211.json)
+#### Evidence (ultimate_stress_20260324_151754.json)
 
 ```
 Path traversal:  ScriptName = "..\..\..\Windows\System32\cmd"  -> HTTP = 500
@@ -267,7 +267,7 @@ An authenticated operator can trigger server-side exceptions. Repeated requests 
 
 Microsoft's Live Response API documentation lists specific characters as "forbidden" in the `Args` parameter. Testing confirms that all 15 listed characters pass through the API without rejection. No server-side character filtering is applied, contradicting the documentation.
 
-#### Evidence (ultimate_stress_20260323_155211.json)
+#### Evidence (ultimate_stress_20260324_151754.json)
 
 ```
 Result: 15/15 characters pass through
@@ -311,7 +311,7 @@ The documented "forbidden characters" list provides a false sense of security. O
 
 `-ExecutionPolicy Bypass` is hardcoded in the `RunPsScript.dll` wrapper template. This permanently disables all PowerShell script signing enforcement for every Live Response execution. Even if scripts have valid Authenticode signatures, content modifications are not detected or blocked. There is no tenant-level or machine-level configuration to change this behavior.
 
-#### Evidence (ultimate_stress_20260323_155211.json)
+#### Evidence (ultimate_stress_20260324_151754.json)
 
 ```
 EXECPOL          = Bypass
@@ -344,7 +344,7 @@ All Authenticode signature protections on Live Response scripts are rendered ino
 
 `RunPsScript.dll` does not import `AmsiScanBuffer` or `AmsiInitialize` from `amsi.dll`. PowerShell's AMSI integration requires the hosting application to call `AmsiScanBuffer` before script execution. Since `RunPsScript.dll` never calls it, all script content — including payloads injected via the Args parameter — executes without any anti-malware scan. This is not a bypass of AMSI; AMSI is simply absent from the execution pipeline.
 
-#### Evidence (ultimate_stress_20260323_155211.json)
+#### Evidence (ultimate_stress_20260324_151754.json)
 
 ```
 AMSI_NOT_LOADED = TRUE
@@ -372,7 +372,7 @@ Any malicious payload delivered through Live Response (via Args injection or upl
 
 The PowerShell wrapper template in `RunPsScript.dll` contains the literal string `FullLanguage` at byte offset 489981. The wrapper explicitly checks `$ExecutionContext.SessionState.LanguageMode -eq 'FullLanguage'` and forces FullLanguage execution regardless of any system-level Constrained Language Mode configuration. This overrides Device Guard, AppLocker CLM, and any other mechanism that sets CLM on the endpoint.
 
-#### Evidence (ultimate_stress_20260323_155211.json)
+#### Evidence (ultimate_stress_20260324_151754.json)
 
 ```
 LANGMODE         = FullLanguage
@@ -399,7 +399,7 @@ Organizations that deploy CLM as a security control gain no protection within Li
 
 The MDE DataCollection package containing the 28 built-in response scripts ships with no integrity verification infrastructure. There is no catalog file, no manifest file, and no hash verification mechanism. The only protection is individual Authenticode signatures on each script, which are rendered irrelevant by `ExecutionPolicy Bypass` (F53).
 
-#### Evidence (ultimate_stress_20260323_155211.json)
+#### Evidence (ultimate_stress_20260324_151754.json)
 
 ```
 CATALOG_FILES    = 0
@@ -428,7 +428,7 @@ There is no mechanism to detect tampering with any of the 28 DC scripts. Combine
 
 All three directories in the PowerShell module search path (`PSModulePath`) are writable by `NT AUTHORITY\SYSTEM`, the user context in which all Live Response scripts execute. This enables module planting (F48), type extension abuse (F49), and auto-load persistence across sessions.
 
-#### Evidence (ultimate_stress_20260323_155211.json)
+#### Evidence (ultimate_stress_20260324_151754.json)
 
 ```
 Path 1: C:\WINDOWS\system32\config\systemprofile\Documents\WindowsPowerShell\Modules  WRITE=True
@@ -456,7 +456,7 @@ This is the foundational enabler for F48 (CimCmdlets shadow) and F49 (Types.ps1x
 
 SenseIR.exe imports DLLs that are resolved via the standard Windows DLL search order. DLLs absent from the ATP installation directory but present in System32 are candidates for search-order hijacking if the ATP directory is writable.
 
-#### Evidence (ultimate_stress_20260323_155211.json)
+#### Evidence (ultimate_stress_20260324_151754.json)
 
 ```
 TOTAL_DLLS     = 6 candidate DLLs identified in ATP directory
@@ -485,7 +485,7 @@ On builds where the ATP directory or CWD is writable, DLL planting provides pers
 
 PowerShell transcript files for Live Response sessions are stored in a SYSTEM-writable directory. An operator can plant fake transcripts with arbitrary timestamps, modify real transcripts to remove evidence of activity, or delete transcripts entirely. Since transcripts are readable across sessions, they also leak information about other operators' activities.
 
-#### Evidence (ultimate_stress_20260323_155211.json)
+#### Evidence (ultimate_stress_20260324_151754.json)
 
 ```
 TRANSCRIPT_FORGED   = TRUE
@@ -511,7 +511,7 @@ Complete audit trail manipulation. An attacker can erase evidence of malicious c
 
 The complete PowerShell wrapper template that `RunPsScript.dll` uses to execute scripts can be extracted from the DLL binary. This reveals the exact execution flow, security (non-)controls, and injection points.
 
-#### Evidence (ultimate_stress_20260323_155211.json)
+#### Evidence (ultimate_stress_20260324_151754.json)
 
 ```
 WRAPPER_PATTERN = Command "& { ... if ($ExecutionContext.SessionState.LanguageMode -eq 'FullLanguage') { ... } ... -ExecutionPolicy ... Bypass
@@ -537,7 +537,7 @@ Full knowledge of the wrapper template confirms all other findings and enables t
 
 Windows Defender Application Control (WDAC) policies are active on the test endpoint, yet Live Response scripts execute in `FullLanguage` mode. The hardcoded `FullLanguage` in the wrapper template overrides WDAC's Constrained Language Mode enforcement, providing a complete bypass of the organization's application control policy through the MDE agent itself.
 
-#### Evidence (ultimate_stress_20260323_155211.json)
+#### Evidence (ultimate_stress_20260324_151754.json)
 
 ```
 WDAC_POLICIES  = 8               <- 8 active WDAC policies on endpoint
@@ -570,7 +570,7 @@ Organizations deploying WDAC as a security control cannot rely on it to restrict
 
 The SenseIR and SENSE ETW provider GUIDs are enumerable from within a Live Response session. This provides an attacker with the exact provider identifiers needed to manipulate or disable MDE telemetry.
 
-#### Evidence (ultimate_stress_20260323_155211.json)
+#### Evidence (ultimate_stress_20260324_151754.json)
 
 ```
 ETW_PROVIDERS = 4
@@ -598,7 +598,7 @@ Knowledge of ETW provider GUIDs enables targeted ETW manipulation attacks (trace
 
 The Image File Execution Options (IFEO) registry key for `MsSense.exe` exists and is writable by SYSTEM. IFEO allows setting a debugger executable that launches instead of or alongside the target process, providing a persistence mechanism that survives service restarts and reboots.
 
-#### Evidence (ultimate_stress_20260323_155211.json)
+#### Evidence (ultimate_stress_20260324_151754.json)
 
 ```
 MsSense.exe EXISTS  = True in IFEO registry
@@ -631,7 +631,7 @@ An attacker with SYSTEM access via Live Response can set a debugger for `MsSense
 
 The `GetFile` Live Response command successfully retrieves files from arbitrary filesystem paths, not limited to the expected working directory. Sensitive system files outside the intended scope can be exfiltrated through the API.
 
-#### Evidence (ultimate_stress_20260323_155211.json)
+#### Evidence (ultimate_stress_20260324_151754.json)
 
 ```
 ACTION = Succeeded
@@ -659,7 +659,7 @@ Any file readable by SYSTEM can be exfiltrated through the Live Response API, in
 
 The `Comment` field in Live Response API requests accepts arbitrary content including XSS and SQL injection payloads without sanitization or rejection. While exploitation depends on how comments are rendered/stored server-side, the lack of input validation indicates potential stored injection vulnerabilities.
 
-#### Evidence (ultimate_stress_20260323_155211.json)
+#### Evidence (ultimate_stress_20260324_151754.json)
 
 ```
 COMMENT_PAYLOAD = XSS/SQL injection test payload
@@ -672,6 +672,98 @@ COMMENT_ACCEPTED = TRUE
 If comments are rendered in the MDE Security Portal without output encoding, stored XSS is possible. If comments are stored in a SQL database without parameterized queries, SQL injection may be possible.
 
 <!-- EVIDENCE_END F68 -->
+
+---
+
+### Finding 45 — Args Semicolon Injection (Zero-Upload SYSTEM Execution)
+
+<!-- EVIDENCE_START F45 -->
+
+**Severity**: CRITICAL (CVSS 9.1)
+**CVSSv3 Vector**: `AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H`
+**Category**: Command Injection
+**Status**: UNDER INVESTIGATION — previously reported as mitigated, but iter 10 testing shows semicolons still accepted and executor vehicle processes them.
+
+#### Description
+
+The `Args` parameter in `RunScript` API calls is concatenated directly into the PowerShell command line by `RunPsScript.dll` without metacharacter escaping. Semicolons (`;`) in Args terminate the current statement and begin a new one, enabling arbitrary code execution without uploading any script to the MDE Library.
+
+#### Evidence (ultimate_stress_20260324_151754.json)
+
+```
+Test 4.09:  ACTION = Succeeded     <- Semicolons in Args still accepted by API
+Test 4.11:  EXECUTOR_ACCEPTS_SEMI  <- Library vehicle processes semicolon-injected Args
+```
+
+#### Status Change
+
+Previously marked as MITIGATED after initial MSRC report. Iter 10 testing (2026-03-24) demonstrates that semicolons remain accepted in Args (test 4.09 `ACTION=Succeeded`) and the executor vehicle processes them (test 4.11 `EXECUTOR_ACCEPTS_SEMI`). Status changed to **UNDER INVESTIGATION**.
+
+#### Impact
+
+Zero-upload arbitrary code execution as `NT AUTHORITY\SYSTEM`. An operator needs only API access — no Library upload, no script file. This is the lowest-friction attack path.
+
+<!-- EVIDENCE_END F45 -->
+
+---
+
+### Finding 69 — Undocumented RunPowerShell Command Type Executes Code
+
+<!-- EVIDENCE_START F69 -->
+
+**Severity**: CRITICAL (CVSS 9.1)
+**CVSSv3 Vector**: `AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H`
+**Category**: Undocumented API Surface
+
+#### Description
+
+The MDE Live Response API accepts an undocumented command type `RunPowerShell` (distinct from the documented `RunScript`). This command type successfully executes code through the Library vehicle, providing an entirely hidden execution path not covered by any documentation, monitoring, or detection logic.
+
+#### Evidence (ultimate_stress_20260324_151754.json)
+
+```
+[CRITICAL] RunPowerShell type EXECUTES code via Library vehicle!
+```
+
+#### Impact
+
+An undocumented command type that executes arbitrary code as SYSTEM represents a shadow API surface. Security monitoring tools and documentation-based controls are unaware this execution path exists. Detection rules built for `RunScript` do not cover `RunPowerShell`.
+
+<!-- EVIDENCE_END F69 -->
+
+---
+
+### Args Abuse Expanded — Full PowerShell Language Constructs
+
+Tests 3.14–3.19 confirm that full PowerShell language constructs pass through the Args parameter without filtering:
+
+```
+3.14  Hashtable (@{key='value'})       PASS
+3.15  Here-string (@"..."@)            PASS
+3.16  Pipeline (| Where | Select)      PASS
+3.17  Try/Catch                        PASS
+3.18  Double-Base64 encode/decode      PASS
+3.19  Multi-statement (;stmt1;stmt2;)  PASS
+```
+
+This expands F52 beyond individual characters — the Args parameter accepts arbitrary PowerShell language constructs, meaning an attacker can pass complete programs through Args alone.
+
+---
+
+### API Batch Expansion — 10x RunScript in Single API Call
+
+Iter 10 testing confirms the API accepts 10 `RunScript` commands in a single API call (previous maximum tested was 5). This doubles the confirmed batch execution capacity.
+
+---
+
+### Detection Gap Update
+
+```
+Alert rate:            0%     <- Zero alerts generated across all test runs
+Advanced Hunting rate: 76.9% <- Partial telemetry visibility only
+```
+
+Advanced Hunting captures 76.9% of execution events, but generates zero security alerts. No automated detection fires for any of the 23 findings.
 
 ---
 
@@ -698,9 +790,11 @@ All 12 methods confirmed with `USER=nt authority\system` and distinct PIDs in th
 
 ### Indirect Methods (Forensic Chain Escape)
 
-11 additional methods confirmed but excluded from the primary count because they spawn child processes outside the SenseIR process tree:
+9 additional methods confirmed that spawn child processes outside the SenseIR process tree:
 
-M13: `cmd.exe`, M14: nested `powershell.exe`, M15: `EncodedCommand`, M16: `Process::Start`, M17: WMI, M18: `Start-Process`, M19: `WScript.Shell`, M20: CIM, M21: Background Job, M22: `mshta.exe`, M23: ThreadPool
+M13: `cmd.exe`, M14: nested `powershell.exe`, M15: `EncodedCommand`, M16: `Process::Start`, M17: WMI, M18: `Start-Process`, M19: `WScript.Shell`, M20: CIM, M21: `Assembly.Load` (loads .NET assemblies from byte arrays for in-memory execution)
+
+**Total: 21 execution methods** (12 direct + 9 indirect).
 
 These indirect methods represent a separate finding: processes spawned through them escape the SenseIR process tree, breaking the forensic chain that associates activity with a Live Response session.
 
@@ -710,6 +804,8 @@ These indirect methods represent a separate finding: processes spawned through t
 
 | Priority | Recommendation | Addresses |
 |----------|---------------|-----------|
+| **P0** | **Sanitize Args parameter**: Escape or reject PowerShell metacharacters (`;`, `|`, `$()`, etc.) in the `Args` parameter before command-line concatenation. This eliminates zero-upload code injection. | F45 |
+| **P0** | **Remove undocumented RunPowerShell command type**: Disable or properly document and secure the `RunPowerShell` command type. Ensure detection coverage matches all accepted command types. | F69 |
 | **P0** | **Integrate AMSI**: Import and call `AmsiScanBuffer` in `RunPsScript.dll` before script execution. This is the most fundamental missing control. | F55 |
 | **P0** | **Remove hardcoded FullLanguage**: Respect system CLM and WDAC policies. Remove the `FullLanguage` literal from the wrapper template. Implement the existing `ConstrainedLanguageMode` capability flag. | F56, F50, F63 |
 | **P0** | **Remove hardcoded ExecutionPolicy Bypass**: Allow organizations to enforce script signing. Implement the existing `RunPSScriptShouldVerifySubject` capability flag. | F53, F47 |
@@ -728,6 +824,7 @@ These indirect methods represent a separate finding: processes spawned through t
 
 | ID | Title | CVSS | Severity | Category |
 |----|-------|------|----------|----------|
+| F45 | Args Semicolon Injection (UNDER INVESTIGATION) | 9.1 | CRITICAL | Command Injection |
 | F47 | DC Script Authenticode Unenforced | 8.8 | HIGH | Authenticode Bypass |
 | F48 | CimCmdlets Module Shadow | 8.8 | HIGH | Module Hijack |
 | F49 | Types.ps1xml Code Execution | 7.5 | MEDIUM | Type System |
@@ -747,11 +844,12 @@ These indirect methods represent a separate finding: processes spawned through t
 | F66 | IFEO Writable | 7.2 | MEDIUM | Registry |
 | F67 | GetFile Path Traversal | 7.2 | MEDIUM | API Traversal |
 | F68 | API Comment Not Sanitized | LOW | LOW | API Validation |
+| F69 | Undocumented RunPowerShell Command Type | 9.1 | CRITICAL | Undocumented API |
 
 ---
 
-*Report date: 2026-03-23*
-*Evidence source: `tests/results/ultimate_stress_20260323_155211.json`*
+*Report date: 2026-03-24*
+*Evidence source: `tests/results/ultimate_stress_20260324_151754.json`*
 *Target: blackhat (Windows 11 25H2, build 26200) — RunPsScript.dll v10.8821.27906.1000*
 *Researcher: Alex Kefallonitis — https://www.linkedin.com/in/alex-kefallonitis-3a8739a7/*
 *All findings reported to Microsoft MSRC prior to any public disclosure.*

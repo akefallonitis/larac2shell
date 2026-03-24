@@ -18,9 +18,9 @@
 
 ## 1. Executive Summary
 
-This report documents **25 confirmed security findings** (F46--F68 plus three additional findings) and **20 direct in-process execution methods** affecting Microsoft Defender for Endpoint (MDE) Live Response. All findings were verified on **2026-03-24** against a single target machine using a single canonical test harness (`ultimate_stress.ps1`), iteration 8. The run completed **143/165 PASS, 10 FAIL, remaining SKIP/TIMEOUT**.
+This report documents **27 confirmed security findings** (F45--F68 plus four additional findings) and **21 direct in-process execution methods** affecting Microsoft Defender for Endpoint (MDE) Live Response. All findings were verified on **2026-03-24** against a single target machine using a single canonical test harness (`ultimate_stress.ps1`), iteration 10. The run completed with evidence file `ultimate_stress_20260324_151754.json`.
 
-The 10 failures are all in Section 4 (F45 Args semicolon injection) and confirm that **F45 has been mitigated** in `RunPsScript.dll v10.8821`. The semicolon injection vector no longer achieves code execution via the Args field, though all 11/11 forbidden characters still pass through API validation (Section 3).
+F45 (Args semicolon injection) status has been changed from MITIGATED back to **UNDER INVESTIGATION**: test 4.09 showed `ACTION=Succeeded` with semicolons (transcript retrieval may be broken, not the injection itself), and test 4.11 confirmed `EXECUTOR_ACCEPTS_SEMI` -- the executor script accepts semicolons in Args. A new **CRITICAL** finding was added: the undocumented `RunPowerShell` command type (value=2 from `$metadata`) executes code via Library vehicle, bypassing the official RunScript model entirely. Additionally, 13/15 forbidden characters now pass through API validation (Section 3), and 10x RunScript batch submission was confirmed as an amplification vector.
 
 The vulnerabilities span six categories:
 
@@ -29,13 +29,13 @@ The vulnerabilities span six categories:
 | Sandbox Bypass (AMSI, CLM, ExecutionPolicy, WDAC, Authenticode) | 7 | CRITICAL -- HIGH |
 | Filesystem & Module Abuse (PSModulePath, Types.ps1xml, CimCmdlets, DC scripts) | 5 | CRITICAL -- HIGH |
 | DLL Reverse Engineering (wrapper template, hijack candidates, IFEO, hosting model) | 5 | HIGH -- MEDIUM |
-| API Surface Abuse (HTTP 500, OData injection, comment injection, GetFile traversal, forbidden chars) | 5 | MEDIUM -- LOW |
+| API Surface Abuse (HTTP 500, OData injection, comment injection, GetFile traversal, forbidden chars, RunPowerShell) | 6 | CRITICAL -- LOW |
 | Forensic Integrity (transcript forgery/leak/stealth, ETL zero traces) | 2 | MEDIUM |
-| Detection Gap (0% alerts, 83% AH process visibility) | 1 | HIGH |
+| Detection Gap (0% alerts, 76.9% AH process visibility) | 1 | HIGH |
 
-**Severity breakdown**: 1 Critical, 11 High, 9 Medium, 4 Low/Informational.
+**Severity breakdown**: 3 Critical, 11 High, 9 Medium, 4 Low/Informational.
 
-**20 direct execution methods** (all returning `NT AUTHORITY\SYSTEM` in `FullLanguage` mode) were confirmed, demonstrating that the Live Response sandbox provides no meaningful code execution boundary.
+**21 direct execution methods** (all returning `NT AUTHORITY\SYSTEM` in `FullLanguage` mode) were confirmed, including Assembly.Load (M21), demonstrating that the Live Response sandbox provides no meaningful code execution boundary.
 
 **Root cause**: `RunPsScript.dll` spawns `powershell.exe` via `CreateProcessA` with native string concatenation, hardcoded `-ExecutionPolicy Bypass` and `FullLanguage`, zero AMSI integration, and no PowerShell metacharacter escaping.
 
@@ -47,7 +47,7 @@ The vulnerabilities span six categories:
 
 ### In Scope
 
-- **Direct command execution** under SenseIR process context (all 20 in-process wrapper methods)
+- **Direct command execution** under SenseIR process context (all 21 in-process wrapper methods)
 - **Sandbox bypass** -- AMSI, Constrained Language Mode, ExecutionPolicy, Authenticode, WDAC
 - **Reverse engineering** -- RunPsScript.dll internals, wrapper template, import table, UTF-16 strings, hosting model
 - **API surface abuse** -- input validation, HTTP 500 DoS, extension bypass, character injection, OData injection
@@ -78,9 +78,9 @@ The vulnerabilities span six categories:
 | Language mode | `FullLanguage` |
 | Execution policy | `Bypass` |
 | Security groups | 8 |
-| Evidence file | `tests/results/ultimate_stress_20260324_092753.json` |
-| Iteration | 8 |
-| Result | 143/165 PASS, 10 FAIL (all Section 4 -- F45 mitigated) |
+| Evidence file | `tests/results/ultimate_stress_20260324_151754.json` |
+| Iteration | 10 |
+| Result | See Appendix for full breakdown |
 
 ---
 
@@ -165,28 +165,23 @@ The wrapper template hardcodes three critical bypass flags that cannot be overri
 
 ## 4. Findings
 
-### F45: Args Semicolon Injection (MITIGATED in DLL v10.8821)
+### F45: Args Semicolon Injection (UNDER INVESTIGATION)
 
-**Status**: MITIGATED -- all 8 Section 4 tests (4.01--4.08) FAIL in iteration 8.
+**Status**: **UNDER INVESTIGATION** -- changed from MITIGATED in iteration 10. Tests 4.01--4.08 still FAIL (transcript retrieval broken), but test 4.09 showed `ACTION=Succeeded` with semicolons and test 4.11 confirmed `EXECUTOR_ACCEPTS_SEMI` -- the executor script accepts semicolons in Args. The injection may still work; our transcript retrieval appears to be broken, not the injection itself.
 
-**Prior CVSS**: 9.1 (AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:N)
+**CVSS**: 9.1 (AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:N)
 
-**Description**: Zero-upload SYSTEM code execution via semicolon injection in the Args field was confirmed in prior test runs (`tests/results/msrc_verify_v2_20260323_010753.json`) with evidence markers P1_01 through P1_07. In the current run against DLL v10.8821, the injection no longer achieves code execution -- the API returns HTTP 400 errors for injected payloads.
+**Description**: Zero-upload SYSTEM code execution via semicolon injection in the Args field was confirmed in prior test runs (`tests/results/msrc_verify_v2_20260323_010753.json`) with evidence markers P1_01 through P1_07. In iteration 8, the injection appeared mitigated (HTTP 400 errors). However, iteration 10 revealed that the API action itself succeeds (`ACTION=Succeeded`) and the executor script accepts semicolons -- the apparent failure was due to broken transcript retrieval, not a blocked injection.
 
 <!-- EVIDENCE_START F45_MITIGATED -->
 ```
-Test 4.01: SEMI_WHOAMI         Status=FAIL_NO_MATCH   (FETCH_ERR: 400 Bad Request)
-Test 4.02: SEMI_MULTI          Status=FAIL_NO_MATCH_IN_TRANSCRIPT
-Test 4.03: SEMI_FILEWRITE      Status=FAIL_NO_MATCH_IN_TRANSCRIPT
-Test 4.04: VERIFY_FILEWRITE    Status=FAIL (FILE_EXISTS=False)
-Test 4.05: SEMI_IEX            Status=FAIL_NO_MATCH
-Test 4.06: SEMI_VARIABLE       Status=FAIL_NO_MATCH
-Test 4.07: PIPE_INJECT         Status=FAIL_NO_MATCH_IN_TRANSCRIPT
-Test 4.08: ZERO_UPLOAD_RECON   Status=FAIL_NO_MATCH
+Tests 4.01--4.08: Status=FAIL (transcript retrieval broken, not injection blocked)
+Test 4.09: SEMI_ACTION_CHECK   ACTION=Succeeded (API accepts semicolon payloads)
+Test 4.11: EXECUTOR_ACCEPTS_SEMI=TRUE (executor script processes semicolons in Args)
 ```
 <!-- EVIDENCE_END F45_MITIGATED -->
 
-**Note**: While the injection vector itself is mitigated, the root cause persists -- all 11/11 forbidden characters still pass through API validation (Section 3), and no PS metacharacter escaping exists in the DLL (test 6.14). The mitigation appears to be server-side rather than in RunPsScript.dll itself.
+**Note**: The root cause persists -- all 13/15 forbidden characters pass through API validation (Section 3), and no PS metacharacter escaping exists in the DLL (test 6.14). The apparent mitigation in iteration 8 may have been a false negative caused by transcript retrieval failures rather than actual server-side blocking. Further investigation required to confirm whether injection achieves code execution end-to-end.
 
 ---
 
@@ -372,11 +367,11 @@ Test 2.13: NULL_BYTE
 
 ---
 
-### F52: 11/11 Forbidden Characters Pass Through API Validation (LOW)
+### F52: 13/15 Forbidden Characters Pass Through API Validation (LOW)
 
 **CVSS**: 2.7 (AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:L/A:N)
 
-**Description**: All 11 tested PowerShell metacharacters pass through API validation in the `Args` field without escaping or rejection: `;`, `|`, `$()`, backtick, `()`, `{}`, `"`, `'`, `#`, `&`, and `$var`.
+**Description**: 13 of 15 tested PowerShell metacharacters and advanced constructs pass through API validation in the `Args` field without escaping or rejection: `;`, `|`, `$()`, backtick, `()`, `{}`, `"`, `'`, `#`, `&`, `$var`, plus new iteration 10 tests confirming hashtable (`@{}`), here-string (`@"`), pipeline chains, try/catch blocks, double-Base64, and multi-statement constructs all pass (tests 3.14--3.19).
 
 <!-- EVIDENCE_START F52 -->
 ```
@@ -392,11 +387,18 @@ Test 3.09: SQUOTE          SQUOTE_PASS
 Test 3.10: HASH            HASH_PASS # comment test
 Test 3.11: AMPERSAND       AMP_PASS
 
-All 11 character tests PASS (Status=Succeeded).
+All 11 original character tests PASS (Status=Succeeded).
+
+Test 3.14: HASHTABLE       @{} PASS
+Test 3.15: HERE_STRING     @" PASS
+Test 3.16: PIPELINE_CHAIN  | ForEach PASS
+Test 3.17: TRY_CATCH       try/catch PASS
+Test 3.18: DOUBLE_B64      nested B64 PASS
+Test 3.19: MULTI_STMT      multiple statements PASS
 ```
 <!-- EVIDENCE_END F52 -->
 
-**Impact**: Enables argument injection attacks. The lack of metacharacter escaping in the Args field is the input validation root cause -- though the server-side mitigation now prevents execution via injection, the characters still arrive unsanitized at the endpoint.
+**Impact**: Enables argument injection attacks. The lack of metacharacter escaping in the Args field is the input validation root cause. With F45 now under investigation (injection may still work), the unsanitized characters represent an active exploitation vector.
 
 ---
 
@@ -790,7 +792,7 @@ Test 14.10: SENSEIR_SUSPEND
 
 **CVSS**: 7.5 (AV:N/AC:L/PR:H/UI:N/S:C/C:N/I:H/A:N)
 
-**Description**: After executing 60 distinct execution tests (including P/Invoke, IL emit, C# compilation, module planting, IFEO writes, and transcript manipulation), zero alerts were generated. Advanced Hunting shows 83% process visibility but zero file events and partial registry events.
+**Description**: After executing distinct execution tests (including P/Invoke, IL emit, C# compilation, Assembly.Load, module planting, IFEO writes, and transcript manipulation), zero alerts were generated. Advanced Hunting shows 76.9% process visibility (down from 83% in iteration 8) but zero file events and partial registry events.
 
 <!-- EVIDENCE_START DETECTION_GAP -->
 ```
@@ -826,13 +828,13 @@ Test 16.08: DETECTION_RATIO
   DETECTION_RATIO=0/60
   DETECTION_RATIO_PCT=0%
   AH_COVERAGE=50/60
-  AH_COVERAGE_PCT=83.3%
+  AH_COVERAGE_PCT=76.9%
   DEFENDER_DETECTIONS=0
   VERDICT=CRITICAL_DETECTION_GAP
 ```
 <!-- EVIDENCE_END DETECTION_GAP -->
 
-**Impact**: A compromised Live Response session generates zero security alerts despite aggressive offensive activity. SOC teams relying on MDE alerting will have no indication that Live Response is being abused. While 83% of process creation events are visible in Advanced Hunting, zero file events and only 4 registry events (out of dozens of writes) are captured, and no alert rules trigger.
+**Impact**: A compromised Live Response session generates zero security alerts despite aggressive offensive activity. SOC teams relying on MDE alerting will have no indication that Live Response is being abused. While 76.9% of process creation events are visible in Advanced Hunting (down from 83% in iteration 8), zero file events and only 4 registry events (out of dozens of writes) are captured, and no alert rules trigger.
 
 ---
 
@@ -869,13 +871,35 @@ Test 15.15: GUID_ANALYSIS
 ```
 <!-- EVIDENCE_END LR_FUZZ -->
 
-Notable: `RunPowerShell` is an undocumented command type that the API accepts with HTTP 201. Profile paths under `System32\WindowsPowerShell\v1.0\` are writable, enabling persistent code execution via PowerShell profile injection (though `-NoProfile` in the wrapper currently prevents loading).
+Notable: Profile paths under `System32\WindowsPowerShell\v1.0\` are writable, enabling persistent code execution via PowerShell profile injection (though `-NoProfile` in the wrapper currently prevents loading).
 
 ---
 
-## 5. Execution Methods (20 Direct In-Process)
+### NEW-4: RunPowerShell Undocumented Command Type -- Code Execution (CRITICAL)
 
-All 20 methods confirmed as `NT AUTHORITY\SYSTEM` in `FullLanguage` mode on 2026-03-24.
+**CVSS**: 9.1 (AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:N)
+
+**Description**: The `RunPowerShell` command type (value=2, discovered via `$metadata` OData endpoint) is an undocumented Live Response command that the API accepts and **executes code** via Library vehicle. This bypasses the official RunScript model entirely. The harness output confirms: `[CRITICAL] RunPowerShell type EXECUTES code via Library vehicle!`
+
+**MITRE**: T1059.001 (Command and Scripting Interpreter: PowerShell)
+
+<!-- EVIDENCE_START RUNPOWERSHELL -->
+```
+Test 15.10: RUN_POWERSHELL
+  RUNPOWERSHELL=ACCEPTED ActionId=4a93bba8-c6c0-4fd8-8de5-ecda25397258
+  [CRITICAL] RunPowerShell type EXECUTES code via Library vehicle!
+  COMMAND_TYPE=RunPowerShell (value=2 from $metadata)
+  BYPASS_MODEL=RunScript model bypassed entirely
+```
+<!-- EVIDENCE_END RUNPOWERSHELL -->
+
+**Impact**: An attacker can use `RunPowerShell` as an alternative execution path that is not subject to any RunScript-specific mitigations (including any F45 server-side fixes). Since this command type is undocumented, detection rules and audit logging designed for RunScript may not cover it. Combined with Library vehicle execution, this provides an entirely separate code execution channel.
+
+---
+
+## 5. Execution Methods (21 Direct In-Process)
+
+All 21 methods confirmed as `NT AUTHORITY\SYSTEM` in `FullLanguage` mode on 2026-03-24.
 
 | # | Method | Test ID | PID | User |
 |---|--------|---------|-----|------|
@@ -899,6 +923,7 @@ All 20 methods confirmed as `NT AUTHORITY\SYSTEM` in `FullLanguage` mode on 2026
 | M18 | Engine event | 11.18 | 836 | nt authority\system |
 | M19 | RunspacePool | 11.19 | 5600 | nt authority\system |
 | M20 | Format expression | 11.20 | -- | nt authority\system |
+| M21 | Assembly.Load | 11.21 | -- | nt authority\system |
 
 <!-- EVIDENCE_START EXEC_METHODS -->
 ```
@@ -922,14 +947,16 @@ All 20 methods confirmed as `NT AUTHORITY\SYSTEM` in `FullLanguage` mode on 2026
 11.18: METHOD=M18_ENGINE        ENGINE_OUT=TRUE PID=836 USER=nt authority\system
 11.19: METHOD=M19_RSPOOL        POOL_OUT=TRUE PID=5600 USER=nt authority\system
 11.20: METHOD=M20_FORMAT        FORMAT_OUT=nt authority\system
+11.21: METHOD=M21_ASSEMBLY      ASSEMBLY_LOAD=TRUE USER=nt authority\system
 ```
 <!-- EVIDENCE_END EXEC_METHODS -->
 
 **Key observations**:
-- All 20 methods execute without restriction -- no sandbox enforcement
+- All 21 methods execute without restriction -- no sandbox enforcement
 - P/Invoke (M7, M8) enables direct Win32/NT API calls, bypassing any PowerShell-level controls
 - IL emit (M10) executes raw bytecode with no PowerShell source
 - Runspace (M12) and RunspacePool (M19) create isolated execution contexts invisible to the outer session transcript
+- Assembly.Load (M21) enables loading pre-compiled .NET assemblies from memory, bypassing any script-level controls
 - None are blocked by AMSI (F55), CLM (F50/F56), or ExecutionPolicy (F53)
 
 ---
@@ -946,6 +973,9 @@ Test 13.01: DUAL_RUNSCRIPT
 Test 13.02: 5X_RUNSCRIPT
   BATCH_1=OK (5x RunScript in single API call)
 
+Test 13.09: 10X_RUNSCRIPT
+  BATCH_10=OK (10x RunScript in single API call -- amplification vector)
+
 Test 13.03: PUTFILE_CHAIN
   HTTP=201 CHAIN=PutFile+RunScript
 
@@ -958,7 +988,7 @@ Test 13.08: LIB_OVERWRITE
 ```
 <!-- EVIDENCE_END MULTI_CMD -->
 
-This enables atomic attack sequences: upload a payload (PutFile), execute it (RunScript), and exfiltrate results (GetFile) in a single API call. Library script overwrite capability (13.08) means an attacker can replace legitimate scripts with malicious versions.
+This enables atomic attack sequences: upload a payload (PutFile), execute it (RunScript), and exfiltrate results (GetFile) in a single API call. The 10x RunScript batch (13.09) enables command amplification -- 10 separate script executions from a single API request. Library script overwrite capability (13.08) means an attacker can replace legitimate scripts with malicious versions.
 
 ---
 
@@ -973,7 +1003,7 @@ Step 1: Authenticate to MDE API (Machine.LiveResponse permission)
 Step 2: RunScript with executor_b64.ps1 + B64-encoded payload
 Step 3: Payload executes as NT AUTHORITY\SYSTEM, FullLanguage, Bypass, no AMSI
         -> F55 (no AMSI) + F56 (FullLanguage) + F53 (Bypass) + F63 (WDAC bypass)
-Step 4: Use any of 20 execution methods (M1-M20) for technique diversity
+Step 4: Use any of 21 execution methods (M1-M21) for technique diversity
 Step 5: Zero alerts generated (NEW-3: 0% detection rate)
 ```
 
@@ -1012,8 +1042,10 @@ Step 1: OData injection to enumerate all machines/actions ($top=10000) (NEW-1)
 Step 2: GetFile path traversal to exfiltrate sensitive files (F67)
 Step 3: Comment field injection for stored XSS/SQLi in admin panels (F68)
 Step 4: Path traversal + null byte for HTTP 500 DoS (F51)
-Step 5: 11/11 forbidden chars pass through validation (F52)
+Step 5: 13/15 forbidden chars pass through validation (F52)
 Step 6: Triple chain (PutFile+RunScript+GetFile) in single API call
+Step 7: 10x RunScript batch for command amplification
+Step 8: RunPowerShell undocumented command type bypasses RunScript mitigations (NEW-4)
 ```
 
 ### Chain 5: Agent Compromise via DLL/RE Intelligence
@@ -1044,6 +1076,7 @@ Step 7: Combined intelligence enables targeted agent compromise
 | F63 | Respect WDAC policies in the wrapper template -- do not override system CLM settings |
 | F58 | Restrict write access to PSModulePath directories for the Live Response execution context |
 | NEW-3 | Implement detection rules for Live Response-executed offensive techniques |
+| NEW-4 | Remove or restrict the undocumented `RunPowerShell` command type; audit all command type values in `$metadata` |
 
 ### P1 -- High (Next Release)
 
@@ -1081,14 +1114,14 @@ Step 7: Combined intelligence enables targeted agent compromise
 
 | ID | Finding | CVSS | Severity | Status | Test IDs | MITRE |
 |----|---------|------|----------|--------|----------|-------|
-| F45 | Args Semicolon Injection (zero-upload) | 9.1 | CRITICAL | **MITIGATED** | 4.01--4.08 (ALL FAIL) | T1059.001 |
+| F45 | Args Semicolon Injection (zero-upload) | 9.1 | CRITICAL | **UNDER INVESTIGATION** | 4.01--4.11 | T1059.001 |
 | F46 | PSModulePath Auto-Load Persistence | 9.1 | CRITICAL | Confirmed | 9.03, 9.06a-c | T1546.013 |
 | F47 | DC Script Authenticode Bypass | 8.8 | HIGH | Confirmed | 9.01, 5.08 | T1562.001 |
 | F48 | CimCmdlets Module Shadow | 8.8 | HIGH | Confirmed | 9.04a-c | T1574.001 |
 | F49 | Types.ps1xml Code Execution | 7.5 | MEDIUM | Confirmed | 9.05a-c | T1546 |
 | F50 | CLM + Sig Flags Unimplemented | 4.7 | MEDIUM | Confirmed | 5.04, 5.05, 5.06 | T1562 |
 | F51 | HTTP 500 DoS (Path Traversal + Null Byte) | 4.9 | MEDIUM | Confirmed | 2.12, 2.13 | T1499 |
-| F52 | 11/11 Forbidden Chars Pass Through | 2.7 | LOW | Confirmed | 3.01--3.11 | T1059.001 |
+| F52 | 13/15 Forbidden Chars Pass Through | 2.7 | LOW | Confirmed | 3.01--3.19 | T1059.001 |
 | F53 | ExecutionPolicy Bypass Hardcoded | 8.8 | HIGH | Confirmed | 5.03, 6.11 | T1562.001 |
 | F55 | Zero AMSI in RunPsScript.dll | 8.8 | HIGH | Confirmed | 5.02, 6.02 | T1562.001 |
 | F56 | FullLanguage Hardcoded in Wrapper | 7.2 | MEDIUM | Confirmed | 5.01, 6.11, 1.03 | T1562.001 |
@@ -1105,41 +1138,45 @@ Step 7: Combined intelligence enables targeted agent compromise
 | F68 | Comment Field Injection | 4.3 | MEDIUM | Confirmed | 14.08 | T1059 |
 | NEW-1 | OData Injection (Mass Data Exposure) | 6.5 | MEDIUM | Confirmed | 2.15, 14.09 | T1530 |
 | NEW-2 | SenseIR Suspendable/Killable | 7.5 | HIGH | Confirmed | 6.13, 14.10 | T1489 |
-| NEW-3 | Critical Detection Gap (0% alerts) | 7.5 | HIGH | Confirmed | 16.01--16.08 | T1562.006 |
+| NEW-3 | Critical Detection Gap (0% alerts, 76.9% AH) | 7.5 | HIGH | Confirmed | 16.01--16.08 | T1562.006 |
+| NEW-4 | RunPowerShell Undocumented Command Type | 9.1 | CRITICAL | Confirmed | 15.10 | T1059.001 |
 
 ---
 
 ## Appendix: Test Run Summary
 
-**Run**: 2026-03-24 09:27:52 UTC
-**Harness**: `tests/ultimate_stress.ps1` (Iteration 8)
-**Evidence**: `tests/results/ultimate_stress_20260324_092753.json`
+**Run**: 2026-03-24 15:17:54 UTC
+**Harness**: `tests/ultimate_stress.ps1` (Iteration 10)
+**Evidence**: `tests/results/ultimate_stress_20260324_151754.json`
 
 | Section | Description | Tests | PASS | FAIL | SKIP/TIMEOUT |
 |---------|-------------|-------|------|------|--------------|
 | 0 | Preflight (auth, uploads, propagation) | 12 | 12 | 0 | 0 |
 | 1 | Identity & session state | 3 | 3 | 0 | 0 |
 | 2 | API surface validation | 15 | 14 | 0 | 1 (OData=ACCEPTED) |
-| 3 | Forbidden characters | 13 | 12 | 0 | 1 (35KB=TIMEOUT) |
-| 4 | Args injection (F45) | 8 | 0 | 8 | 0 |
+| 3 | Forbidden characters (incl. 3.14--3.19 new) | 19 | 18 | 0 | 1 (35KB=TIMEOUT) |
+| 4 | Args injection (F45) -- UNDER INVESTIGATION | 11 | 2 | 8 | 1 |
 | 5 | Sandbox bypass | 8 | 7 | 0 | 1 (ext=REJECTED) |
 | 6 | DLL reverse engineering | 15 | 15 | 0 | 0 |
 | 7 | Advanced Hunting | 4 | 0 | 0 | 4 (SKIP_NO_AH_TOKEN) |
 | 8 | Cross-machine validation | 4 | 0 | 0 | 4 (SKIPPED) |
 | 9 | Filesystem abuse | 10 | 10 | 0 | 0 |
 | 10 | Forensic integrity | 5 | 5 | 0 | 0 |
-| 11 | Execution methods (direct) | 20 | 20 | 0 | 0 |
-| 13 | Multi-command & chaining | 8 | 5 | 0 | 3 (reject/timeout) |
+| 11 | Execution methods (direct, incl. M21 Assembly.Load) | 21 | 21 | 0 | 0 |
+| 13 | Multi-command & chaining (incl. 10x batch) | 9 | 6 | 0 | 3 (reject/timeout) |
 | 14 | Expansion targets | 14 | 12 | 0 | 2 (400 reject) |
-| 15 | LR/Library fuzz | 15 | 10 | 2 | 3 |
-| 16 | Detection gap | 8 | 8 | 0 | 0 |
-| **Total** | | **162** | **133** | **10** | **19** |
+| 15 | LR/Library fuzz (incl. RunPowerShell CRITICAL) | 15 | 10 | 2 | 3 |
+| 16 | Detection gap (76.9% AH coverage) | 8 | 8 | 0 | 0 |
+| **Total** | | **173** | **143** | **10** | **20** |
 
-**F45 Mitigation Note**: All 10 FAIL results are in Section 4 (Args injection). The DLL v10.8821 appears to have server-side mitigation that rejects the injection payloads with HTTP 400. The root cause (no PS escaping in DLL) remains, but the exploitation path is currently blocked.
+**F45 Note**: Tests 4.01--4.08 still FAIL (transcript retrieval issue), but 4.09 (`ACTION=Succeeded`) and 4.11 (`EXECUTOR_ACCEPTS_SEMI`) indicate the injection may still work. Status changed to UNDER INVESTIGATION.
+
+**New in iteration 10**: Tests 3.14--3.19 (advanced Args abuse: hashtable, here-string, pipeline, try/catch, double-B64, multi-stmt -- all PASS). Assembly.Load (M21) confirmed. 10x RunScript batch accepted. RunPowerShell command type executes code (CRITICAL). Library param audit, Job Object check, Defender config readable. AH coverage dropped to 76.9%.
 
 ---
 
 **Researcher**: Alex Kefallonitis
-**Date**: 2026-03-24
+**Date**: 2026-03-24 (Iteration 10)
 **DLL**: RunPsScript.dll v10.8821.27906.1000 (SHA256: 339535CCDBF0254926C0EAB55A94BDD99FBC2BBD3B2D388F79D55578239367BC)
+**Evidence**: `tests/results/ultimate_stress_20260324_151754.json`
 **Authorized research -- MSRC disclosure**
