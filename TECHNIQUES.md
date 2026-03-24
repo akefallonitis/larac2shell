@@ -63,18 +63,22 @@ The wrapper contains both `AllSigned` and `Bypass` as adjacent strings. `Bypass`
 
 ### 1.4 Execution Context
 
-Every Live Response script runs with this fixed context (test 1.03):
+Every Live Response script runs with this fixed context (tests 1.03, 6.17, 6.19):
 
 | Property | Value |
 |----------|-------|
 | User | `NT AUTHORITY\SYSTEM` |
+| Integrity Level | `Medium` (unexpected for SYSTEM -- see F75) |
 | LanguageMode | `FullLanguage` |
 | ExecutionPolicy | `Bypass` |
 | Security Groups | 8 |
-| Privileges | 28+ including `SeDebugPrivilege` |
+| Privileges | 28+ including `SeDebugPrivilege`, `SeImpersonatePrivilege`, `SeTcbPrivilege`, `SeLoadDriverPrivilege`, `SeBackupPrivilege`, `SeRestorePrivilege` |
 | Add-Type | Available |
 | P/Invoke | Available |
-| AMSI | Not loaded |
+| AMSI | `amsi.dll` loaded by PowerShell but never called (F55) |
+| Job Object | None -- no CPU/memory/process containment (F74) |
+
+**Wrapper command line** (test 6.19): `powershell.exe -ExecutionPolicy Bypass -NoProfile -NonInteractive -Command`. Args are passed as part of the `-Command` string, NOT as script parameters. The invocation line is `& $sb` where `$sb` is a ScriptBlock variable containing the script content. Total command line length: ~2772 characters.
 
 ---
 
@@ -249,12 +253,13 @@ All 20 methods execute within the same PowerShell process spawned by the LR wrap
 
 The Live Response execution environment bypasses every standard PowerShell security boundary. These are not individual bugs -- they are architectural decisions embedded in RunPsScript.dll.
 
-### F55: No AMSI (CVSS 8.8)
+### F55: AMSI Never Called — DLL Imports Absent, amsi.dll Dormant (CVSS 8.8)
 
-`AmsiScanBuffer` and `AmsiInitialize` are absent from the RunPsScript.dll import table. The spawned `powershell.exe` does not load `amsi.dll`. No anti-malware scan occurs on any script content.
+`AmsiScanBuffer` and `AmsiInitialize` are absent from the RunPsScript.dll import table. However, `amsi.dll` IS loaded by `powershell.exe` itself (test 6.16: `AMSI_DLL_LOADED=True`, loaded from `C:\WINDOWS\SYSTEM32\amsi.dll`, `TOTAL_MODULES=71`, `CLR_VERSION=v4.0.30319`). Since RunPsScript.dll never calls `AmsiScanBuffer`, AMSI scanning never occurs -- the DLL is present but dormant.
 
-- **Evidence**: Test 5.02 `AMSI_NOT_LOADED=TRUE`, Test 6.02 `AMSI_IMPORT=ABSENT`
-- **Impact**: Known-malicious PowerShell patterns execute unimpeded. No AMSI bypass technique is needed -- AMSI is simply not present.
+- **Evidence**: Test 5.02 `AMSI_NOT_LOADED=TRUE` (no AMSI scan), Test 6.02 `AMSI_IMPORT=ABSENT`, Test 6.16 `AMSI_DLL_LOADED=True` (loaded by PS, never called)
+- **Impact**: Known-malicious PowerShell patterns execute unimpeded. No AMSI bypass technique is needed -- AMSI is loaded but never invoked.
+- **Correction**: Previous reports stated amsi.dll was not loaded. Iter 11 probe 6.16 clarifies that amsi.dll is loaded by PowerShell.exe but RunPsScript.dll never calls AmsiScanBuffer, so scanning never occurs.
 - **MITRE**: T1562.001
 
 ### F56: FullLanguage Hardcoded (CVSS 7.2)
@@ -310,12 +315,13 @@ After executing 60+ distinct tests including P/Invoke, IL emit, C# compilation, 
 
 Beyond the bypass stack, the Live Response execution environment lacks fundamental containment mechanisms.
 
-### F70: SenseIR Process Injectable (CVSS 7.5)
+### F70: SenseIR Process Suspendable/Terminable — Not Injectable (CVSS 7.5)
 
-The LR PowerShell process has `SUSPEND_RESUME` (0x800) and `TERMINATE` (0x1) access rights to SenseIR.exe. No PPL protection prevents this.
+The LR PowerShell process has `SUSPEND_RESUME` and `TERMINATE` access rights to both SenseIR.exe and MsSense.exe. However, injection-relevant rights are DENIED: `VM_OPERATION`, `VM_READ`, `CREATE_THREAD`, `VM_WRITE`, `ALL_ACCESS`, `DUP_HANDLE`, `QUERY_INFO` all denied. `INJECTABLE=False`.
 
-- **Evidence**: Test 6.13 `ACCESS=SUSPEND_RESUME|GRANTED`, `ACCESS=TERMINATE|GRANTED`
-- **Impact**: A script can suspend SenseIR to prevent other operators from initiating sessions, or terminate it to disable the LR handler entirely
+- **Evidence**: Test 6.13 `ACCESS=SUSPEND_RESUME|GRANTED`, `ACCESS=TERMINATE|GRANTED`; Test 14.10 `INJECTABLE=False` (VM_OPERATION, VM_READ, CREATE_THREAD, VM_WRITE all DENIED)
+- **Impact**: A script can suspend or kill SenseIR/MsSense to disrupt LR operations, but cannot inject code into these processes. Still a finding (denial-of-service to the handler) but not as severe as code injection.
+- **Correction**: Previous reports implied injectable. Iter 11 probe 14.10 confirms only suspend/terminate, not inject.
 - **MITRE**: T1562.001
 
 ### F66: IFEO Registry Writable (CVSS 8.8)
@@ -333,9 +339,14 @@ SENSE and SenseIR ETW provider GUIDs and logging levels are enumerable from with
 - **Evidence**: Test 14.04 `ETW_PROVIDERS=4`, GUIDs `b6d775ef-1436-4fe6-bad3-9e436319e218` (SenseIR), `fae96d09-ade1-5223-0098-af7b67348531` (SENSE)
 - **Impact**: Enables targeted ETW manipulation (trace session hijacking, provider disabling) from SYSTEM context
 
-### No Job Object Containment
+### F74: No Job Object Containment (CVSS 7.2)
 
 The PowerShell process spawned by RunPsScript.dll is not placed in a Windows Job Object. There are no CPU, memory, I/O, or process-count limits. Child processes are unconstrained.
+
+- **Evidence**: Test 15.36 `JOB_OBJECT=False` -- process runs completely unrestricted
+- **Impact**: No sandbox containment. Scripts can consume unlimited resources, spawn unlimited child processes, and manipulate their own execution environment without restriction.
+- **IPC**: Test 6.18 confirms `MDE_PIPES=0` (no MDE named pipes found, `TOTAL_PIPES=24`). SenseIR does NOT use named pipes for IPC, ruling out pipe-based tampering.
+- **MITRE**: T1562.001
 
 ### F72: PS Profile Paths Writable (CVSS 8.8)
 
@@ -370,7 +381,7 @@ Transcript files are stored in a SYSTEM-writable directory. Fake transcripts can
 
 ### 6.2 Wrapper Template Structure
 
-Extracted from DLL via UTF-16 string analysis (test 14.01):
+Extracted from DLL via UTF-16 string analysis (tests 14.01, 6.22):
 
 The wrapper contains both `AllSigned` and `Bypass` as execution policy values at offset 489028. The `Bypass` value is the one actually used in the command line, making `AllSigned` dead code. The `FullLanguage` conditional at offset 489981 always evaluates to force FullLanguage mode.
 
@@ -388,6 +399,18 @@ powershell.exe -ExecutionPolicy Bypass -NoProfile -NonInteractive
     & 'PSScript_{GUID}.ps1' <ARGS>
   }"
 ```
+
+**Dead code identified in wrapper template** (test 6.22):
+
+| Dead Code | Description |
+|-----------|-------------|
+| `-ExecutionPolicy AllSigned` | Path exists but `Bypass` always wins |
+| SHA256 hash verification | Hash verification code present but never enforced |
+| `RunPowerShellScript: Failed to verify script is Microsoft signed` | Verification function exists but is never called |
+| `-EncodedCommand` references | Present in template strings but not used in actual execution |
+| `RegDeleteValue` and registry operation strings | Registry cleanup logic present in template |
+
+The wrapper also contains `Start-Transcript` references, confirming transcript capture is initiated from within the wrapper itself.
 
 ### 6.3 Import Table Analysis
 

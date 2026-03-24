@@ -24,11 +24,11 @@ The root cause is `RunPsScript.dll`, which:
 1. Uses native C/C++ string concatenation via `CreateProcessA` with no PowerShell metacharacter sanitization
 2. Hardcodes `-ExecutionPolicy Bypass` — permanently disabling script signing enforcement
 3. Hardcodes `FullLanguage` mode — overriding any system CLM or WDAC policy
-4. Does not import `AmsiScanBuffer` — providing zero anti-malware scanning
+4. Does not import `AmsiScanBuffer` — `amsi.dll` is loaded by PowerShell but never called, providing zero anti-malware scanning
 
 These findings were confirmed on 2026-03-24 against the latest MDE agent (RunPsScript.dll v10.8821.27906.1000).
 
-**23 confirmed findings** across 6 categories: sandbox bypass, filesystem integrity, API validation, DLL reverse engineering, registry abuse, and forensic integrity.
+**26 confirmed findings** across 6 categories: sandbox bypass, filesystem integrity, API validation, DLL reverse engineering, registry abuse, and forensic integrity.
 
 ---
 
@@ -37,10 +37,10 @@ These findings were confirmed on 2026-03-24 against the latest MDE agent (RunPsS
 `RunPsScript.dll` (v10.8821.27906.1000, SHA256 `339535CCDBF0254926C0EAB55A94BDD99FBC2BBD3B2D388F79D55578239367BC`, 1,390,000 bytes) builds the PowerShell execution wrapper via native string concatenation and launches it with `CreateProcessA`:
 
 ```
-powershell.exe -NonInteractive -NoProfile -WindowStyle Hidden
-  -ExecutionPolicy Bypass
-  -Command "& { ...wrapper template... ; & 'PSScript_{GUID}.ps1' <ARGS>}"
+powershell.exe -ExecutionPolicy Bypass -NoProfile -NonInteractive -Command "& { ... }"
 ```
+
+**Wrapper command line confirmed** (iter 11, test 6.19): `CMDLINE_LEN=2772`. Args are passed as part of the `-Command` string, NOT as script parameters. The invocation line is `& $sb` where the script content is in a ScriptBlock variable. `MYINVOCATION_LINE=& $sb`.
 
 The wrapper template, extracted from the DLL at offset 489981, contains:
 
@@ -55,7 +55,7 @@ Key architectural flaws in this design:
 | `<ARGS>` parameter | Escaped/sanitized | Raw concatenation — PS metacharacters execute |
 | ExecutionPolicy | Configurable per tenant | Hardcoded `Bypass` — cannot be overridden |
 | LanguageMode | Respect system CLM/WDAC | Hardcoded `FullLanguage` — overrides all policy |
-| AMSI integration | `AmsiScanBuffer` called pre-execution | `AmsiScanBuffer` absent from DLL import table |
+| AMSI integration | `AmsiScanBuffer` called pre-execution | `AmsiScanBuffer` absent from DLL import table; `amsi.dll` loaded by PS but dormant |
 | Script signing | Authenticode enforced | `RunPSScriptShouldVerifySubject` flag ignored |
 
 **Confirmed process chain**: `powershell.exe` (PID 6728) -> `SenseIR.exe` (PID 5416) -> `MsSense.exe` (PID 3216) -> `services.exe` (PID 828)
@@ -332,7 +332,7 @@ All Authenticode signature protections on Live Response scripts are rendered ino
 
 ---
 
-### Finding 55 — Zero AMSI Integration in RunPsScript.dll
+### Finding 55 — AMSI Never Called: DLL Imports Absent, amsi.dll Loaded but Dormant
 
 <!-- EVIDENCE_START F55 -->
 
@@ -342,19 +342,24 @@ All Authenticode signature protections on Live Response scripts are rendered ino
 
 #### Description
 
-`RunPsScript.dll` does not import `AmsiScanBuffer` or `AmsiInitialize` from `amsi.dll`. PowerShell's AMSI integration requires the hosting application to call `AmsiScanBuffer` before script execution. Since `RunPsScript.dll` never calls it, all script content — including payloads injected via the Args parameter — executes without any anti-malware scan. This is not a bypass of AMSI; AMSI is simply absent from the execution pipeline.
+`RunPsScript.dll` does not import `AmsiScanBuffer` or `AmsiInitialize` from `amsi.dll`. PowerShell's AMSI integration requires the hosting application to call `AmsiScanBuffer` before script execution. Since `RunPsScript.dll` never calls it, all script content executes without any anti-malware scan.
+
+**Correction (iter 11, test 6.16)**: `amsi.dll` IS loaded by `powershell.exe` itself (`AMSI_DLL_LOADED=True`, path `C:\WINDOWS\SYSTEM32\amsi.dll`, `TOTAL_MODULES=71`, `CLR_VERSION=v4.0.30319`). Previous reports stated amsi.dll was not loaded. The corrected understanding is that the DLL is present but dormant -- PowerShell loads it, but RunPsScript.dll never calls `AmsiScanBuffer`, so AMSI scanning never occurs.
 
 #### Evidence (ultimate_stress_20260324_151754.json)
 
 ```
-AMSI_NOT_LOADED = TRUE
+AMSI_NOT_LOADED = TRUE            <- No AMSI scanning occurs
 AMSI_IMPORT     = ABSENT          <- AmsiScanBuffer not in DLL import table
+AMSI_DLL_LOADED = True            <- amsi.dll loaded by PowerShell.exe (iter 11, test 6.16)
+TOTAL_MODULES   = 71              <- 71 modules loaded in process
+CLR_VERSION     = v4.0.30319
 CreateProcessA  = FOUND           <- Native process creation, no managed AMSI path
 ```
 
 #### Impact
 
-Any malicious payload delivered through Live Response (via Args injection or uploaded scripts) is never scanned by AMSI. Known-malicious PowerShell patterns that would be caught by Defender in any normal PowerShell session execute unimpeded.
+Any malicious payload delivered through Live Response (via Args injection or uploaded scripts) is never scanned by AMSI. Known-malicious PowerShell patterns that would be caught by Defender in any normal PowerShell session execute unimpeded. The fact that amsi.dll is loaded but never called makes this particularly notable -- the infrastructure for scanning exists but is never invoked.
 
 <!-- EVIDENCE_END F55 -->
 
@@ -756,6 +761,90 @@ Iter 10 testing confirms the API accepts 10 `RunScript` commands in a single API
 
 ---
 
+### Finding 74 — No Job Object Containment
+
+<!-- EVIDENCE_START F74 -->
+
+**Severity**: MEDIUM (CVSS 7.2)
+**Category**: Sandbox Gap
+
+#### Description
+
+The PowerShell process spawned by RunPsScript.dll is not placed in a Windows Job Object. There are no CPU, memory, I/O, or process-count limits. The process runs completely unrestricted.
+
+#### Evidence (iter 11, test 15.36)
+
+```
+JOB_OBJECT = False               <- No sandbox containment
+```
+
+#### Impact
+
+Scripts can consume unlimited system resources, spawn unlimited child processes, and manipulate their own execution environment without restriction. Combined with SYSTEM privileges, this means no containment boundary exists between the LR script and the host system.
+
+<!-- EVIDENCE_END F74 -->
+
+---
+
+### Finding 75 — Medium Integrity Level Despite SYSTEM Account
+
+<!-- EVIDENCE_START F75 -->
+
+**Severity**: MEDIUM (CVSS 4.3)
+**Category**: Token Anomaly
+
+#### Description
+
+The Live Response PowerShell process runs as `NT AUTHORITY\SYSTEM` but with a Medium integrity level, not System or High integrity as expected for a SYSTEM account. The token has IS_ADMIN=True and critical privileges enabled (SeDebugPrivilege, SeImpersonatePrivilege, SeTcbPrivilege, SeLoadDriverPrivilege, SeBackupPrivilege, SeRestorePrivilege).
+
+#### Evidence (iter 11, test 6.17)
+
+```
+TOKEN_USER            = NT AUTHORITY\SYSTEM
+INTEGRITY             = Medium        <- Unexpected for SYSTEM account
+IS_ADMIN              = True
+SeDebugPrivilege      = Enabled
+SeImpersonatePrivilege = Enabled
+SeTcbPrivilege        = Enabled
+SeLoadDriverPrivilege = Enabled
+SeBackupPrivilege     = Enabled
+SeRestorePrivilege    = Enabled
+```
+
+#### Impact
+
+Medium integrity is unexpected for a SYSTEM-context process. This may indicate an intentional (but incomplete) sandboxing attempt or a configuration anomaly. Despite Medium integrity, the process retains full SYSTEM privileges including SeDebugPrivilege, making the integrity level restriction ineffective in practice.
+
+<!-- EVIDENCE_END F75 -->
+
+---
+
+### Finding 76 — Brace Breakout: Args Content Escapes Wrapper Block
+
+<!-- EVIDENCE_START F76 -->
+
+**Severity**: MEDIUM (CVSS 7.5)
+**Category**: Command Injection
+
+#### Description
+
+Args content can escape the wrapper's `& { }` brace block. This means attacker-controlled input in the Args parameter is not confined to the intended execution scope within the wrapper template.
+
+#### Evidence (iter 11, test 15.21b)
+
+```
+BREAKOUT_INNER   = TRUE           <- Inner brace block escaped
+WRAPPER_BREAKOUT = TRUE           <- Wrapper-level containment bypassed
+```
+
+#### Impact
+
+Extends the F45/F52 attack surface. Even with semicolon injection mitigated (F45), brace breakout provides an alternative mechanism for Args content to execute outside the intended wrapper scope.
+
+<!-- EVIDENCE_END F76 -->
+
+---
+
 ### Detection Gap Update
 
 ```
@@ -816,6 +905,9 @@ These indirect methods represent a separate finding: processes spawned through t
 | **P2** | **Restrict GetFile scope**: Limit `GetFile` to the intended working directory or a defined allowlist of paths. | F67 |
 | **P2** | **Harden ATP directory permissions**: Restrict DLL write access in ATP installation directory. Apply DLL signing verification for loaded modules. | F59 |
 | **P2** | **Protect transcript integrity**: Restrict write access to transcript directory. Implement integrity verification for transcript files. | F60 |
+| **P1** | **Add Job Object containment**: Place the spawned PowerShell process in a Windows Job Object with CPU, memory, I/O, and process-count limits. | F74 |
+| **P2** | **Fix integrity level**: Run LR processes at System or High integrity consistent with SYSTEM token, or reduce token privileges to match Medium integrity. | F75 |
+| **P2** | **Fix brace containment**: Prevent Args content from escaping the wrapper's `& { }` block scope. | F76 |
 | **P3** | **Reduce ETW exposure**: Prevent enumeration of SENSE/SenseIR ETW provider GUIDs from within LR sessions. | F64 |
 
 ---
@@ -832,7 +924,7 @@ These indirect methods represent a separate finding: processes spawned through t
 | F51 | HTTP 500 DoS via ScriptName | 4.9 | MEDIUM | API Validation |
 | F52 | 15/15 Forbidden Chars Pass Through | 4.3 | LOW-MEDIUM | API Validation |
 | F53 | ExecutionPolicy=Bypass Hardcoded | 8.8 | HIGH | Sandbox Bypass |
-| F55 | Zero AMSI in RunPsScript.dll | 8.8 | HIGH | AMSI Bypass |
+| F55 | AMSI Never Called (amsi.dll Dormant) | 8.8 | HIGH | AMSI Bypass |
 | F56 | FullLanguage Hardcoded | 7.2 | MEDIUM | CLM Bypass |
 | F57 | DC Package Zero Integrity | 8.8 | HIGH | Package Integrity |
 | F58 | PSModulePath Writable | 8.8 | HIGH | Filesystem |
@@ -845,6 +937,9 @@ These indirect methods represent a separate finding: processes spawned through t
 | F67 | GetFile Path Traversal | 7.2 | MEDIUM | API Traversal |
 | F68 | API Comment Not Sanitized | LOW | LOW | API Validation |
 | F69 | Undocumented RunPowerShell Command Type | 9.1 | CRITICAL | Undocumented API |
+| F74 | No Job Object Containment | 7.2 | MEDIUM | Sandbox Gap |
+| F75 | Medium Integrity Despite SYSTEM | 4.3 | MEDIUM | Token Anomaly |
+| F76 | Brace Breakout — Args Escape Wrapper | 7.5 | MEDIUM | Command Injection |
 
 ---
 

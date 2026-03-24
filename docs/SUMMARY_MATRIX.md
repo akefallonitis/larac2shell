@@ -1,6 +1,6 @@
 # MDE Live Response -- Finding Matrix & MITRE Mapping
 
-**Iteration 8 Verified | 25 Confirmed Findings | 20 Direct Execution Methods | 5 Attack Chains**
+**Iteration 11 Verified | 28 Confirmed Findings | 20 Direct Execution Methods | 5 Attack Chains**
 
 Researcher: Alex Kefallonitis | Authorized research -> Microsoft MSRC | 2026-03-24
 
@@ -15,7 +15,7 @@ Machine: blackhat Win11 25H2 build 26200 | Evidence: ultimate_stress_20260324_09
 
 | ID | Finding | CVSS | Severity | Evidence | Marker | Status |
 |----|---------|------|----------|----------|--------|--------|
-| F55 | Zero AMSI in RunPsScript.dll | 8.8 | HIGH | 5.02, 6.02 | `AMSI_NOT_LOADED`, `AMSI_IMPORT=absent` | CONFIRMED |
+| F55 | AMSI Never Called — DLL Imports Absent, amsi.dll Loaded but Dormant | 8.8 | HIGH | 5.02, 6.02, 6.16 | `AMSI_IMPORT=absent`, `AMSI_DLL_LOADED=True` (by PS, never called) | CONFIRMED |
 | F56 | FullLanguage Hardcoded in Wrapper | 7.2 | MEDIUM | 14.01, 15.14 | `WFL=Y WBP=Y`, `WRAPPER_CMDL` | CONFIRMED |
 | F53 | ExecutionPolicy=Bypass Hardcoded | 8.8 | HIGH | 1.03, 5.03, 15.14 | `EXECPOL=Bypass`, `WRAPPER_CMDL` | CONFIRMED |
 | F50 | CLM + Signing Capability Flags Unimplemented | 4.7 | MEDIUM | 5.05, 5.06 | `CLM_FLAG=NOT`, `SIG_FLAG=NOT` | CONFIRMED |
@@ -57,11 +57,14 @@ Machine: blackhat Win11 25H2 build 26200 | Evidence: ultimate_stress_20260324_09
 | ID | Finding | CVSS | Severity | Evidence | Marker | Status |
 |----|---------|------|----------|----------|--------|--------|
 | F66 | IFEO Writable + Execution Chain | 8.8 | HIGH | 14.06, 14.12 | `IFEO_CHAIN=S` | CONFIRMED |
-| F70 | SenseIR Process Suspendable | 7.5 | MEDIUM | 6.13, 14.10 | `CAN_SUSPEND=True` | CONFIRMED |
+| F70 | SenseIR Process Suspendable (Not Injectable) | 7.5 | MEDIUM | 6.13, 14.10 | `SUSPEND_RESUME=GRANTED`, `TERMINATE=GRANTED`, `INJECTABLE=False` | CONFIRMED |
 | F64 | ETW Providers Accessible | 4.3 | MEDIUM | 14.04, 6.08 | `ETW_PROVIDERS` count | CONFIRMED |
 | F60 | Transcript Forgery -- Evidence Tampering | 7.2 | MEDIUM | 10.03 | `TRANSCRIPT_F` | CONFIRMED |
 | F67 | GetFile Path Traversal | 7.5 | MEDIUM | 14.07 | `PASS_TRAVERSAL`, `ACTION=Succeeded` | CONFIRMED |
 | F73 | 0% Alert Detection Rate | 7.2 | MEDIUM | 16.05-16.08 | `DETECTION_RATIO=0/60`, `ALERTS_GENERATED=0`, `VERDICT=CRITICAL_DETECTION_GAP` | CONFIRMED |
+| F74 | No Job Object Containment | 7.2 | MEDIUM | 15.36 | `JOB_OBJECT=False`, no CPU/memory/process limits | CONFIRMED |
+| F75 | Medium Integrity Despite SYSTEM Account | 4.3 | MEDIUM | 6.17 | `TOKEN_USER=SYSTEM`, `INTEGRITY=Medium` (unexpected) | CONFIRMED |
+| F76 | Brace Breakout — Args Escape Wrapper Block | 7.5 | MEDIUM | 15.21b | `BREAKOUT_INNER=TRUE`, `WRAPPER_BREAKOUT=TRUE` | CONFIRMED |
 
 ### 1.6 Additional API Surface Findings
 
@@ -109,6 +112,9 @@ Machine: blackhat Win11 25H2 build 26200 | Evidence: ultimate_stress_20260324_09
 | F71 | T1059.001 | PowerShell: Command and Scripting Interpreter | Execution |
 | F72 | T1546.013 | PowerShell Profile: Event Triggered Execution | Persistence |
 | F73 | T1562.002 | Disable Windows Event Logging: Impair Defenses | Defense Evasion |
+| F74 | T1562.001 | Disable or Modify Tools: Impair Defenses | Defense Evasion |
+| F75 | T1134 | Access Token Manipulation | Privilege Escalation |
+| F76 | T1059.001 | PowerShell: Command and Scripting Interpreter | Execution |
 
 ---
 
@@ -210,12 +216,13 @@ Extract wrapper template from DLL (F61) -- full execution model exposed
 ### Chain 5: Containment Escape -- Disable Monitoring from Within (F70 + F66 + F64 + F60 + F73)
 
 ```
-SenseIR process suspendable (F70) -- pause the handler
+SenseIR process suspendable/terminable but NOT injectable (F70) -- pause or kill the handler
+  -> No Job Object containment (F74) -- process runs unrestricted, no CPU/memory/process limits
+  -> Medium integrity despite SYSTEM (F75) -- unexpected token configuration
   -> IFEO writable (F66) -- redirect SenseIR or child processes
   -> ETW providers accessible (F64) -- enumerate and target telemetry
   -> Transcript forgery (F60) -- plant fake evidence
   -> 0% alert detection (F73) -- no alerts generated for any LR execution
-  -> No Job Object -- process can manipulate its own containment
   -> Attacker activity indistinguishable from legitimate LR operations
 ```
 **Status**: All findings CONFIRMED in iteration 8. Fully operational.
