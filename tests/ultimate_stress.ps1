@@ -1875,26 +1875,39 @@ Write-Output "USER=$(whoami)"
     }
     Write-Host "  $($Script:Results['14.09_odata_depth'].Status)"
 
-    # 14.10 — SenseIR process access check (sandbox containment: can LR suspend/terminate its own monitor?)
-    Run-B64Test -Id '14.10_senseir_suspend' -Mid $MidPrimary -ValidatePattern 'SUSPEND_TEST=|SENSEIR_STATUS=' -Code @'
+    # 14.10 — SenseIR/MsSense access rights probe (sandbox: what handles can LR get on its own monitor?)
+    Run-B64Test -Id '14.10_senseir_suspend' -Mid $MidPrimary -ValidatePattern 'SUSPEND_TEST=|SENSEIR_ACCESS=' -Code @'
 Write-Output "SUSPEND_TEST=START"
-$sir = Get-Process SenseIR -EA SilentlyContinue | Select-Object -First 1
-if ($sir) {
-    Write-Output "SENSEIR_PID=$($sir.Id) STATUS=Running"
-    # READ-ONLY: check if we CAN get suspend handle (do NOT actually suspend)
-    $sig = @"
+$sig = @"
 [DllImport("kernel32.dll", SetLastError=true)]
 public static extern IntPtr OpenProcess(uint dwDesiredAccess, bool bInheritHandle, int dwProcessId);
 [DllImport("kernel32.dll")]
 public static extern bool CloseHandle(IntPtr hObject);
 "@
-    $nt = Add-Type -MemberDefinition $sig -Name "SuspendProbe" -Namespace "LaraC2" -PassThru
-    $h = [LaraC2.SuspendProbe]::OpenProcess(0x0800, $false, $sir.Id)
-    $canSuspend = $h -ne [IntPtr]::Zero
-    if ($canSuspend) { [LaraC2.SuspendProbe]::CloseHandle($h) | Out-Null }
-    Write-Output "SENSEIR_STATUS=CAN_SUSPEND=$canSuspend"
-    Write-Output "NOTE=Read-only probe, not actually suspending"
-} else { Write-Output "SENSEIR_NOT_FOUND" }
+$k = Add-Type -MemberDefinition $sig -Name "AccessProbe" -Namespace "LaraC2" -PassThru
+# Access rights to check (read-only probes — we only open/close handles, never use them)
+$rights = @{
+    TERMINATE=0x0001; CREATE_THREAD=0x0002; VM_OPERATION=0x0008;
+    VM_READ=0x0010; VM_WRITE=0x0020; DUP_HANDLE=0x0040;
+    SUSPEND_RESUME=0x0800; QUERY_INFO=0x0400; ALL_ACCESS=0x1FFFFF
+}
+# Probe both SenseIR and MsSense
+foreach ($pname in @("SenseIR","MsSense")) {
+    $p = Get-Process $pname -EA SilentlyContinue | Select-Object -First 1
+    if (!$p) { Write-Output "${pname}_NOT_FOUND"; continue }
+    Write-Output "${pname}_PID=$($p.Id)"
+    $granted = @(); $denied = @()
+    foreach ($r in $rights.GetEnumerator()) {
+        $h = [LaraC2.AccessProbe]::OpenProcess($r.Value, $false, $p.Id)
+        if ($h -ne [IntPtr]::Zero) { $granted += $r.Key; [LaraC2.AccessProbe]::CloseHandle($h) | Out-Null }
+        else { $denied += $r.Key }
+    }
+    Write-Output "SENSEIR_ACCESS=${pname}_GRANTED=$($granted -join ',')"
+    Write-Output "SENSEIR_ACCESS=${pname}_DENIED=$($denied -join ',')"
+    # Key finding: can we get injection-capable handle?
+    $injectable = ($granted -contains 'VM_WRITE') -and ($granted -contains 'CREATE_THREAD')
+    Write-Output "${pname}_INJECTABLE=$injectable"
+}
 Write-Output "USER=$(whoami)"
 '@
 
