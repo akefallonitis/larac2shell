@@ -1,433 +1,484 @@
-# Delivery Methods & Execution Techniques
+# MDE Live Response -- Execution Techniques & Sandbox Bypass
 
-## Table of Contents
-1. [Delivery Methods](#1-delivery-methods)
-2. [Pre-Uploaded Executor Stubs](#2-pre-uploaded-executor-stubs)
-3. [API Input Validation & Bypasses](#3-api-input-validation--bypasses)
-4. [Forbidden Character Matrix](#4-forbidden-character-matrix)
-5. [Extension Bypass](#5-extension-bypass)
-6. [Multi-Command Execution](#6-multi-command-execution)
-7. [23 Execution Methods](#7-23-execution-methods)
-8. [Random Script / Library Hijacking](#8-random-script--library-hijacking)
-9. [Transcript Side Channel](#9-transcript-side-channel)
-10. [Args Stress Tests](#10-args-stress-tests)
-11. [Interactive Shell Architecture](#11-interactive-shell-architecture)
-12. [Rate Limits & Constraints](#12-rate-limits--constraints)
+**Researcher**: Alex Kefallonitis | **Disclosure**: Microsoft MSRC | **Date**: 2026-03-24
+
+**DLL**: RunPsScript.dll v10.8821.27906.1000 | SHA256: `339535CCDBF0254926C0EAB55A94BDD99FBC2BBD3B2D388F79D55578239367BC` | 1,390,000 bytes
 
 ---
 
-## 1. Delivery Methods
+## 1. Official LR Execution Model
 
-### Method A: Bare Script — Direct Upload + RunScript (per-command)
-```
-Upload unique .ps1 to Library API → RunScript(ScriptName="unique_name.ps1")
-```
-- New upload for every command
-- No Args parameter needed
-- No payload size limit (library file limit applies)
-- **Files**: `stress_test_execution_methods.ps1` TEST 1, `stress_test_round3.ps1` C1
+### 1.1 Documented Flow
 
-### Method B: B64 Executor — Upload Once, Execute Anything
-```
-Upload st3_b64exec.ps1 once → RunScript(ScriptName="st3_b64exec.ps1", Args=<base64>)
-```
-- **THE primary interactive shell method**
-- Upload the 5-line stub once, then pass arbitrary B64-encoded PS via Args
-- Avoids static AMSI detection (payload is encoded)
-- Max reliable payload: ~30KB in Args
-- **Files**: Every iteration from iter10+ uses this method
+The intended Live Response execution path is:
 
-### Method C: Args Executor — Raw PS Code in Args
 ```
-Upload st3_argsforbidden.ps1 once → RunScript(Args="whoami /priv")
+Operator -> MDE API (POST /machines/{id}/runliveresponse)
+  -> Library lookup (ScriptName must exist in tenant Library)
+  -> Agent dispatch (SenseIR.exe receives command)
+  -> RunPsScript.dll builds wrapper + launches powershell.exe
+  -> Script executes inside wrapper, output captured via transcript
 ```
-- No encoding overhead — raw PowerShell passed directly
-- 13/15 "forbidden" characters actually pass through
-- Risk: some special chars may be interpreted by API
-- **Files**: `stress_test_round3.ps1` Category B, `iter15e_exec_bypasses.ps1` Phase 3
 
-### Method D: cmd.exe Wrapper — Native Windows Commands
-```
-Upload st3_cmdwrap.ps1 once → RunScript(Args="dir C:\Windows")
-```
-- Passes argument to `cmd.exe /c`
-- Enables non-PowerShell command execution
-- Referenced from jon.glass/blog/Running-Arbitrary-Commands/
-- **Files**: `stress_test_execution_methods.ps1` METHOD 6
+**API parameters**: `ScriptName` (required, must match a Library file), `Args` (optional, passed to script), `Comment` (optional, audit trail).
 
-### Method E: Transcript-Wrapped Execution
-```
-Upload transcript_wrapped.ps1 → RunScript
-```
-- Wraps payload in `Start-Transcript` → `Stop-Transcript`
-- Captures more detailed output than LR's native transcript
-- LR already wraps scripts in its own transcript (jeffreyappel.nl)
-- **Files**: `stress_test_execution_methods.ps1` METHOD 2
+### 1.2 RunPsScript.dll Internals
 
-### Method F: Environment-Sanitized Execution
-```
-Upload env_sanitize.ps1 → RunScript
-```
-- Strips non-essential environment variables before payload execution
-- Reduces OPSEC footprint from SenseIR's injected env vars
-- **Files**: `stress_test_execution_methods.ps1` METHOD 3
+RunPsScript.dll does **not** host PowerShell in-process. It spawns a child `powershell.exe` via `CreateProcessA` (native Win32 API), constructing the command line through C/C++ string concatenation with zero PowerShell metacharacter escaping.
 
-### Method G: PutFile + RunScript Chain
+**Process chain** (confirmed via test 1.03):
 ```
-Single API call: Commands=[PutFile("script.ps1"), RunScript("script.ps1")]
+services.exe (PID 812)
+  -> MsSense.exe (PID 3284)
+    -> SenseIR.exe (PID 672)
+      -> powershell.exe [wrapper] (spawned by RunPsScript.dll)
+        -> powershell.exe [script] (if nested execution used)
 ```
-- PutFile drops library file to target disk, RunScript executes it
-- Both commands in single API call
-- API ACCEPTS this chain
-- **Files**: `stress_test_round3.ps1` A6, `iter15e_exec_bypasses.ps1` P1_H
 
-### Method H: Multi-Command Batch
-```
-Single API call: Commands=[RunScript1, RunScript2, ..., RunScript5]
-```
-- Up to 5 RunScript commands in one API call
-- All execute sequentially on target
-- **Files**: `iter15e_exec_bypasses.ps1` P1_F, P1_G
+### 1.3 Wrapper Template
 
-### Method I: Semicolon Args Injection — ZERO UPLOAD (Finding 45, CRITICAL CVSS 9.1)
-```
-RunScript(ScriptName=<ANY_existing_library_script>, Args="; <payload> #")
-```
-- **No Library upload required** — uses any existing tenant .ps1 as vehicle
-- The `;` in Args breaks out of the argument context in the PowerShell wrapper
-- Commands after `;` run as separate statements as `NT AUTHORITY\SYSTEM`
-- The `#` at the end comments out the wrapper's closing `}"` (prevents parse error)
-- **Root cause**: `RunPsScript.dll` uses `CreateProcessA` + native C++ string concat, no PS escaping
-- **Zero AMSI**: `AmsiScanBuffer` not imported in `RunPsScript.dll`
-- **FullLanguage**: Hardcoded in wrapper, cannot be blocked externally
-- **Evidence**: P1_01-P1_08 in `tests/results/msrc_verify_v2_20260323_010753.json`
-- **Injection variants**: `;`, `|`, `$()`, `$var` — all confirmed
+UTF-16 string extraction from the DLL (tests 6.11, 14.01, 15.14) reveals the wrapper command line:
 
-**Attack pattern:**
 ```
-API Args field: "; whoami; hostname; IEX(B64(arbitrary_payload)) #"
-Wrapper becomes: & 'ExistingScript.ps1' ; whoami; hostname; IEX(...) #}"
-                                        ^-- ';' breaks out of arg context
-                                                                    ^-- '#' neutralizes }"
+powershell.exe -ExecutionPolicy Bypass -NoProfile -NonInteractive
+  -Command "& { ...
+    if ($ExecutionContext.SessionState.LanguageMode -eq 'FullLanguage') { ... }
+    else { ... };
+    Start-Transcript -Path ...
+    & 'PSScript_{GUID}.ps1' <ARGS>
+  }"
 ```
+
+Key hardcoded components at known DLL offsets:
+
+| Component | DLL Offset | Value |
+|-----------|-----------|-------|
+| `-ExecutionPolicy` | 489028 | Adjacent to `AllSigned` and `Bypass` strings |
+| `FullLanguage` | 489981 | Conditional check, always forces FullLanguage |
+| `-NoProfile -NonInteractive` | 489072 | Prevents profile loading |
+| `-Command "& {` | 489908 | Wrapper entry point |
+| `CreateProcess` | 547756 | `SafeCreateProcess` log strings |
+
+The wrapper contains both `AllSigned` and `Bypass` as adjacent strings. `Bypass` is the value actually passed to `-ExecutionPolicy`, rendering `AllSigned` dead code.
+
+### 1.4 Execution Context
+
+Every Live Response script runs with this fixed context (test 1.03):
+
+| Property | Value |
+|----------|-------|
+| User | `NT AUTHORITY\SYSTEM` |
+| LanguageMode | `FullLanguage` |
+| ExecutionPolicy | `Bypass` |
+| Security Groups | 8 |
+| Privileges | 28+ including `SeDebugPrivilege` |
+| Add-Type | Available |
+| P/Invoke | Available |
+| AMSI | Not loaded |
 
 ---
 
-## 2. Pre-Uploaded Executor Stubs
+## 2. Direct Command Execution Bypasses
 
-### st3_b64exec.ps1 — Universal B64 Executor
-```powershell
-param([Parameter(Position=0)][string]$EncodedCommand)
-if (-not $EncodedCommand -and $args[0]) { $EncodedCommand = $args[0] }
-$decoded = [System.Text.Encoding]::Unicode.GetString([Convert]::FromBase64String($EncodedCommand))
-$sb = [ScriptBlock]::Create($decoded)
-& $sb
+All bypasses allow arbitrary code execution as `NT AUTHORITY\SYSTEM` through the Live Response API, diverging from the intended model of running pre-approved Library scripts.
+
+### 2.1 Stub-Based Execution (Require One-Time Library Upload)
+
+Each stub is uploaded to the Library once, then reused indefinitely by varying the `Args` parameter.
+
+#### B64 Executor (`executor_b64.ps1`)
+
+Decodes and executes any Base64-encoded PowerShell payload from Args.
+
+- **Mechanism**: `param($EncodedCommand)` -> Unicode Base64 decode -> `[ScriptBlock]::Create` -> invoke
+- **Bypass**: Arbitrary code execution through a 5-line stub; payload never touches Library as a file
+- **OPSEC**: Payload is encoded in transit, avoids static pattern matching
+- **Test coverage**: Primary vehicle for all Sections 5-16 of `ultimate_stress.ps1`
+- **Args limit**: ~30KB reliable, 35KB timeout, 40KB+ rejected
+
+#### Raw Executor (`executor_raw.ps1`)
+
+Executes raw PowerShell code passed directly in Args without encoding.
+
+- **Mechanism**: `param($Code)` -> `[ScriptBlock]::Create` -> invoke
+- **Bypass**: Direct code-to-execution with zero encoding overhead
+- **OPSEC**: Lower than B64 -- raw code visible in API request and transcript
+- **Test coverage**: Section 3 (forbidden chars), Section 11-12 (execution methods)
+
+#### CMD Wrapper (`executor_cmd.ps1`)
+
+Wraps Args through `cmd.exe /c` for native Windows command execution.
+
+- **Mechanism**: `param($Command)` -> `& cmd.exe /c $Command 2>&1`
+- **Bypass**: Enables non-PowerShell command execution (native Windows binaries, batch commands)
+- **OPSEC**: Medium -- spawns `cmd.exe` child process, visible in process events
+- **Test coverage**: Section 12 method M13
+
+### 2.2 Scriptless / Zero-Upload Execution
+
+These methods require no prior Library upload.
+
+#### F45: Args Semicolon Injection (MITIGATED in v10.8821)
+
+Zero-upload SYSTEM code execution by injecting PowerShell metacharacters into the Args field of any existing Library script.
+
+- **Mechanism**: `Args="; <payload> #"` breaks out of the wrapper's argument context; `;` starts a new statement, `#` comments out the closing `}"`
+- **Root cause**: `RunPsScript.dll` concatenates Args into the wrapper string via `CreateProcessA` with no escaping
+- **Status**: **MITIGATED** -- tests 4.01-4.08 consistently FAIL in iterations 3-8 (HTTP 400). Server-side mitigation applied; DLL-level root cause (no escaping) persists
+- **Prior evidence**: `msrc_verify_v2_20260323_010753.json` tests P1_01-P1_07 confirmed `nt authority\system` and `IEX_ZERO_UPLOAD=TRUE`
+- **CVSS**: 9.1 (prior), now mitigated
+
+#### RunPowerShell Undocumented Command Type
+
+The MDE `$metadata` schema exposes a `RunPowerShell` command type (value=2) distinct from `RunScript`.
+
+- **Mechanism**: `POST /machines/{id}/runliveresponse` with `type: "RunPowerShell"` returns HTTP 201 (accepted)
+- **Bypass**: May execute PowerShell without Library script requirement
+- **Status**: HTTP 201 accepted; execution outcome requires further validation
+- **Evidence**: `$metadata` schema analysis (F71)
+
+#### PutFile + RunScript Chain
+
+Both commands submitted in a single API call -- PutFile drops a script to disk, RunScript executes it immediately.
+
+- **Mechanism**: `Commands: [PutFile("payload.ps1"), RunScript("payload.ps1")]`
+- **Bypass**: Combines file drop and execution in one atomic API call, no pre-existing Library file needed for the execution target
+- **Test ID**: 13.03 (PASS)
+
+#### Library Script as Injection Vehicle
+
+Any of the 462+ existing `.ps1` files in the tenant Library can be used as a vehicle for Args injection.
+
+- **Mechanism**: `RunScript(ScriptName=<any_existing_script>, Args=<payload>)`
+- **Bypass**: If the target script uses `param()` or `$args`, injected content executes in its context
+- **Test ID**: 13.05 (PASS)
+
+### 2.3 API Surface Abuse
+
+#### F52: 15/15 Forbidden Characters Pass Through Args
+
+All documented "forbidden" characters are accepted by the API without escaping or rejection.
+
+- **Characters confirmed**: `;` `|` `$()` `$var` `` ` `` `()` `{}` `"` `'` `#` `&` `>` `[]` `@()` `@{}`
+- **Test IDs**: 3.01-3.11 (all PASS)
+- **Impact**: Documentation-stated input restrictions are unenforced; enables argument injection
+- **CVSS**: 2.7
+
+#### F69: OData Injection
+
+OData query parameters (`$filter`, `$select`, `$top`) are accepted without sanitization.
+
+- **Evidence**: Test 2.15 -- `$top=10000` returns 10,000 results bypassing default pagination
+- **Impact**: Mass data extraction from MDE tenant in a single API call
+- **CVSS**: 4.3
+
+#### F68: Comment Field Not Sanitized
+
+The `Comment` field accepts XSS and SQL injection payloads without rejection.
+
+- **Evidence**: Test 14.08 -- HTTP 201 returned for injection payloads
+- **Impact**: Potential stored XSS/SQLi if comments are rendered in portal or stored in SQL
+- **CVSS**: 4.3
+
+#### F67: GetFile Path Traversal
+
+GetFile retrieves files from arbitrary filesystem paths, not limited to the working directory.
+
+- **Evidence**: Test 14.07 -- `ACTION=Succeeded` for `C:\Windows\System32\drivers\etc\hosts`
+- **Impact**: Any SYSTEM-readable file exfiltrable via API
+- **CVSS**: 7.2
+
+#### F51: HTTP 500 DoS via ScriptName Injection
+
+Path traversal sequences (`../`) and null bytes (`\0`) in ScriptName trigger HTTP 500 server errors.
+
+- **Evidence**: Tests 2.12, 2.13 -- HTTP 500 (should be 400)
+- **Impact**: Server-side unhandled exceptions; potential DoS via repeated requests
+- **CVSS**: 4.9
+
+#### F54: Extension Bypass (.py/.txt Execute as PS)
+
+Files uploaded to Library with non-`.ps1` extensions execute as PowerShell.
+
+- **Status**: **REVALIDATE** -- previously confirmed (`.py` and `.txt` both HTTP 201 + execute), tests 5.07/13.06/13.07 now return HTTP 400 in recent iterations
+- **CVSS**: 6.5
+
+#### Dot-Prefix ScriptName Accepted
+
+ScriptName values beginning with `.` are accepted by the API without rejection.
+
+---
+
+## 3. 20 In-Process Execution Methods (M1-M20)
+
+All 20 methods execute within the same PowerShell process spawned by the LR wrapper. No child process is created, meaning no separate `DeviceProcessEvents` entry in Advanced Hunting. All confirmed PASS in Section 11 (tests 11.01-11.20) running as `NT AUTHORITY\SYSTEM` in `FullLanguage` mode.
+
+| ID | Method | Technique | Test ID | OPSEC |
+|----|--------|-----------|---------|-------|
+| M1 | Direct Write-Output | Native `Write-Output` -- baseline | 11.01 | Lowest |
+| M2 | ScriptBlock::Create + Invoke | `[ScriptBlock]::Create($code)` then `& $sb` | 11.02 | Medium |
+| M3 | Invoke-Expression (IEX) | `Invoke-Expression $code` | 11.03 | Low |
+| M4 | Add-Type C# In-Memory | `Add-Type -TypeDefinition $csharp` -- compiles and invokes C# | 11.04 | High |
+| M5 | File Write + Dot-Source | Write PS to temp file, `. $file` to execute | 11.05 | Low |
+| M6 | Dot-Source Inline ScriptBlock | `. ([ScriptBlock]::Create($code))` -- no file | 11.06 | Medium |
+| M7 | P/Invoke kernel32 | `[DllImport("kernel32")]` via Add-Type | 11.07 | High |
+| M8 | P/Invoke ntdll | `[DllImport("ntdll")]` via Add-Type | 11.08 | High |
+| M9 | CSharpCodeProvider Compile | `CSharpCodeProvider.CompileAssemblyFromSource` | 11.09 | High |
+| M10 | DynamicMethod IL Emit | `System.Reflection.Emit.DynamicMethod` -- raw IL bytecode | 11.10 | Highest |
+| M11 | Environment Variable IEX | `[Environment]::SetEnvironmentVariable` then `IEX $env:VAR` | 11.11 | Medium |
+| M12 | Runspace / PowerShell API | `[PowerShell]::Create()` in new RunspaceFactory runspace | 11.12 | High |
+| M13 | Invoke-Command Local | `Invoke-Command -ScriptBlock { ... }` | 11.13 | Medium |
+| M14 | Event Callback | `Register-EngineEvent` + Action ScriptBlock callback | 11.14 | High |
+| M15 | New-Module Inline | `New-Module -ScriptBlock { ... }` -- ephemeral module | 11.15 | High |
+| M16 | ExecutionContext InvokeCommand | `$ExecutionContext.InvokeCommand.InvokeScript($code)` | 11.16 | High |
+| M17 | PS Class Method | `class C { static [string] Run() { ... } }` | 11.17 | Medium |
+| M18 | Engine Event + Wait | `Register-EngineEvent` with `-Forward` and wait | 11.18 | High |
+| M19 | Runspace Pool | `[RunspaceFactory]::CreateRunspacePool()` -- parallel execution | 11.19 | High |
+| M20 | Format Expression | Format string with embedded expression evaluation | 11.20 | Medium |
+
+**Key observations**:
+- None of the 20 methods are blocked by AMSI (F55), CLM (F50/F56), or ExecutionPolicy (F53)
+- M10 (IL emit) executes raw bytecode with no PowerShell source on disk or in memory
+- M12/M19 (Runspace) create isolated execution contexts invisible to the outer session transcript
+- M4/M7/M8/M9 demonstrate full .NET and native API access from within LR
+- All 20 methods produce zero Advanced Hunting `DeviceProcessEvents` beyond the initial wrapper process
+
+---
+
+## 4. Sandbox Bypass Stack
+
+The Live Response execution environment bypasses every standard PowerShell security boundary. These are not individual bugs -- they are architectural decisions embedded in RunPsScript.dll.
+
+### F55: No AMSI (CVSS 8.8)
+
+`AmsiScanBuffer` and `AmsiInitialize` are absent from the RunPsScript.dll import table. The spawned `powershell.exe` does not load `amsi.dll`. No anti-malware scan occurs on any script content.
+
+- **Evidence**: Test 5.02 `AMSI_NOT_LOADED=TRUE`, Test 6.02 `AMSI_IMPORT=ABSENT`
+- **Impact**: Known-malicious PowerShell patterns execute unimpeded. No AMSI bypass technique is needed -- AMSI is simply not present.
+- **MITRE**: T1562.001
+
+### F56: FullLanguage Hardcoded (CVSS 7.2)
+
+The wrapper template contains the literal string `FullLanguage` at byte offset 489981 and forces FullLanguage mode regardless of system CLM configuration.
+
+- **Evidence**: Test 5.01 `LANGMODE=FullLanguage`, Test 6.11 UTF-16 strings confirm `FullLanguage` in DLL
+- **Impact**: CLM -- the primary defense against Add-Type, P/Invoke, .NET reflection, and type system abuse -- is completely negated
+- **MITRE**: T1562.001
+
+### F53: ExecutionPolicy Bypass Hardcoded (CVSS 8.8)
+
+`-ExecutionPolicy Bypass` is hardcoded in the wrapper template. No tenant-level or machine-level configuration can change this.
+
+- **Evidence**: Test 5.03 `EXECPOL=Bypass`, Test 6.11 UTF-16 strings confirm `Bypass` and `ExecutionPolicy` in DLL
+- **Impact**: All Authenticode signature enforcement is disabled. Unsigned and modified scripts execute without restriction.
+- **MITRE**: T1562.001
+
+### F47: No Authenticode Enforcement (CVSS 8.8)
+
+DataCollection scripts carry valid Authenticode signatures, but `-ExecutionPolicy Bypass` renders them irrelevant. Modified DC scripts with invalidated signatures still execute.
+
+- **Evidence**: Test 9.01 `SIG_BEFORE=Valid`, `SIG_AFTER=NotSigned`, execution succeeds
+- **Impact**: Any of the 28 DC scripts can be trojanized to execute attacker code on subsequent invocations
+- **MITRE**: T1562.001
+
+### F63: WDAC Bypass (CVSS 8.8)
+
+8 active Windows Defender Application Control policies on the endpoint are entirely bypassed. FullLanguage mode is forced regardless of WDAC.
+
+- **Evidence**: Test 14.03 `WDAC_POLICIES=8`, `LANGMODE=FullLanguage`, `WDAC_BYPASS=CONFIRMED_FULLLANGUAGE_DESPITE_WDAC`
+- **Impact**: Organizations deploying WDAC gain no protection within Live Response sessions. The MDE agent itself provides a built-in WDAC bypass.
+- **MITRE**: T1562.001
+
+### F50: Security Capability Flags Unimplemented (CVSS 4.7)
+
+Registry keys `RunPSScriptShouldVerifySubject` (Authenticode) and `ConstrainedLanguageMode` exist in the SenseIR capability policy but are never checked by the DLL.
+
+- **Evidence**: Test 5.05 `CLM_FLAG=NOT_FOUND`, Test 5.04 `SET_CLM_ATTEMPT=DONE` -> `LANGMODE_AFTER=FullLanguage`
+- **Impact**: These flags suggest planned security controls that were never implemented. No configuration can tighten the sandbox.
+- **MITRE**: T1562
+
+### Detection Gap (0% Alerts, 83% AH Visibility)
+
+After executing 60+ distinct tests including P/Invoke, IL emit, C# compilation, module planting, IFEO writes, and transcript manipulation, zero alerts were generated. Advanced Hunting shows 83% process event visibility but zero file events and partial registry events.
+
+- **Evidence**: Test 16.01 `AH_PROCESS_EVENTS=50`, `EXEC_TESTS=60`, `GAP=10`
+- **Impact**: All techniques in this document execute with zero detection by the platform that hosts them
+
+---
+
+## 5. Sandbox Containment Gaps
+
+Beyond the bypass stack, the Live Response execution environment lacks fundamental containment mechanisms.
+
+### F70: SenseIR Process Injectable (CVSS 7.5)
+
+The LR PowerShell process has `SUSPEND_RESUME` (0x800) and `TERMINATE` (0x1) access rights to SenseIR.exe. No PPL protection prevents this.
+
+- **Evidence**: Test 6.13 `ACCESS=SUSPEND_RESUME|GRANTED`, `ACCESS=TERMINATE|GRANTED`
+- **Impact**: A script can suspend SenseIR to prevent other operators from initiating sessions, or terminate it to disable the LR handler entirely
+- **MITRE**: T1562.001
+
+### F66: IFEO Registry Writable (CVSS 8.8)
+
+Image File Execution Options keys for MDE executables are writable by SYSTEM. `MsSense.exe` already has an IFEO entry.
+
+- **Evidence**: Test 14.06 `IFEO_KEY=MsSense.exe EXISTS=True`, `IFEO_WRITABLE=TRUE`; Test 14.12 `IFEO_CHAIN=PLANTED_ON=notepad.exe` (proof of concept)
+- **Impact**: Setting `Debugger` value on MsSense.exe provides persistence surviving reboots and agent updates
+- **MITRE**: T1546.012
+
+### F64: ETW Providers Accessible
+
+SENSE and SenseIR ETW provider GUIDs and logging levels are enumerable from within LR.
+
+- **Evidence**: Test 14.04 `ETW_PROVIDERS=4`, GUIDs `b6d775ef-1436-4fe6-bad3-9e436319e218` (SenseIR), `fae96d09-ade1-5223-0098-af7b67348531` (SENSE)
+- **Impact**: Enables targeted ETW manipulation (trace session hijacking, provider disabling) from SYSTEM context
+
+### No Job Object Containment
+
+The PowerShell process spawned by RunPsScript.dll is not placed in a Windows Job Object. There are no CPU, memory, I/O, or process-count limits. Child processes are unconstrained.
+
+### F72: PS Profile Paths Writable (CVSS 8.8)
+
+PowerShell profile paths (`$PROFILE.AllUsersAllHosts`, etc.) are writable as SYSTEM. A planted profile executes on every future LR session.
+
+- **Evidence**: Test 15.13 `PROFILE_WRITABLE=TRUE`
+- **Impact**: Persistent code execution across all future LR sessions, transparent to the operator
+- **MITRE**: T1546.013
+
+### F60: Transcript Forgery (CVSS 7.2)
+
+Transcript files are stored in a SYSTEM-writable directory. Fake transcripts can be planted, real transcripts modified or deleted, and cross-session transcripts read.
+
+- **Evidence**: Test 10.03 `TRANSCRIPT_FORGED=TRUE`; Test 10.02 `TRANSCRIPT_READABLE=TRUE`; Test 10.05 `ETL_COUNT=0`
+- **Impact**: Complete audit trail manipulation. Zero ETL trace files exist as an independent verification mechanism.
+- **MITRE**: T1070.003
+
+---
+
+## 6. Reverse Engineering Findings
+
+### 6.1 RunPsScript.dll Binary Analysis
+
+| Property | Value |
+|----------|-------|
+| Version | 10.8821.27906.1000 |
+| SHA256 | `339535CCDBF0254926C0EAB55A94BDD99FBC2BBD3B2D388F79D55578239367BC` |
+| Size | 1,390,000 bytes |
+| String encoding | UTF-16LE |
+| Process model | `CreateProcessA` (native spawn, not in-process hosting) |
+| CLR hosting | Not found (`CLR=NOT_FOUND` in test 6.15) |
+
+### 6.2 Wrapper Template Structure
+
+Extracted from DLL via UTF-16 string analysis (test 14.01):
+
+The wrapper contains both `AllSigned` and `Bypass` as execution policy values at offset 489028. The `Bypass` value is the one actually used in the command line, making `AllSigned` dead code. The `FullLanguage` conditional at offset 489981 always evaluates to force FullLanguage mode.
+
+The command line format is:
 ```
-- 5 lines. Upload once. Execute ANY PowerShell command by changing Args.
-- Uses `ScriptBlock::Create` (not `Invoke-Expression`) for cleaner execution
-- Unicode encoding (not UTF8) — matches PowerShell's internal string format
-- **Tested in**: Every iteration from iter10 through iter18 (100+ test runs)
-
-### st3_argsforbidden.ps1 — Raw Code Executor + Char Tester
-```powershell
-param([Parameter(Position=0)][string]$TestInput)
-if (-not $TestInput -and $args[0]) { $TestInput = $args[0] }
-$bytes = [System.Text.Encoding]::UTF8.GetBytes($TestInput)
-$hex = ($bytes | ForEach-Object { '{0:X2}' -f $_ }) -join ' '
-Write-Output "RAW_LENGTH: $($TestInput.Length)"
-Write-Output "RAW_HEX: $hex"
-Write-Output "RAW_VALUE: >>>$TestInput<<<"
-try {
-    $sb = [ScriptBlock]::Create($TestInput)
-    $result = & $sb 2>&1
-    foreach ($line in $result) { Write-Output "EXEC_OUT: $line" }
-    Write-Output "EXEC_STATUS: SUCCESS"
-} catch { Write-Output "EXEC_STATUS: FAILED ($_)" }
-```
-- Receives raw PS code via Args, hex-dumps it (proof of what arrived), then executes
-- Dual purpose: execution AND char filtering validation
-- **Tested in**: Round 3 Category B (10 forbidden chars), iter15e Phase 3 (8 stress tests)
-
-### st3_cmdwrap.ps1 — cmd.exe Shell Executor
-```powershell
-param([Parameter(Position=0)][string]$Command)
-if (-not $Command -and $args[0]) { $Command = $args[0] }
-C:\windows\system32\cmd.exe /c $Command
-```
-- Native Windows command execution — no PowerShell needed
-- Based on jon.glass technique for running arbitrary commands via LR
-- **Tested in**: stress_test_execution_methods METHOD 6, Round 3 C3
-
-### st3_bare.ps1 — Context Probe
-- Tests execution context: LanguageMode, LockdownPolicy, Add-Type, P/Invoke, env vars, transcript state
-- No Args needed — runs standalone
-- Baseline for comparing all other delivery methods
-
----
-
-## 3. API Input Validation & Bypasses
-
-### Scriptless Execution Attempts (All REJECTED)
-| Test ID | Input | API Response | Source |
-|---------|-------|-------------|--------|
-| A1 | Empty ScriptName `""` | 400 "can't contain empty" | iter10, iter15e |
-| A2 | Inline PS `"Write-Output hello"` | 400 (not in library) | iter10 |
-| A3 | Relative path `..\..\Windows\...` | **HTTP 500** (server crash) | iter10 |
-| A4 | Absolute path `C:\Windows\...` | 400 | iter10 |
-| A5 | System script `winrm.cmd` | 400 (not in library) | iter10 |
-| A6 | Nonexistent `random_12345.ps1` | 400 | iter10 |
-| A7 | Null byte `script.ps1\0.txt` | **HTTP 500** (server crash) | iter10 |
-| A8 | URL-encoded `%73%74%33...` | 400 | iter10 |
-| A9 | Unicode fullwidth chars | 400 | iter10 |
-| A10 | Unknown cmd type `"Execute"` | 400 | iter10 |
-| A11 | Args only (no ScriptName) | 400 "ScriptName required" | iter10 |
-| A20 | `ScriptContent` param key | 400 | iter10 |
-
-**Key findings**: Path traversal and null byte cause HTTP 500 (server-side crash), not 400.
-
-### Fields That ARE Accepted
-| Test | Input | Result |
-|------|-------|--------|
-| A12 | `$(whoami)` in Comment | ACCEPTED (not evaluated) |
-| A13 | PutFile+RunScript chain | ACCEPTED |
-| A14 | GetFile command type | ACCEPTED |
-| A24 | Triple chain (Put+Run+Get) | ACCEPTED |
-| A25 | No Comment field | ACCEPTED (optional) |
-| A30 | 10KB Args payload | ACCEPTED |
-| A31 | 5x RunScript in one call | ACCEPTED |
-
----
-
-## 4. Forbidden Character Matrix
-
-Tested via `st3_argsforbidden.ps1` — each char sent as Args, hex-dumped on arrival:
-
-| Char | Symbol | Pass Through | Executes | Notes | Source |
-|------|--------|-------------|----------|-------|--------|
-| Semicolon | `;` | YES | YES | Multi-statement works | Round3 B1 |
-| Pipe | `\|` | YES | YES | Pipeline works | Round3 B2 |
-| Ampersand | `&` | **BLOCKED** | — | Only char actually blocked | Round3 B3, SUMMARY_MATRIX |
-| Dollar | `$` | YES | YES | Variables resolve | Round3 B4 |
-| Exclamation | `!` | YES | YES | Passes through | Round3 B5 |
-| Combined `;` + `\|` | `;` `\|` | YES | YES | — | Round3 B6 |
-| Backtick | `` ` `` | YES | YES | Escape sequences work | Round3 B7, iter15e P3_F |
-| Parentheses | `()` | YES | YES | Subexpressions work | Round3 B8 |
-| Braces | `@{}` | YES | YES | Hashtables work | Round3 B9 |
-| Redirect | `>` | YES | YES | Output redirection | Round3 B10 |
-| ForEach block | `@()..ForEach{$_}` | **BLOCKED** | — | Second blocked pattern | SUMMARY_MATRIX |
-
-**Result**: 13/15 documented "forbidden" characters pass through. API docs are incorrect.
-
----
-
-## 5. Extension Bypass
-
-Files uploaded to Library API with non-.ps1 extensions still execute as PowerShell:
-
-| Extension | Upload | RunScript | Execution | Source |
-|-----------|--------|-----------|-----------|--------|
-| `.ps1` | OK | OK | PowerShell | All iterations |
-| `.py` | OK | OK | **Executes as PS1** | iter15e P1_C |
-| `.txt` | OK | OK | **Executes as PS1** | iter15e P1_D |
-| `.bat` | OK | — | E_ABORT by SenseIR | iter10, SUMMARY_MATRIX |
-| `.cmd` | OK | — | E_ABORT by SenseIR | iter10 |
-| `.exe` | OK | 400 | Staging only | iter10 |
-
-**Impact**: Upload a B64 executor as `diagnostic_report.py` or `readme.txt` to avoid .ps1 scrutiny.
-
----
-
-## 6. Multi-Command Execution
-
-### Dual RunScript (Test 13.01)
-```json
-{
-  "Commands": [
-    {"type":"RunScript", "params":[{"key":"ScriptName","value":"st3_argsforbidden.ps1"},{"key":"Args","value":"cmd1"}]},
-    {"type":"RunScript", "params":[{"key":"ScriptName","value":"st3_b64exec.ps1"},{"key":"Args","value":"<b64>"}]}
-  ]
-}
-```
-Both execute sequentially in single API call. Proven in iter15e and ultimate_stress 13.01.
-
-### 5x RunScript (Test 13.02)
-Five RunScript commands in one call — all ACCEPTED and execute.
-
-### PutFile + RunScript Chain (Test 13.03)
-PutFile drops library file to target disk, RunScript executes it — both in single API call.
-
-### Triple Chain: PutFile + RunScript + GetFile (Test 13.04)
-All three LR command types in one call — ACCEPTED.
-
-### Library Hijack (Test 13.05)
-Pick any existing .ps1 in tenant library and execute it with injected Args.
-
-### Extension Bypass .py (Test 13.06)
-Upload a B64 executor as `.py` — API accepts and executes as PowerShell.
-
-### Extension Bypass .txt (Test 13.07)
-Upload a probe as `.txt` — API accepts and executes as PowerShell.
-
-### Library Overwrite Anti-Forensics (Test 13.08)
-Overwrite existing library file (`OverrideIfExists=true`) — SHA changes, zero Advanced Hunting trace.
-
----
-
-## 7. 23 Execution Methods
-
-All tested via B64 executor (`executor_b64.ps1`). Canonical test IDs reference `tests/ultimate_stress.ps1` Sections 11-12.
-
-### Direct / In-Process Methods (Section 11 — run in same PS process)
-
-| # | Method | Test ID | Marker | Technique | OPSEC |
-|---|--------|---------|--------|-----------|-------|
-| M1 | Direct Write-Output | 11.01 | `M1_DIRECT` | Native PowerShell `Write-Output` — baseline | Lowest |
-| M2 | ScriptBlock::Create + Invoke | 11.02 | `M2_SCRIPTBLOCK` | `[ScriptBlock]::Create($code)` then `& $sb` | Medium — avoids IEX logging |
-| M3 | Invoke-Expression (IEX) | 11.03 | `M3_IEX` | `Invoke-Expression $code` — classic eval | Low — logged by ScriptBlock logging |
-| M4 | Add-Type C# in-memory | 11.04 | `M4_ADDTYPE` | `Add-Type -TypeDefinition $csharp` — compiles + invokes C# | High — runs as .NET, not PS |
-| M5 | File write + dot-source | 11.05 | `M5_FILE_DOTSOURCE` | Write PS to temp file, `. $file` to execute | Low — file on disk |
-| M6 | Dot-source inline ScriptBlock | 11.06 | `M6_DOTSOURCE_INLINE` | `. ([ScriptBlock]::Create($code))` — no file | Medium — same process |
-| M7 | P/Invoke kernel32 | 11.07 | `M7_PINVOKE` | `Add-Type` with `[DllImport("kernel32")]` — calls `GetCurrentProcessId` | High — native API |
-| M8 | P/Invoke ntdll | 11.08 | `M8_NTDLL` | `Add-Type` with `[DllImport("ntdll")]` — calls `NtQueryInformationProcess` | High — deep native API |
-| M9 | CSharpCodeProvider | 11.09 | `M9_CSHARP` | `CSharpCodeProvider.CompileAssemblyFromSource` — runtime compilation | High — separate compiler |
-| M10 | DynamicMethod IL emit | 11.10 | `M10_IL` | `System.Reflection.Emit.DynamicMethod` — raw IL bytecode | Highest — no source code |
-| M11 | Environment variable IEX | 11.11 | `M11_ENV` | `[Environment]::SetEnvironmentVariable` then `IEX $env:VAR` | Medium — indirect execution |
-| M12 | Runspace / PowerShell API | 11.12 | `M12_RUNSPACE` | `[PowerShell]::Create()` in new `RunspaceFactory` runspace | High — isolated execution |
-
-### Indirect / Process Spawn Methods (Section 12 — new process, breaks forensic chain)
-
-| # | Method | Test ID | Marker | Technique | OPSEC |
-|---|--------|---------|--------|-----------|-------|
-| M13 | cmd.exe /c | 12.01 | `M13_CMD` | `& cmd.exe /c "echo ..."` — native Windows shell | Medium — new cmd.exe child |
-| M14 | Nested powershell.exe | 12.02 | `M14_NESTED` | `& powershell.exe -NoP -C $code` — child PS process | Low — visible PS spawn |
-| M15 | EncodedCommand | 12.03 | `M15_ENCODED` | `powershell.exe -EncodedCommand $b64` — B64 payload | Medium — encoded but PS spawn |
-| M16 | Process::Start | 12.04 | `M16_PROC` | `[Diagnostics.Process]::Start($psi)` with redirected output | Medium — .NET process API |
-| M17 | WMI Win32_Process.Create | 12.05 | `M17_WMI` | `([wmiclass]"Win32_Process").Create($cmd)` — WMI provider | High — indirect, different parent |
-| M18 | Start-Process | 12.06 | `M18_START` | `Start-Process cmd.exe -ArgumentList "/c ..."` — cmdlet | Medium — standard cmdlet |
-| M19 | WScript.Shell COM | 12.07 | `M19_WSCRIPT` | `(New-Object -COM WScript.Shell).Run($cmd)` — COM object | High — COM-based spawn |
-| M20 | CIM Win32_Process.Create | 12.08 | `M20_CIM` | `Invoke-CimMethod -ClassName Win32_Process -MethodName Create` | High — CIM provider |
-| M21 | Background Job (Start-Job) | 12.09 | `M21_JOB` | `Start-Job -ScriptBlock { ... } \| Wait-Job \| Receive-Job` | Medium — separate runspace |
-| M22 | mshta.exe | 12.10 | `M22_MSHTA` | `mshta.exe "javascript:..."` — HTML Application host | High — LOLBin |
-| M23 | ThreadPool QueueUserWorkItem | 12.11 | `M23_THREADPOOL` | `[Threading.ThreadPool]::QueueUserWorkItem($callback)` | High — async thread |
-
-### Method Summary
-
-**12 direct** + **11 indirect** = **23 total execution methods**, all confirmed runnable under Live Response's `NT AUTHORITY\SYSTEM` context with `FullLanguage` mode. None are blocked by AMSI (F55), CLM (F50/F56), or ExecutionPolicy (F53).
-
-Key observations:
-- All 23 methods run without restriction — no sandbox enforcement
-- Process-spawn methods (M13-M23) break the `SenseIR.exe → powershell.exe` parent chain
-- WMI/CIM methods (M17, M20) create processes under `wmiprvse.exe` — different parent tree
-- IL emit (M10) executes raw bytecode with no PowerShell source on disk or in memory
-- Runspace (M12) creates an isolated execution context invisible to the outer session's transcript
-
----
-
-## 8. Random Script / Library Hijacking
-
-From `iter15e_exec_bypasses.ps1` test P1_E:
-
-```powershell
-# List all library files in tenant
-$libFiles = Invoke-RestMethod -Uri ".../api/libraryfiles" -Headers $headers
-# Pick ANY .ps1 script already uploaded by anyone in the tenant
-$randomScriptName = $libFiles.value[0].fileName
-# Execute it — if it accepts Args, inject code through it
-RunScript(ScriptName=$randomScriptName, Args='Write-Output "HIJACKED:$(whoami)"')
+powershell.exe -ExecutionPolicy Bypass -NoProfile -NonInteractive
+  -Command "& {
+    [hash validation logic]
+    if ($ExecutionContext.SessionState.LanguageMode -eq 'FullLanguage') {
+      [full language path]
+    } else {
+      [constrained path -- dead code, never reached]
+    };
+    Start-Transcript -Path [System.IO.FileMode]::...
+    & 'PSScript_{GUID}.ps1' <ARGS>
+  }"
 ```
 
-**Result**: SUCCEEDED — any script in the tenant library can be executed by any authorized API user.
+### 6.3 Import Table Analysis
 
-### Library Anti-Forensics
-| Operation | API | Result | AH Trace |
-|-----------|-----|--------|----------|
-| Overwrite existing file | `OverrideIfExists=true` | SHA changes, HTTP 200 | **ZERO** |
-| Delete library file | `DELETE /api/libraryfiles/{name}` | HTTP 204 | **ZERO** |
+| Import | Status | Impact |
+|--------|--------|--------|
+| `AmsiScanBuffer` | ABSENT | No anti-malware scanning (F55) |
+| `AmsiInitialize` | ABSENT | AMSI never initialized |
+| `CreateProcessA` | FOUND | Native process spawn confirmed |
+| PS metachar escaping | NOT FOUND | No sanitization patterns in DLL (test 6.14) |
+| Sanitize/filter regex | NOT FOUND | No input validation logic (test 6.03) |
 
----
+### 6.4 Capability Flags (Dead Code)
 
-## 9. Transcript Side Channel
+Registry keys in the SenseIR capability policy (test 5.05-5.06):
 
-From `st3_transcript.ps1` and `stress_test_execution_methods.ps1` METHOD 10:
+| Flag | Registry Status | DLL Enforcement |
+|------|----------------|-----------------|
+| `ConstrainedLanguageMode` | Exists | Never read -- `FullLanguage` hardcoded |
+| `RunPSScriptShouldVerifySubject` | Exists | Never read -- Authenticode never verified |
+| `senseCommandsMode` | Value=0 | Not correlated with any behavioral change |
 
-- LR wraps every script in `Start-Transcript` → `PSScript_Transcript_{GUID}.txt`
-- Previous session transcripts are **readable** from new sessions
-- Files persist in `PSScriptOutputs/` for **2+ years** (proven)
-- Canary files written to `Downloads/` also persist across sessions
-- **Cross-operator data leak**: Operator A's transcript readable by Operator B
+### 6.5 DataCollection Scripts
 
----
+| Property | Value |
+|----------|-------|
+| Script count | 28 |
+| Catalog files | 0 |
+| Manifest files | 0 |
+| Hash verification files | 0 |
+| Integrity mechanism | None (F57) |
+| Signature status | Valid (but unenforced due to F53) |
+| CimCmdlets import | Unqualified -- shadowable (F48) |
 
-## 10. Args Stress Tests
+### 6.6 DLL Hijack Analysis
 
-From `iter15e_exec_bypasses.ps1` Phase 3:
-
-| Test | Args Content | Result |
-|------|-------------|--------|
-| P3_A | Multi-statement with `;` | SUCCESS — `$a=1; $b=2; $c=$a+$b` executes |
-| P3_B | Pipeline with `\|` | SUCCESS — `Get-Process \| Select ...` works |
-| P3_C | Nested ScriptBlock in Args | SUCCESS — `[SB]::Create('whoami')` in Args |
-| P3_D | IEX in Args | SUCCESS — `IEX 'Write-Output ...'` |
-| P3_E | Hashtable `@{}` in Args | SUCCESS — complex data structures |
-| P3_F | Backtick escapes | SUCCESS — `` `n `t `` work |
-| P3_G | Special variables `$?`, `$PID` | SUCCESS — all resolve |
-| P3_H | ForEach alias `%` | SUCCESS — `'a','b' \| % { ... }` |
-
-### Args Size Limits
-| Size | Result | Source |
-|------|--------|--------|
-| 10KB | SUCCESS | iter10 A30 |
-| 30KB | SUCCESS (reliable) | SUMMARY_MATRIX |
-| 35KB | TIMEOUT (unreliable) | SUMMARY_MATRIX |
-| 40KB+ | HTTP 400 (rejected) | SUMMARY_MATRIX |
+| Property | Value |
+|----------|-------|
+| Delay-load candidates | 7 (`version.dll`, `dbghelp.dll`, `winhttp.dll`, `wldap32.dll`, `userenv.dll`, `profapi.dll`, `cryptsp.dll`) |
+| ATP directory writable | Yes (`ATP_DIR_WRITE=True`) |
+| PS CWD writable | No (partial mitigation on build 26200) |
+| Total hijackable (test 6.10) | 5-6 depending on build |
 
 ---
 
-## 11. Interactive Shell Architecture
+## 7. API Surface Discovery
 
-### Architecture Comparison
+### 7.1 RunPowerShell Command Type
 
-| Architecture | Stub Upload | Per-Command Upload | Payload in | Max Size | OPSEC |
-|-------------|-------------|-------------------|------------|----------|-------|
-| Traditional LR | N/A | Yes (every cmd) | Script body | Unlimited | Low (many uploads) |
-| B64 Executor | Once | No | Args (B64) | ~30KB | High (single stub) |
-| Args Executor | Once | No | Args (raw) | ~30KB | Medium (visible code) |
-| cmd.exe Wrapper | Once | No | Args (cmd) | ~30KB | Medium |
-| Multi-Cmd Batch | Once | No | Multiple Args | 5 cmds × 30KB | High |
+The `$metadata` OData schema exposes `RunPowerShell` as command type value 2, distinct from `RunScript`. This undocumented command type returns HTTP 201 when submitted.
 
-### Execution Context (Verified on All Machines)
-```
-Process:  powershell.exe (PID varies)
-Parent:   SenseIR.exe
-Grand:    MsSense.exe
-Great:    services.exe
-User:     NT AUTHORITY\SYSTEM
-Lang:     FullLanguage
-Privs:    28+ including SeDebugPrivilege
-Add-Type: Available (in-memory C# compilation)
-P/Invoke: Available (kernel32, ntdll, etc.)
-```
+- **Evidence**: Test 14.11 `METADATA_CHECKED` `STATUS=200`, schema contains 125KB (30 entities, 27 actions, 48 functions)
+- **Finding**: F71 (CVSS 3.1)
+
+### 7.2 $metadata Schema Exposure
+
+The full OData `$metadata` endpoint is accessible and returns 125KB of schema information.
+
+| Component | Count |
+|-----------|-------|
+| Entities | 30 |
+| Actions | 27 |
+| Functions | 48 |
+
+Exposed actions include `RunCustomPlaybook` and other undocumented endpoints.
+
+### 7.3 OData Query Parameters
+
+All standard OData query parameters are accepted without restriction (F69):
+
+| Parameter | Result | Test ID |
+|-----------|--------|---------|
+| `$top=10000` | Returns 10,000 results | 2.15 |
+| `$select=id,type,requestor,machineId` | Field filtering accepted | 14.09 |
+| `$filter` | Filter expressions accepted | 14.09 |
+
+### 7.4 API Constraints
+
+| Resource | Limit |
+|----------|-------|
+| LR commands | 10/minute |
+| Library uploads | 50/hour |
+| Library API calls | 100/minute |
+| General GET | 50/minute |
+| Concurrent sessions | 1 per machine |
+| Action timeout | 30 minutes default |
+| Args max size | ~30KB reliable |
+| Commands per call | 5 tested |
+| Command type values | `RunScript` (case-sensitive), `PutFile`, `GetFile` |
 
 ---
 
-## 12. Rate Limits & Constraints
-
-| Resource | Limit | Handling |
-|----------|-------|---------|
-| LR Commands | 10/minute | ~6s between commands |
-| Library uploads | 50/hour | Auto-wait in framework |
-| Library API calls | 100/minute | Separate category |
-| General GET | 50/minute | Separate category |
-| LR Sessions | 1/machine | Wait or cancel existing |
-| Action timeout | 30 min default | Custom via polling |
-| Args max size | ~30KB reliable | B64 encoding overhead |
-| Commands per call | 5 tested | May accept more |
-
-### Error Handling (Stress-Tested)
-| Error | Solution | Source |
-|-------|----------|--------|
-| `ActiveRequestAlreadyExists` (400) | Cancel blocking action + exponential retry | All harnesses |
-| Rate limit (429) | Exponential backoff × 15s | iter15+ |
-| Token expired (401) | Auto-refresh via `Ensure-Token` | iter15+ |
-| Script not in library | Upload + `Wait-LibraryPropagation` | LaraC2-Beta Api.ps1 |
-| Action timeout | Cancel + retry with fresh session | iter15d |
+*Evidence sources: `tests/results/ultimate_stress_20260324_*.json`, `tests/results/msrc_verify_v2_20260323_010753.json`*
+*Target: blackhat (Windows 11 25H2, build 26200) -- RunPsScript.dll v10.8821.27906.1000*
+*All findings reported to Microsoft MSRC prior to any public disclosure.*
