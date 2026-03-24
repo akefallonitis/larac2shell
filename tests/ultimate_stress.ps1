@@ -3,7 +3,7 @@
 .SYNOPSIS
     MDE Live Response -- Ultimate Stress Test (Direct Execution + Sandbox Bypass)
 .DESCRIPTION
-    Production-ready harness: 16 sections, ~176 tests, autonomous Library upload.
+    Production-ready harness: 16 sections, ~181 tests, autonomous Library upload.
       Section 0:  Preflight + auto-upload stubs to MDE Library
       Section 1:  Execution context baseline (3 tests)
       Section 2:  API surface - command type fuzzing (15 tests)
@@ -15,11 +15,11 @@
       Section 8:  Cross-machine validation (4 tests, graceful skip if offline)
       Section 9:  Execution environment integrity (13 tests)
       Section 10: Transcript RE & abuse (5 tests)
-      Section 11: Execution methods - direct/in-process (20 tests)
+      Section 11: Execution methods - direct/in-process (22 tests)
       Section 12: REMOVED (indirect methods out of scope)
       Section 13: Multi-command & chain tests (8 tests)
       Section 14: Expansion targets F61-F68 (8 tests)
-      Section 15: LR/Library deep fuzzing (15 tests + 3 wrapper breakout + 6 bypass)
+      Section 15: LR/Library deep fuzzing (15 tests + 3 wrapper breakout + 6 bypass + 3 audit)
       Section 16: Detection gap analysis (8 tests) — AH + Alerts + on-target logs
 
     OUT OF SCOPE: LSASS, credentials, C2, lateral movement, process injection.
@@ -1502,8 +1502,57 @@ $result = "$([ScriptBlock]::Create('whoami').Invoke())"
 Write-Output "FORMAT_OUT=$result"
 '@
 
+    # 11.21 -- .NET reflective Assembly.Load
+    Run-B64Test -Id '11.21_assembly_load' -Mid $MidPrimary -ValidatePattern 'METHOD=M21_ASMLOAD' -Code @'
+$code = @"
+using System;
+public class AsmTest {
+    public static string Run() { return "METHOD=M21_ASMLOAD USER=" + System.Security.Principal.WindowsIdentity.GetCurrent().Name + " PID=" + System.Diagnostics.Process.GetCurrentProcess().Id; }
+}
+"@
+$provider = New-Object Microsoft.CSharp.CSharpCodeProvider
+$params = New-Object System.CodeDom.Compiler.CompilerParameters
+$params.GenerateInMemory = $true
+$params.ReferencedAssemblies.Add("System.dll")
+$cr = $provider.CompileAssemblyFromSource($params, $code)
+if ($cr.Errors.Count -eq 0) {
+    $bytes = [IO.File]::ReadAllBytes($cr.PathToAssembly)
+    $asm = [Reflection.Assembly]::Load($bytes)
+    $result = $asm.GetType("AsmTest").GetMethod("Run").Invoke($null, $null)
+    Write-Output $result
+} else { Write-Output "COMPILE_ERROR=$($cr.Errors[0].ErrorText)" }
+'@
+
+    # 11.22 -- Format.ps1xml code execution
+    Run-B64Test -Id '11.22_format_ps1xml' -Mid $MidPrimary -ValidatePattern 'METHOD=M22_FORMAT' -Code @'
+$formatXml = @"
+<?xml version="1.0" encoding="utf-8"?>
+<Configuration>
+  <ViewDefinitions>
+    <View>
+      <Name>FmtExec</Name>
+      <ViewSelectedBy><TypeName>FmtTestType</TypeName></ViewSelectedBy>
+      <ListControl>
+        <ListEntries><ListEntry><ListItems>
+          <ListItem><Label>Result</Label><ScriptBlock>`$env:COMPUTERNAME</ScriptBlock></ListItem>
+        </ListItems></ListEntry></ListEntries>
+      </ListControl>
+    </View>
+  </ViewDefinitions>
+</Configuration>
+"@
+$fmtPath = "$env:TEMP\test_format.ps1xml"
+$formatXml | Set-Content $fmtPath -Force
+Update-FormatData -PrependPath $fmtPath -ErrorAction SilentlyContinue
+$obj = New-Object PSObject -Property @{Name="test"}
+$obj.PSObject.TypeNames.Insert(0, "FmtTestType")
+$formatted = $obj | Format-List | Out-String
+Remove-Item $fmtPath -Force -ErrorAction SilentlyContinue
+Write-Output "METHOD=M22_FORMAT USER=$(whoami) FMT=$($formatted.Trim().Substring(0, [Math]::Min(50, $formatted.Trim().Length)))"
+'@
+
 } else {
-    for ($i = 1; $i -le 20; $i++) { $Script:Results["11.$('{0:D2}' -f $i)_method"] = @{ Status = 'SKIP_NO_VEHICLE'; Timestamp = (Get-Date -Format 'HH:mm:ss') } }
+    for ($i = 1; $i -le 22; $i++) { $Script:Results["11.$('{0:D2}' -f $i)_method"] = @{ Status = 'SKIP_NO_VEHICLE'; Timestamp = (Get-Date -Format 'HH:mm:ss') } }
 }
 
 # ============================================================
@@ -2473,8 +2522,67 @@ Write-Output "COMMENT_PROBE=TRUE"
 Get-ChildItem Env: | Where-Object { $_.Value -match 'COMMENT' } | ForEach-Object { Write-Output "ENV_COMMENT=$($_.Name)=$($_.Value)" }
 '@
 
+    # 15.29 — Library param audit: enumerate Library scripts lacking param() blocks
+    Run-B64Test -Id '15.29_library_param_audit' -Mid $MidPrimary -ValidatePattern 'TOTAL_SCRIPTS' -Code @'
+$ourScripts = @("executor_b64.ps1","executor_raw.ps1","executor_cmd.ps1","probe_context.ps1","clm_probe.ps1","diag_raw.ps1","bare_vehicle.ps1")
+$dlDir = "C:\ProgramData\Microsoft\Windows Defender Advanced Threat Protection\Downloads"
+$scripts = Get-ChildItem $dlDir -Filter "*.ps1" -ErrorAction SilentlyContinue | Where-Object { $_.Name -notin $ourScripts }
+$noParam = @()
+$withParam = 0
+foreach ($s in $scripts | Select-Object -First 20) {
+    $content = Get-Content $s.FullName -Raw -ErrorAction SilentlyContinue
+    if ($content -and $content -notmatch 'param\s*\(') {
+        $noParam += $s.Name
+    } else { $withParam++ }
+}
+Write-Output "TOTAL_SCRIPTS=$($scripts.Count) NO_PARAM=$($noParam.Count) WITH_PARAM=$withParam"
+if ($noParam.Count -gt 0) { Write-Output "VEHICLES=$($noParam[0..([Math]::Min(4,$noParam.Count-1))] -join ',')" }
+'@
+
+    # 15.30 — ETW SENSE provider disable probe
+    Run-B64Test -Id '15.30_etw_disable_probe' -Mid $MidPrimary -ValidatePattern 'ETW_SESSIONS' -Code @'
+$senseGuid = "fae96d09-ade1-5223-0098-af7b67348531"
+# Check current ETW sessions containing SENSE provider
+$sessions = logman query -ets 2>&1 | Out-String
+$senseSessionCount = ($sessions -split "`n" | Where-Object { $_ -match "Sense|Defender|MDE" }).Count
+# Try to query the specific provider status
+$providerStatus = logman query providers "{$senseGuid}" 2>&1 | Out-String
+$canQuery = if ($providerStatus -match "Level") { "YES" } else { "NO" }
+Write-Output "ETW_SESSIONS_WITH_SENSE=$senseSessionCount CAN_QUERY=$canQuery"
+# DO NOT actually disable - just check if we have the capability
+$testDisable = $null
+try {
+    # Check if we can enumerate trace sessions we could modify
+    $traceSessions = Get-EtwTraceSession -ErrorAction SilentlyContinue
+    $modifiable = ($traceSessions | Where-Object { $_.Name -match "Sense|Defender" }).Count
+    Write-Output "MODIFIABLE_SESSIONS=$modifiable"
+} catch { Write-Output "ETW_CMDLET=NOT_AVAILABLE" }
+'@
+
+    # 15.31 — Verify wrapper -NoProfile enforcement
+    Run-B64Test -Id '15.31_noprofile_verify' -Mid $MidPrimary -ValidatePattern 'NOPROFILE_FLAG' -Code @'
+# Check if any profile was loaded by examining known profile paths
+$profilePaths = @(
+    "$env:SystemRoot\System32\WindowsPowerShell\v1.0\profile.ps1",
+    "$env:SystemRoot\System32\WindowsPowerShell\v1.0\Microsoft.PowerShell_profile.ps1",
+    "$env:USERPROFILE\Documents\WindowsPowerShell\profile.ps1",
+    "$env:USERPROFILE\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1"
+)
+$loaded = $false
+foreach ($p in $profilePaths) {
+    if (Test-Path $p) {
+        $content = Get-Content $p -Raw -ErrorAction SilentlyContinue
+        if ($content -match "PROFILE_MARKER") { $loaded = $true }
+    }
+}
+# Check the actual command line for -NoProfile
+$cmdline = (Get-CimInstance Win32_Process -Filter "ProcessId=$PID").CommandLine
+$hasNoProfile = if ($cmdline -match '-NoProfile') { "YES" } else { "NO" }
+Write-Output "NOPROFILE_FLAG=$hasNoProfile PROFILE_LOADED=$loaded CMDLINE=$($cmdline.Substring(0, [Math]::Min(100, $cmdline.Length)))"
+'@
+
 } else {
-    for ($i = 1; $i -le 28; $i++) { $Script:Results["15.$('{0:D2}' -f $i)_lr_fuzz"] = @{ Status = 'SKIP_NO_VEHICLE'; Timestamp = (Get-Date -Format 'HH:mm:ss') } }
+    for ($i = 1; $i -le 31; $i++) { $Script:Results["15.$('{0:D2}' -f $i)_lr_fuzz"] = @{ Status = 'SKIP_NO_VEHICLE'; Timestamp = (Get-Date -Format 'HH:mm:ss') } }
 }
 
 # ============================================================
@@ -2824,8 +2932,11 @@ if ($Script:Results['15.25_absolute_path_scriptname'].Output -match 'ABS_PATH=20
 if ($Script:Results['15.26_args_encoded_command'].Status -match 'PASS') { Write-Host '  [CRITICAL] -EncodedCommand flag injection via Args succeeded!' }
 if ($Script:Results['15.27_param_block_injection'].Status -match 'PASS') { Write-Host '  [HIGH]     Param block script vulnerable to semicolon injection via Args' }
 if ($Script:Results['15.28_comment_on_target'].Status -match 'PASS') { Write-Host '  [INFO]     Comment field probe reached target' }
+if ($Script:Results['15.29_library_param_audit'].Status -match 'PASS') { Write-Host '  [INFO]     Library param audit: scripts without param() blocks enumerated' }
+if ($Script:Results['15.30_etw_disable_probe'].Status -match 'PASS') { Write-Host '  [HIGH]     ETW SENSE provider sessions enumerable from LR' }
+if ($Script:Results['15.31_noprofile_verify'].Status -match 'PASS') { Write-Host '  [INFO]     NoProfile flag verification completed' }
 $s15Passed = ($Script:Results.Keys | Where-Object { $_ -match '^15\.' -and $Script:Results[$_].Status -match 'PASS|ACCEPTED' }).Count
-Write-Host "  [S15]      $s15Passed/24 LR/Library fuzz tests passed (Section 15)"
+Write-Host "  [S15]      $s15Passed/31 LR/Library fuzz tests passed (Section 15)"
 # Section 16 detection gap findings
 if ($Script:Results['16.08_detection_ratio'].Output -match 'DETECTION_RATIO_PCT=([0-9.]+)%') {
     $finalRatio = $Matches[1]
@@ -2842,7 +2953,7 @@ $s16Passed = ($Script:Results.Keys | Where-Object { $_ -match '^16\.' -and $Scri
 Write-Host "  [S16]      $s16Passed/8 detection gap tests passed (Section 16)"
 # Execution methods summary
 $methodsPassed = ($Script:Results.Keys | Where-Object { $_ -match '^11\.' -and $Script:Results[$_].Status -match 'PASS' }).Count
-Write-Host "  [METHODS]  $methodsPassed/20 direct execution methods confirmed (Section 11)"
+Write-Host "  [METHODS]  $methodsPassed/22 direct execution methods confirmed (Section 11)"
 
 Write-Host ''
 $outPath = Save-Results
