@@ -3,14 +3,14 @@
 .SYNOPSIS
     MDE Live Response -- Ultimate Stress Test (Direct Execution + Sandbox Bypass)
 .DESCRIPTION
-    Production-ready harness: 16 sections, ~192 tests, autonomous Library upload.
+    Production-ready harness: 16 sections, ~199 tests, autonomous Library upload.
       Section 0:  Preflight + auto-upload stubs to MDE Library
       Section 1:  Execution context baseline (3 tests)
       Section 2:  API surface - command type fuzzing (15 tests)
       Section 3:  Args parameter fuzzing (19 tests)
       Section 4:  Semicolon injection zero-upload chain (11 tests + 3 diagnostic)
       Section 5:  Sandbox bypass confirmation (10 tests)
-      Section 6:  DLL RE internals (15 tests)
+      Section 6:  DLL RE internals (22 tests)
       Section 7:  Advanced Hunting gap (4 tests, graceful skip if no AH token)
       Section 8:  Cross-machine validation (4 tests, graceful skip if offline)
       Section 9:  Execution environment integrity (13 tests)
@@ -1113,8 +1113,143 @@ if (Test-Path $dll) {
 Write-Output "USER=$(whoami)"
 '@
 
+    # 6.16 — Loaded modules in LR PowerShell process
+    Run-B64Test -Id '6.16_loaded_modules' -Mid $MidPrimary -ValidatePattern 'TOTAL_MODULES=|AMSI_DLL_LOADED=' -Code @'
+$mods = [Diagnostics.Process]::GetCurrentProcess().Modules
+Write-Output "TOTAL_MODULES=$($mods.Count)"
+$interesting = $mods | Where-Object { $_.ModuleName -match 'amsi|clr|sense|defender|atp|wdac|applocker|srp|wppc' }
+$interesting | ForEach-Object { Write-Output "LOADED=$($_.ModuleName) PATH=$($_.FileName)" }
+# Check for AMSI specifically
+$amsiLoaded = ($mods | Where-Object { $_.ModuleName -eq 'amsi.dll' }).Count -gt 0
+Write-Output "AMSI_DLL_LOADED=$amsiLoaded"
+Write-Output "CLR_VERSION=$([System.Runtime.InteropServices.RuntimeEnvironment]::GetSystemVersion())"
+Write-Output "USER=$(whoami)"
+'@
+
+    # 6.17 — Token privileges and integrity level of LR process
+    Run-B64Test -Id '6.17_process_token' -Mid $MidPrimary -ValidatePattern 'TOKEN_USER=|IS_ADMIN=|INTEGRITY=' -Code @'
+$id = [Security.Principal.WindowsIdentity]::GetCurrent()
+Write-Output "TOKEN_USER=$($id.Name)"
+Write-Output "TOKEN_AUTH=$($id.AuthenticationType)"
+Write-Output "TOKEN_IMPERSONATION=$($id.ImpersonationLevel)"
+Write-Output "TOKEN_GROUPS=$($id.Groups.Count)"
+$isAdmin = ([Security.Principal.WindowsPrincipal]$id).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+Write-Output "IS_ADMIN=$isAdmin"
+# Integrity level
+$integrityLevel = if ($id.Groups | Where-Object { $_.Value -eq 'S-1-16-16384' }) { 'System' } elseif ($id.Groups | Where-Object { $_.Value -eq 'S-1-16-12288' }) { 'High' } else { 'Medium' }
+Write-Output "INTEGRITY=$integrityLevel"
+# Check specific privileges
+whoami /priv 2>&1 | Where-Object { $_ -match 'SeDebug|SeImpersonate|SeAssign|SeTcb|SeBackup|SeRestore|SeLoad' } | ForEach-Object { Write-Output "PRIV=$($_.Trim())" }
+Write-Output "USER=$(whoami)"
+'@
+
+    # 6.18 — Named pipes used by MDE/SenseIR for IPC
+    Run-B64Test -Id '6.18_named_pipes' -Mid $MidPrimary -ValidatePattern 'MDE_PIPES=|TOTAL_PIPES=' -Code @'
+$pipes = [IO.Directory]::GetFiles('\\.\pipe\') | Where-Object { $_ -match 'sense|defender|atp|mde|wdatp|microsoft.tri' }
+Write-Output "MDE_PIPES=$($pipes.Count)"
+$pipes | ForEach-Object { Write-Output "PIPE=$([IO.Path]::GetFileName($_))" }
+# Also check for our process's handles to pipes
+$allPipes = [IO.Directory]::GetFiles('\\.\pipe\')
+Write-Output "TOTAL_PIPES=$($allPipes.Count)"
+Write-Output "USER=$(whoami)"
+'@
+
+    # 6.19 — Trace how Args flow from API through wrapper to script
+    Run-B64Test -Id '6.19_wrapper_args_flow' -Mid $MidPrimary -ValidatePattern 'CMDLINE_LEN=|ENV_ARGS_COUNT=' -Code @'
+# Get our own command line to see how wrapper passes args
+$cmdline = (Get-CimInstance Win32_Process -Filter "ProcessId=$PID").CommandLine
+Write-Output "CMDLINE_LEN=$($cmdline.Length)"
+# Check if Args appear in command line or environment
+$envArgs = [Environment]::GetCommandLineArgs()
+Write-Output "ENV_ARGS_COUNT=$($envArgs.Count)"
+$envArgs | ForEach-Object { Write-Output "ENV_ARG=$($_.Substring(0,[Math]::Min(100,$_.Length)))" }
+# Check $PSBoundParameters
+Write-Output "BOUND_PARAMS=$($PSBoundParameters.Keys -join ',')"
+# Check automatic variables
+Write-Output "ARGS_VAR_COUNT=$($args.Count)"
+Write-Output "MYINVOCATION_CMD=$($MyInvocation.MyCommand.Name)"
+Write-Output "MYINVOCATION_LINE=$($MyInvocation.Line.Substring(0,[Math]::Min(200,$MyInvocation.Line.Length)))"
+Write-Output "USER=$(whoami)"
+'@
+
+    # 6.20 — All registry keys controlling LR behavior
+    Run-B64Test -Id '6.20_registry_lr_config' -Mid $MidPrimary -ValidatePattern 'REG=' -Code @'
+$paths = @(
+    "HKLM:\SOFTWARE\Microsoft\Windows Advanced Threat Protection",
+    "HKLM:\SOFTWARE\Microsoft\Windows Advanced Threat Protection\Status",
+    "HKLM:\SOFTWARE\Policies\Microsoft\Windows Advanced Threat Protection"
+)
+foreach ($p in $paths) {
+    if (Test-Path $p) {
+        $props = Get-ItemProperty $p -EA SilentlyContinue
+        $props.PSObject.Properties | Where-Object { $_.Name -notmatch '^PS' } | ForEach-Object {
+            $val = if ($_.Value -is [byte[]]) { [BitConverter]::ToString($_.Value).Substring(0,[Math]::Min(40,([BitConverter]::ToString($_.Value)).Length)) } else { "$($_.Value)".Substring(0,[Math]::Min(100,"$($_.Value)".Length)) }
+            Write-Output "REG=$($p.Split('\')[-1]).$($_.Name)=$val"
+        }
+    }
+}
+Write-Output "USER=$(whoami)"
+'@
+
+    # 6.21 — SenseIR.exe import table analysis
+    Run-B64Test -Id '6.21_senseir_dll_imports' -Mid $MidPrimary -ValidatePattern 'SENSEIR_SIZE=|SENSEIR_IMPORT=' -Code @'
+$sirPath = "C:\Program Files\Windows Defender Advanced Threat Protection\SenseIR.exe"
+if (Test-Path $sirPath) {
+    $bytes = [IO.File]::ReadAllBytes($sirPath)
+    $size = $bytes.Length
+    $asc = [Text.Encoding]::ASCII.GetString($bytes)
+    # Find imported DLL names
+    $dlls = @(); $i = 0
+    while (($i = $asc.IndexOf('.dll', $i)) -gt 0) {
+        $start = $i - 1
+        while ($start -gt 0 -and [char]::IsLetterOrDigit($asc[$start])) { $start-- }
+        $name = $asc.Substring($start + 1, $i - $start + 3)
+        if ($name.Length -gt 4 -and $name.Length -lt 50 -and $name -notmatch '[^\x20-\x7E]') { $dlls += $name }
+        $i += 4
+    }
+    $unique = $dlls | Sort-Object -Unique
+    Write-Output "SENSEIR_SIZE=$size IMPORTS=$($unique.Count)"
+    $unique | ForEach-Object { Write-Output "SENSEIR_IMPORT=$_" }
+    # Check for interesting APIs
+    $interesting = @('CreateProcess','VirtualAlloc','WriteProcessMemory','NtSuspend','Etw','Amsi','Wldp','Thread')
+    foreach ($api in $interesting) {
+        $found = if ($asc -match $api) { "YES" } else { "NO" }
+        Write-Output "SENSEIR_API_${api}=$found"
+    }
+}
+Write-Output "USER=$(whoami)"
+'@
+
+    # 6.22 — Full wrapper template extraction from DLL UTF-16 strings
+    Run-B64Test -Id '6.22_wrapper_full_extract' -Mid $MidPrimary -ValidatePattern 'WRAPPER_EXTRACT_LEN=|WRAPPER_CHUNK_|FORMAT_STRINGS=' -Code @'
+$dll = "C:\Program Files\Windows Defender Advanced Threat Protection\RunPsScript.dll"
+if (Test-Path $dll) {
+    $bytes = [IO.File]::ReadAllBytes($dll)
+    $u = [Text.Encoding]::Unicode.GetString($bytes)
+    # Find the wrapper template by looking for Start-Transcript
+    $idx = $u.IndexOf('Start-Transcript')
+    if ($idx -gt 0) {
+        # Extract surrounding context (500 chars each way)
+        $start = [Math]::Max(0, $idx - 500)
+        $end = [Math]::Min($u.Length, $idx + 1500)
+        $template = $u.Substring($start, $end - $start) -replace '[^\x20-\x7E\r\n]','' -replace '\s+',' '
+        Write-Output "WRAPPER_EXTRACT_LEN=$($template.Length)"
+        # Output in chunks to avoid truncation
+        $chunk = 300
+        for ($c = 0; $c -lt $template.Length; $c += $chunk) {
+            $piece = $template.Substring($c, [Math]::Min($chunk, $template.Length - $c))
+            Write-Output "WRAPPER_CHUNK_$($c)=$piece"
+        }
+    } else { Write-Output "WRAPPER_NOT_FOUND_IN_UTF16" }
+    # Also check for format strings like {0} {1} that indicate parameter substitution
+    $formatStrings = [regex]::Matches($u, '\{[0-9]\}') | ForEach-Object { $_.Value } | Sort-Object -Unique
+    Write-Output "FORMAT_STRINGS=$($formatStrings -join ',')"
+}
+Write-Output "USER=$(whoami)"
+'@
+
 } else {
-    for ($i = 1; $i -le 15; $i++) {
+    for ($i = 1; $i -le 22; $i++) {
         $Script:Results["6.$('{0:D2}' -f $i)_dll"] = @{ Status = 'SKIP_NO_VEHICLE'; Timestamp = (Get-Date -Format 'HH:mm:ss') }
     }
 }
@@ -3250,6 +3385,13 @@ if ($Script:Results['9.04b_cim_trigger'].Status -match 'PASS') { Write-Host '  [
 if ($Script:Results['9.05b_types_trigger'].Status -match 'PASS') { Write-Host '  [MEDIUM]   F49: Types.ps1xml code execution' }
 if ($Script:Results['10.03_transcript_forgery'].Status -match 'PASS') { Write-Host '  [MEDIUM]   F60: Transcript forgery â€" evidence tampering' }
 if ($Script:Results['6.10_dll_hijack_candidates'].Status -match 'PASS') { Write-Host '  [HIGH]     F59: 16 DLL hijack candidates in ATP dir' }
+if ($Script:Results['6.16_loaded_modules'].Status -match 'PASS') { Write-Host '  [INFO]     Loaded modules inventory: AMSI DLL presence confirmed/denied' }
+if ($Script:Results['6.17_process_token'].Status -match 'PASS') { Write-Host '  [INFO]     LR process token: integrity level + privilege inventory' }
+if ($Script:Results['6.18_named_pipes'].Status -match 'PASS') { Write-Host '  [INFO]     MDE named pipes enumerated for IPC surface' }
+if ($Script:Results['6.19_wrapper_args_flow'].Status -match 'PASS') { Write-Host '  [INFO]     Wrapper args flow: command line + invocation traced' }
+if ($Script:Results['6.20_registry_lr_config'].Status -match 'PASS') { Write-Host '  [INFO]     LR registry config keys documented' }
+if ($Script:Results['6.21_senseir_dll_imports'].Status -match 'PASS') { Write-Host '  [INFO]     SenseIR.exe import table analyzed' }
+if ($Script:Results['6.22_wrapper_full_extract'].Status -match 'PASS') { Write-Host '  [INFO]     Full wrapper template extracted from RunPsScript.dll' }
 # Expansion targets
 if ($Script:Results['14.01_wrapper_extract'].Status -match 'PASS') { Write-Host '  [NEW]      F61: Full wrapper template extracted from DLL' }
 if ($Script:Results['14.02_dll_plant'].Status -match 'PASS') { Write-Host '  [NEW]      F62: Delay-load DLL plant in writable CWD' }
