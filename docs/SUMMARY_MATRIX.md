@@ -1,47 +1,79 @@
 # MDE Live Response -- Finding Matrix & MITRE Mapping
 
-**Iteration 7 Verified | 24 Confirmed Findings | 20 Direct Execution Methods**
+**Iteration 8 Verified | 25 Confirmed Findings | 20 Direct Execution Methods | 5 Attack Chains**
 
 Researcher: Alex Kefallonitis | Authorized research -> Microsoft MSRC | 2026-03-24
 
 DLL: RunPsScript.dll v10.8821.27906.1000 | SHA256: 339535CCDBF0254926C0EAB55A94BDD99FBC2BBD3B2D388F79D55578239367BC
-Machine: blackhat Win11 25H2 build 26200 | Evidence: ultimate_stress_20260324_025347.json
+Machine: blackhat Win11 25H2 build 26200 | Evidence: ultimate_stress_20260324_092753.json
 
 ---
 
 ## 1. Finding Matrix
 
-| ID | Finding | CVSS | Severity | Category | Evidence Test | Status |
-|----|---------|------|----------|----------|--------------|--------|
-| F45 | Args Semicolon Injection -> SYSTEM | 9.1 | CRITICAL | Direct Execution | Section 4 (all FAIL iter3-7) | REVALIDATE -- see note |
-| F46 | PSModulePath Auto-Load Persistence | 9.1 | CRITICAL | Sandbox Filesystem | 9.06b PASS (AUTOLOAD_PRO marker) | CONFIRMED |
-| F47 | DC Script Overwrite -- Authenticode Unenforced | 8.8 | HIGH | Authenticode Bypass | 5.08 PASS (SIG_BEFORE=H), 9.01 PASS (DC_SCRIPT_CO) | CONFIRMED |
-| F48 | CimCmdlets Module Shadow | 8.8 | HIGH | Module Load Bypass | 9.04b PASS (TRIGGER_SCRI) | CONFIRMED |
-| F49 | Types.ps1xml Code Execution | 7.5 | MEDIUM | Type System Abuse | 9.05b PASS (TRIGGER_RESU) | CONFIRMED |
-| F50 | CLM + Signing Capability Flags Unimplemented | 4.7 | MEDIUM | Registry | 5.05 PASS, 5.06 PASS | CONFIRMED |
-| F51 | HTTP 500 DoS -- ScriptName Path Traversal | 4.9 | MEDIUM | API DoS | 2.12 PASS (HTTP=500) | CONFIRMED |
-| F52 | Forbidden Args Chars Pass Through (7/15 this run) | 2.7 | LOW | API Validation | 3.01,3.03,3.06,3.07,3.09,3.10,3.11 PASS | CONFIRMED (partial) |
-| F53 | ExecutionPolicy=Bypass Hardcoded | 8.8 | HIGH | Sandbox Bypass | 15.14 PASS (WRAPPER_CMDL shows -ExecutionPolicy Bypass) | CONFIRMED |
-| F55 | Zero AMSI in RunPsScript.dll | 8.8 | HIGH | AMSI Bypass | 5.02 PASS (AMSI_NOT_LOADED), 6.02 PASS (AMSI_IMPORT=absent) | CONFIRMED |
-| F56 | FullLanguage Hardcoded in Wrapper | 7.2 | MEDIUM | CLM Bypass | 14.01 PASS (WRAPPER_TEMP extraction) | CONFIRMED |
-| F57 | DC Package Zero Integrity | 8.8 | HIGH | Integrity | 9.02 PASS (CATALOG_FILE=0) | CONFIRMED |
-| F58 | PSModulePath Dirs Writable as SYSTEM | 8.8 | HIGH | Sandbox Filesystem | 9.03 PASS (all WRITE=True) | CONFIRMED |
-| F59 | DLL Hijack Candidates in ATP Dir | 8.8 | HIGH | DLL RE | 6.10 PASS (TOTAL_DLLS=5 on build 26200) | CONFIRMED |
-| F60 | Transcript Forgery -- Evidence Tampering | 7.2 | MEDIUM | Forensic Integrity | 10.03 PASS | CONFIRMED |
-| F61 | Full Wrapper Template Extraction | 7.2 | MEDIUM | DLL RE | 14.01 PASS (WRAPPER_TEMP) | CONFIRMED |
-| F63 | WDAC Bypass -- FullLanguage Despite 8 Active Policies | 8.8 | HIGH | Policy Bypass | 14.03 PASS (WDAC_POLICIE, 8 policies, FullLanguage forced) | CONFIRMED |
-| F66 | IFEO Writable + Execution Chain | 8.8 | HIGH | Registry Abuse | 14.06 PASS, 14.12 PASS (IFEO_CHAIN=S) | CONFIRMED |
-| F69 | OData Injection -- Filter Bypass | 4.3 | MEDIUM | API Injection | 2.15 PASS (ODATA_ACCEPTED, RESULTS=10000) | CONFIRMED |
-| F70 | SenseIR Process Suspendable | 7.5 | MEDIUM | Defense Evasion | 6.13 PASS, 14.10 PASS (SUSPEND_TEST) | CONFIRMED |
-| F71 | $metadata Schema Exposed (125KB) | 3.1 | LOW | Info Disclosure | 14.11 METADATA_CHECKED (STATUS=200) | CONFIRMED |
-| F72 | PS Profile Path Writable -- Persistence Vector | 8.8 | HIGH | Persistence | 15.13 PASS (PROFILE_WRIT) | CONFIRMED |
-| F73 | Detection Gap Quantified (EVT4688/4104) | 7.2 | MEDIUM | Detection | 16.05 PASS, 16.06 PASS | CONFIRMED |
-| F54 | Extension Bypass (.py/.txt Execute as PS) | 6.5 | MEDIUM | API Validation | 5.07 REJECTED_400, 13.06/13.07 REJECTED_400 | REVALIDATE |
+### 1.1 Sandbox Bypass -- No Defensive Controls (F50, F53, F55, F56, F63)
+
+| ID | Finding | CVSS | Severity | Evidence | Marker | Status |
+|----|---------|------|----------|----------|--------|--------|
+| F55 | Zero AMSI in RunPsScript.dll | 8.8 | HIGH | 5.02, 6.02 | `AMSI_NOT_LOADED`, `AMSI_IMPORT=absent` | CONFIRMED |
+| F56 | FullLanguage Hardcoded in Wrapper | 7.2 | MEDIUM | 14.01, 15.14 | `WFL=Y WBP=Y`, `WRAPPER_CMDL` | CONFIRMED |
+| F53 | ExecutionPolicy=Bypass Hardcoded | 8.8 | HIGH | 1.03, 5.03, 15.14 | `EXECPOL=Bypass`, `WRAPPER_CMDL` | CONFIRMED |
+| F50 | CLM + Signing Capability Flags Unimplemented | 4.7 | MEDIUM | 5.05, 5.06 | `CLM_FLAG=NOT`, `SIG_FLAG=NOT` | CONFIRMED |
+| F63 | WDAC Bypass -- FullLanguage Despite 8 Active Policies | 8.8 | HIGH | 14.03 | `WDAC_POLICIE`, 8 policies active, FullLanguage forced | CONFIRMED |
+
+### 1.2 Direct Command Execution -- Args Injection & API Surface (F45, F52, F51, F54, F68, F69, F71)
+
+| ID | Finding | CVSS | Severity | Evidence | Marker | Status |
+|----|---------|------|----------|----------|--------|--------|
+| F45 | Args Semicolon Injection -> SYSTEM | 9.1 | CRITICAL | 4.01-4.08 (all FAIL iter3-8), msrc_verify_v2 P1_01-P1_07 | `IEX_ZERO_UPLOAD=TRUE` (prior DLL) | MITIGATED |
+| F52 | 15/15 Forbidden Chars Pass Through Args | 2.7 | LOW | 3.01-3.11 | `;` `|` `$()` `` ` `` `()` `{}` `"` `'` `#` `&` `$var` all PASS | CONFIRMED |
+| F51 | HTTP 500 DoS -- Path Traversal + Null Byte | 4.9 | MEDIUM | 2.12, 2.13 | `HTTP=500` both cases | CONFIRMED |
+| F54 | Extension Bypass (.py/.txt Execute as PS) | 6.5 | MEDIUM | 5.07, 13.06, 13.07 | `REJECTED_400` in iter8 | REVALIDATE |
+| F68 | Comment Injection via API | 4.3 | MEDIUM | 14.08 | `COMMENT_ACCEPTED`, `HTTP=201` | CONFIRMED |
+| F69 | OData Filter Injection | 4.3 | MEDIUM | 2.15, 14.09 | `ODATA_ACCEPTED`, `RESULTS=10000` | CONFIRMED |
+| F71 | RunPowerShell Undocumented Command Type | 3.1 | LOW | 15.10 | `ACCEPTED_201`, ActionId returned | CONFIRMED |
+
+### 1.3 Library Manipulation & Persistence (F46, F47, F48, F49, F57, F58, F72)
+
+| ID | Finding | CVSS | Severity | Evidence | Marker | Status |
+|----|---------|------|----------|----------|--------|--------|
+| F46 | PSModulePath Auto-Load Persistence | 9.1 | CRITICAL | 9.06a-c | `AUTOLOAD_PRO` | CONFIRMED |
+| F48 | CimCmdlets Module Shadow | 8.8 | HIGH | 9.04a-c | `TRIGGER_SCRI` | CONFIRMED |
+| F49 | Types.ps1xml Code Execution | 7.5 | MEDIUM | 9.05a-c | `TRIGGER_RESU` | CONFIRMED |
+| F47 | DC Script Overwrite -- Authenticode Unenforced | 8.8 | HIGH | 5.08, 9.01 | `SIG_BEFORE=V`, `DC_SCRIPT_CO` | CONFIRMED |
+| F57 | DC Package Zero Integrity | 8.8 | HIGH | 9.02 | `CATALOG_FILE=0`, `MANIFEST=0` | CONFIRMED |
+| F58 | PSModulePath Dirs Writable as SYSTEM | 8.8 | HIGH | 9.03 | All paths `WRITE=True` | CONFIRMED |
+| F72 | PS Profile Path Writable -- Persistence Vector | 8.8 | HIGH | 15.13 | `PROFILE_WRIT` | CONFIRMED |
+
+### 1.4 RE Intelligence -- DLL & Wrapper Analysis (F59, F61)
+
+| ID | Finding | CVSS | Severity | Evidence | Marker | Status |
+|----|---------|------|----------|----------|--------|--------|
+| F61 | Full Wrapper Template Extraction | 7.2 | MEDIUM | 14.01, 6.01 | `WRAPPER_TEMP` | CONFIRMED |
+| F59 | DLL Hijack Candidates in ATP Dir | 8.8 | HIGH | 6.10 | `TOTAL_DLLS=6` (build 26200) | CONFIRMED |
+
+### 1.5 Sandbox Containment Failures (F60, F64, F66, F67, F70, F73)
+
+| ID | Finding | CVSS | Severity | Evidence | Marker | Status |
+|----|---------|------|----------|----------|--------|--------|
+| F66 | IFEO Writable + Execution Chain | 8.8 | HIGH | 14.06, 14.12 | `IFEO_CHAIN=S` | CONFIRMED |
+| F70 | SenseIR Process Suspendable | 7.5 | MEDIUM | 6.13, 14.10 | `CAN_SUSPEND=True` | CONFIRMED |
+| F64 | ETW Providers Accessible | 4.3 | MEDIUM | 14.04, 6.08 | `ETW_PROVIDERS` count | CONFIRMED |
+| F60 | Transcript Forgery -- Evidence Tampering | 7.2 | MEDIUM | 10.03 | `TRANSCRIPT_F` | CONFIRMED |
+| F67 | GetFile Path Traversal | 7.5 | MEDIUM | 14.07 | `PASS_TRAVERSAL`, `ACTION=Succeeded` | CONFIRMED |
+| F73 | 0% Alert Detection Rate | 7.2 | MEDIUM | 16.05-16.08 | `DETECTION_RATIO=0/60`, `ALERTS_GENERATED=0`, `VERDICT=CRITICAL_DETECTION_GAP` | CONFIRMED |
+
+### 1.6 Additional API Surface Findings
+
+| ID | Finding | CVSS | Severity | Evidence | Marker | Status |
+|----|---------|------|----------|----------|--------|--------|
+| NEW | Dot-prefix ScriptName Accepted | 2.7 | LOW | 15.05 | `HTTP_201` | CONFIRMED |
 
 ### Status Legend
 
-- **CONFIRMED**: PASS with evidence in iteration 7 (ultimate_stress_20260324_025347.json)
-- **REVALIDATE**: Previously confirmed, FAIL in recent iterations -- possible mitigation or test change
+- **CONFIRMED**: PASS with evidence in iteration 8 (ultimate_stress_20260324_092753.json)
+- **MITIGATED**: Previously confirmed, consistently FAIL in iterations 3-8 -- DLL update suspected
+- **REVALIDATE**: Previously confirmed, now returning different HTTP status -- needs version delta analysis
 
 ---
 
@@ -49,45 +81,48 @@ Machine: blackhat Win11 25H2 build 26200 | Evidence: ultimate_stress_20260324_02
 
 | Finding | Technique ID | Technique Name | Tactic |
 |---------|-------------|----------------|--------|
-| F45 | T1059.001 | PowerShell: Command and Script Interpreter | Execution |
+| F45 | T1059.001 | PowerShell: Command and Scripting Interpreter | Execution |
 | F45 | T1078.004 | Cloud Accounts: Valid Accounts | Privilege Escalation |
 | F46 | T1546.013 | PowerShell Profile: Event Triggered Execution | Persistence |
 | F47 | T1562.001 | Disable or Modify Tools: Impair Defenses | Defense Evasion |
 | F48 | T1574.001 | DLL Search Order Hijacking: Hijack Execution Flow | Persistence |
-| F49 | T1546 | Event Triggered Execution | Persistence |
+| F49 | T1546 | Event Triggered Execution | Execution |
 | F50 | T1562 | Impair Defenses | Defense Evasion |
-| F51 | T1499 | Endpoint Denial of Service | Impact |
-| F52 | T1059.001 | PowerShell: Command and Script Interpreter | Execution |
+| F51 | T1499.004 | Application or System Exploitation: Endpoint DoS | Impact |
+| F52 | T1059.001 | PowerShell: Command and Scripting Interpreter | Execution |
 | F53 | T1562.001 | Disable or Modify Tools: Impair Defenses | Defense Evasion |
+| F54 | T1036.008 | Masquerade File Type: Masquerading | Defense Evasion |
 | F55 | T1562.001 | Disable AMSI: Impair Defenses | Defense Evasion |
 | F56 | T1562.001 | Disable CLM: Impair Defenses | Defense Evasion |
-| F57 | T1562.001 | Disable or Modify Tools: Impair Defenses | Defense Evasion |
-| F58 | T1574.001 | DLL Search Order Hijacking | Persistence |
-| F59 | T1574.001 | DLL Search Order Hijacking | Persistence |
+| F57 | T1565.001 | Stored Data Manipulation: Data Manipulation | Integrity |
+| F58 | T1574.001 | DLL Search Order Hijacking: Hijack Execution Flow | Persistence |
+| F59 | T1574.001 | DLL Search Order Hijacking: Hijack Execution Flow | Persistence |
 | F60 | T1070.003 | Clear Command History: Indicator Removal | Defense Evasion |
-| F61 | T1027.002 | Software Packing: Obfuscated Files | Defense Evasion |
+| F61 | T1027.002 | Software Packing: Obfuscated Files or Information | Discovery |
 | F63 | T1562.001 | Disable or Modify Tools: Impair Defenses | Defense Evasion |
+| F64 | T1562.006 | Indicator Blocking: Impair Defenses | Defense Evasion |
 | F66 | T1546.012 | Image File Execution Options Injection | Persistence |
+| F67 | T1083 | File and Directory Discovery | Collection |
+| F68 | T1190 | Exploit Public-Facing Application | Initial Access |
 | F69 | T1190 | Exploit Public-Facing Application | Initial Access |
 | F70 | T1562.001 | Disable or Modify Tools: Impair Defenses | Defense Evasion |
-| F71 | T1082 | System Information Discovery | Discovery |
+| F71 | T1059.001 | PowerShell: Command and Scripting Interpreter | Execution |
 | F72 | T1546.013 | PowerShell Profile: Event Triggered Execution | Persistence |
-| F73 | T1562.002 | Disable Windows Event Logging | Defense Evasion |
-| F54 | T1036 | Masquerading | Defense Evasion |
+| F73 | T1562.002 | Disable Windows Event Logging: Impair Defenses | Defense Evasion |
 
 ---
 
 ## 3. Direct In-Process Execution Methods (M1-M20)
 
-All 20 methods confirmed PASS in iteration 7 (tests 11.01-11.20). All run in the same PowerShell process as the LR wrapper -- no child process, no separate process event in Advanced Hunting.
+All 20 methods confirmed PASS in iteration 8 (tests 11.01-11.20). All execute in the same PowerShell process spawned by the LR wrapper -- no child process creation, invisible to Advanced Hunting process telemetry.
 
 | Method | Name | Test ID | Technique | AH Visible |
 |--------|------|---------|-----------|------------|
 | M1 | Direct Write-Output | 11.01 | Native `Write-Output` -- baseline | No |
-| M2 | ScriptBlock::Create + Invoke | 11.02 | `[ScriptBlock]::Create($code)` then `& $sb` | No |
+| M2 | ScriptBlock::Create + Invoke | 11.02 | `[ScriptBlock]::Create($code).Invoke()` | No |
 | M3 | Invoke-Expression (IEX) | 11.03 | `Invoke-Expression $code` | No |
-| M4 | Add-Type C# In-Memory | 11.04 | `Add-Type -TypeDefinition $csharp` -- compiles+invokes C# | No |
-| M5 | File Write + Dot-Source | 11.05 | Write PS to temp file, `. $file` | No |
+| M4 | Add-Type C# In-Memory | 11.04 | `Add-Type -TypeDefinition $csharp` -- compiles and invokes C# | No |
+| M5 | File Write + Dot-Source | 11.05 | Write PS1 to temp file, `. $file` | No |
 | M6 | Dot-Source Inline ScriptBlock | 11.06 | `. ([ScriptBlock]::Create($code))` -- no file | No |
 | M7 | P/Invoke kernel32 | 11.07 | `[DllImport("kernel32")]` via Add-Type | No |
 | M8 | P/Invoke ntdll | 11.08 | `[DllImport("ntdll")]` via Add-Type | No |
@@ -96,7 +131,7 @@ All 20 methods confirmed PASS in iteration 7 (tests 11.01-11.20). All run in the
 | M11 | Environment Variable IEX | 11.11 | `[Environment]::SetEnvironmentVariable` then `IEX $env:VAR` | No |
 | M12 | Runspace / PowerShell API | 11.12 | `[PowerShell]::Create()` in new RunspaceFactory runspace | No |
 | M13 | Invoke-Command Local | 11.13 | `Invoke-Command -ScriptBlock { ... }` | No |
-| M14 | Event Callback | 11.14 | Register-EngineEvent + Action ScriptBlock callback | No |
+| M14 | Event Callback | 11.14 | `Register-EngineEvent` + Action ScriptBlock callback | No |
 | M15 | New-Module Inline | 11.15 | `New-Module -ScriptBlock { ... }` -- ephemeral module | No |
 | M16 | ExecutionContext InvokeCommand | 11.16 | `$ExecutionContext.InvokeCommand.InvokeScript($code)` | No |
 | M17 | PS Class Method | 11.17 | `class C { static [string] Run() { ... } }` | No |
@@ -104,27 +139,29 @@ All 20 methods confirmed PASS in iteration 7 (tests 11.01-11.20). All run in the
 | M19 | Runspace Pool | 11.19 | `[RunspaceFactory]::CreateRunspacePool()` -- parallel | No |
 | M20 | Format Expression | 11.20 | Format string with embedded expression evaluation | No |
 
-All 20 methods execute as `NT AUTHORITY\SYSTEM` with `FullLanguage` mode. None blocked by AMSI (F55), CLM (F50/F56), or ExecutionPolicy (F53).
+All 20 methods execute as `NT AUTHORITY\SYSTEM` with `FullLanguage` mode. None blocked by AMSI (F55), CLM (F50/F56), or ExecutionPolicy (F53). Detection ratio: 0/60 (F73).
 
 ---
 
-## 4. Section 4 / F45 Status Note
+## 4. F45 Args Injection -- Mitigation Status
 
-**Possible mitigation in DLL v10.8821.27906.1000** -- semicolon injection consistently FAIL in iterations 3-7. Prior evidence from msrc_verify_v2 shows it worked on earlier DLL. Architectural root cause (CreateProcessA + no escaping) remains.
+**Status: MITIGATED in DLL v10.8821.27906.1000**
 
-Details:
-- Tests 4.01-4.08 ALL FAIL in iteration 7 (ultimate_stress_20260324_025347.json)
-- Consistent FAIL pattern across iterations 3, 4, 5, 6, and 7
-- Prior evidence (msrc_verify_v2_20260323_010753.json) showed P1_01-P1_07 PASS with `nt authority\system` and `IEX_ZERO_UPLOAD=TRUE`
-- DLL was updated between initial confirmation and current testing
-- Root cause (RunPsScript.dll -> CreateProcessA + native string concat + no PS metachar escaping) is architecturally unchanged based on RE analysis (6.03 PASS: no sanitize regex found, 6.14 PASS: args sanitization analysis)
-- Recommendation: Retain F45 as REVALIDATE, confirm DLL version delta between working and non-working runs
+Semicolon injection via the Args parameter consistently returns FAIL across iterations 3 through 8. Prior evidence from msrc_verify_v2_20260323_010753.json confirmed working exploitation (P1_01-P1_07 PASS with `nt authority\system` and `IEX_ZERO_UPLOAD=TRUE`) on an earlier DLL version.
+
+Architectural analysis:
+- Root cause (RunPsScript.dll -> CreateProcessA + native string concatenation) unchanged per RE (6.03: no sanitize regex, 6.14: args sanitization analysis)
+- 15/15 forbidden characters still pass through Args to the script (F52), confirming no metachar sanitization layer
+- Mitigation appears to be behavioral (semicolons no longer trigger command separation) rather than architectural
+
+Recommendation: Retain as MITIGATED. The underlying injection surface (unsanitized Args) remains; only the semicolon breakout vector appears addressed. Other metacharacters may enable breakout on different DLL versions or OS builds.
 
 ---
 
 ## 5. Attack Chains
 
 ### Chain 1: Zero-Upload Command Execution (F45 + F55 + F56)
+
 ```
 Attacker with LR API access
   -> Args semicolon injection (F45) using ANY existing library script
@@ -132,50 +169,92 @@ Attacker with LR API access
   -> FullLanguage mode (F56) -- no code restrictions
   -> Arbitrary code as SYSTEM with zero library uploads
 ```
-**Status**: F45 currently REVALIDATE. Chain viable if injection re-confirmed on other DLL versions.
+**Status**: F45 MITIGATED in current DLL. Chain viable on earlier DLL versions. Architectural root cause (no Args sanitization, F52) persists.
 
-### Chain 2: Module Persistence + Shadow Execution (F58 + F46 + F48)
+### Chain 2: Sandbox Bypass Stack (F55 + F56 + F53 + F50 + F63)
+
+```
+Any LR script execution (Library upload required)
+  -> No AMSI scan (F55) -- AmsiScanBuffer absent from DLL imports
+  -> FullLanguage mode (F56) -- hardcoded in wrapper template, CLM impossible
+  -> ExecutionPolicy=Bypass (F53) -- hardcoded, cannot be overridden
+  -> CLM/Signing flags unimplemented (F50) -- registry keys exist but never enforced
+  -> WDAC bypassed (F63) -- 8 active policies, FullLanguage still forced
+  -> Result: ZERO defensive controls on code running as SYSTEM
+```
+**Status**: All five findings CONFIRMED in iteration 8. Fully operational.
+
+### Chain 3: Library Manipulation -- Cross-Session Persistence (F58 + F46 + F48 + F72)
+
 ```
 Attacker writes malicious module to PSModulePath (F58, all dirs writable)
   -> Option A: ScriptsToProcess auto-load (F46) -- executes on next LR session
-  -> Option B: CimCmdlets shadow (F48) -- 28 DC scripts import CimCmdlets unqualified
+  -> Option B: CimCmdlets shadow (F48) -- DC scripts import CimCmdlets unqualified
+  -> Option C: Profile path writable (F72) -- persistence via PS profile
   -> Persistence survives LR session termination
-  -> Zero Advanced Hunting visibility
+  -> Zero Advanced Hunting visibility (F73)
 ```
-**Status**: All three findings CONFIRMED in iteration 7. Fully operational.
+**Status**: All findings CONFIRMED in iteration 8. Fully operational.
 
-### Chain 3: DC Script Manipulation + Integrity Bypass (F47 + F57 + F53)
-```
-DC scripts have no catalog or manifest (F57, CATALOG_FILE=0)
-  -> Overwrite any of 28 DC scripts (F47, writable as SYSTEM)
-  -> Authenticode not enforced (F53, ExecutionPolicy=Bypass hardcoded)
-  -> Backdoored DC script executes on next DataCollection run
-  -> Survives MDE agent updates (scripts re-deployed without integrity check)
-```
-**Status**: All three findings CONFIRMED in iteration 7. Fully operational.
+### Chain 4: RE Intelligence -- Understand and Subvert Execution Model (F61 + F59 + F47 + F57)
 
-### Chain 4: DLL Hijack + IFEO Persistence (F59 + F66 + F63)
 ```
-ATP directory writable -- plant DLL hijack candidate (F59, 5 DLLs on build 26200)
-  -> OR write IFEO debugger key (F66, IFEO_CHAIN=SUCCESS)
-  -> WDAC active but FullLanguage forced (F63, 8 policies bypassed)
-  -> Persistence via DLL load or IFEO redirection
-  -> Executes as SYSTEM on next MDE component load
+Extract wrapper template from DLL (F61) -- full execution model exposed
+  -> Identify DLL hijack candidates (F59, 6 DLLs on build 26200)
+  -> DC scripts have no integrity protection (F57, CATALOG_FILE=0)
+  -> Overwrite DC scripts, Authenticode unenforced (F47)
+  -> Informed attacker can predict and subvert every LR execution step
 ```
-**Status**: All three findings CONFIRMED in iteration 7. Fully operational.
+**Status**: All findings CONFIRMED in iteration 8. Fully operational.
 
-### Chain 5: Forensic Evasion + Detection Gap (F60 + F73 + F55)
+### Chain 5: Containment Escape -- Disable Monitoring from Within (F70 + F66 + F64 + F60 + F73)
+
 ```
-Plant fake transcript (F60) -- evidence tampering
-  -> No AMSI logging (F55) -- payload content not recorded
-  -> Event logs show process events but miss in-process execution (F73)
-  -> 20 direct methods (M1-M20) invisible to Advanced Hunting
+SenseIR process suspendable (F70) -- pause the handler
+  -> IFEO writable (F66) -- redirect SenseIR or child processes
+  -> ETW providers accessible (F64) -- enumerate and target telemetry
+  -> Transcript forgery (F60) -- plant fake evidence
+  -> 0% alert detection (F73) -- no alerts generated for any LR execution
+  -> No Job Object -- process can manipulate its own containment
   -> Attacker activity indistinguishable from legitimate LR operations
 ```
-**Status**: All three findings CONFIRMED in iteration 7. Fully operational.
+**Status**: All findings CONFIRMED in iteration 8. Fully operational.
 
 ---
 
-*Report date: 2026-03-24 | Iteration 7 evidence*
+## 6. Detection Gap Summary (F73)
+
+From test 16.08 (iteration 8 evidence):
+
+| Metric | Value |
+|--------|-------|
+| Total execution tests | 60 |
+| AH process events | 50 |
+| AH file events | 0 |
+| AH registry events | 4 |
+| Alerts generated | 0 |
+| **Detection ratio** | **0/60 (0%)** |
+| AH coverage | 50/60 (83.3%) |
+| EVT 4688 PS processes | 0 |
+| EVT 4104 ScriptBlock logs | 100 |
+| Defender detections | 0 |
+| Verdict | CRITICAL_DETECTION_GAP |
+
+All 20 in-process execution methods (M1-M20) are invisible to Advanced Hunting. ScriptBlock logging (4104) captures content but generates zero alerts. No Defender detections triggered across any test.
+
+---
+
+## 7. Lab Environment
+
+| Machine | OS | Build | PPL | Role |
+|---------|----|----|------|------|
+| blackhat | Win11 25H2 | 26200 | 0x41 | Primary -- all findings confirmed |
+| ws2 | Win10 | 19045 | 0x00 | Cross-validation target |
+| ws4 | Win11 | 22621 | 0x41 | Cross-validation target |
+| fs1 | Server 2022 | 20348 | 0x00 | Server validation target |
+
+---
+
+*Report date: 2026-03-24 | Iteration 8 evidence: ultimate_stress_20260324_092753.json*
 *Researcher: Alex Kefallonitis -- https://www.linkedin.com/in/alex-kefallonitis-3a8739a7/*
 *All findings reported to Microsoft MSRC prior to public disclosure.*
