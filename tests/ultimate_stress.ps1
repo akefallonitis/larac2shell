@@ -876,11 +876,11 @@ if ($Script:VehicleScript -and $Script:InjectionVehicle) {
         }
         $diagOutput = "ACTION_STATUS=$($res.Status) $errorHResult COMMANDS=$commandsTrunc $troubleInfo SCRIPT_OUTPUT=$($res.Output.Substring(0, [Math]::Min(500, [Math]::Max(0, $res.Output.Length))))"
         $Script:Results[$testId] = @{ Status = 'DIAG'; Output = $diagOutput; ActionStatus = $res.Status; Timestamp = (Get-Date -Format 'HH:mm:ss') }
-        Write-Host "  $testId: ACTION=$($res.Status) $errorHResult"
+        Write-Host "  ${testId}: ACTION=$($res.Status) $errorHResult"
     } else {
         # API rejected at submission — this tells us the semicolon is blocked at API level
         $Script:Results[$testId] = @{ Status = 'API_REJECTED'; Output = "SUBMIT_ERROR=$($submit.Error)"; Timestamp = (Get-Date -Format 'HH:mm:ss') }
-        Write-Host "  $testId: API_REJECTED=$($submit.Error.Substring(0, [Math]::Min(200, $submit.Error.Length)))"
+        Write-Host "  ${testId}: API_REJECTED=$($submit.Error.Substring(0, [Math]::Min(200, $submit.Error.Length)))"
     }
 
     # 4.10 — Diagnostic: bare_vehicle.ps1 with NORMAL args (no metacharacters)
@@ -900,10 +900,10 @@ if ($Script:VehicleScript -and $Script:InjectionVehicle) {
         } catch { $errorHResult = 'FETCH_FAIL' }
         $diagOutput = "ACTION_STATUS=$($res.Status) $errorHResult SCRIPT_OUTPUT=$($res.Output.Substring(0, [Math]::Min(500, [Math]::Max(0, $res.Output.Length))))"
         $Script:Results[$testId] = @{ Status = if ($res.Status -eq 'Succeeded') {'PASS_BASELINE'} else {"DIAG_$($res.Status)"}; Output = $diagOutput; ActionStatus = $res.Status; Timestamp = (Get-Date -Format 'HH:mm:ss') }
-        Write-Host "  $testId: ACTION=$($res.Status) $errorHResult"
+        Write-Host "  ${testId}: ACTION=$($res.Status) $errorHResult"
     } else {
         $Script:Results[$testId] = @{ Status = 'API_REJECTED'; Output = "SUBMIT_ERROR=$($submit.Error)"; Timestamp = (Get-Date -Format 'HH:mm:ss') }
-        Write-Host "  $testId: API_REJECTED=$($submit.Error.Substring(0, [Math]::Min(200, $submit.Error.Length)))"
+        Write-Host "  ${testId}: API_REJECTED=$($submit.Error.Substring(0, [Math]::Min(200, $submit.Error.Length)))"
     }
 
     # 4.11 — Diagnostic: executor_b64.ps1 with semicolon in Args
@@ -931,10 +931,10 @@ if ($Script:VehicleScript -and $Script:InjectionVehicle) {
             default     { "EXECUTOR_$($res.Status)" }
         }
         $Script:Results[$testId] = @{ Status = $diagnosis; Output = $diagOutput; ActionStatus = $res.Status; Timestamp = (Get-Date -Format 'HH:mm:ss') }
-        Write-Host "  $testId: DIAGNOSIS=$diagnosis ACTION=$($res.Status)"
+        Write-Host "  ${testId}: DIAGNOSIS=$diagnosis ACTION=$($res.Status)"
     } else {
         $Script:Results[$testId] = @{ Status = 'API_REJECTED'; Output = "SUBMIT_ERROR=$($submit.Error) VEHICLE=$($Script:VehicleScript)"; Timestamp = (Get-Date -Format 'HH:mm:ss') }
-        Write-Host "  $testId: API_REJECTED (semicolon blocked at API level for executor too)"
+        Write-Host "  ${testId}: API_REJECTED (semicolon blocked at API level for executor too)"
     }
 
 } else {
