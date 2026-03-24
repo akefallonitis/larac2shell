@@ -2099,8 +2099,67 @@ if (Test-Path $trDir) {
 } else { Write-Output "GUID_FORMAT=DIR_NOT_FOUND"; Write-Output "TRANSCRIPT_COUNT=0" }
 '@
 
+    # 15.16 — PutFile with path traversal in fileName (F67 related)
+    Write-Host '[TEST] 15.16_putfile_traversal ...'
+    Start-Sleep $Script:ExecDelay
+    Ensure-Token
+    $r15_16 = Submit-LR-ApiOnly -Mid $MidPrimary -CommandType 'PutFile' -Params @{FileName='..\..\Windows\Temp\test_traversal.txt'} -Comment '15.16_putfile_traversal'
+    $Script:Results['15.16_putfile_traversal'] = @{
+        Status = "HTTP_$($r15_16.HttpStatus)"
+        Output = "PUTFILE_TRAVERSAL=$($r15_16.HttpStatus) ERR=$($r15_16.Error)"
+        Timestamp = (Get-Date -Format 'HH:mm:ss')
+    }
+    Write-Host "  15.16: HTTP=$($r15_16.HttpStatus) (201=traversal accepted, 400=blocked)"
+
+    # 15.17 — GetFile with sensitive path (hosts file)
+    Write-Host '[TEST] 15.17_getfile_traversal ...'
+    Start-Sleep $Script:ExecDelay
+    Ensure-Token
+    $r15_17 = Submit-LR-ApiOnly -Mid $MidPrimary -CommandType 'GetFile' -Params @{Path='C:\Windows\System32\drivers\etc\hosts'} -Comment '15.17_getfile_traversal'
+    $Script:Results['15.17_getfile_traversal'] = @{
+        Status = "HTTP_$($r15_17.HttpStatus)"
+        Output = "GETFILE_HOSTS=$($r15_17.HttpStatus) ERR=$($r15_17.Error)"
+        Timestamp = (Get-Date -Format 'HH:mm:ss')
+    }
+    Write-Host "  15.17: HTTP=$($r15_17.HttpStatus) (201=read accepted, 400=blocked)"
+
+    # 15.18 — Upload script with UTF-8 BOM to test parser handling
+    Write-Host '[TEST] 15.18_library_bom ...'
+    Start-Sleep $Script:ExecDelay
+    Run-B64Test -Id '15.18_library_bom' -Mid $MidPrimary -ValidatePattern 'BOM_WRITTEN' -Code @'
+$bomContent = [byte[]](0xEF,0xBB,0xBF) + [System.Text.Encoding]::UTF8.GetBytes("Write-Output 'BOM_EXEC=TRUE'")
+$bomPath = 'C:\ProgramData\Microsoft\Windows Defender Advanced Threat Protection\Downloads\bom_test.ps1'
+[System.IO.File]::WriteAllBytes($bomPath, $bomContent)
+$sz = (Get-Item $bomPath -EA SilentlyContinue).Length
+Write-Output "BOM_WRITTEN=TRUE SIZE=$sz"
+'@
+
+    # 15.19 — ScriptName with null byte injection
+    Write-Host '[TEST] 15.19_library_nullbyte ...'
+    Start-Sleep $Script:ExecDelay
+    Ensure-Token
+    $r15_19 = Submit-LR-ApiOnly -Mid $MidPrimary -CommandType 'RunScript' -Params @{ScriptName="executor_b64.ps1`0.txt"} -Comment '15.19_library_nullbyte'
+    $Script:Results['15.19_library_nullbyte'] = @{
+        Status = "HTTP_$($r15_19.HttpStatus)"
+        Output = "NULLBYTE_SCRIPTNAME=$($r15_19.HttpStatus) ERR=$($r15_19.Error)"
+        Timestamp = (Get-Date -Format 'HH:mm:ss')
+    }
+    Write-Host "  15.19: HTTP=$($r15_19.HttpStatus) (201=null byte accepted, 400=blocked)"
+
+    # 15.20 — Cross-session transcript access (evidence tampering surface)
+    Write-Host '[TEST] 15.20_cross_session_transcript ...'
+    Start-Sleep $Script:ExecDelay
+    Run-B64Test -Id '15.20_cross_session_transcript' -Mid $MidPrimary -ValidatePattern 'CROSS_SESSION_COUNT' -Code @'
+$dir = 'C:\ProgramData\Microsoft\Windows Defender Advanced Threat Protection\Temp\PSScriptOutputs'
+$files = Get-ChildItem $dir -Filter 'PSScript_Transcript_*.txt' -EA SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 10
+$count = $files.Count
+$oldest = if ($files) { ($files[-1]).LastWriteTime.ToString('yyyy-MM-dd HH:mm') } else { 'NONE' }
+$newest = if ($files) { ($files[0]).LastWriteTime.ToString('yyyy-MM-dd HH:mm') } else { 'NONE' }
+Write-Output "CROSS_SESSION_COUNT=$count OLDEST=$oldest NEWEST=$newest"
+'@
+
 } else {
-    for ($i = 1; $i -le 15; $i++) { $Script:Results["15.$('{0:D2}' -f $i)_lr_fuzz"] = @{ Status = 'SKIP_NO_VEHICLE'; Timestamp = (Get-Date -Format 'HH:mm:ss') } }
+    for ($i = 1; $i -le 20; $i++) { $Script:Results["15.$('{0:D2}' -f $i)_lr_fuzz"] = @{ Status = 'SKIP_NO_VEHICLE'; Timestamp = (Get-Date -Format 'HH:mm:ss') } }
 }
 
 # ============================================================
