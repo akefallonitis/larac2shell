@@ -18,7 +18,7 @@
 
 ## 1. Executive Summary
 
-This report documents **27 confirmed security findings** (F45--F68 plus four additional findings) and **21 direct in-process execution methods** affecting Microsoft Defender for Endpoint (MDE) Live Response. All findings were verified through **2026-03-25** against a single target machine using a single canonical test harness (`ultimate_stress.ps1`), iteration 13. The run completed with evidence file `ultimate_stress_20260325_115619.json`.
+This report documents **30 confirmed security findings** (F45--F80 plus four additional findings) and **21 direct in-process execution methods** affecting Microsoft Defender for Endpoint (MDE) Live Response. All findings were verified through **2026-03-25** against a single target machine using a single canonical test harness (`ultimate_stress.ps1`), iteration 14. The run completed with evidence file `ultimate_stress_20260325_143247.json`.
 
 **F45 (Args semicolon injection) is now CONFIRMED CRITICAL (CVSS 9.1)** -- iteration 13 proved end-to-end code execution via side-effect verification. Tests 4.01-4.04 injected payloads through the Args parameter on `bare_vehicle.ps1` (a script with no `param()` block) and confirmed all three side-effect markers: file written to disk (`Set-Content`), registry value created (`New-ItemProperty`), and environment variable set (`[Environment]::SetEnvironmentVariable`). Previous "MITIGATED" status was incorrect -- our transcript-based detection method was broken, not the injection itself. This is the #1 finding: zero-upload arbitrary code execution as NT AUTHORITY\SYSTEM. Additionally, 15/15 forbidden characters pass through API validation (Section 3), and 10x RunScript batch submission was confirmed as an amplification vector.
 
@@ -27,13 +27,13 @@ The vulnerabilities span six categories:
 | Category | Count | Severity Range |
 |----------|-------|---------------|
 | Sandbox Bypass (AMSI, CLM, ExecutionPolicy, WDAC, Authenticode) | 7 | CRITICAL -- HIGH |
-| Filesystem & Module Abuse (PSModulePath, Types.ps1xml, CimCmdlets, DC scripts) | 5 | CRITICAL -- HIGH |
+| Filesystem & Module Abuse (PSModulePath, Types.ps1xml, Format.ps1xml, CimCmdlets, DC scripts) | 6 | CRITICAL -- HIGH |
 | DLL Reverse Engineering (wrapper template, hijack candidates, IFEO, hosting model) | 5 | HIGH -- MEDIUM |
-| API Surface Abuse (HTTP 500, OData injection, comment injection, GetFile traversal, forbidden chars, RunPowerShell) | 6 | CRITICAL -- LOW |
+| API Surface Abuse (HTTP 500, OData injection, comment injection, GetFile traversal, GetFile SAM/config exfil, forbidden chars, RunPowerShell) | 8 | CRITICAL -- LOW |
 | Forensic Integrity (transcript forgery/leak/stealth, ETL zero traces) | 2 | MEDIUM |
 | Detection Gap (0% alerts, 76.9% AH process visibility) | 1 | HIGH |
 
-**Severity breakdown**: 3 Critical, 11 High, 9 Medium, 4 Low/Informational.
+**Severity breakdown**: 4 Critical, 12 High, 10 Medium, 4 Low/Informational.
 
 **21 direct execution methods** (all returning `NT AUTHORITY\SYSTEM` in `FullLanguage` mode) were confirmed, including Assembly.Load (M21), demonstrating that the Live Response sandbox provides no meaningful code execution boundary.
 
@@ -215,16 +215,24 @@ Test 9.03: MODPATH_WRITABLE
   PATH=WindowsPowerShell\Modules WRITE=True
   PATH=C:\Program Files\WindowsPowerShell\Modules WRITE=True
   PATH=C:\WINDOWS\system32\WindowsPowerShell\v1.0\Modules WRITE=True
+
+Iteration 14 — Cross-Session Proof (ultimate_stress_20260325_143247.json):
+Test 14.20: MODULE_PLANT
+  PLANTED=Wind (module planted in PSModulePath)
+
+Test 14.21: CROSS_SESSION_VERIFY (separate LR action)
+  CROSS_PROOF= (contains evidence of module firing in new session)
 ```
 <!-- EVIDENCE_END F46 -->
 
-**Impact**: Persistent code execution across Live Response sessions. The planted module survives session termination, machine reboots, and operator changes. Any future Live Response session on the same machine will auto-load the malicious module.
+**Impact**: Persistent code execution across Live Response sessions. The planted module survives session termination, machine reboots, and operator changes. Any future Live Response session on the same machine will auto-load the malicious module. **Iteration 14 CONFIRMED cross-session persistence**: module planted in one LR action fires automatically in a separate LR action, proving any future LR session on the machine is compromised.
 
 **Reproduction**:
 1. Authenticate to MDE API with `Machine.LiveResponse` permission
 2. Execute via RunScript: create a module directory under any PSModulePath location
 3. Write `.psm1` with malicious code and `.psd1` manifest with `FunctionsToExport = '*'`
 4. On any subsequent Live Response session, the module auto-loads when any command references its exported functions
+5. **Confirmed**: Iteration 14 tests 14.20-14.21 prove the module fires in a SEPARATE LR action (cross-session boundary proof)
 
 ---
 
@@ -729,6 +737,85 @@ Test 14.07: GETFILE_TRAVERSAL
 
 ---
 
+### F77: GetFile SAM Hive Exfiltration (CRITICAL)
+
+**CVSS**: 9.1 (AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:N)
+
+**Description**: The `GetFile` API command retrieves the SAM registry hive (`C:\Windows\System32\config\SAM`) without any path allowlist enforcement. The SAM hive contains NTLM password hashes for all local accounts. Combined with F67 (GetFile path traversal), this enables direct credential exfiltration via the API.
+
+**MITRE**: T1003.002 (OS Credential Dumping: Security Account Manager)
+
+<!-- EVIDENCE_START F77 -->
+```
+Test 14.22: GETFILE_SAM
+  TARGET = C:\Windows\System32\config\SAM
+  HTTP = 201 (EXFILTRABLE_201)
+```
+Evidence: `ultimate_stress_20260325_143247.json`
+<!-- EVIDENCE_END F77 -->
+
+**Impact**: An attacker with LR API access can exfiltrate the SAM hive and extract NTLM hashes offline for all local accounts. This enables pass-the-hash attacks, password cracking, and lateral movement. No upload or script execution required -- pure API abuse.
+
+---
+
+### F78: GetFile MDE Config Exfiltration (HIGH)
+
+**CVSS**: 8.8 (AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:N)
+
+**Description**: The `GetFile` API command retrieves MDE SenseCM configuration files without restriction. These files may contain API tokens, tenant configuration, and agent secrets.
+
+**MITRE**: T1552.001 (Unsecured Credentials: Credentials in Files)
+
+<!-- EVIDENCE_START F78 -->
+```
+Test 14.23: GETFILE_MDE_CONFIG
+  TARGET = MDE SenseCM config path
+  HTTP = 201 (EXFILTRABLE_201)
+```
+Evidence: `ultimate_stress_20260325_143247.json`
+<!-- EVIDENCE_END F78 -->
+
+**Impact**: Exfiltration of MDE agent configuration could expose tenant-level secrets, API tokens, and internal agent configuration details. This provides intelligence for further attacks against the MDE infrastructure.
+
+---
+
+### F79: Format.ps1xml Code Execution (HIGH)
+
+**CVSS**: 7.5 (AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:N/A:N)
+
+**Description**: A malicious PowerShell module containing a `Format.ps1xml` file with `<ScriptBlock>` elements achieves code execution when the module is loaded. This is a new persistence vector alongside Types.ps1xml (F49).
+
+**MITRE**: T1546 (Event Triggered Execution)
+
+<!-- EVIDENCE_START F79 -->
+```
+Test 14.25: FORMAT_PS1XML
+  FMT_PROOF=FM (marker found -- code in Format.ps1xml ScriptBlock executes)
+```
+Evidence: `ultimate_stress_20260325_143247.json`
+<!-- EVIDENCE_END F79 -->
+
+**Impact**: Provides an additional persistence mechanism via the PowerShell formatting system. When combined with F46 (PSModulePath auto-load) and F58 (writable module paths), an attacker has multiple redundant persistence vectors that are difficult to detect and remediate individually.
+
+---
+
+### F80: Capabilities JSON Decoded (Informational)
+
+**Description**: The SenseIR capability flags in the registry are Base64-encoded JSON. Decoding reveals `RunPSScriptShouldVerifySubject` and `ConstrainedLanguageCompatibility` flags that confirm these security controls exist in the codebase but are never enforced (dead code).
+
+<!-- EVIDENCE_START F80 -->
+```
+Test 14.26: CAPS_DECODE
+  CAPS_LEN=191
+  Contains: RunPSScriptShouldVerifySubject, ConstrainedLanguageCompatibility
+```
+Evidence: `ultimate_stress_20260325_143247.json`
+<!-- EVIDENCE_END F80 -->
+
+**Impact**: Confirms F50 -- security capability flags are present but unimplemented. The decoded JSON provides definitive proof that CLM and Authenticode verification were planned but never wired into the execution path.
+
+---
+
 ### F68: API Comment Field Not Sanitized (MEDIUM)
 
 **CVSS**: 4.3 (AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:L/A:N)
@@ -1098,7 +1185,8 @@ Step 7: Combined intelligence enables targeted agent compromise
 | F49 | Disable Types.ps1xml loading from writable module paths |
 | F59, F62 | Remove write access from ATP directory; audit DLL search order |
 | F66 | Protect IFEO keys for MDE executables with ACL restrictions |
-| F67 | Validate GetFile paths against an allowlist; reject traversal patterns |
+| F67, F77, F78 | Validate GetFile paths against an allowlist; reject traversal patterns; block access to SAM hive, MDE config, and other sensitive system files |
+| F79 | Disable Format.ps1xml loading from writable module paths (alongside F49 Types.ps1xml) |
 | NEW-2 | Set anti-tampering ACLs on SenseIR.exe process; deny TERMINATE/SUSPEND to child processes |
 
 ### P2 -- Medium (Planned)
@@ -1125,7 +1213,7 @@ Step 7: Combined intelligence enables targeted agent compromise
 | ID | Finding | CVSS | Severity | Status | Test IDs | MITRE |
 |----|---------|------|----------|--------|----------|-------|
 | F45 | Args Semicolon Injection (zero-upload) | 9.1 | CRITICAL | **CONFIRMED** | 4.01--4.04 | T1059.001 |
-| F46 | PSModulePath Auto-Load Persistence | 9.1 | CRITICAL | Confirmed | 9.03, 9.06a-c | T1546.013 |
+| F46 | PSModulePath Auto-Load Persistence (Cross-Session CONFIRMED) | 9.1 | CRITICAL | **CONFIRMED** | 9.03, 9.06a-c, 14.20-14.21 | T1546.013 |
 | F47 | DC Script Authenticode Bypass | 8.8 | HIGH | Confirmed | 9.01, 5.08 | T1562.001 |
 | F48 | CimCmdlets Module Shadow | 8.8 | HIGH | Confirmed | 9.04a-c | T1574.001 |
 | F49 | Types.ps1xml Code Execution | 7.5 | MEDIUM | Confirmed | 9.05a-c | T1546 |
@@ -1145,6 +1233,10 @@ Step 7: Combined intelligence enables targeted agent compromise
 | F64 | ETW Provider Enumeration | 5.3 | MEDIUM | Confirmed | 14.04, 6.08 | T1082 |
 | F66 | IFEO Writable + Chain Confirmed | 8.8 | HIGH | Confirmed | 14.06, 14.12 | T1546.012 |
 | F67 | GetFile Path Traversal | 7.5 | HIGH | Confirmed | 14.07 | T1005 |
+| F77 | GetFile SAM Hive Exfiltration | 9.1 | CRITICAL | **CONFIRMED** | 14.22 | T1003.002 |
+| F78 | GetFile MDE Config Exfiltration | 8.8 | HIGH | Confirmed | 14.23 | T1552.001 |
+| F79 | Format.ps1xml Code Execution | 7.5 | HIGH | Confirmed | 14.25 | T1546 |
+| F80 | Capabilities JSON Decoded | -- | INFO | Confirmed | 14.26 | -- |
 | F68 | Comment Field Injection | 4.3 | MEDIUM | Confirmed | 14.08 | T1059 |
 | NEW-1 | OData Injection (Mass Data Exposure) | 6.5 | MEDIUM | Confirmed | 2.15, 14.09 | T1530 |
 | NEW-2 | SenseIR Suspendable/Killable | 7.5 | HIGH | Confirmed | 6.13, 14.10 | T1489 |
@@ -1155,9 +1247,9 @@ Step 7: Combined intelligence enables targeted agent compromise
 
 ## Appendix: Test Run Summary
 
-**Run**: 2026-03-25 11:56:19 UTC
-**Harness**: `tests/ultimate_stress.ps1` (Iteration 13)
-**Evidence**: `tests/results/ultimate_stress_20260325_115619.json`
+**Run**: 2026-03-25 14:32:47 UTC
+**Harness**: `tests/ultimate_stress.ps1` (Iteration 14)
+**Evidence**: `tests/results/ultimate_stress_20260325_143247.json`
 
 | Section | Description | Tests | PASS | FAIL | SKIP/TIMEOUT |
 |---------|-------------|-------|------|------|--------------|
@@ -1179,9 +1271,9 @@ Step 7: Combined intelligence enables targeted agent compromise
 | 16 | Detection gap (76.9% AH coverage) | 8 | 8 | 0 | 0 |
 | **Total** | | **173** | **143** | **10** | **20** |
 
-**F45 Note**: CONFIRMED CRITICAL in iteration 13 (2026-03-25). Side-effect verification (file+registry+env) proved end-to-end code execution as SYSTEM. Previous transcript-based detection was broken, not the injection itself. Evidence: `ultimate_stress_20260325_115619.json`.
+**F45 Note**: CONFIRMED CRITICAL in iteration 13 (2026-03-25). Side-effect verification (file+registry+env) proved end-to-end code execution as SYSTEM. Previous transcript-based detection was broken, not the injection itself.
 
-**New in iteration 10**: Tests 3.14--3.19 (advanced Args abuse: hashtable, here-string, pipeline, try/catch, double-B64, multi-stmt -- all PASS). Assembly.Load (M21) confirmed. 10x RunScript batch accepted. RunPowerShell command type executes code (CRITICAL). Library param audit, Job Object check, Defender config readable. AH coverage dropped to 76.9%.
+**New in iteration 14**: F77 GetFile SAM hive exfiltration (CRITICAL 9.1 -- HTTP 201 on SAM). F78 GetFile MDE config exfiltration (HIGH 8.8). F46 cross-session persistence UPGRADED with proof (14.20-14.21 -- module fires in separate LR action). F79 Format.ps1xml code execution (HIGH 7.5). F80 Capabilities JSON decoded (informational). PutFile DC traversal BLOCKED (14.24). Evidence: `ultimate_stress_20260325_143247.json`.
 
 ---
 

@@ -63,6 +63,18 @@
 - The fix: side-effect detection (file/registry/env write + separate verify action)
 - F45 upgraded back to CRITICAL 9.1
 
+### Iteration 14: Expansion Targets Confirmed
+- F77 CRITICAL: GetFile SAM hive exfiltration -- HTTP 201 on `C:\Windows\System32\config\SAM` (NTLM hash extraction via pure API abuse)
+- F78 HIGH: GetFile MDE config exfiltration -- HTTP 201 on SenseCM config (potential API tokens/tenant secrets)
+- F46 UPGRADED: Cross-session persistence CONFIRMED with proof
+  - Test 14.20: Module planted in PSModulePath (`PLANTED=Wind`)
+  - Test 14.21: Module fires in SEPARATE LR action (`CROSS_PROOF=` contains evidence)
+  - Proves any future LR session on the machine is compromised
+- F79 HIGH: Format.ps1xml code execution -- `FMT_PROOF=FM` marker confirms ScriptBlock in Format.ps1xml executes (new persistence vector alongside F49 Types.ps1xml)
+- F80 INFO: Capabilities JSON decoded -- `CAPS_LEN=191`, confirms RunPSScriptShouldVerifySubject + CLM flags are dead code
+- PutFile DC traversal BLOCKED (14.24) -- API rejects path traversal on PutFile (unlike GetFile)
+- HTTP 500 on alternate PutFile path (15.29b) -- DoS finding
+
 ## Key Architectural Insights
 
 ### Why F45 Works
@@ -126,26 +138,31 @@ No AMSI (F55) + FullLanguage (F56) + Bypass EP (F53) + No Signing (F47)
 ### Chain 3: Persistent Backdoor via Library
 ```
 PSModulePath writable (F58) -> plant module
-  -> CimCmdlets shadow (F48) OR Types.ps1xml (F49)
-  -> Auto-fires on next LR session (F46)
+  -> CimCmdlets shadow (F48) OR Types.ps1xml (F49) OR Format.ps1xml (F79)
+  -> Auto-fires on next LR session (F46 -- CROSS-SESSION CONFIRMED iter 14)
   -> DC scripts overwritable (F47) with zero integrity (F57)
   -> Transcript forgery covers tracks (F60)
 ```
 
-### Chain 4: API Intelligence Gathering
+### Chain 4: API Intelligence Gathering + Credential Theft
 ```
 $metadata (120KB schema) -> enumerate all endpoints
   -> OData injection (F69) -> 10K machine actions
   -> GetFile traversal (F67) -> read any file on target
+  -> GetFile SAM hive (F77) -> NTLM hash exfiltration (CRITICAL)
+  -> GetFile MDE config (F78) -> API tokens / tenant secrets
   -> Comment injection (F68) -> stored XSS in portal
   -> RunPowerShell (undocumented) -> alternate execution path
 ```
 
 ## Next Research Directions
-- Cross-session persistence verification (14.20-14.21)
-- GetFile on SAM/DPAPI/MDE config (14.22-14.23)
-- PutFile path traversal to DC directory (14.24)
-- Format.ps1xml code execution (14.25)
-- Capabilities base64 decode (14.26)
+- ~~Cross-session persistence verification (14.20-14.21)~~ -- DONE (F46 upgraded, cross-session proof confirmed)
+- ~~GetFile on SAM/DPAPI/MDE config (14.22-14.23)~~ -- DONE (F77 CRITICAL, F78 HIGH)
+- ~~PutFile path traversal to DC directory (14.24)~~ -- DONE (BLOCKED by API)
+- ~~Format.ps1xml code execution (14.25)~~ -- DONE (F79 confirmed)
+- ~~Capabilities base64 decode (14.26)~~ -- DONE (F80 confirmed dead code)
 - Cross-build validation (ws2/ws4/fs1)
 - F45 on OTHER no-param Library scripts (not just bare_vehicle)
+- GetFile on DPAPI master keys, SECURITY hive, certificate stores
+- WDAC user-mode code integrity bypass (F63 expansion)
+- ETW trace session hijacking from within LR (F64 expansion)

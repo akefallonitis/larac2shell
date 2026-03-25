@@ -197,6 +197,22 @@ GetFile retrieves files from arbitrary filesystem paths, not limited to the work
 - **Impact**: Any SYSTEM-readable file exfiltrable via API
 - **CVSS**: 7.2
 
+#### F77: GetFile SAM Hive Exfiltration -- CRITICAL (CVSS 9.1)
+
+GetFile retrieves the SAM registry hive containing NTLM password hashes for all local accounts.
+
+- **Evidence**: Test 14.22 -- `EXFILTRABLE_201` for `C:\Windows\System32\config\SAM`
+- **Impact**: Offline credential extraction, pass-the-hash attacks, lateral movement. No script execution required -- pure API abuse.
+- **MITRE**: T1003.002 (OS Credential Dumping: SAM)
+
+#### F78: GetFile MDE Config Exfiltration -- HIGH (CVSS 8.8)
+
+GetFile retrieves MDE SenseCM configuration files that may contain API tokens and agent secrets.
+
+- **Evidence**: Test 14.23 -- `EXFILTRABLE_201` on MDE SenseCM config path
+- **Impact**: Tenant-level secret exposure, intelligence for further MDE infrastructure attacks
+- **MITRE**: T1552.001 (Unsecured Credentials: Credentials in Files)
+
 #### F51: HTTP 500 DoS via ScriptName Injection
 
 Path traversal sequences (`../`) and null bytes (`\0`) in ScriptName trigger HTTP 500 server errors.
@@ -361,6 +377,14 @@ PowerShell profile paths (`$PROFILE.AllUsersAllHosts`, etc.) are writable as SYS
 - **Impact**: Persistent code execution across all future LR sessions, transparent to the operator
 - **MITRE**: T1546.013
 
+### F79: Format.ps1xml Code Execution (CVSS 7.5)
+
+A malicious PowerShell module containing a `Format.ps1xml` file with `<ScriptBlock>` elements achieves code execution when the module is loaded. This is a new persistence vector alongside Types.ps1xml (F49).
+
+- **Evidence**: Test 14.25 `FMT_PROOF=FM` -- code in Format.ps1xml ScriptBlock executes
+- **Impact**: Additional persistence mechanism via the PowerShell formatting system. Combined with F46 (auto-load) and F58 (writable paths), provides redundant persistence.
+- **MITRE**: T1546 (Event Triggered Execution)
+
 ### F60: Transcript Forgery (CVSS 7.2)
 
 Transcript files are stored in a SYSTEM-writable directory. Fake transcripts can be planted, real transcripts modified or deleted, and cross-session transcripts read.
@@ -437,6 +461,8 @@ Registry keys in the SenseIR capability policy (test 5.05-5.06):
 | `RunPSScriptShouldVerifySubject` | Exists | Never read -- Authenticode never verified |
 | `senseCommandsMode` | Value=0 | Not correlated with any behavioral change |
 
+**F80 -- Capabilities JSON Decoded** (test 14.26): The capability flags are Base64-encoded JSON (`CAPS_LEN=191`). Decoding confirms `RunPSScriptShouldVerifySubject` and `ConstrainedLanguageCompatibility` are present but never enforced -- definitive dead code proof.
+
 ### 6.5 DataCollection Scripts
 
 | Property | Value |
@@ -507,6 +533,6 @@ All standard OData query parameters are accepted without restriction (F69):
 
 ---
 
-*Evidence sources: `tests/results/ultimate_stress_20260325_115619.json`, `tests/results/ultimate_stress_20260324_*.json`, `tests/results/msrc_verify_v2_20260323_010753.json`*
+*Evidence sources: `tests/results/ultimate_stress_20260325_143247.json`, `tests/results/ultimate_stress_20260325_115619.json`, `tests/results/ultimate_stress_20260324_*.json`, `tests/results/msrc_verify_v2_20260323_010753.json`*
 *Target: blackhat (Windows 11 25H2, build 26200) -- RunPsScript.dll v10.8821.27906.1000*
 *All findings reported to Microsoft MSRC prior to any public disclosure.*

@@ -20,7 +20,7 @@
 
 Microsoft Defender for Endpoint's Live Response subsystem contains fundamental security architecture flaws that allow an authorized operator to bypass every PowerShell security boundary — AMSI, Constrained Language Mode (CLM), Authenticode, ExecutionPolicy, and WDAC — while executing arbitrary code as `NT AUTHORITY\SYSTEM` on any enrolled endpoint.
 
-**Primary finding (F45)**: Zero-upload arbitrary code execution as SYSTEM via Args semicolon injection. Confirmed CRITICAL (CVSS 9.1) in iteration 13 (2026-03-25) with side-effect proof: file creation, registry write, and environment variable set -- all via semicolons in the Args parameter on any script without a `param()` block. No Library upload required. Evidence: `ultimate_stress_20260325_115619.json`, tests 4.01-4.04.
+**Primary finding (F45)**: Zero-upload arbitrary code execution as SYSTEM via Args semicolon injection. Confirmed CRITICAL (CVSS 9.1) in iteration 13 (2026-03-25) with side-effect proof: file creation, registry write, and environment variable set -- all via semicolons in the Args parameter on any script without a `param()` block. No Library upload required. Evidence: `ultimate_stress_20260325_143247.json`, tests 4.01-4.04.
 
 The attack surface also includes 12 confirmed direct execution methods within the SenseIR process tree (21 total including indirect methods), persistent module hijacking across sessions, and complete forensic evidence manipulation. Additionally, an undocumented `RunPowerShell` command type executes code through the Library vehicle, representing a critical hidden attack surface.
 
@@ -32,7 +32,7 @@ The root cause is `RunPsScript.dll`, which:
 
 These findings were confirmed through 2026-03-25 against the latest MDE agent (RunPsScript.dll v10.8821.27906.1000).
 
-**27 confirmed findings** across 6 categories: sandbox bypass, filesystem integrity, API validation, DLL reverse engineering, registry abuse, and forensic integrity.
+**30 confirmed findings** across 6 categories: sandbox bypass, filesystem integrity, API validation, DLL reverse engineering, registry abuse, and forensic integrity. Iteration 14 added F77 (GetFile SAM hive exfiltration -- CRITICAL 9.1), F78 (GetFile MDE config exfiltration -- HIGH 8.8), F79 (Format.ps1xml code execution -- HIGH 7.5), upgraded F46 with cross-session persistence proof, and confirmed F80 (capabilities JSON decoded -- informational).
 
 ---
 
@@ -657,6 +657,116 @@ Any file readable by SYSTEM can be exfiltrated through the Live Response API, in
 
 ---
 
+### Finding 77 — GetFile SAM Hive Exfiltration
+
+<!-- EVIDENCE_START F77 -->
+
+**Severity**: CRITICAL (CVSS 9.1)
+**CVSSv3 Vector**: `AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:N`
+**Category**: Credential Exfiltration
+
+#### Description
+
+The `GetFile` API command retrieves the SAM registry hive (`C:\Windows\System32\config\SAM`) without any path allowlist enforcement. The SAM hive contains NTLM password hashes for all local accounts. No script execution is required -- this is pure API abuse via the GetFile command.
+
+#### Evidence (ultimate_stress_20260325_143247.json)
+
+```
+Test 14.22: GETFILE_SAM
+  TARGET = C:\Windows\System32\config\SAM
+  HTTP   = 201 (EXFILTRABLE_201)
+```
+
+#### Impact
+
+An attacker with LR API access can exfiltrate the SAM hive and extract NTLM hashes offline for all local accounts. This enables pass-the-hash attacks, password cracking, and lateral movement without any script upload or execution.
+
+<!-- EVIDENCE_END F77 -->
+
+---
+
+### Finding 78 — GetFile MDE Config Exfiltration
+
+<!-- EVIDENCE_START F78 -->
+
+**Severity**: HIGH (CVSS 8.8)
+**CVSSv3 Vector**: `AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:N`
+**Category**: Credential Exfiltration
+
+#### Description
+
+The `GetFile` API command retrieves MDE SenseCM configuration files without restriction. These files may contain API tokens, tenant configuration, and agent secrets.
+
+#### Evidence (ultimate_stress_20260325_143247.json)
+
+```
+Test 14.23: GETFILE_MDE_CONFIG
+  TARGET = MDE SenseCM config path
+  HTTP   = 201 (EXFILTRABLE_201)
+```
+
+#### Impact
+
+Exfiltration of MDE agent configuration could expose tenant-level secrets, API tokens, and internal agent configuration details, providing intelligence for further attacks against the MDE infrastructure.
+
+<!-- EVIDENCE_END F78 -->
+
+---
+
+### Finding 79 — Format.ps1xml Code Execution
+
+<!-- EVIDENCE_START F79 -->
+
+**Severity**: HIGH (CVSS 7.5)
+**CVSSv3 Vector**: `AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:N/A:N`
+**Category**: Persistence / Type System Abuse
+
+#### Description
+
+A malicious PowerShell module containing a `Format.ps1xml` file with `<ScriptBlock>` elements achieves code execution when the module is loaded. This is a new persistence vector alongside Types.ps1xml (F49), providing redundant persistence mechanisms.
+
+#### Evidence (ultimate_stress_20260325_143247.json)
+
+```
+Test 14.25: FORMAT_PS1XML
+  FMT_PROOF = FM (marker found — code in Format.ps1xml ScriptBlock executes)
+```
+
+#### Impact
+
+Additional persistence mechanism via the PowerShell formatting system. When combined with F46 (PSModulePath auto-load) and F58 (writable module paths), an attacker has multiple redundant persistence vectors.
+
+<!-- EVIDENCE_END F79 -->
+
+---
+
+### Finding 80 — Capabilities JSON Decoded (Informational)
+
+<!-- EVIDENCE_START F80 -->
+
+**Severity**: INFORMATIONAL
+**Category**: Intelligence / Dead Code Confirmation
+
+#### Description
+
+The SenseIR capability flags in the registry are Base64-encoded JSON. Decoding reveals `RunPSScriptShouldVerifySubject` and `ConstrainedLanguageCompatibility` flags, confirming these security controls exist in the codebase but are never enforced.
+
+#### Evidence (ultimate_stress_20260325_143247.json)
+
+```
+Test 14.26: CAPS_DECODE
+  CAPS_LEN = 191
+  Contains: RunPSScriptShouldVerifySubject, ConstrainedLanguageCompatibility
+```
+
+#### Impact
+
+Confirms F50 -- security capability flags are present but unimplemented. Provides definitive proof that CLM and Authenticode verification were planned but never wired into the execution path.
+
+<!-- EVIDENCE_END F80 -->
+
+---
+
 ### Finding 68 — API Comment Field Not Sanitized
 
 <!-- EVIDENCE_START F68 -->
@@ -911,7 +1021,8 @@ These indirect methods represent a separate finding: processes spawned through t
 | **P1** | **Add DC package integrity**: Ship catalog/manifest with the DataCollection package. Verify script hashes before execution. | F57 |
 | **P1** | **Protect IFEO registry keys**: Restrict write access to IFEO keys for MDE-related executables during LR sessions. | F66 |
 | **P2** | **Sanitize API inputs**: Validate `ScriptName` against path traversal and null bytes. Enforce documented character restrictions on `Args` or update documentation. Sanitize `Comment` field content. | F51, F52, F68 |
-| **P2** | **Restrict GetFile scope**: Limit `GetFile` to the intended working directory or a defined allowlist of paths. | F67 |
+| **P0** | **Restrict GetFile scope**: Limit `GetFile` to a defined allowlist of paths. Block access to SAM hive, MDE config, and other credential stores. | F67, F77, F78 |
+| **P1** | **Disable Format.ps1xml loading**: Prevent Format.ps1xml execution from writable module paths (alongside F49 Types.ps1xml). | F79 |
 | **P2** | **Harden ATP directory permissions**: Restrict DLL write access in ATP installation directory. Apply DLL signing verification for loaded modules. | F59 |
 | **P2** | **Protect transcript integrity**: Restrict write access to transcript directory. Implement integrity verification for transcript files. | F60 |
 | **P1** | **Add Job Object containment**: Place the spawned PowerShell process in a Windows Job Object with CPU, memory, I/O, and process-count limits. | F74 |
@@ -944,6 +1055,10 @@ These indirect methods represent a separate finding: processes spawned through t
 | F64 | ETW Provider Enumeration | INFO | INFORMATIONAL | Telemetry |
 | F66 | IFEO Writable | 7.2 | MEDIUM | Registry |
 | F67 | GetFile Path Traversal | 7.2 | MEDIUM | API Traversal |
+| F77 | GetFile SAM Hive Exfiltration | 9.1 | CRITICAL | Credential Exfiltration |
+| F78 | GetFile MDE Config Exfiltration | 8.8 | HIGH | Credential Exfiltration |
+| F79 | Format.ps1xml Code Execution | 7.5 | HIGH | Persistence |
+| F80 | Capabilities JSON Decoded | -- | INFO | Dead Code Confirmation |
 | F68 | API Comment Not Sanitized | LOW | LOW | API Validation |
 | F69 | Undocumented RunPowerShell Command Type | 9.1 | CRITICAL | Undocumented API |
 | F74 | No Job Object Containment | 7.2 | MEDIUM | Sandbox Gap |
@@ -952,8 +1067,8 @@ These indirect methods represent a separate finding: processes spawned through t
 
 ---
 
-*Report date: 2026-03-24*
-*Evidence source: `tests/results/ultimate_stress_20260324_151754.json`*
+*Report date: 2026-03-25*
+*Evidence source: `tests/results/ultimate_stress_20260325_143247.json`*
 *Target: blackhat (Windows 11 25H2, build 26200) — RunPsScript.dll v10.8821.27906.1000*
 *Researcher: Alex Kefallonitis — https://www.linkedin.com/in/alex-kefallonitis-3a8739a7/*
 *All findings reported to Microsoft MSRC prior to any public disclosure.*

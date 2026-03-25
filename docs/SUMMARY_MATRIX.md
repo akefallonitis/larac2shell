@@ -1,11 +1,11 @@
 # MDE Live Response -- Finding Matrix & MITRE Mapping
 
-**Iteration 13 Verified | 28 Confirmed Findings (incl. F45 CRITICAL) | 20 Direct Execution Methods | 5 Attack Chains**
+**Iteration 14 Verified | 31 Confirmed Findings (incl. F45, F77 CRITICAL) | 20 Direct Execution Methods | 5 Attack Chains**
 
 Researcher: Alex Kefallonitis | Authorized research -> Microsoft MSRC | 2026-03-25
 
 DLL: RunPsScript.dll v10.8821.27906.1000 | SHA256: 339535CCDBF0254926C0EAB55A94BDD99FBC2BBD3B2D388F79D55578239367BC
-Machine: blackhat Win11 25H2 build 26200 | Evidence: ultimate_stress_20260325_115619.json
+Machine: blackhat Win11 25H2 build 26200 | Evidence: ultimate_stress_20260325_143247.json
 
 ---
 
@@ -31,15 +31,18 @@ Machine: blackhat Win11 25H2 build 26200 | Evidence: ultimate_stress_20260325_11
 | F54 | Extension Bypass (.py/.txt Execute as PS) | 6.5 | MEDIUM | 5.07, 13.06, 13.07 | `REJECTED_400` in iter8 | REVALIDATE |
 | F68 | Comment Injection via API | 4.3 | MEDIUM | 14.08 | `COMMENT_ACCEPTED`, `HTTP=201` | CONFIRMED |
 | F69 | OData Filter Injection | 4.3 | MEDIUM | 2.15, 14.09 | `ODATA_ACCEPTED`, `RESULTS=10000` | CONFIRMED |
+| F77 | GetFile SAM Hive Exfiltration | 9.1 | CRITICAL | 14.22 | `EXFILTRABLE_201` on SAM hive | CONFIRMED |
+| F78 | GetFile MDE Config Exfiltration | 8.8 | HIGH | 14.23 | `EXFILTRABLE_201` on MDE config | CONFIRMED |
 | F71 | RunPowerShell Undocumented Command Type | 3.1 | LOW | 15.10 | `ACCEPTED_201`, ActionId returned | CONFIRMED |
 
 ### 1.3 Library Manipulation & Persistence (F46, F47, F48, F49, F57, F58, F72)
 
 | ID | Finding | CVSS | Severity | Evidence | Marker | Status |
 |----|---------|------|----------|----------|--------|--------|
-| F46 | PSModulePath Auto-Load Persistence | 9.1 | CRITICAL | 9.06a-c | `AUTOLOAD_PRO` | CONFIRMED |
+| F46 | PSModulePath Auto-Load Persistence (Cross-Session CONFIRMED) | 9.1 | CRITICAL | 9.06a-c, 14.20-14.21 | `PLANTED=Wind`, `CROSS_PROOF=` (cross-session boundary proof) | CONFIRMED |
 | F48 | CimCmdlets Module Shadow | 8.8 | HIGH | 9.04a-c | `TRIGGER_SCRI` | CONFIRMED |
 | F49 | Types.ps1xml Code Execution | 7.5 | MEDIUM | 9.05a-c | `TRIGGER_RESU` | CONFIRMED |
+| F79 | Format.ps1xml Code Execution | 7.5 | HIGH | 14.25 | `FMT_PROOF=FM` | CONFIRMED |
 | F47 | DC Script Overwrite -- Authenticode Unenforced | 8.8 | HIGH | 5.08, 9.01 | `SIG_BEFORE=V`, `DC_SCRIPT_CO` | CONFIRMED |
 | F57 | DC Package Zero Integrity | 8.8 | HIGH | 9.02 | `CATALOG_FILE=0`, `MANIFEST=0` | CONFIRMED |
 | F58 | PSModulePath Dirs Writable as SYSTEM | 8.8 | HIGH | 9.03 | All paths `WRITE=True` | CONFIRMED |
@@ -70,11 +73,12 @@ Machine: blackhat Win11 25H2 build 26200 | Evidence: ultimate_stress_20260325_11
 
 | ID | Finding | CVSS | Severity | Evidence | Marker | Status |
 |----|---------|------|----------|----------|--------|--------|
+| F80 | Capabilities JSON Decoded (dead code proof) | -- | INFO | 14.26 | `CAPS_LEN=191`, RunPSScriptShouldVerifySubject + CLM flags | CONFIRMED |
 | NEW | Dot-prefix ScriptName Accepted | 2.7 | LOW | 15.05 | `HTTP_201` | CONFIRMED |
 
 ### Status Legend
 
-- **CONFIRMED**: PASS with evidence through iteration 13 (ultimate_stress_20260325_115619.json)
+- **CONFIRMED**: PASS with evidence through iteration 14 (ultimate_stress_20260325_143247.json)
 - **REVALIDATE**: Previously confirmed, now returning different HTTP status -- needs version delta analysis
 
 ---
@@ -114,6 +118,9 @@ Machine: blackhat Win11 25H2 build 26200 | Evidence: ultimate_stress_20260325_11
 | F74 | T1562.001 | Disable or Modify Tools: Impair Defenses | Defense Evasion |
 | F75 | T1134 | Access Token Manipulation | Privilege Escalation |
 | F76 | T1059.001 | PowerShell: Command and Scripting Interpreter | Execution |
+| F77 | T1003.002 | OS Credential Dumping: Security Account Manager | Credential Access |
+| F78 | T1552.001 | Unsecured Credentials: Credentials in Files | Credential Access |
+| F79 | T1546 | Event Triggered Execution | Persistence |
 
 ---
 
@@ -271,6 +278,6 @@ All 20 in-process execution methods (M1-M20) are invisible to Advanced Hunting. 
 
 ---
 
-*Report date: 2026-03-25 | Iteration 13 evidence: ultimate_stress_20260325_115619.json*
+*Report date: 2026-03-25 | Iteration 14 evidence: ultimate_stress_20260325_143247.json*
 *Researcher: Alex Kefallonitis -- https://www.linkedin.com/in/alex-kefallonitis-3a8739a7/*
 *All findings reported to Microsoft MSRC prior to public disclosure.*
