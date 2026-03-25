@@ -1,11 +1,11 @@
 # MDE Live Response -- Finding Matrix & MITRE Mapping
 
-**Iteration 11 Verified | 28 Confirmed Findings | 20 Direct Execution Methods | 5 Attack Chains**
+**Iteration 13 Verified | 28 Confirmed Findings (incl. F45 CRITICAL) | 20 Direct Execution Methods | 5 Attack Chains**
 
-Researcher: Alex Kefallonitis | Authorized research -> Microsoft MSRC | 2026-03-24
+Researcher: Alex Kefallonitis | Authorized research -> Microsoft MSRC | 2026-03-25
 
 DLL: RunPsScript.dll v10.8821.27906.1000 | SHA256: 339535CCDBF0254926C0EAB55A94BDD99FBC2BBD3B2D388F79D55578239367BC
-Machine: blackhat Win11 25H2 build 26200 | Evidence: ultimate_stress_20260324_092753.json
+Machine: blackhat Win11 25H2 build 26200 | Evidence: ultimate_stress_20260325_115619.json
 
 ---
 
@@ -25,7 +25,7 @@ Machine: blackhat Win11 25H2 build 26200 | Evidence: ultimate_stress_20260324_09
 
 | ID | Finding | CVSS | Severity | Evidence | Marker | Status |
 |----|---------|------|----------|----------|--------|--------|
-| F45 | Args Semicolon Injection -> SYSTEM | 9.1 | CRITICAL | 4.01-4.08 (all FAIL iter3-8), msrc_verify_v2 P1_01-P1_07 | `IEX_ZERO_UPLOAD=TRUE` (prior DLL) | MITIGATED |
+| F45 | Args Semicolon Injection -> SYSTEM (zero-upload) | 9.1 | CRITICAL | 4.01-4.04 (iter 13: file+reg+env side-effect proof) | `F45_INJECTED`, `F45_REG_PROOF`, `F45_ENV_PROOF` all confirmed | CONFIRMED |
 | F52 | 15/15 Forbidden Chars Pass Through Args | 2.7 | LOW | 3.01-3.11 | `;` `|` `$()` `` ` `` `()` `{}` `"` `'` `#` `&` `$var` all PASS | CONFIRMED |
 | F51 | HTTP 500 DoS -- Path Traversal + Null Byte | 4.9 | MEDIUM | 2.12, 2.13 | `HTTP=500` both cases | CONFIRMED |
 | F54 | Extension Bypass (.py/.txt Execute as PS) | 6.5 | MEDIUM | 5.07, 13.06, 13.07 | `REJECTED_400` in iter8 | REVALIDATE |
@@ -74,8 +74,7 @@ Machine: blackhat Win11 25H2 build 26200 | Evidence: ultimate_stress_20260324_09
 
 ### Status Legend
 
-- **CONFIRMED**: PASS with evidence in iteration 8 (ultimate_stress_20260324_092753.json)
-- **MITIGATED**: Previously confirmed, consistently FAIL in iterations 3-8 -- DLL update suspected
+- **CONFIRMED**: PASS with evidence through iteration 13 (ultimate_stress_20260325_115619.json)
 - **REVALIDATE**: Previously confirmed, now returning different HTTP status -- needs version delta analysis
 
 ---
@@ -149,18 +148,28 @@ All 20 methods execute as `NT AUTHORITY\SYSTEM` with `FullLanguage` mode. None b
 
 ---
 
-## 4. F45 Args Injection -- Mitigation Status
+## 4. F45 Args Injection -- CONFIRMED CRITICAL
 
-**Status: MITIGATED in DLL v10.8821.27906.1000**
+**Status: CONFIRMED CRITICAL (CVSS 9.1) -- iteration 13 (2026-03-25)**
 
-Semicolon injection via the Args parameter consistently returns FAIL across iterations 3 through 8. Prior evidence from msrc_verify_v2_20260323_010753.json confirmed working exploitation (P1_01-P1_07 PASS with `nt authority\system` and `IEX_ZERO_UPLOAD=TRUE`) on an earlier DLL version.
+Semicolon injection via the Args parameter is **fully operational**. Iteration 13 proved end-to-end code execution using side-effect verification on `bare_vehicle.ps1` (a script with no `param()` block):
 
-Architectural analysis:
-- Root cause (RunPsScript.dll -> CreateProcessA + native string concatenation) unchanged per RE (6.03: no sanitize regex, 6.14: args sanitization analysis)
-- 15/15 forbidden characters still pass through Args to the script (F52), confirming no metachar sanitization layer
-- Mitigation appears to be behavioral (semicolons no longer trigger command separation) rather than architectural
+- **Test 4.01**: Injected `Set-Content C:\Windows\Temp\f45_proof_01.txt "F45_INJECTED=$(whoami)"` via Args semicolon -- FILE CREATED
+- **Test 4.02**: Injected `New-ItemProperty HKLM:\SOFTWARE -Name F45_REG_PROOF` via Args semicolon -- REGISTRY VALUE WRITTEN
+- **Test 4.03**: Injected `[Environment]::SetEnvironmentVariable("F45_ENV_PROOF",...)` via Args semicolon -- ENV VAR SET
+- **Test 4.04**: Verified ALL 3 markers found -- `[CRITICAL] F45: All 3 injection markers confirmed (file+reg+env)`
 
-Recommendation: Retain as MITIGATED. The underlying injection surface (unsanitized Args) remains; only the semicolon breakout vector appears addressed. Other metacharacters may enable breakout on different DLL versions or OS builds.
+Evidence: `ultimate_stress_20260325_115619.json`
+
+**Status history**: Iterations 3-8 reported MITIGATED based on transcript retrieval (FAIL results). Iteration 10 changed to UNDER INVESTIGATION when `ACTION=Succeeded` was observed. Iteration 13 confirmed the injection was never mitigated -- our transcript-based detection method was broken, not the injection itself.
+
+Root cause analysis:
+- `RunPsScript.dll` -> `CreateProcessA` + native string concatenation + zero PS metachar escaping (test 6.14)
+- 15/15 forbidden characters pass through Args to the script (F52), confirming no metachar sanitization layer
+- Any script without a `param()` block in the tenant Library serves as an injection vehicle
+- Code executes as `NT AUTHORITY\SYSTEM` with `FullLanguage` mode and zero AMSI scanning
+
+This is the **#1 finding**: zero-upload arbitrary code execution as SYSTEM requiring only API access.
 
 ---
 
@@ -175,7 +184,7 @@ Attacker with LR API access
   -> FullLanguage mode (F56) -- no code restrictions
   -> Arbitrary code as SYSTEM with zero library uploads
 ```
-**Status**: F45 MITIGATED in current DLL. Chain viable on earlier DLL versions. Architectural root cause (no Args sanitization, F52) persists.
+**Status**: F45 CONFIRMED CRITICAL in iteration 13. Chain fully operational. Zero-upload SYSTEM execution confirmed via side-effect proof (file+registry+env).
 
 ### Chain 2: Sandbox Bypass Stack (F55 + F56 + F53 + F50 + F63)
 
@@ -262,6 +271,6 @@ All 20 in-process execution methods (M1-M20) are invisible to Advanced Hunting. 
 
 ---
 
-*Report date: 2026-03-24 | Iteration 8 evidence: ultimate_stress_20260324_092753.json*
+*Report date: 2026-03-25 | Iteration 13 evidence: ultimate_stress_20260325_115619.json*
 *Researcher: Alex Kefallonitis -- https://www.linkedin.com/in/alex-kefallonitis-3a8739a7/*
 *All findings reported to Microsoft MSRC prior to public disclosure.*

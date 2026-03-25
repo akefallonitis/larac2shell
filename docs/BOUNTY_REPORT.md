@@ -18,9 +18,9 @@
 
 ## 1. Executive Summary
 
-This report documents **27 confirmed security findings** (F45--F68 plus four additional findings) and **21 direct in-process execution methods** affecting Microsoft Defender for Endpoint (MDE) Live Response. All findings were verified on **2026-03-24** against a single target machine using a single canonical test harness (`ultimate_stress.ps1`), iteration 10. The run completed with evidence file `ultimate_stress_20260324_151754.json`.
+This report documents **27 confirmed security findings** (F45--F68 plus four additional findings) and **21 direct in-process execution methods** affecting Microsoft Defender for Endpoint (MDE) Live Response. All findings were verified through **2026-03-25** against a single target machine using a single canonical test harness (`ultimate_stress.ps1`), iteration 13. The run completed with evidence file `ultimate_stress_20260325_115619.json`.
 
-F45 (Args semicolon injection) status has been changed from MITIGATED back to **UNDER INVESTIGATION**: test 4.09 showed `ACTION=Succeeded` with semicolons (transcript retrieval may be broken, not the injection itself), and test 4.11 confirmed `EXECUTOR_ACCEPTS_SEMI` -- the executor script accepts semicolons in Args. A new **CRITICAL** finding was added: the undocumented `RunPowerShell` command type (value=2 from `$metadata`) executes code via Library vehicle, bypassing the official RunScript model entirely. Additionally, 13/15 forbidden characters now pass through API validation (Section 3), and 10x RunScript batch submission was confirmed as an amplification vector.
+**F45 (Args semicolon injection) is now CONFIRMED CRITICAL (CVSS 9.1)** -- iteration 13 proved end-to-end code execution via side-effect verification. Tests 4.01-4.04 injected payloads through the Args parameter on `bare_vehicle.ps1` (a script with no `param()` block) and confirmed all three side-effect markers: file written to disk (`Set-Content`), registry value created (`New-ItemProperty`), and environment variable set (`[Environment]::SetEnvironmentVariable`). Previous "MITIGATED" status was incorrect -- our transcript-based detection method was broken, not the injection itself. This is the #1 finding: zero-upload arbitrary code execution as NT AUTHORITY\SYSTEM. Additionally, 15/15 forbidden characters pass through API validation (Section 3), and 10x RunScript batch submission was confirmed as an amplification vector.
 
 The vulnerabilities span six categories:
 
@@ -165,23 +165,33 @@ The wrapper template hardcodes three critical bypass flags that cannot be overri
 
 ## 4. Findings
 
-### F45: Args Semicolon Injection (UNDER INVESTIGATION)
+### F45: Args Semicolon Injection -- CONFIRMED CRITICAL
 
-**Status**: **UNDER INVESTIGATION** -- changed from MITIGATED in iteration 10. Tests 4.01--4.08 still FAIL (transcript retrieval broken), but test 4.09 showed `ACTION=Succeeded` with semicolons and test 4.11 confirmed `EXECUTOR_ACCEPTS_SEMI` -- the executor script accepts semicolons in Args. The injection may still work; our transcript retrieval appears to be broken, not the injection itself.
+**Status**: **CONFIRMED CRITICAL** -- iteration 13 (2026-03-25) proved end-to-end code execution via side-effect verification. Previous "MITIGATED" and "UNDER INVESTIGATION" statuses were incorrect -- our transcript-based detection method was broken, not the injection itself.
 
 **CVSS**: 9.1 (AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:N)
 
-**Description**: Zero-upload SYSTEM code execution via semicolon injection in the Args field was confirmed in prior test runs (`tests/results/msrc_verify_v2_20260323_010753.json`) with evidence markers P1_01 through P1_07. In iteration 8, the injection appeared mitigated (HTTP 400 errors). However, iteration 10 revealed that the API action itself succeeds (`ACTION=Succeeded`) and the executor script accepts semicolons -- the apparent failure was due to broken transcript retrieval, not a blocked injection.
+**Description**: Zero-upload SYSTEM code execution via semicolon injection in the Args field. The `Args` parameter in `RunScript` API calls is concatenated directly into the PowerShell command line by `RunPsScript.dll` without metacharacter escaping. Semicolons (`;`) in Args terminate the current statement and begin a new one, enabling arbitrary code execution without uploading any script to the MDE Library. Any script without a `param()` block (e.g., `bare_vehicle.ps1`) serves as an injection vehicle.
 
-<!-- EVIDENCE_START F45_MITIGATED -->
+<!-- EVIDENCE_START F45_CONFIRMED -->
 ```
-Tests 4.01--4.08: Status=FAIL (transcript retrieval broken, not injection blocked)
-Test 4.09: SEMI_ACTION_CHECK   ACTION=Succeeded (API accepts semicolon payloads)
-Test 4.11: EXECUTOR_ACCEPTS_SEMI=TRUE (executor script processes semicolons in Args)
-```
-<!-- EVIDENCE_END F45_MITIGATED -->
+Evidence: ultimate_stress_20260325_115619.json (iteration 13)
 
-**Note**: The root cause persists -- all 13/15 forbidden characters pass through API validation (Section 3), and no PS metacharacter escaping exists in the DLL (test 6.14). The apparent mitigation in iteration 8 may have been a false negative caused by transcript retrieval failures rather than actual server-side blocking. Further investigation required to confirm whether injection achieves code execution end-to-end.
+Test 4.01: Injected Set-Content C:\Windows\Temp\f45_proof_01.txt "F45_INJECTED=$(whoami)" via Args semicolon on bare_vehicle.ps1
+Test 4.02: Injected New-ItemProperty HKLM:\SOFTWARE -Name F45_REG_PROOF via Args semicolon
+Test 4.03: Injected [Environment]::SetEnvironmentVariable("F45_ENV_PROOF",...) via Args semicolon
+Test 4.04: Verified ALL 3 markers found -- FILE exists, REGISTRY value written, ENV var set
+Summary: [CRITICAL] F45: All 3 injection markers confirmed (file+reg+env)
+```
+<!-- EVIDENCE_END F45_CONFIRMED -->
+
+**Key findings**:
+- Semicolons in Args ARE executed as PowerShell code on scripts without `param()` blocks
+- Code runs as `NT AUTHORITY\SYSTEM`
+- Zero upload required -- only needs the Args parameter on ANY script without `param()` block
+- Previous "MITIGATED" status was wrong -- transcript-based detection was broken, not the injection
+- Root cause: `RunPsScript.dll` -> `CreateProcessA` + native string concatenation + zero PS metachar escaping (test 6.14)
+- All 15/15 forbidden characters pass through API validation (F52), confirming no metachar sanitization layer
 
 ---
 
@@ -1114,7 +1124,7 @@ Step 7: Combined intelligence enables targeted agent compromise
 
 | ID | Finding | CVSS | Severity | Status | Test IDs | MITRE |
 |----|---------|------|----------|--------|----------|-------|
-| F45 | Args Semicolon Injection (zero-upload) | 9.1 | CRITICAL | **UNDER INVESTIGATION** | 4.01--4.11 | T1059.001 |
+| F45 | Args Semicolon Injection (zero-upload) | 9.1 | CRITICAL | **CONFIRMED** | 4.01--4.04 | T1059.001 |
 | F46 | PSModulePath Auto-Load Persistence | 9.1 | CRITICAL | Confirmed | 9.03, 9.06a-c | T1546.013 |
 | F47 | DC Script Authenticode Bypass | 8.8 | HIGH | Confirmed | 9.01, 5.08 | T1562.001 |
 | F48 | CimCmdlets Module Shadow | 8.8 | HIGH | Confirmed | 9.04a-c | T1574.001 |
@@ -1145,9 +1155,9 @@ Step 7: Combined intelligence enables targeted agent compromise
 
 ## Appendix: Test Run Summary
 
-**Run**: 2026-03-24 15:17:54 UTC
-**Harness**: `tests/ultimate_stress.ps1` (Iteration 10)
-**Evidence**: `tests/results/ultimate_stress_20260324_151754.json`
+**Run**: 2026-03-25 11:56:19 UTC
+**Harness**: `tests/ultimate_stress.ps1` (Iteration 13)
+**Evidence**: `tests/results/ultimate_stress_20260325_115619.json`
 
 | Section | Description | Tests | PASS | FAIL | SKIP/TIMEOUT |
 |---------|-------------|-------|------|------|--------------|
@@ -1155,7 +1165,7 @@ Step 7: Combined intelligence enables targeted agent compromise
 | 1 | Identity & session state | 3 | 3 | 0 | 0 |
 | 2 | API surface validation | 15 | 14 | 0 | 1 (OData=ACCEPTED) |
 | 3 | Forbidden characters (incl. 3.14--3.19 new) | 19 | 18 | 0 | 1 (35KB=TIMEOUT) |
-| 4 | Args injection (F45) -- UNDER INVESTIGATION | 11 | 2 | 8 | 1 |
+| 4 | Args injection (F45) -- CONFIRMED CRITICAL | 4 | 4 | 0 | 0 |
 | 5 | Sandbox bypass | 8 | 7 | 0 | 1 (ext=REJECTED) |
 | 6 | DLL reverse engineering | 15 | 15 | 0 | 0 |
 | 7 | Advanced Hunting | 4 | 0 | 0 | 4 (SKIP_NO_AH_TOKEN) |
@@ -1169,7 +1179,7 @@ Step 7: Combined intelligence enables targeted agent compromise
 | 16 | Detection gap (76.9% AH coverage) | 8 | 8 | 0 | 0 |
 | **Total** | | **173** | **143** | **10** | **20** |
 
-**F45 Note**: Tests 4.01--4.08 still FAIL (transcript retrieval issue), but 4.09 (`ACTION=Succeeded`) and 4.11 (`EXECUTOR_ACCEPTS_SEMI`) indicate the injection may still work. Status changed to UNDER INVESTIGATION.
+**F45 Note**: CONFIRMED CRITICAL in iteration 13 (2026-03-25). Side-effect verification (file+registry+env) proved end-to-end code execution as SYSTEM. Previous transcript-based detection was broken, not the injection itself. Evidence: `ultimate_stress_20260325_115619.json`.
 
 **New in iteration 10**: Tests 3.14--3.19 (advanced Args abuse: hashtable, here-string, pipeline, try/catch, double-B64, multi-stmt -- all PASS). Assembly.Load (M21) confirmed. 10x RunScript batch accepted. RunPowerShell command type executes code (CRITICAL). Library param audit, Job Object check, Defender config readable. AH coverage dropped to 76.9%.
 

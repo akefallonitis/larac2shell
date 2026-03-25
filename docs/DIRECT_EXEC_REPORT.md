@@ -18,7 +18,11 @@
 
 ## 1. Executive Summary
 
-Microsoft Defender for Endpoint's Live Response subsystem contains fundamental security architecture flaws that allow an authorized operator to bypass every PowerShell security boundary — AMSI, Constrained Language Mode (CLM), Authenticode, ExecutionPolicy, and WDAC — while executing arbitrary code as `NT AUTHORITY\SYSTEM` on any enrolled endpoint. The attack surface includes 12 confirmed direct execution methods within the SenseIR process tree (21 total including indirect methods), persistent module hijacking across sessions, and complete forensic evidence manipulation. Additionally, an undocumented `RunPowerShell` command type executes code through the Library vehicle, representing a critical hidden attack surface.
+Microsoft Defender for Endpoint's Live Response subsystem contains fundamental security architecture flaws that allow an authorized operator to bypass every PowerShell security boundary — AMSI, Constrained Language Mode (CLM), Authenticode, ExecutionPolicy, and WDAC — while executing arbitrary code as `NT AUTHORITY\SYSTEM` on any enrolled endpoint.
+
+**Primary finding (F45)**: Zero-upload arbitrary code execution as SYSTEM via Args semicolon injection. Confirmed CRITICAL (CVSS 9.1) in iteration 13 (2026-03-25) with side-effect proof: file creation, registry write, and environment variable set -- all via semicolons in the Args parameter on any script without a `param()` block. No Library upload required. Evidence: `ultimate_stress_20260325_115619.json`, tests 4.01-4.04.
+
+The attack surface also includes 12 confirmed direct execution methods within the SenseIR process tree (21 total including indirect methods), persistent module hijacking across sessions, and complete forensic evidence manipulation. Additionally, an undocumented `RunPowerShell` command type executes code through the Library vehicle, representing a critical hidden attack surface.
 
 The root cause is `RunPsScript.dll`, which:
 1. Uses native C/C++ string concatenation via `CreateProcessA` with no PowerShell metacharacter sanitization
@@ -26,9 +30,9 @@ The root cause is `RunPsScript.dll`, which:
 3. Hardcodes `FullLanguage` mode — overriding any system CLM or WDAC policy
 4. Does not import `AmsiScanBuffer` — `amsi.dll` is loaded by PowerShell but never called, providing zero anti-malware scanning
 
-These findings were confirmed on 2026-03-24 against the latest MDE agent (RunPsScript.dll v10.8821.27906.1000).
+These findings were confirmed through 2026-03-25 against the latest MDE agent (RunPsScript.dll v10.8821.27906.1000).
 
-**26 confirmed findings** across 6 categories: sandbox bypass, filesystem integrity, API validation, DLL reverse engineering, registry abuse, and forensic integrity.
+**27 confirmed findings** across 6 categories: sandbox bypass, filesystem integrity, API validation, DLL reverse engineering, registry abuse, and forensic integrity.
 
 ---
 
@@ -687,26 +691,31 @@ If comments are rendered in the MDE Security Portal without output encoding, sto
 **Severity**: CRITICAL (CVSS 9.1)
 **CVSSv3 Vector**: `AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H`
 **Category**: Command Injection
-**Status**: UNDER INVESTIGATION — previously reported as mitigated, but iter 10 testing shows semicolons still accepted and executor vehicle processes them.
+**Status**: **CONFIRMED CRITICAL** — iteration 13 (2026-03-25) proved end-to-end code execution via side-effect verification.
 
 #### Description
 
-The `Args` parameter in `RunScript` API calls is concatenated directly into the PowerShell command line by `RunPsScript.dll` without metacharacter escaping. Semicolons (`;`) in Args terminate the current statement and begin a new one, enabling arbitrary code execution without uploading any script to the MDE Library.
+The `Args` parameter in `RunScript` API calls is concatenated directly into the PowerShell command line by `RunPsScript.dll` without metacharacter escaping. Semicolons (`;`) in Args terminate the current statement and begin a new one, enabling arbitrary code execution without uploading any script to the MDE Library. Any script without a `param()` block serves as an injection vehicle.
 
-#### Evidence (ultimate_stress_20260324_151754.json)
+#### Evidence (ultimate_stress_20260325_115619.json, iteration 13)
 
 ```
-Test 4.09:  ACTION = Succeeded     <- Semicolons in Args still accepted by API
-Test 4.11:  EXECUTOR_ACCEPTS_SEMI  <- Library vehicle processes semicolon-injected Args
+Test 4.01: Injected Set-Content C:\Windows\Temp\f45_proof_01.txt "F45_INJECTED=$(whoami)" via Args semicolon on bare_vehicle.ps1
+Test 4.02: Injected New-ItemProperty HKLM:\SOFTWARE -Name F45_REG_PROOF via Args semicolon
+Test 4.03: Injected [Environment]::SetEnvironmentVariable("F45_ENV_PROOF",...) via Args semicolon
+Test 4.04: Verified ALL 3 markers found -- FILE exists, REGISTRY value written, ENV var set
+Summary: [CRITICAL] F45: All 3 injection markers confirmed (file+reg+env)
 ```
 
-#### Status Change
+#### Status History
 
-Previously marked as MITIGATED after initial MSRC report. Iter 10 testing (2026-03-24) demonstrates that semicolons remain accepted in Args (test 4.09 `ACTION=Succeeded`) and the executor vehicle processes them (test 4.11 `EXECUTOR_ACCEPTS_SEMI`). Status changed to **UNDER INVESTIGATION**.
+- **Iteration 3-8**: Reported as MITIGATED (transcript-based detection showed FAIL -- detection method was broken, not the injection)
+- **Iteration 10**: Changed to UNDER INVESTIGATION (API accepted semicolons, executor processed them)
+- **Iteration 13**: **CONFIRMED CRITICAL** via side-effect verification (file+registry+env markers all present)
 
 #### Impact
 
-Zero-upload arbitrary code execution as `NT AUTHORITY\SYSTEM`. An operator needs only API access — no Library upload, no script file. This is the lowest-friction attack path.
+Zero-upload arbitrary code execution as `NT AUTHORITY\SYSTEM`. An operator needs only API access -- no Library upload, no script file. This is the #1 finding and the lowest-friction attack path. Any script without a `param()` block in the tenant Library can serve as an injection vehicle.
 
 <!-- EVIDENCE_END F45 -->
 
@@ -916,7 +925,7 @@ These indirect methods represent a separate finding: processes spawned through t
 
 | ID | Title | CVSS | Severity | Category |
 |----|-------|------|----------|----------|
-| F45 | Args Semicolon Injection (UNDER INVESTIGATION) | 9.1 | CRITICAL | Command Injection |
+| F45 | Args Semicolon Injection (CONFIRMED) | 9.1 | CRITICAL | Command Injection |
 | F47 | DC Script Authenticode Unenforced | 8.8 | HIGH | Authenticode Bypass |
 | F48 | CimCmdlets Module Shadow | 8.8 | HIGH | Module Hijack |
 | F49 | Types.ps1xml Code Execution | 7.5 | MEDIUM | Type System |

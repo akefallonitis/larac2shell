@@ -1,6 +1,6 @@
 # MDE Live Response -- Execution Techniques & Sandbox Bypass
 
-**Researcher**: Alex Kefallonitis | **Disclosure**: Microsoft MSRC | **Date**: 2026-03-24
+**Researcher**: Alex Kefallonitis | **Disclosure**: Microsoft MSRC | **Date**: 2026-03-25
 
 **DLL**: RunPsScript.dll v10.8821.27906.1000 | SHA256: `339535CCDBF0254926C0EAB55A94BDD99FBC2BBD3B2D388F79D55578239367BC` | 1,390,000 bytes
 
@@ -122,15 +122,20 @@ Wraps Args through `cmd.exe /c` for native Windows command execution.
 
 These methods require no prior Library upload.
 
-#### F45: Args Semicolon Injection (MITIGATED in v10.8821)
+#### F45: Args Semicolon Injection -- CONFIRMED CRITICAL (CVSS 9.1)
 
-Zero-upload SYSTEM code execution by injecting PowerShell metacharacters into the Args field of any existing Library script.
+Zero-upload SYSTEM code execution by injecting PowerShell metacharacters into the Args field of any existing Library script without a `param()` block.
 
 - **Mechanism**: `Args="; <payload> #"` breaks out of the wrapper's argument context; `;` starts a new statement, `#` comments out the closing `}"`
 - **Root cause**: `RunPsScript.dll` concatenates Args into the wrapper string via `CreateProcessA` with no escaping
-- **Status**: **MITIGATED** -- tests 4.01-4.08 consistently FAIL in iterations 3-8 (HTTP 400). Server-side mitigation applied; DLL-level root cause (no escaping) persists
-- **Prior evidence**: `msrc_verify_v2_20260323_010753.json` tests P1_01-P1_07 confirmed `nt authority\system` and `IEX_ZERO_UPLOAD=TRUE`
-- **CVSS**: 9.1 (prior), now mitigated
+- **Status**: **CONFIRMED CRITICAL** -- iteration 13 (2026-03-25) proved end-to-end execution via side-effect verification on `bare_vehicle.ps1`
+- **Evidence** (`ultimate_stress_20260325_115619.json`):
+  - Test 4.01: File creation via `Set-Content` -- CONFIRMED
+  - Test 4.02: Registry write via `New-ItemProperty` -- CONFIRMED
+  - Test 4.03: Environment variable via `[Environment]::SetEnvironmentVariable` -- CONFIRMED
+  - Test 4.04: All 3 markers verified present -- `[CRITICAL] F45: All 3 injection markers confirmed (file+reg+env)`
+- **Status history**: Iterations 3-8 falsely reported MITIGATED (transcript-based detection was broken, not the injection). Iteration 13 used side-effect detection to prove the injection was never mitigated.
+- **CVSS**: 9.1 (AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:N)
 
 #### RunPowerShell Undocumented Command Type
 
@@ -502,6 +507,6 @@ All standard OData query parameters are accepted without restriction (F69):
 
 ---
 
-*Evidence sources: `tests/results/ultimate_stress_20260324_*.json`, `tests/results/msrc_verify_v2_20260323_010753.json`*
+*Evidence sources: `tests/results/ultimate_stress_20260325_115619.json`, `tests/results/ultimate_stress_20260324_*.json`, `tests/results/msrc_verify_v2_20260323_010753.json`*
 *Target: blackhat (Windows 11 25H2, build 26200) -- RunPsScript.dll v10.8821.27906.1000*
 *All findings reported to Microsoft MSRC prior to any public disclosure.*
