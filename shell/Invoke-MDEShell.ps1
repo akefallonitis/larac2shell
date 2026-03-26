@@ -203,52 +203,32 @@ function _Connect {
             Connect-MDEInternal @p
 
         } else {
-            # No config — interactive auth method selection
-            # Auth chain is transparent: all methods internally chain through
-            # XDRInternals (credential→ESTS→sccauth, passkey→ESTS→sccauth, etc.)
+            # No config — interactive auth
+            # Auth chain is fully transparent: XDRInternals handles
+            # credential→MFA→ESTS→sccauth internally, user never sees it
             Write-Host ""
             Write-Host "  Internal API authentication:" -ForegroundColor Cyan
             Write-Host "    1  Credentials + MFA   (username + password, MFA handled automatically)" -ForegroundColor White
             Write-Host "    2  Software passkey    (FIDO2/WebAuthn JSON key file)" -ForegroundColor White
-            Write-Host "    3  Browser session     (paste session cookie from browser DevTools)" -ForegroundColor White
             Write-Host ""
-            $authChoice = Read-Host "  Auth method (1-3)"
+            $authChoice = Read-Host "  Auth method (1/2)"
 
             $p = @{}
             if ($effTenantId) { $p['TenantId'] = $effTenantId }
 
-            switch ($authChoice) {
-                '2' {
-                    $keyPath = Read-Host "  Passkey JSON file path"
-                    $p['PasskeyPath'] = $keyPath
-                    Connect-MDEInternal @p @xdrExtra
-                }
-                '3' {
-                    Write-Host "  Paste a session cookie from browser DevTools (F12 > Application > Cookies):" -ForegroundColor DarkGray
-                    Write-Host "    - ESTSAUTHPERSISTENT  (from login.microsoftonline.com)" -ForegroundColor DarkGray
-                    Write-Host "    - sccauth             (from security.microsoft.com)" -ForegroundColor DarkGray
-                    $cookieVal = Read-Host "  Cookie value" -AsSecureString
-                    $plain = [Runtime.InteropServices.Marshal]::PtrToStringAuto(
-                        [Runtime.InteropServices.Marshal]::SecureStringToBSTR($cookieVal))
-                    # Auto-detect cookie type: sccauth is shorter and doesn't contain '.'
-                    # ESTS cookies are typically longer JWT-like strings
-                    if ($plain.Length -lt 200 -and $plain -notmatch '\.') {
-                        $p['SccAuthCookie'] = $plain
-                    } else {
-                        $p['EstsCookie'] = $plain
-                    }
-                    Connect-MDEInternal @p @xdrExtra
-                }
-                default {
-                    # Credential + MFA (default) — password prompted securely,
-                    # MFA handled transparently by XDRInternals (TOTP auto, push, SMS)
-                    $p['Username'] = Read-Host "  Username (UPN)"
-                    # Password prompted by Connect-MDEInternal via Read-Host -AsSecureString
-                    $totpInput = Read-Host "  TOTP secret (base32, Enter to skip for push/SMS MFA)"
-                    if ($totpInput) { $p['TotpSecret'] = $totpInput }
-                    if ($xdrPath) { $p['XdrModulePath'] = $xdrPath }
-                    Connect-MDEInternal @p
-                }
+            if ($authChoice -eq '2') {
+                $keyPath = Read-Host "  Passkey JSON file path"
+                $p['PasskeyPath'] = $keyPath
+                Connect-MDEInternal @p @xdrExtra
+            } else {
+                # Credential + MFA (default)
+                # Password prompted securely by Connect-MDEInternal (Read-Host -AsSecureString)
+                # MFA handled transparently by XDRInternals (auto-TOTP, push notification, SMS)
+                $p['Username'] = Read-Host "  Username (UPN)"
+                $totpInput = Read-Host "  TOTP secret (base32, Enter to skip for push/SMS MFA)"
+                if ($totpInput) { $p['TotpSecret'] = $totpInput }
+                if ($xdrPath) { $p['XdrModulePath'] = $xdrPath }
+                Connect-MDEInternal @p
             }
         }
 
@@ -261,18 +241,20 @@ function _Connect {
             # No config — interactive prompts
             Write-Host ""
             Write-Host "  Official API authentication:" -ForegroundColor Cyan
-            Write-Host "    1  Client credentials (app registration)" -ForegroundColor White
-            Write-Host "    2  Device code (browser login)" -ForegroundColor White
+            Write-Host "    1  Device code         (browser login, recommended for interactive use)" -ForegroundColor White
+            Write-Host "    2  Client credentials  (app registration with client secret)" -ForegroundColor White
+            Write-Host ""
             $authChoice = Read-Host "  Auth method (1/2)"
             $tid = Read-Host "  Tenant ID"
             $cid = Read-Host "  Client ID"
             if ($authChoice -eq '2') {
-                Connect-MDEOfficial -TenantIdDC $tid -ClientIdDC $cid -UseDeviceCode
-            } else {
                 $secret = Read-Host "  Client Secret" -AsSecureString
                 $plainSecret = [Runtime.InteropServices.Marshal]::PtrToStringAuto(
                     [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secret))
                 Connect-MDEOfficial -TenantId $tid -ClientId $cid -ClientSecret $plainSecret
+            } else {
+                # Device code (default) — user authenticates via browser
+                Connect-MDEOfficial -TenantIdDC $tid -ClientIdDC $cid -UseDeviceCode
             }
         }
     }
