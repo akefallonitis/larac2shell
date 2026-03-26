@@ -339,7 +339,8 @@ function Initialize-MDELibraryStubs {
     #>
     param([string]$StubsDir)
 
-    $dir = if ($StubsDir) { $StubsDir } else { Join-Path (Split-Path $PSScriptRoot -Parent) 'stubs' }
+    # $PSScriptRoot = shell/modules/ → parent = shell/ → parent = repo root → stubs/
+    $dir = if ($StubsDir) { $StubsDir } else { Join-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) 'stubs' }
     $dir = [System.IO.Path]::GetFullPath($dir)
 
     $required = @(
