@@ -1,0 +1,761 @@
+﻿#Requires -Version 7.0
+#Requires -Module Pester
+<#
+.SYNOPSIS
+    Offline unit tests for the MDE Live Response Shell modules.
+    No API calls, no network access required. All external calls are mocked.
+
+.NOTES
+    Run with: Invoke-Pester -Path ./tests/shell/LaraC2Shell.Offline.Tests.ps1 -Output Detailed
+#>
+
+BeforeAll {
+    $shellRoot   = Join-Path $PSScriptRoot '../../shell'
+    $modulesDir  = Join-Path $shellRoot 'modules'
+
+    # Set ShellMode at script scope before sourcing (modules reference $script:ShellMode)
+    $script:ShellMode = 'official'
+
+    # Source modules in dependency order (same as Invoke-MDEShell.ps1)
+    . (Join-Path $modulesDir 'Rate-Limiter.ps1')
+    . (Join-Path $modulesDir 'Auth-Official.ps1')
+    . (Join-Path $modulesDir 'Auth-Internal.ps1')
+    . (Join-Path $modulesDir 'Invoke-LRCommand.ps1')
+    . (Join-Path $modulesDir 'Get-Machines.ps1')
+    . (Join-Path $modulesDir 'Manage-Library.ps1')
+    . (Join-Path $modulesDir 'Manage-Actions.ps1')
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 1. Module Loading
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Module Loading' {
+    It 'should source Rate-Limiter.ps1 without errors' {
+        { . (Join-Path $modulesDir 'Rate-Limiter.ps1') } | Should -Not -Throw
+    }
+
+    It 'should source Auth-Official.ps1 without errors' {
+        { . (Join-Path $modulesDir 'Auth-Official.ps1') } | Should -Not -Throw
+    }
+
+    It 'should source Auth-Internal.ps1 without errors' {
+        { . (Join-Path $modulesDir 'Auth-Internal.ps1') } | Should -Not -Throw
+    }
+
+    It 'should source Invoke-LRCommand.ps1 without errors' {
+        { . (Join-Path $modulesDir 'Invoke-LRCommand.ps1') } | Should -Not -Throw
+    }
+
+    It 'should source Get-Machines.ps1 without errors' {
+        { . (Join-Path $modulesDir 'Get-Machines.ps1') } | Should -Not -Throw
+    }
+
+    It 'should source Manage-Library.ps1 without errors' {
+        { . (Join-Path $modulesDir 'Manage-Library.ps1') } | Should -Not -Throw
+    }
+
+    It 'should source Manage-Actions.ps1 without errors' {
+        { . (Join-Path $modulesDir 'Manage-Actions.ps1') } | Should -Not -Throw
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 2. Function Existence
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Function Existence' {
+    Context 'Auth-Official functions' {
+        It 'should define Connect-MDEOfficial' {
+            Get-Command Connect-MDEOfficial -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+        }
+        It 'should define Ensure-OfficialToken' {
+            Get-Command Ensure-OfficialToken -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+        }
+        It 'should define Get-OfficialHeaders' {
+            Get-Command Get-OfficialHeaders -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+        }
+        It 'should define Get-OfficialBaseUrl' {
+            Get-Command Get-OfficialBaseUrl -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+        }
+        It 'should define Test-OfficialConnected' {
+            Get-Command Test-OfficialConnected -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+        }
+    }
+
+    Context 'Auth-Internal functions' {
+        It 'should define Connect-MDEInternal' {
+            Get-Command Connect-MDEInternal -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+        }
+        It 'should define Ensure-InternalSession' {
+            Get-Command Ensure-InternalSession -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+        }
+        It 'should define Invoke-InternalReauth' {
+            Get-Command Invoke-InternalReauth -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+        }
+        It 'should define Get-InternalRequestParams' {
+            Get-Command Get-InternalRequestParams -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+        }
+        It 'should define Test-InternalConnected' {
+            Get-Command Test-InternalConnected -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+        }
+        It 'should define Get-InternalBaseUrl' {
+            Get-Command Get-InternalBaseUrl -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+        }
+    }
+
+    Context 'Get-Machines functions' {
+        It 'should define Get-MDEMachines' {
+            Get-Command Get-MDEMachines -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+        }
+        It 'should define Show-MDEMachines' {
+            Get-Command Show-MDEMachines -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+        }
+        It 'should define Select-MDEMachine' {
+            Get-Command Select-MDEMachine -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+        }
+        It 'should define Get-CurrentMachineId' {
+            Get-Command Get-CurrentMachineId -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+        }
+        It 'should define Get-CurrentMachineName' {
+            Get-Command Get-CurrentMachineName -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+        }
+        It 'should define Get-CurrentMachineOs' {
+            Get-Command Get-CurrentMachineOs -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+        }
+        It 'should define Get-CurrentDeviceId' {
+            Get-Command Get-CurrentDeviceId -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+        }
+        It 'should define Test-MachineSelected' {
+            Get-Command Test-MachineSelected -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+        }
+    }
+
+    Context 'Manage-Library functions' {
+        It 'should define Get-MDELibrary' {
+            Get-Command Get-MDELibrary -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+        }
+        It 'should define Show-MDELibrary' {
+            Get-Command Show-MDELibrary -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+        }
+        It 'should define Add-MDELibraryFile' {
+            Get-Command Add-MDELibraryFile -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+        }
+        It 'should define Remove-MDELibraryFile' {
+            Get-Command Remove-MDELibraryFile -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+        }
+        It 'should define Initialize-MDELibraryStubs' {
+            Get-Command Initialize-MDELibraryStubs -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+        }
+    }
+
+    Context 'Manage-Actions functions' {
+        It 'should define Get-MDEActions' {
+            Get-Command Get-MDEActions -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+        }
+        It 'should define Show-MDEActions' {
+            Get-Command Show-MDEActions -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+        }
+        It 'should define Stop-MDEAction' {
+            Get-Command Stop-MDEAction -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+        }
+        It 'should define Get-MDEActionStatus' {
+            Get-Command Get-MDEActionStatus -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+        }
+    }
+
+    Context 'Invoke-LRCommand functions' {
+        It 'should define Invoke-LRCommandOfficial' {
+            Get-Command Invoke-LRCommandOfficial -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+        }
+        It 'should define Invoke-LRCommandInternal' {
+            Get-Command Invoke-LRCommandInternal -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+        }
+        It 'should define Disconnect-LRSession' {
+            Get-Command Disconnect-LRSession -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+        }
+        It 'should define Get-LRCurrentDir' {
+            Get-Command Get-LRCurrentDir -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+        }
+    }
+
+    Context 'Rate-Limiter functions' {
+        It 'should define Invoke-MDERequest' {
+            Get-Command Invoke-MDERequest -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+        }
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 3. B64 Encoding
+# ═══════════════════════════════════════════════════════════════════
+Describe 'B64 Encoding (_LR_B64Encode)' {
+    It 'should encode Windows commands as UTF-16-LE base64' {
+        $result = _LR_B64Encode -Code 'whoami' -Platform 'Windows'
+        $expected = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes('whoami'))
+        $result | Should -BeExactly $expected
+    }
+
+    It 'should encode Linux commands as UTF-8 base64' {
+        $result = _LR_B64Encode -Code 'whoami' -Platform 'Linux'
+        $expected = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes('whoami'))
+        $result | Should -BeExactly $expected
+    }
+
+    It 'should encode macOS commands as UTF-8 base64' {
+        $result = _LR_B64Encode -Code 'id' -Platform 'macOS'
+        $expected = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes('id'))
+        $result | Should -BeExactly $expected
+    }
+
+    It 'should round-trip Windows encoding correctly' {
+        $original = 'Get-Process | Select-Object -First 5'
+        $b64 = _LR_B64Encode -Code $original -Platform 'Windows'
+        $decoded = [Text.Encoding]::Unicode.GetString([Convert]::FromBase64String($b64))
+        $decoded | Should -BeExactly $original
+    }
+
+    It 'should round-trip Linux encoding correctly' {
+        $original = 'ps aux | head -5'
+        $b64 = _LR_B64Encode -Code $original -Platform 'Linux'
+        $decoded = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($b64))
+        $decoded | Should -BeExactly $original
+    }
+
+    It 'should handle empty string' {
+        $result = _LR_B64Encode -Code '' -Platform 'Windows'
+        $result | Should -BeExactly ''
+    }
+
+    It 'should handle special characters' {
+        $code = 'Write-Output "$env:USERNAME"; Get-Date | % { $_.ToString() }'
+        $b64 = _LR_B64Encode -Code $code -Platform 'Windows'
+        $decoded = [Text.Encoding]::Unicode.GetString([Convert]::FromBase64String($b64))
+        $decoded | Should -BeExactly $code
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 4. Command Building (Official API) - _LR_BuildCommand
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Command Building - Official API (_LR_BuildCommand)' {
+    It 'should build B64 RunScript for arbitrary command "whoami"' {
+        $cmd = _LR_BuildCommand -Cmd 'whoami' -OsPlatform 'Windows'
+        $cmd.type | Should -BeExactly 'RunScript'
+        $scriptParam = $cmd.params | Where-Object { $_.key -eq 'ScriptName' }
+        $scriptParam.value | Should -BeExactly 'executor_b64.ps1'
+        $argsParam = $cmd.params | Where-Object { $_.key -eq 'Args' }
+        $argsParam.value | Should -Not -BeNullOrEmpty
+    }
+
+    It 'should build GetFile for "getfile C:\test.txt"' {
+        $cmd = _LR_BuildCommand -Cmd 'getfile C:\test.txt' -OsPlatform 'Windows'
+        $cmd.type | Should -BeExactly 'GetFile'
+        $pathParam = $cmd.params | Where-Object { $_.key -eq 'Path' }
+        $pathParam.value | Should -BeExactly 'C:\test.txt'
+    }
+
+    It 'should build PutFile for "putfile test.ps1"' {
+        $cmd = _LR_BuildCommand -Cmd 'putfile test.ps1' -OsPlatform 'Windows'
+        $cmd.type | Should -BeExactly 'PutFile'
+        $nameParam = $cmd.params | Where-Object { $_.key -eq 'FileName' }
+        $nameParam.value | Should -BeExactly 'test.ps1'
+    }
+
+    It 'should build RunScript for "run myscript.ps1 -param value"' {
+        $cmd = _LR_BuildCommand -Cmd 'run myscript.ps1 -param value' -OsPlatform 'Windows'
+        $cmd.type | Should -BeExactly 'RunScript'
+        $nameParam = $cmd.params | Where-Object { $_.key -eq 'ScriptName' }
+        $nameParam.value | Should -BeExactly 'myscript.ps1'
+        $argsParam = $cmd.params | Where-Object { $_.key -eq 'Args' }
+        $argsParam.value | Should -BeExactly '-param value'
+    }
+
+    It 'should build RunScript with B64 executor for "processes"' {
+        # "processes" is a native LR command without a direct official API type,
+        # so it falls through to the B64 executor wrapping in _LR_BuildNativeCommand default case
+        $cmd = _LR_BuildCommand -Cmd 'processes' -OsPlatform 'Windows'
+        $cmd.type | Should -BeExactly 'RunScript'
+        $scriptParam = $cmd.params | Where-Object { $_.key -eq 'ScriptName' }
+        $scriptParam.value | Should -BeExactly 'executor_b64.ps1'
+    }
+
+    It 'should use executor_b64.sh for Linux' {
+        $cmd = _LR_BuildCommand -Cmd 'uname -a' -OsPlatform 'Linux'
+        $cmd.type | Should -BeExactly 'RunScript'
+        $scriptParam = $cmd.params | Where-Object { $_.key -eq 'ScriptName' }
+        $scriptParam.value | Should -BeExactly 'executor_b64.sh'
+    }
+
+    It 'should allow overriding ScriptName' {
+        $cmd = _LR_BuildCommand -Cmd 'hostname' -OsPlatform 'Windows' -ScriptName 'custom_exec.ps1'
+        $scriptParam = $cmd.params | Where-Object { $_.key -eq 'ScriptName' }
+        $scriptParam.value | Should -BeExactly 'custom_exec.ps1'
+    }
+
+    It 'should handle "putfile probe.ps1 C:\temp"' {
+        $cmd = _LR_BuildCommand -Cmd 'putfile probe.ps1 C:\temp' -OsPlatform 'Windows'
+        $cmd.type | Should -BeExactly 'PutFile'
+        $nameParam = $cmd.params | Where-Object { $_.key -eq 'FileName' }
+        $nameParam.value | Should -BeExactly 'probe.ps1'
+        $pathParam = $cmd.params | Where-Object { $_.key -eq 'Path' }
+        $pathParam.value | Should -BeExactly 'C:\temp'
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 5. Command Building (Internal API) - _LR_BuildInternalCommand
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Command Building - Internal API (_LR_BuildInternalCommand)' {
+    It 'should build "processes" as native command with DefinitionId=processes' {
+        $result = _LR_BuildInternalCommand -Cmd 'processes' -OsPlatform 'Windows' -Cwd 'C:\' -CommandDefs $null
+        $result.DefinitionId | Should -BeExactly 'processes'
+    }
+
+    It 'should build "whoami" as B64 executor with DefinitionId=run' {
+        $result = _LR_BuildInternalCommand -Cmd 'whoami' -OsPlatform 'Windows' -Cwd 'C:\' -CommandDefs $null
+        $result.DefinitionId | Should -BeExactly 'run'
+        $pathParam = $result.Params | Where-Object { $_.param_id -eq 'path' }
+        $pathParam.value | Should -BeExactly 'executor_b64.ps1'
+        $argsParam = $result.Params | Where-Object { $_.param_id -eq 'arguments' }
+        $argsParam.value | Should -Not -BeNullOrEmpty
+    }
+
+    It 'should resolve alias "ls" to DefinitionId=dir' {
+        $result = _LR_BuildInternalCommand -Cmd 'ls /tmp' -OsPlatform 'Linux' -Cwd '/' -CommandDefs $null
+        $result.DefinitionId | Should -BeExactly 'dir'
+    }
+
+    It 'should build "cd C:\Windows" as native with DefinitionId=cd' {
+        $result = _LR_BuildInternalCommand -Cmd 'cd C:\Windows' -OsPlatform 'Windows' -Cwd 'C:\' -CommandDefs $null
+        $result.DefinitionId | Should -BeExactly 'cd'
+    }
+
+    It 'should use executor_b64.sh for Linux arbitrary commands' {
+        $result = _LR_BuildInternalCommand -Cmd 'cat /etc/hostname' -OsPlatform 'Linux' -Cwd '/' -CommandDefs $null
+        $result.DefinitionId | Should -BeExactly 'run'
+        $pathParam = $result.Params | Where-Object { $_.param_id -eq 'path' }
+        $pathParam.value | Should -BeExactly 'executor_b64.sh'
+    }
+
+    It 'should preserve RawLine for B64 executor commands' {
+        $result = _LR_BuildInternalCommand -Cmd 'ipconfig /all' -OsPlatform 'Windows' -Cwd 'C:\' -CommandDefs $null
+        $result.RawLine | Should -Match 'run executor_b64\.ps1 -arguments'
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 6. Alias Resolution
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Alias Resolution ($script:LR_Aliases)' {
+    It 'should map "ls" to "dir"' {
+        $script:LR_Aliases['ls'] | Should -BeExactly 'dir'
+    }
+
+    It 'should map "ps" to "processes"' {
+        $script:LR_Aliases['ps'] | Should -BeExactly 'processes'
+    }
+
+    It 'should map "download" to "getfile"' {
+        $script:LR_Aliases['download'] | Should -BeExactly 'getfile'
+    }
+
+    It 'should map "netstat" to "connections"' {
+        $script:LR_Aliases['netstat'] | Should -BeExactly 'connections'
+    }
+
+    It 'should map "process" to "processes"' {
+        $script:LR_Aliases['process'] | Should -BeExactly 'processes'
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 7. OS-Aware Defaults (Get-LRCurrentDir)
+# ═══════════════════════════════════════════════════════════════════
+Describe 'OS-Aware Defaults (Get-LRCurrentDir)' {
+    BeforeEach {
+        # Clear any cached sessions so we get the OS-aware default
+        $script:LR_Sessions = @{}
+    }
+
+    It 'should return "C:\" for a Windows machine' {
+        $script:CurrentMachineOs = 'Windows'
+        $result = Get-LRCurrentDir -MachineId 'test-id'
+        $result | Should -BeExactly 'C:\'
+    }
+
+    It 'should return "/" for a Linux machine' {
+        $script:CurrentMachineOs = 'Linux'
+        $result = Get-LRCurrentDir -MachineId 'test-id'
+        $result | Should -BeExactly '/'
+    }
+
+    It 'should return "/" for a macOS machine' {
+        $script:CurrentMachineOs = 'macOS'
+        $result = Get-LRCurrentDir -MachineId 'test-id'
+        $result | Should -BeExactly '/'
+    }
+
+    It 'should return cached dir when session exists' {
+        $script:LR_Sessions['cached-machine'] = @{ CurrentDir = 'D:\CustomPath' }
+        $result = Get-LRCurrentDir -MachineId 'cached-machine'
+        $result | Should -BeExactly 'D:\CustomPath'
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 8. Native Command Detection
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Native Command Detection ($script:LR_NativeCmds)' {
+    It 'should include "processes"' {
+        $script:LR_NativeCmds | Should -Contain 'processes'
+    }
+
+    It 'should include "getfile"' {
+        $script:LR_NativeCmds | Should -Contain 'getfile'
+    }
+
+    It 'should include "putfile"' {
+        $script:LR_NativeCmds | Should -Contain 'putfile'
+    }
+
+    It 'should include "run"' {
+        $script:LR_NativeCmds | Should -Contain 'run'
+    }
+
+    It 'should include "cd"' {
+        $script:LR_NativeCmds | Should -Contain 'cd'
+    }
+
+    It 'should include "dir"' {
+        $script:LR_NativeCmds | Should -Contain 'dir'
+    }
+
+    It 'should include "connections"' {
+        $script:LR_NativeCmds | Should -Contain 'connections'
+    }
+
+    It 'should NOT include "whoami"' {
+        $script:LR_NativeCmds | Should -Not -Contain 'whoami'
+    }
+
+    It 'should NOT include "ipconfig"' {
+        $script:LR_NativeCmds | Should -Not -Contain 'ipconfig'
+    }
+
+    It 'should NOT include alias names (ls, ps, download)' {
+        $script:LR_NativeCmds | Should -Not -Contain 'ls'
+        $script:LR_NativeCmds | Should -Not -Contain 'ps'
+        $script:LR_NativeCmds | Should -Not -Contain 'download'
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 9. Command Tokenizer (_LR_Tokenize)
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Command Tokenizer (_LR_Tokenize)' {
+    It 'should tokenize simple command' {
+        $tokens = _LR_Tokenize -Input 'whoami'
+        $tokens.Count | Should -Be 1
+        $tokens[0] | Should -BeExactly 'whoami'
+    }
+
+    It 'should split by spaces' {
+        $tokens = _LR_Tokenize -Input 'run script.ps1 -param value'
+        $tokens.Count | Should -Be 4
+        $tokens[0] | Should -BeExactly 'run'
+        $tokens[1] | Should -BeExactly 'script.ps1'
+        $tokens[2] | Should -BeExactly '-param'
+        $tokens[3] | Should -BeExactly 'value'
+    }
+
+    It 'should handle double-quoted paths with spaces' {
+        $tokens = _LR_Tokenize -Input 'getfile "C:\path with spaces\file.txt"'
+        $tokens.Count | Should -Be 2
+        $tokens[0] | Should -BeExactly 'getfile'
+        $tokens[1] | Should -BeExactly 'C:\path with spaces\file.txt'
+    }
+
+    It 'should handle single-quoted values' {
+        $tokens = _LR_Tokenize -Input "run script.ps1 -param 'value with spaces'"
+        $tokens.Count | Should -Be 4
+        $tokens[3] | Should -BeExactly 'value with spaces'
+    }
+
+    It 'should handle mixed quotes' {
+        $tokens = _LR_Tokenize -Input 'run script.ps1 -a "hello world" -b ''foo bar'''
+        $tokens.Count | Should -Be 6
+        $tokens[2] | Should -BeExactly 'hello world'
+        $tokens[4] | Should -BeExactly 'foo bar'
+    }
+
+    It 'should handle empty input' {
+        $tokens = _LR_Tokenize -Input ''
+        $tokens.Count | Should -Be 0
+    }
+
+    It 'should collapse multiple spaces' {
+        $tokens = _LR_Tokenize -Input 'getfile   C:\test.txt'
+        $tokens.Count | Should -Be 2
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 10. Rate Limiter State
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Rate Limiter State' {
+    It 'should have LR queue of type Queue[datetime]' {
+        $script:LRTimestamps | Should -BeOfType [System.Collections.Generic.Queue[datetime]]
+    }
+
+    It 'should have Library queue of type Queue[datetime]' {
+        $script:LibTimestamps | Should -BeOfType [System.Collections.Generic.Queue[datetime]]
+    }
+
+    It 'should have LR limit of 10' {
+        $script:LRLimit | Should -Be 10
+    }
+
+    It 'should have LR window of 60 seconds' {
+        $script:LRWindow | Should -Be 60
+    }
+
+    It 'should have Library limit of 50' {
+        $script:LibLimit | Should -Be 50
+    }
+
+    It 'should have Library window of 3600 seconds' {
+        $script:LibWindow | Should -Be 3600
+    }
+
+    It 'should have max retries of 5' {
+        $script:MaxRetries | Should -Be 5
+    }
+
+    It 'should not wait when queue is empty' {
+        # _Wait-RateLimit with an empty queue should return without delay
+        $q = [System.Collections.Generic.Queue[datetime]]::new()
+        $start = Get-Date
+        _Wait-RateLimit -Queue $q -Limit 10 -Window 60 -Label 'Test'
+        $elapsed = ((Get-Date) - $start).TotalSeconds
+        $elapsed | Should -BeLessThan 2
+    }
+
+    It 'should not wait when queue is below limit' {
+        $q = [System.Collections.Generic.Queue[datetime]]::new()
+        $q.Enqueue([datetime]::UtcNow)
+        $q.Enqueue([datetime]::UtcNow)
+        $start = Get-Date
+        _Wait-RateLimit -Queue $q -Limit 10 -Window 60 -Label 'Test'
+        $elapsed = ((Get-Date) - $start).TotalSeconds
+        $elapsed | Should -BeLessThan 2
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 11. Config Parsing
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Config Parsing' {
+    BeforeAll {
+        $script:configPath = Join-Path $PSScriptRoot '../../shell/config/shell-config.example.json'
+    }
+
+    It 'should be valid JSON' {
+        { Get-Content $script:configPath -Raw | ConvertFrom-Json } | Should -Not -Throw
+    }
+
+    It 'should have an official section with tenantId' {
+        $cfg = Get-Content $script:configPath -Raw | ConvertFrom-Json
+        $cfg.official.tenantId | Should -Not -BeNullOrEmpty
+    }
+
+    It 'should have an official section with clientId' {
+        $cfg = Get-Content $script:configPath -Raw | ConvertFrom-Json
+        $cfg.official.clientId | Should -Not -BeNullOrEmpty
+    }
+
+    It 'should have an official section with clientSecret' {
+        $cfg = Get-Content $script:configPath -Raw | ConvertFrom-Json
+        $cfg.official.clientSecret | Should -Not -BeNullOrEmpty
+    }
+
+    It 'should have a mode field' {
+        $cfg = Get-Content $script:configPath -Raw | ConvertFrom-Json
+        $cfg.mode | Should -Not -BeNullOrEmpty
+    }
+
+    It 'should have an internal section' {
+        $cfg = Get-Content $script:configPath -Raw | ConvertFrom-Json
+        $cfg.internal | Should -Not -BeNullOrEmpty
+    }
+
+    It 'should have a defaults section with poll intervals' {
+        $cfg = Get-Content $script:configPath -Raw | ConvertFrom-Json
+        $cfg.defaults.pollIntervalOfficial | Should -BeGreaterThan 0
+        $cfg.defaults.pollIntervalInternal | Should -BeGreaterThan 0
+        $cfg.defaults.commandTimeoutSeconds | Should -BeGreaterThan 0
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 12. Auth State (Official API)
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Auth State - Official API' {
+    It 'should report not connected when no token exists' {
+        $script:OfficialToken = $null
+        Test-OfficialConnected | Should -Be $false
+    }
+
+    It 'should return the default base URL' {
+        Get-OfficialBaseUrl | Should -BeExactly 'https://api.securitycenter.microsoft.com/api'
+    }
+
+    It 'should throw when calling Ensure-OfficialToken without connection' {
+        $script:OfficialToken = $null
+        { Ensure-OfficialToken } | Should -Throw '*Not connected*'
+    }
+
+    It 'should report not connected via Internal when not set up' {
+        $script:Int_Connected = $false
+        Test-InternalConnected | Should -Be $false
+    }
+
+    It 'should return correct internal base URL' {
+        Get-InternalBaseUrl | Should -BeExactly 'https://security.microsoft.com/apiproxy/mtp/liveResponseApi'
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 13. Null-Coalesce Helpers
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Null-Coalesce Helpers' {
+    Context '_Nv (Get-Machines helper)' {
+        It 'should return default when value is $null' {
+            _Nv $null 'default' | Should -BeExactly 'default'
+        }
+        It 'should return value when non-null' {
+            _Nv 'value' 'default' | Should -BeExactly 'value'
+        }
+        It 'should return default when value is empty string' {
+            _Nv '' 'default' | Should -BeExactly 'default'
+        }
+        It 'should return zero as a valid value' {
+            _Nv 0 'default' | Should -Be 0
+        }
+    }
+
+    Context '_NL (Manage-Library helper)' {
+        It 'should return default when value is $null' {
+            _NL $null 'fallback' | Should -BeExactly 'fallback'
+        }
+        It 'should return value when non-null' {
+            _NL 'test' 'fallback' | Should -BeExactly 'test'
+        }
+        It 'should return default when value is empty string' {
+            _NL '' 'fallback' | Should -BeExactly 'fallback'
+        }
+    }
+
+    Context '_NA (Manage-Actions helper)' {
+        It 'should return default when value is $null' {
+            _NA $null 'fallback' | Should -BeExactly 'fallback'
+        }
+        It 'should return value when non-null' {
+            _NA 'test' 'fallback' | Should -BeExactly 'test'
+        }
+        It 'should return default when value is empty string' {
+            _NA '' 'fallback' | Should -BeExactly 'fallback'
+        }
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 14. Short OS Helper (_Mach_ShortOs)
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Short OS Helper (_Mach_ShortOs)' {
+    It 'should map "WindowsServer2022" to "Windows"' {
+        _Mach_ShortOs 'WindowsServer2022' | Should -BeExactly 'Windows'
+    }
+
+    It 'should map "Windows11" to "Windows"' {
+        _Mach_ShortOs 'Windows11' | Should -BeExactly 'Windows'
+    }
+
+    It 'should map "Linux" to "Linux"' {
+        _Mach_ShortOs 'Linux' | Should -BeExactly 'Linux'
+    }
+
+    It 'should map "macOS" to "macOS"' {
+        _Mach_ShortOs 'macOS' | Should -BeExactly 'macOS'
+    }
+
+    It 'should map "MacOS Ventura" to "macOS"' {
+        _Mach_ShortOs 'MacOS Ventura' | Should -BeExactly 'macOS'
+    }
+
+    It 'should return "?" for empty string' {
+        _Mach_ShortOs '' | Should -BeExactly '?'
+    }
+
+    It 'should return the value itself for unknown OS' {
+        _Mach_ShortOs 'FreeBSD' | Should -BeExactly 'FreeBSD'
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 15. LR Command Timeout Overrides
+# ═══════════════════════════════════════════════════════════════════
+Describe 'LR Command Timeout Overrides' {
+    It 'should have timeout override for "analyze"' {
+        $script:LR_CmdTimeouts['analyze'] | Should -Be 600
+    }
+
+    It 'should have timeout override for "findfile"' {
+        $script:LR_CmdTimeouts['findfile'] | Should -Be 300
+    }
+
+    It 'should have timeout override for "trace"' {
+        $script:LR_CmdTimeouts['trace'] | Should -Be 600
+    }
+
+    It 'should not have a timeout override for "whoami"' {
+        $script:LR_CmdTimeouts.ContainsKey('whoami') | Should -Be $false
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 16. Machine Selection State
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Machine Selection State' {
+    It 'should return $false when no machine is selected' {
+        $script:CurrentMachineId = $null
+        Test-MachineSelected | Should -Be $false
+    }
+
+    It 'should return $null for CurrentMachineId when unset' {
+        $script:CurrentMachineId = $null
+        Get-CurrentMachineId | Should -BeNullOrEmpty
+    }
+
+    It 'should return correct values after setting machine state' {
+        $script:CurrentMachineId   = 'abc-123'
+        $script:CurrentMachineName = 'testbox'
+        $script:CurrentMachineOs   = 'Linux'
+        $script:CurrentDeviceId    = 'device-456'
+
+        Get-CurrentMachineId   | Should -BeExactly 'abc-123'
+        Get-CurrentMachineName | Should -BeExactly 'testbox'
+        Get-CurrentMachineOs   | Should -BeExactly 'Linux'
+        Get-CurrentDeviceId    | Should -BeExactly 'device-456'
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 17. Reset-LRSessions
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Reset-LRSessions' {
+    It 'should clear all cached sessions' {
+        $script:LR_Sessions['machine-1'] = @{ SessionId = 'sid-1' }
+        $script:LR_Sessions['machine-2'] = @{ SessionId = 'sid-2' }
+        Reset-LRSessions
+        $script:LR_Sessions.Count | Should -Be 0
+    }
+}
