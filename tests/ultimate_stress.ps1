@@ -227,15 +227,26 @@ function Run-RunScript {
     Write-Host "    [ACTION_STATUS] $($res.Status)"
     $fullOutput = $res.Output
 
-    # RETRY CANCELLED: If action was Cancelled (common after machine revert), retry once
+    # RETRY CANCELLED: If action was Cancelled (common after machine revert), retry up to 2 times
     if ($res.Status -eq 'Cancelled') {
-        Write-Host '    [RETRY] Action was Cancelled, retrying once...'
+        Write-Host '    [RETRY] Action was Cancelled, retrying (attempt 2/3)...'
         Start-Sleep 15
         $submit2 = Submit-LR -Mid $Mid -Commands @($cmd) -Comment "${Id}_retry"
         if ($submit2.Success) {
             $res = Get-Output -ActionId $submit2.Response.id
             Write-Host "    [RETRY_STATUS] $($res.Status)"
             $fullOutput = $res.Output
+        }
+
+        if ($res.Status -eq 'Cancelled') {
+            Write-Host '    [RETRY2] Second retry after 60s cooldown (attempt 3/3)...'
+            Start-Sleep 60
+            $submit3 = Submit-LR -Mid $Mid -Commands @($cmd) -Comment "${Id}_retry2"
+            if ($submit3.Success) {
+                $res = Get-Output -ActionId $submit3.Response.id
+                Write-Host "    [RETRY2_STATUS] $($res.Status)"
+                $fullOutput = $res.Output
+            }
         }
     }
 
