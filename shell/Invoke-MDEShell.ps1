@@ -176,9 +176,12 @@ function _Connect {
         $effUsername     = if ($cfgUsername)     { $cfgUsername     } else { '' }
         $effTenantId    = if ($cfgTenantId)    { $cfgTenantId    } else { '' }
 
-        # Priority: estsCookie > passkeyPath > credential+TOTP
+        # If config provides auth creds, auto-select method (priority: estsCookie > passkey > credential+TOTP)
+        # If no config, present interactive auth method picker
+        $hasConfigAuth = ($effEstsCookie -or $effPasskeyPath -or $effUsername -or $effTotp)
+
         if ($effEstsCookie) {
-            _Out-Info "[Auth] Connecting via ESTS cookie..."
+            _Out-Info "[Auth] Connecting via ESTS cookie (from config)..."
             $p = @{ EstsCookie = $effEstsCookie }
             if ($effTenantId) { $p['TenantId'] = $effTenantId }
             Connect-MDEInternal @p @xdrExtra
@@ -189,19 +192,60 @@ function _Connect {
             if ($effTenantId) { $p['TenantId'] = $effTenantId }
             Connect-MDEInternal @p @xdrExtra
 
-        } else {
-            # Credential + TOTP flow — prompt for missing username/password
+        } elseif ($hasConfigAuth) {
+            # Credential + TOTP from config
             _Out-Info "[Auth] Connecting via credentials + TOTP..."
             $p = @{}
-            if ($effUsername) {
-                $p['Username'] = $effUsername
-            } else {
-                $p['Username'] = Read-Host "  Username"
-            }
+            if ($effUsername) { $p['Username'] = $effUsername } else { $p['Username'] = Read-Host "  Username (UPN)" }
             if ($effTotp)     { $p['TotpSecret'] = $effTotp }
             if ($effTenantId) { $p['TenantId']   = $effTenantId }
             if ($xdrPath)     { $p['XdrModulePath'] = $xdrPath }
             Connect-MDEInternal @p
+
+        } else {
+            # No config — interactive auth method selection
+            Write-Host ""
+            Write-Host "  Internal API authentication:" -ForegroundColor Cyan
+            Write-Host "    1  Credentials + TOTP  (username + password + authenticator app)" -ForegroundColor White
+            Write-Host "    2  ESTS cookie         (paste ESTSAUTHPERSISTENT from browser DevTools)" -ForegroundColor White
+            Write-Host "    3  Software passkey    (FIDO2/WebAuthn JSON key file)" -ForegroundColor White
+            Write-Host "    4  sccauth cookie      (paste sccauth value directly)" -ForegroundColor White
+            Write-Host ""
+            $authChoice = Read-Host "  Auth method (1-4)"
+
+            $p = @{}
+            if ($effTenantId) { $p['TenantId'] = $effTenantId }
+
+            switch ($authChoice) {
+                '2' {
+                    $cookie = Read-Host "  ESTS cookie value" -AsSecureString
+                    $plain  = [Runtime.InteropServices.Marshal]::PtrToStringAuto(
+                        [Runtime.InteropServices.Marshal]::SecureStringToBSTR($cookie))
+                    $p['EstsCookie'] = $plain
+                    Connect-MDEInternal @p @xdrExtra
+                }
+                '3' {
+                    $keyPath = Read-Host "  Passkey JSON file path"
+                    $p['PasskeyPath'] = $keyPath
+                    Connect-MDEInternal @p @xdrExtra
+                }
+                '4' {
+                    $scc = Read-Host "  sccauth cookie value" -AsSecureString
+                    $plain = [Runtime.InteropServices.Marshal]::PtrToStringAuto(
+                        [Runtime.InteropServices.Marshal]::SecureStringToBSTR($scc))
+                    $p['SccAuthCookie'] = $plain
+                    Connect-MDEInternal @p @xdrExtra
+                }
+                default {
+                    # Credential + TOTP (default)
+                    $p['Username'] = Read-Host "  Username (UPN)"
+                    # Password prompted by Connect-MDEInternal via Read-Host -AsSecureString
+                    $totpInput = Read-Host "  TOTP secret (base32, Enter to skip for push/SMS MFA)"
+                    if ($totpInput) { $p['TotpSecret'] = $totpInput }
+                    if ($xdrPath) { $p['XdrModulePath'] = $xdrPath }
+                    Connect-MDEInternal @p
+                }
+            }
         }
 
     } else {
