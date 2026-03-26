@@ -1,170 +1,251 @@
-# LaraC2-InteractiveShell — Project Instructions
+# LaraC2-InteractiveShell -- AI Assistant Context
 
-## Authorization & Disclosure
-- **Author**: Alex Kefallonitis — https://www.linkedin.com/in/alex-kefallonitis-3a8739a7/
-- **Authorized use only** — see DISCLAIMER.md and LICENSE.
-- Security research findings (F45–F79) archived in `research/` for MSRC reference only.
+## Authorization and Disclosure
+
+- **Author**: Alex Kefallonitis -- https://www.linkedin.com/in/alex-kefallonitis-3a8739a7/
+- **Authorized use only** -- see DISCLAIMER.md and LICENSE.
+- Security research findings (F45-F79) archived in `research/` for MSRC reference only.
+- **NOT in scope**: LSASS, credentials, WMI/sched-task persistence, C2, lateral movement.
 
 ---
 
-## Current Focus: MDE Live Response Interactive Shell
+## Current Focus: LaraC2 Shell (Production-Ready)
 
-Production-ready interactive/non-interactive shell for MDE Live Response.
-Built on XDRInternals (https://github.com/MSCloudInternals/XDRInternals) + official API.
+Production-ready interactive and non-interactive shell for MDE Live Response.
+Built on XDRInternals (https://github.com/MSCloudInternals/XDRInternals) for internal auth, plus the official MDE public API.
 
-### Two API Modes
-- **Internal** (`security.microsoft.com/apiproxy/mtp/liveResponseApi/`): persistent session, 1s polling, TOTP/passkey/ESTS auth via XDRInternals
-- **Official** (`api.securitycenter.microsoft.com/api/`): client creds / device code, 2s polling, multi-command batching
+---
 
-### Key Files
+## Two API Modes
+
+### Internal Mode
+
+- **Base URL**: `security.microsoft.com/apiproxy/mtp/liveResponseApi/`
+- Persistent session per machine (30-min inactivity timeout, auto-reconnect)
+- Near-realtime ~1s poll interval
+- Auth: ESTS cookie, software passkey, or username+password+TOTP via XDRInternals
+- Session auto-reauths on sccauth expiry when TOTP/passkey is stored
+
+### Official Mode
+
+- **Base URL**: `api.securitycenter.microsoft.com/api/`
+- Per-command stateless execution via `POST /machines/{id}/runliveresponse`
+- 2s poll interval
+- Multi-command batching (up to 5 RunScript per API call)
+- Auth: OAuth2 client credentials (app registration) or device code flow
+
+---
+
+## Key Files
+
 | File | Purpose |
 |------|---------|
-| `shell/Invoke-MDEShell.ps1` | Main REPL (entry point) |
-| `shell/modules/Auth-Official.ps1` | OAuth2 client creds + device code |
+| `shell/Invoke-MDEShell.ps1` | Main REPL entry point |
+| `shell/modules/Auth-Official.ps1` | OAuth2 client credentials + device code |
 | `shell/modules/Auth-Internal.ps1` | XDRInternals ESTS/passkey/TOTP wrapper |
 | `shell/modules/Rate-Limiter.ps1` | Transparent 429/backoff/ActiveRequest handling |
 | `shell/modules/Invoke-LRCommand.ps1` | Command execution (both modes, B64 stubs) |
 | `shell/modules/Get-Machines.ps1` | Machine list + picker |
 | `shell/modules/Manage-Library.ps1` | Library list/upload/delete + auto-init stubs |
 | `shell/modules/Manage-Actions.ps1` | Action list/cancel |
-| `stubs/executor_b64.ps1` | Windows PS B64 executor (auto-uploaded) |
-| `stubs/executor_b64.sh` | Linux/macOS bash B64 executor (auto-uploaded) |
 | `shell/config/shell-config.example.json` | Config template |
-| `research/` | Archived security research (F45–F79, MSRC reference) |
-
-### Architecture Notes
-- **B64 execution**: arbitrary commands encoded UTF-16-LE (Windows) or UTF-8 (Linux/macOS) → executor stub → ScriptBlock/bash
-- **Internal session**: auto-reconnects on 30-min inactivity; auto-reauths on sccauth expiry if TOTP/passkey stored
-- **XSRF**: handled transparently by XDRInternals (5-min cache, auto-refresh)
-- **Rate limits**: token bucket (10 LR/min, 50 lib/hr), 429 backoff, ActiveRequest cancel+retry — all invisible to user
-- **Cross-platform**: PowerShell Core 7.2+ only — identical on Windows/Linux/macOS
-
-### XDRInternals Auth Chain
-```
-Connect-XdrByCredential (username + password + TOTP)
-  └─→ ESTSAUTH cookie
-      └─→ Connect-XdrByEstsCookie
-          └─→ sccauth + XSRF-TOKEN
-              └─→ $script:session + $script:headers (XDRInternals module scope)
-```
-XSRF auto-refreshes every 5 min. sccauth lasts ~1hr — re-auth is silent when creds/passkey stored.
-
-### XDRInternals Location
-Expected at: `../xdrinternals/repo/XDRInternals/XDRInternals.psm1` (relative to repo root)
-Or pass `-XdrModulePath` to `shell/Invoke-MDEShell.ps1`.
-
-**NOT in scope**: LSASS, credentials, WMI/sched-task persistence, C2, lateral movement
+| `stubs/executor_b64.ps1` | Windows PS B64 executor (auto-uploaded on connect) |
+| `stubs/executor_b64.sh` | Linux/macOS bash B64 executor (auto-uploaded on connect) |
+| `stubs/executor_raw.ps1` | Raw code to ScriptBlock executor |
+| `stubs/executor_cmd.ps1` | cmd.exe /c wrapper |
+| `stubs/probe_context.ps1` | Standalone execution context probe |
+| `stubs/clm_probe.ps1` | CLM detection probe |
+| `stubs/bare_vehicle.ps1` | Bare vehicle stub |
+| `stubs/diag_raw.ps1` | Diagnostic raw stub |
+| `scripts/analyze_results.ps1` | Post-run gap analysis + regression detection |
+| `scripts/update_docs.ps1` | Auto-update docs with test evidence |
+| `tests/ultimate_stress.ps1` | Canonical test harness -- 15 sections (0-14), ~139 tests |
+| `tests/debug_b64.ps1` | B64 encoding debug utility |
+| `tests/results/*.json` | Test result artifacts |
+| `research/` | Archived security research (F45-F79, MSRC reference) |
 
 ---
 
-## Canonical File Set
+## Architecture Notes
+
+### B64 Execution Pipeline
+
+Arbitrary commands are encoded and executed through executor stubs:
+
+- **Windows**: UTF-16-LE Base64 encode -> `executor_b64.ps1` -> PowerShell ScriptBlock (`Invoke-Expression`)
+- **Linux/macOS**: UTF-8 Base64 encode -> `executor_b64.sh` -> bash
+
+The shell auto-detects target OS and selects the correct executor and encoding.
+
+### Auth Architecture
+
+XDRInternals is used **only for authentication** in internal mode. Once auth tokens are obtained, the shell makes portal API calls directly. The shell does not use XDRInternals for any API calls.
+
+For official mode, standard OAuth2 flows are used (client credentials or device code) and the shell calls the public MDE API directly.
+
+### Rate Limiting
+
+Handled transparently in `Rate-Limiter.ps1`:
+
+- Token bucket: 10 LR commands/min, 50 library uploads/hr
+- HTTP 429: sleep for `Retry-After` header value (default 35s)
+- `ActiveRequestAlreadyExists`: cancel conflicting action + exponential backoff + retry
+- All rate limiting is invisible to the user
+
+### Cross-Platform
+
+PowerShell Core 7.0+ only. The shell itself runs identically on Windows, Linux, and macOS. Target machines can be any MDE-enrolled OS.
+
+---
+
+## XDRInternals Auth Chain
+
+```
+Connect-XdrByCredential (username + password + TOTP)
+  --> ESTSAUTH cookie
+      --> Connect-XdrByEstsCookie
+          --> sccauth + XSRF-TOKEN
+              --> $script:session + $script:headers (XDRInternals module scope)
+```
+
+Alternative entry points:
+- `Connect-XdrByEstsCookie` -- skip credential step, provide ESTS cookie directly
+- Software passkey -- XDRInternals handles passkey-based auth
+- sccauth cookie -- direct injection, bypass all XDRInternals auth
+
+### XDRInternals Location
+
+Expected at: `../xdrinternals/repo/XDRInternals/XDRInternals.psm1` (relative to repo root).
+Override with `-XdrModulePath` parameter or `xdrModulePath` config field.
+
+---
+
+## Session Lifecycle and Token Expiry
+
+| Token/Session | Lifetime | Refresh Mechanism |
+|---------------|----------|-------------------|
+| sccauth (internal) | ~1 hour | Silent re-auth when TOTP/passkey stored |
+| XSRF-TOKEN (internal) | 5 minutes | Auto-refresh by XDRInternals |
+| Bearer token (official) | ~1 hour | Auto-refresh before expiry via `Auth-Official.ps1` |
+| LR session (internal) | 30-min inactivity | Auto-reconnect on next command |
+| Machine list cache | 5 minutes | `machines refresh` to force reload |
+
+---
+
+## API Endpoints Reference
+
+### Official API (`api.securitycenter.microsoft.com`)
+
+| Endpoint | Method | Purpose |
+|----------|--------|---------|
+| `/oauth2/token` | POST | OAuth2 token acquisition |
+| `/api/machines` | GET | List enrolled machines |
+| `/api/machines/{id}/runliveresponse` | POST | Execute LR command |
+| `/api/machineactions/{id}` | GET | Poll action status |
+| `/api/machineactions/{id}/GetLiveResponseResultDownloadLink(index=0)` | GET | Download result blob |
+| `/api/machineactions/{id}/cancel` | POST | Cancel an action |
+| `/api/libraryfiles` | GET | List library files |
+| `/api/libraryfiles` | POST | Upload library file |
+| `/api/libraryfiles/{id}` | DELETE | Delete library file |
+
+### Internal API (`security.microsoft.com/apiproxy/mtp/`)
+
+| Endpoint | Method | Purpose |
+|----------|--------|---------|
+| `liveResponseApi/connected_machines/{id}/sessions` | POST | Create LR session |
+| `liveResponseApi/sessions/{id}/commands` | POST | Execute command in session |
+| `liveResponseApi/sessions/{id}/commands/{id}` | GET | Poll command result |
+| `liveResponseApi/sessions/{id}` | DELETE | Disconnect session |
+| `machineActions/` | GET | List machine actions |
+
+---
+
+## Cross-OS Matrix
+
+| Target OS | Executor Stub | Encoding | Execution Method |
+|-----------|--------------|----------|------------------|
+| Windows | `executor_b64.ps1` | UTF-16-LE Base64 | PowerShell ScriptBlock |
+| Linux | `executor_b64.sh` | UTF-8 Base64 | bash |
+| macOS | `executor_b64.sh` | UTF-8 Base64 | bash |
+
+The shell detects target OS from the machine object's `osPlatform` field and selects the appropriate stub automatically.
+
+---
+
+## Testing
+
+### Test Files
 
 | File | Purpose |
 |------|---------|
-| `README.md` | Project overview + 16-finding summary |
-| `TECHNIQUES.md` | All 15 wrapper methods + API bypass matrix |
-| `DISCLAIMER.md` | Authorized research + disclosure status |
-| `LICENSE` | MIT + authorized-use restriction |
-| `docs/DIRECT_EXEC_REPORT.md` | **MSRC PRIMARY** — F45–F60, full evidence |
-| `docs/BOUNTY_REPORT.md` | Comprehensive — all findings F1–F60 |
-| `docs/SUMMARY_MATRIX.md` | Finding matrix + MITRE mapping |
-| `stubs/executor_b64.ps1` | **PRIMARY VEHICLE** — B64→ScriptBlock (must be in MDE Library) |
-| `stubs/executor_raw.ps1` | Raw code→ScriptBlock |
-| `stubs/executor_cmd.ps1` | cmd.exe /c wrapper |
-| `stubs/probe_context.ps1` | Standalone context probe (must be in MDE Library) |
-| `stubs/clm_probe.ps1` | CLM detection probe |
-| `scripts/analyze_results.ps1` | Post-run gap analysis + regression detection |
-| `scripts/update_docs.ps1` | Auto-update docs with test evidence |
-| `tests/ultimate_stress.ps1` | **CANONICAL HARNESS** — 15 sections (0–14), ~139 tests |
-| `tests/results/msrc_verify_v2_20260323_010753.json` | F45–F50 injection evidence |
-| `tests/results/expansion_bypass_20260322_144936.json` | RE/DLL/sandbox evidence |
-| `tests/results/mega_stress_v4_20260322_010311.json` | API surface evidence |
+| `tests/ultimate_stress.ps1` | Canonical harness -- 15 sections (0-14), ~139 tests. Section 0 auto-uploads stubs. |
+| `tests/debug_b64.ps1` | B64 encoding verification |
+| `scripts/analyze_results.ps1` | Gap analysis + regression check against prior results |
+| `scripts/update_docs.ps1` | Auto-update documentation with latest test evidence |
 
----
+### Running Tests
 
-## Proven State — F45–F60 (MSRC submission ready)
+```powershell
+# Full harness (requires MDE API credentials configured in the script)
+pwsh -File tests/ultimate_stress.ps1
 
-| ID | Finding | CVSS | Evidence |
-|----|---------|------|---------|
-| F45 | Args Semicolon Injection → SYSTEM (zero upload) | **9.1 CRITICAL** | msrc_verify_v2 P1_01–P1_07: `nt authority\system`, `IEX_ZERO_UPLOAD=TRUE` |
-| F46 | PSModulePath Auto-Load Persistence | **9.1 CRITICAL** | expansion_bypass J01: `AUTOLOAD_EXECUTED=TRUE`; PIDs 684→6952→6884 cross-session |
-| F47 | DC Script Overwrite — Authenticode Unenforced | **8.8 HIGH** | expansion_bypass C02: `SIG_ENFORCED=NO`, `DC_OVERWRITE=SUCCESS` |
-| F48 | CimCmdlets Module Shadow | **8.8 HIGH** | expansion_bypass B04: `CIM_SHADOW_EXECUTED=TRUE`, v99.0.0 loaded |
-| F49 | Types.ps1xml Code Execution | **7.5 MEDIUM** | expansion_bypass V6: `TYPES_EXEC=TRUE`, `USER=nt authority\system` |
-| F50 | CLM + Signing Capability Flags Unimplemented | **4.7 MEDIUM** | msrc_verify_v2 P2_01: `RunPSScriptShouldVerifySubject` + `ConstrainedLanguageMode` in registry, never enforced |
-| F51 | HTTP 500 DoS — ScriptName Path Traversal + Null Byte | **4.9 MEDIUM** | ultimate_stress 2.12/2.13: `HTTP=500` both cases |
-| F52 | 13/15 "Forbidden" Args Chars Pass Through | **2.7 LOW** | mega_stress_v4: `;`, `|`, `$()`, `` ` ``, `()`, `{}`, `"`, `'`, `#`, `&`, `$var`, `>`, `[]` all accepted |
-| F53 | ExecutionPolicy=Bypass Hardcoded | **8.8 HIGH** | expansion_bypass G01: `PS_EXEC_POLICY=Bypass`; H09: `WRAPPER_BYPASS=FOUND` |
-| F54 | Extension Bypass (.py/.txt Execute as PS) | **8.8 MEDIUM** | mega_stress_v4: `.py` + `.txt` → HTTP 201 → executes |
-| F55 | Zero AMSI in RunPsScript.dll | **8.8 HIGH** | expansion_bypass A02: `AmsiScanBuffer: NOT FOUND` in DLL imports |
-| F56 | FullLanguage Hardcoded in Wrapper | **7.2 MEDIUM** | expansion_bypass H09: `WRAPPER_STR=...FullLanguage...` literal in DLL |
-| F57 | DataCollection Package Zero Integrity | **8.8 HIGH** | expansion_bypass C01: `DC_TOTAL=28`, `CATALOG=0`, `MANIFEST=0` |
-| F58 | All PSModulePath Dirs Writable as SYSTEM | **8.8 HIGH** | expansion_bypass B01: all 3 paths `WRITE=True` |
-| F59 | 16 DLL Hijack Candidates in ATP Directory | **8.8 HIGH** | expansion_bypass H08: `HIJACKABLE=version.dll`, `dbghelp.dll`, `winhttp.dll` + 13 more |
-| F60 | Transcript Forgery — Evidence Tampering | **7.2 MEDIUM** | expansion_bypass E03: `FAKE_TRANSCRIPT=CREATED`, `TOTAL_AFTER_PLANT=2` |
+# Post-run analysis
+pwsh -File scripts/analyze_results.ps1
 
-### Expansion Targets — F61–F68 (Pending)
+# Update docs with evidence
+pwsh -File scripts/update_docs.ps1
+```
 
-| ID | Finding | Status | Section |
-|----|---------|--------|---------|
-| F61 | Full wrapper template extraction | Pending | 14.01 |
-| F62 | Delay-load DLL plant | Pending | 14.02 |
-| F63 | WDAC bypass confirmation | Pending | 14.03 |
-| F64 | SenseIR ETW manipulation | Pending | 14.04 |
-| F65 | AuthenticodeHashCalcEnabled toggle | Pending | 14.05 |
-| F66 | IFEO abuse | Pending | 14.06 |
-| F67 | GetFile path traversal | Pending | 14.07 |
-| F68 | API Comment injection | Pending | 14.08 |
-
----
-
-## Key Technical Facts
-
-- **Root cause (F45)**: `RunPsScript.dll` -> `CreateProcessA` + native string concat + no PS metachar escaping
-- **DLL version**: 10.8821.27906.1000, SHA256=339535CCDBF0254926C0EAB55A94BDD99FBC2BBD3B2D388F79D55578239367BC, Size=1,390,000
-- **Wrapper hardcodes**: `-ExecutionPolicy Bypass`, `FullLanguage` -- cannot be overridden externally
-- **Zero AMSI**: `AmsiScanBuffer` absent from DLL import table, `AMSI_IMPORT=ABSENT`
-- **WDAC bypass**: 8 WDAC policies active, FullLanguage still forced (F63 confirmed)
-- **ETW GUIDs**: SENSE=`fae96d09-ade1-5223-0098-af7b67348531`, SenseIR=`b6d775ef-1436-4fe6-bad3-9e436319e218`
-- **F52 upgrade**: ALL 15/15 forbidden chars pass through (including `&` -- was previously blocked)
-- **Race window**: NOT viable — `ActiveRequestAlreadyExists` enforces sequential execution
-- **Args limits**: 30KB reliable, 35KB timeout, 40KB+ rejected
-- **Multi-command**: Up to 5 RunScript in one API call accepted
-- **Command types**: Only `RunScript`, `PutFile`, `GetFile` accepted (case-sensitive — `runscript` → 400)
-- **Preferred vehicle**: `executor_b64.ps1` — auto-uploaded by Section 0 of harness
-- **Rate limit**: 10 LR commands/min, 50 library uploads/hour
-
----
-
-## Lab Environment
-
-| Machine | OS | Build | PPL | Role |
-|---------|----|----|------|------|
-| blackhat | Win11 25H2 | 26200 | 0x41 | Primary — all findings confirmed |
-| ws2 | Win10 | 19045 | 0x00 | Cross-validation (P5 timeout — pending) |
-| ws4 | Win11 | 22621 | 0x41 | Cross-validation target |
-| fs1 | Server 2022 | 20348 | 0x00 | Server validation target |
-
----
-
-## Autonomous Loop
+### Autonomous Test Loop
 
 ```
 1. Run tests/ultimate_stress.ps1 (Section 0 auto-uploads stubs to Library)
-2. Run scripts/analyze_results.ps1 → gap analysis + regression check
-3. Run scripts/update_docs.ps1 → auto-update evidence in docs
-4. Identify FAIL/TIMEOUT patterns → new test candidates
+2. Run scripts/analyze_results.ps1 -> gap analysis + regression check
+3. Run scripts/update_docs.ps1 -> auto-update evidence in docs
+4. Identify FAIL/TIMEOUT patterns -> new test candidates
 5. Expand ultimate_stress.ps1 with new tests
-6. Commit → repeat
+6. Commit -> repeat
 ```
-
-**Pre-run requirement**: Section 0 handles Library upload automatically. No manual portal step needed.
 
 ---
 
-## API Convention
+## API Technical Constraints
 
-- Auth: OAuth2 client credentials → MDE API (`https://api.securitycenter.microsoft.com/api`)
-- Execution: `POST /machines/{id}/runliveresponse` → poll `GET /machineactions/{id}` → `GetLiveResponseResultDownloadLink(index=0)`
-- Results: JSON with `script_output` + `exit_code` fields
-- Credentials: See `tests/ultimate_stress.ps1` config section (TenantId/ClientId/ClientSecret)
+- **Command types**: Only `RunScript`, `PutFile`, `GetFile` accepted (case-sensitive -- `runscript` returns 400)
+- **Args limits**: 30KB reliable, 35KB timeout, 40KB+ rejected
+- **Multi-command**: Up to 5 RunScript commands in one API call
+- **Race window**: NOT viable -- `ActiveRequestAlreadyExists` enforces sequential execution
+- **Rate limits**: 10 LR commands/min, 50 library uploads/hour
+- **Preferred executor**: `executor_b64.ps1` -- auto-uploaded by shell on connect and by Section 0 of harness
+
+---
+
+## Config File Structure
+
+```json
+{
+  "mode": "official | internal",
+  "official": {
+    "tenantId": "...",
+    "clientId": "...",
+    "clientSecret": "...",
+    "useDeviceCode": false
+  },
+  "internal": {
+    "username": "admin@contoso.com",
+    "totpSecret": "BASE32...",
+    "estsCookie": "",
+    "passkeyPath": "",
+    "tenantId": ""
+  },
+  "xdrModulePath": "",
+  "defaults": {
+    "pollIntervalOfficial": 2,
+    "pollIntervalInternal": 1,
+    "commandTimeoutSeconds": 300,
+    "defaultMachine": ""
+  }
+}
+```
+
+Internal auth priority: estsCookie > passkeyPath > credential+TOTP.

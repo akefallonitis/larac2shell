@@ -204,40 +204,44 @@ function _Connect {
 
         } else {
             # No config — interactive auth method selection
+            # Auth chain is transparent: all methods internally chain through
+            # XDRInternals (credential→ESTS→sccauth, passkey→ESTS→sccauth, etc.)
             Write-Host ""
             Write-Host "  Internal API authentication:" -ForegroundColor Cyan
-            Write-Host "    1  Credentials + TOTP  (username + password + authenticator app)" -ForegroundColor White
-            Write-Host "    2  ESTS cookie         (paste ESTSAUTHPERSISTENT from browser DevTools)" -ForegroundColor White
-            Write-Host "    3  Software passkey    (FIDO2/WebAuthn JSON key file)" -ForegroundColor White
-            Write-Host "    4  sccauth cookie      (paste sccauth value directly)" -ForegroundColor White
+            Write-Host "    1  Credentials + MFA   (username + password, MFA handled automatically)" -ForegroundColor White
+            Write-Host "    2  Software passkey    (FIDO2/WebAuthn JSON key file)" -ForegroundColor White
+            Write-Host "    3  Browser session     (paste session cookie from browser DevTools)" -ForegroundColor White
             Write-Host ""
-            $authChoice = Read-Host "  Auth method (1-4)"
+            $authChoice = Read-Host "  Auth method (1-3)"
 
             $p = @{}
             if ($effTenantId) { $p['TenantId'] = $effTenantId }
 
             switch ($authChoice) {
                 '2' {
-                    $cookie = Read-Host "  ESTS cookie value" -AsSecureString
-                    $plain  = [Runtime.InteropServices.Marshal]::PtrToStringAuto(
-                        [Runtime.InteropServices.Marshal]::SecureStringToBSTR($cookie))
-                    $p['EstsCookie'] = $plain
-                    Connect-MDEInternal @p @xdrExtra
-                }
-                '3' {
                     $keyPath = Read-Host "  Passkey JSON file path"
                     $p['PasskeyPath'] = $keyPath
                     Connect-MDEInternal @p @xdrExtra
                 }
-                '4' {
-                    $scc = Read-Host "  sccauth cookie value" -AsSecureString
+                '3' {
+                    Write-Host "  Paste a session cookie from browser DevTools (F12 > Application > Cookies):" -ForegroundColor DarkGray
+                    Write-Host "    - ESTSAUTHPERSISTENT  (from login.microsoftonline.com)" -ForegroundColor DarkGray
+                    Write-Host "    - sccauth             (from security.microsoft.com)" -ForegroundColor DarkGray
+                    $cookieVal = Read-Host "  Cookie value" -AsSecureString
                     $plain = [Runtime.InteropServices.Marshal]::PtrToStringAuto(
-                        [Runtime.InteropServices.Marshal]::SecureStringToBSTR($scc))
-                    $p['SccAuthCookie'] = $plain
+                        [Runtime.InteropServices.Marshal]::SecureStringToBSTR($cookieVal))
+                    # Auto-detect cookie type: sccauth is shorter and doesn't contain '.'
+                    # ESTS cookies are typically longer JWT-like strings
+                    if ($plain.Length -lt 200 -and $plain -notmatch '\.') {
+                        $p['SccAuthCookie'] = $plain
+                    } else {
+                        $p['EstsCookie'] = $plain
+                    }
                     Connect-MDEInternal @p @xdrExtra
                 }
                 default {
-                    # Credential + TOTP (default)
+                    # Credential + MFA (default) — password prompted securely,
+                    # MFA handled transparently by XDRInternals (TOTP auto, push, SMS)
                     $p['Username'] = Read-Host "  Username (UPN)"
                     # Password prompted by Connect-MDEInternal via Read-Host -AsSecureString
                     $totpInput = Read-Host "  TOTP secret (base32, Enter to skip for push/SMS MFA)"

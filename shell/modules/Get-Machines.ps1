@@ -42,28 +42,20 @@ function _Mach_ShortOs {
 function _Mach_DisconnectOldSession {
     <#
     .SYNOPSIS Disconnect internal LR session when switching machines.
+    Uses Disconnect-LRSession from Invoke-LRCommand.ps1 (same script scope).
     #>
     if ($script:ShellMode -ne 'internal') { return }
-    $oldDeviceId = $script:CurrentDeviceId
-    if (-not $oldDeviceId) { return }
+    $oldMid = $script:CurrentMachineId
+    if (-not $oldMid) { return }
 
-    # Check if there is an active LR session to close
-    $sessionId = $null
-    if ($script:LR_SessionId) { $sessionId = $script:LR_SessionId }
-
-    if ($sessionId) {
+    # Check $script:LR_Sessions (defined in Invoke-LRCommand.ps1, shared scope)
+    if ($script:LR_Sessions -and $script:LR_Sessions[$oldMid]) {
         try {
             Write-Host "[Session] Disconnecting from previous machine..." -ForegroundColor DarkGray
-            $p = _GetInternalParams
-            $closeUrl = 'https://security.microsoft.com/apiproxy/mtp/liveResponseApi/close_session?useV2Api=false&useV3Api=true'
-            $closeBody = @{ session_id = $sessionId } | ConvertTo-Json -Depth 5
-            Invoke-RestMethod -Uri $closeUrl -Method POST -Body $closeBody `
-                -ContentType 'application/json' -WebSession $p.WebSession -Headers $p.Headers | Out-Null
-            Write-Verbose "[Session] Closed LR session $sessionId"
+            Disconnect-LRSession -MachineId $oldMid
         } catch {
-            Write-Verbose "[Session] Close session failed (may already be expired): $($_.Exception.Message)"
+            Write-Verbose "[Session] Disconnect failed (may already be expired): $($_.Exception.Message)"
         }
-        $script:LR_SessionId = $null
     }
 }
 #endregion

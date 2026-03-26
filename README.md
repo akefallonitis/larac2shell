@@ -1,101 +1,249 @@
-# MDE Live Response Shell
+# LaraC2 Shell -- MDE Live Response Interactive Shell
 
-Interactive and non-interactive shell for Microsoft Defender for Endpoint Live Response.
-Cross-platform via **PowerShell Core** (`pwsh`) — runs on Windows, Linux, and macOS.
+**Cross-platform interactive shell for Microsoft Defender for Endpoint Live Response.**
+
+| Feature | Detail |
+|---------|--------|
+| Platform | PowerShell Core 7.0+ (Windows, Linux, macOS) |
+| API modes | Internal (portal, near-realtime) and Official (public, stateless) |
+| Execution | Arbitrary commands + 28 native LR commands |
+| Auth | Six authentication methods across both modes |
+| License | MIT + authorized-use restriction |
+
+LaraC2 Shell connects to MDE Live Response through two independent API paths -- the internal portal API (persistent sessions, ~1s latency) and the official public API (per-command, 2s polling). It auto-uploads executor stubs, handles rate limiting transparently, and provides a full REPL with machine management, library management, and a built-in help system.
 
 ---
 
 ## Features
 
-| | Internal API | Official API |
-|---|---|---|
-| Auth | TOTP + credentials, ESTS cookie, software passkey | App registration, device code |
-| Session | Persistent (30-min keepalive, auto-reconnect) | Per-command |
-| Poll interval | ~1s (near-realtime) | 2s |
-| Multi-command | Sequential, shared session | Batched (up to 5 per call) |
-| Rate limiting | Transparent (portal enforced) | Transparent (10/min, 50 lib/hr) |
-| Windows targets | ✓ | ✓ |
-| Linux targets | ✓ | ✓ |
-| macOS targets | ✓ | ✓ |
-
-**Arbitrary command execution** via B64 executor stubs (auto-uploaded on connect):
-- Windows → `executor_b64.ps1` (UTF-16-LE B64 → PowerShell ScriptBlock)
-- Linux/macOS → `executor_b64.sh` (UTF-8 B64 → bash)
+- Two API modes (internal + official) with transparent authentication chaining
+- Interactive and non-interactive (single command) modes
+- 28 native LR commands plus arbitrary command execution via B64 executor
+- Cross-OS targeting: Windows, Linux, and macOS endpoints (auto-selects executor and encoding)
+- Transparent rate limiting (10 commands/min, 429 backoff, ActiveRequest cancel+retry)
+- Auto-upload of executor stubs to the MDE Library on connect
+- Session auto-reconnect on 30-minute inactivity (internal mode)
+- Token auto-refresh on expiry (both modes)
+- Machine picker with cached machine list
+- Library management (list, upload, delete)
+- Action management (list, cancel)
+- Complete help system with per-command help (`help <command>`)
+- No secrets on CLI -- credentials are read from config file or prompted interactively
 
 ---
 
 ## Quick Start
 
 ### Prerequisites
-- [PowerShell Core 7.2+](https://github.com/PowerShell/PowerShell/releases)
-- [XDRInternals](https://github.com/MSCloudInternals/XDRInternals) — for internal API mode
-- MDE app registration with `Machine.LiveResponse` + `Library.Manage` permissions — for official mode
 
-### Internal API (recommended — near-realtime)
+- [PowerShell Core 7.0+](https://github.com/PowerShell/PowerShell/releases)
+- [XDRInternals](https://github.com/MSCloudInternals/XDRInternals) -- required for internal mode only
+- An MDE app registration with `Machine.LiveResponse` and `Library.Manage` permissions -- for official mode
+
+### Official API Mode (app registration)
+
+```powershell
+# Copy the example config and fill in tenantId, clientId, clientSecret
+cp shell/config/shell-config.example.json shell/config/shell-config.json
+
+# Interactive shell
+pwsh -File shell/Invoke-MDEShell.ps1 -Mode official -Config shell/config/shell-config.json
+
+# Device code flow (no client secret needed -- opens browser for login)
+pwsh -File shell/Invoke-MDEShell.ps1 -Mode official
+```
+
+### Internal API Mode (portal -- near-realtime)
 
 ```powershell
 # Clone XDRInternals adjacent to this repo
 git clone https://github.com/MSCloudInternals/XDRInternals ../xdrinternals
 
-# Connect with credentials + TOTP (non-interactive MFA)
-pwsh -File shell/Invoke-MDEShell.ps1 -Mode internal -TotpSecret 'YOUR_BASE32_SECRET'
+# Credentials + TOTP (non-interactive MFA)
+pwsh -File shell/Invoke-MDEShell.ps1 -Mode internal -Config shell/config/shell-config.json
 
-# Or with ESTS cookie (from browser DevTools → Application → Cookies → ESTSAUTHPERSISTENT)
+# ESTS cookie (from browser DevTools)
 pwsh -File shell/Invoke-MDEShell.ps1 -Mode internal -EstsCookie 'ESTSAUTHPERSISTENT=...'
 
-# Or with software passkey
-pwsh -File shell/Invoke-MDEShell.ps1 -Mode internal -PasskeyPath './keys/passkey.json'
+# Software passkey
+pwsh -File shell/Invoke-MDEShell.ps1 -Mode internal -PasskeyPath ./keys/passkey.json
 ```
 
-### Official API (app registration)
+### Non-Interactive (Single Command)
 
 ```powershell
-# Copy and fill in config
-cp shell/config/shell-config.example.json shell/config/shell-config.json
-# Edit: tenantId, clientId, clientSecret
-
-pwsh -File shell/Invoke-MDEShell.ps1 -Mode official -Config shell/config/shell-config.json
-
-# Or device code (no secret needed)
-pwsh -File shell/Invoke-MDEShell.ps1 -Mode official
-# → prompts for tenant/client ID, opens browser for login
+pwsh -File shell/Invoke-MDEShell.ps1 -Mode official -Config config.json -Machine blackhat -Command 'whoami'
 ```
 
-### Non-interactive (scripting)
+---
 
-```powershell
-pwsh -File shell/Invoke-MDEShell.ps1 -Mode official -Config ./config.json -Machine 'blackhat' -Command 'whoami'
+## Configuration
+
+The shell reads settings from a JSON config file. Copy `shell/config/shell-config.example.json` to create yours.
+
+```json
+{
+  "mode": "official",
+
+  "official": {
+    "tenantId":     "YOUR-TENANT-ID",
+    "clientId":     "YOUR-CLIENT-ID",
+    "clientSecret": "YOUR-CLIENT-SECRET",
+    "useDeviceCode": false
+  },
+
+  "internal": {
+    "username":    "admin@contoso.com",
+    "totpSecret":  "BASE32SECRETFROMQRCODE",
+    "estsCookie":  "",
+    "passkeyPath": "",
+    "tenantId":    ""
+  },
+
+  "xdrModulePath": "",
+
+  "defaults": {
+    "pollIntervalOfficial": 2,
+    "pollIntervalInternal": 1,
+    "commandTimeoutSeconds": 300,
+    "defaultMachine": ""
+  }
+}
 ```
+
+| Section | Field | Description |
+|---------|-------|-------------|
+| `official` | `tenantId` | Azure AD tenant ID |
+| `official` | `clientId` | App registration client ID |
+| `official` | `clientSecret` | App registration client secret |
+| `official` | `useDeviceCode` | `true` to use device code flow instead of client credentials |
+| `internal` | `username` | UPN for credential-based auth |
+| `internal` | `totpSecret` | Base32 TOTP secret for non-interactive MFA |
+| `internal` | `estsCookie` | ESTSAUTHPERSISTENT cookie value (from browser) |
+| `internal` | `passkeyPath` | Path to software passkey JSON file |
+| `xdrModulePath` | -- | Custom path to XDRInternals.psm1 (auto-discovered if empty) |
+| `defaults` | `defaultMachine` | Pre-select machine on startup (name substring or ID prefix) |
+| `defaults` | `commandTimeoutSeconds` | Max wait time for command results (default 300) |
+
+**Security**: Never commit your config file. The example contains placeholder values only. Sensitive fields (`clientSecret`, `totpSecret`, `estsCookie`) must never appear on the command line -- they are only read from the config file or prompted interactively.
+
+---
+
+## Authentication Methods
+
+| Mode | Method | Config Field | Description |
+|------|--------|-------------|-------------|
+| Official | Client credentials | `clientId` + `clientSecret` | App registration with M2M OAuth2 |
+| Official | Device code | `useDeviceCode: true` | Browser-based login, no secret needed |
+| Internal | Credentials + TOTP | `username` + `totpSecret` | Non-interactive MFA via XDRInternals |
+| Internal | ESTS cookie | `estsCookie` | From browser DevTools (Application > Cookies) |
+| Internal | Software passkey | `passkeyPath` or `-PasskeyPath` | Passkey JSON file path |
+| Internal | sccauth cookie | (advanced) | Direct portal auth token |
+
+Internal mode authentication priority: ESTS cookie > passkey > credential + TOTP.
 
 ---
 
 ## Shell Commands
 
+### Shell Control
+
+| Command | Description |
+|---------|-------------|
+| `help [command]` | Show help (optionally for a specific command) |
+| `help commands` | List all native LR commands with descriptions |
+| `mode [official\|internal]` | Show or switch API mode |
+| `status` | Show connection status, auth state, machine info |
+| `disconnect` | Disconnect current LR session (internal mode) |
+| `exit` / `quit` / `q` | Exit the shell |
+
+### Machine Management
+
+| Command | Description |
+|---------|-------------|
+| `machines [refresh]` | List machines and select one (refresh = force reload) |
+| `connect [name\|id]` | Connect to a machine by name substring or ID prefix |
+
+### Native Live Response Commands
+
+| Command | Description |
+|---------|-------------|
+| `run <script> [args]` | Run a script from the MDE Library |
+| `getfile <path>` | Download a file from the remote machine |
+| `putfile <name>` | Upload a library file to the remote working directory |
+| `processes` | List running processes |
+| `connections` | List active network connections |
+| `cd <path>` | Change working directory (internal mode) |
+| `trace` | Show diagnostic trace information |
+| `analyze <path>` | Submit a file for deep analysis |
+| `remediate <path>` | Quarantine/remediate a file |
+| `undo <actionId>` | Undo a previous remediation action |
+| `registry` | Query registry keys/values (internal mode) |
+| `scheduledtasks` | List scheduled tasks (internal mode) |
+| `persistence` | Check common persistence locations (internal mode) |
+
+### Arbitrary Commands
+
+Any input that does not match a built-in command is treated as an arbitrary command and executed on the remote machine via the B64 executor stub. Examples: `whoami`, `ipconfig`, `dir`, `cat /etc/hostname`, `ps aux`.
+
+- Windows targets: command is UTF-16-LE Base64-encoded and executed via `executor_b64.ps1` (PowerShell ScriptBlock)
+- Linux/macOS targets: command is UTF-8 Base64-encoded and executed via `executor_b64.sh` (bash)
+
+### Library Management
+
+| Command | Description |
+|---------|-------------|
+| `library` | List all files in the MDE Library |
+| `library refresh` | Force-refresh the library list from API |
+| `library upload <path>` | Upload a local file to the library |
+| `library delete <name>` | Delete a file from the library by name |
+
+### Action Management
+
+| Command | Description |
+|---------|-------------|
+| `actions` | List pending/in-progress actions for current machine |
+| `actions all` | List all recent actions across all machines |
+| `actions cancel <id>` | Cancel an action by ID (partial match supported) |
+
+---
+
+## Architecture
+
+### API Modes Compared
+
+| | Internal API | Official API |
+|---|---|---|
+| Base URL | `security.microsoft.com/apiproxy/mtp/liveResponseApi/` | `api.securitycenter.microsoft.com/api/` |
+| Session | Persistent (30-min keepalive, auto-reconnect) | Per-command (stateless) |
+| Poll interval | ~1s (near-realtime) | 2s |
+| Multi-command | Sequential within shared session | Batched (up to 5 per API call) |
+| Auth | XDRInternals (ESTS/passkey/TOTP -> sccauth) | OAuth2 client credentials or device code |
+
+### Internal Mode Auth Chain (XDRInternals)
+
 ```
-help [command]           Show help
-status                   Auth mode, machine, session state
-mode [official|internal] Show or switch API mode
-
-machines                 List machines and pick one
-connect [name|id]        Switch to a machine
-
-whoami / ipconfig / ps / ls / ...   Run any command on remote
-run <script> [args]      Run library script directly
-getfile <path>           Download file from remote
-putfile <name>           Upload library file to remote working dir
-processes                List remote processes
-connections              List network connections
-
-library                  List library files
-library upload <path>    Upload local file to library
-library delete <name>    Delete library file
-
-actions                  List pending/in-progress actions
-actions all              List all recent actions
-actions cancel <id>      Cancel an action
-
-exit / quit / q          Exit
+Connect-XdrByCredential (username + password + TOTP)
+  --> ESTSAUTH cookie
+      --> Connect-XdrByEstsCookie
+          --> sccauth + XSRF-TOKEN
+              --> Portal API calls with session headers
 ```
+
+XDRInternals handles XSRF token rotation (5-minute refresh) and sccauth expiry (~1 hour). When TOTP secret or passkey is stored, re-authentication is silent and automatic.
+
+### Rate Limiting (Transparent)
+
+| Limit | Value | Handling |
+|-------|-------|----------|
+| LR commands per minute | 10 | Token bucket -- sleeps if window full |
+| Library uploads per hour | 50 | Token bucket |
+| HTTP 429 Too Many Requests | -- | Sleep for Retry-After header (default 35s) |
+| ActiveRequestAlreadyExists | -- | Cancel conflicting action + exponential backoff |
+| Bearer token expiry (official) | ~1 hour | Auto-refresh before expiry |
+| sccauth expiry (internal) | ~1 hour | Silent re-auth if credentials stored |
+| LR session inactivity | 30 minutes | Auto-reconnect |
+| XSRF rotation | 5 minutes | Transparent (XDRInternals) |
 
 ---
 
@@ -103,50 +251,88 @@ exit / quit / q          Exit
 
 ```
 shell/
-├── Invoke-MDEShell.ps1       Main shell (run this)
-├── modules/
-│   ├── Auth-Official.ps1     OAuth2 client creds + device code
-│   ├── Auth-Internal.ps1     XDRInternals ESTS/passkey/TOTP wrapper
-│   ├── Rate-Limiter.ps1      429/backoff/ActiveRequest handling
-│   ├── Invoke-LRCommand.ps1  Command execution (official + internal)
-│   ├── Get-Machines.ps1      Machine list + picker
-│   ├── Manage-Library.ps1    Library file management
-│   └── Manage-Actions.ps1    Action list/cancel
-└── config/
-    └── shell-config.example.json
+  Invoke-MDEShell.ps1           Main shell entry point
+  modules/
+    Auth-Official.ps1           OAuth2 client credentials + device code
+    Auth-Internal.ps1           XDRInternals ESTS/passkey/TOTP wrapper
+    Rate-Limiter.ps1            429/backoff/ActiveRequest handling
+    Invoke-LRCommand.ps1        Command execution (both modes, B64 stubs)
+    Get-Machines.ps1            Machine list + picker
+    Manage-Library.ps1          Library file management + auto-init stubs
+    Manage-Actions.ps1          Action list/cancel
+  config/
+    shell-config.example.json   Config template (copy and fill in)
 
 stubs/
-├── executor_b64.ps1    Windows PS executor (auto-uploaded)
-├── executor_b64.sh     Linux/macOS bash executor (auto-uploaded)
-├── executor_raw.ps1    Raw PS executor
-└── executor_cmd.ps1    cmd.exe wrapper
+  executor_b64.ps1              Windows PS B64 executor (auto-uploaded)
+  executor_b64.sh               Linux/macOS bash B64 executor (auto-uploaded)
+  executor_raw.ps1              Raw PS executor (direct ScriptBlock)
+  executor_cmd.ps1              cmd.exe /c wrapper
+  probe_context.ps1             Standalone execution context probe
+  clm_probe.ps1                 CLM detection probe
 
-research/               Archived security research (F45–F79, MSRC reference)
-├── README.md
-├── DIRECT_EXEC_REPORT.md
-├── SUMMARY_MATRIX.md
-├── harness/ultimate_stress.ps1
-└── results/*.json
+scripts/
+  analyze_results.ps1           Post-run gap analysis + regression detection
+  update_docs.ps1               Auto-update docs with test evidence
+
+tests/
+  ultimate_stress.ps1           Canonical test harness (15 sections, ~139 tests)
+  debug_b64.ps1                 B64 encoding debug utility
+  results/                      Test result JSON files
+
+research/                       Archived security research (F45-F79, MSRC reference)
 ```
 
 ---
 
-## API Limits (handled transparently)
+## Testing
 
-| Limit | Value | How handled |
-|---|---|---|
-| LR commands/min | 10 | Token bucket — sleeps if window full |
-| Library uploads/hr | 50 | Token bucket |
-| 429 Too Many Requests | — | Sleep Retry-After (default 35s) |
-| ActiveRequestAlreadyExists | — | Cancel + exponential backoff |
-| Token expiry (official) | ~1hr | Auto-refresh |
-| Session expiry (internal) | ~1hr sccauth | Silent re-auth if creds/passkey stored |
-| LR session inactivity | 30 min | Auto-reconnect |
-| XSRF rotation | 5 min | Transparent (XDRInternals) |
+### Test Harness
+
+The canonical test harness is `tests/ultimate_stress.ps1`. It contains 15 sections (0-14) covering API surface validation, execution methods, and security research probes. Section 0 auto-uploads required stubs to the MDE Library.
+
+```powershell
+# Run the full harness (requires MDE API credentials in the script config)
+pwsh -File tests/ultimate_stress.ps1
+```
+
+### Post-Run Analysis
+
+```powershell
+# Gap analysis and regression check against previous results
+pwsh -File scripts/analyze_results.ps1
+
+# Auto-update documentation with latest evidence
+pwsh -File scripts/update_docs.ps1
+```
+
+---
+
+## Security Research
+
+This repository includes archived security research findings (F45-F79) related to MDE Live Response, located in the `research/` directory. All findings have been responsibly disclosed to the Microsoft Security Response Center (MSRC) in accordance with coordinated vulnerability disclosure policy.
+
+The shell itself is the production tool. The research artifacts are preserved for MSRC reference only and are not required for normal shell operation.
+
+---
+
+## Requirements
+
+| Requirement | Detail |
+|-------------|--------|
+| PowerShell Core | 7.0 or later (`pwsh`) |
+| XDRInternals | Required for internal mode only ([GitHub](https://github.com/MSCloudInternals/XDRInternals)) |
+| MDE App Registration | Required for official mode (`Machine.LiveResponse` + `Library.Manage` permissions) |
+| Operating System | Windows, Linux, or macOS (shell runs on any; targets can be any MDE-enrolled OS) |
+
+XDRInternals is expected at `../xdrinternals/repo/XDRInternals/XDRInternals.psm1` relative to the repo root. Override with `-XdrModulePath` or the `xdrModulePath` config field.
 
 ---
 
 ## Authorization
 
-Authorized use only. See [DISCLAIMER.md](DISCLAIMER.md) and [LICENSE](LICENSE).
-Security research findings archived in [research/](research/) for MSRC reference.
+**Authorized use only.** See [DISCLAIMER.md](DISCLAIMER.md) and [LICENSE](LICENSE) for full terms.
+
+This software is provided solely for authorized security research, penetration testing with written permission, and responsible vulnerability disclosure. Any use that violates applicable law or exceeds the scope of explicit written authorization is prohibited.
+
+Author: Alex Kefallonitis -- https://www.linkedin.com/in/alex-kefallonitis-3a8739a7/
