@@ -11,22 +11,22 @@
       - LR session  : 30-min inactivity timeout — auto-reconnected silently
 
     Auth chain options (all end in the same portal session):
-      Credentials+TOTP  → Connect-XdrByCredential → ESTSAUTH → Connect-XdrByEstsCookie → session
-      ESTS cookie       → Connect-XdrByEstsCookie → session
-      Software passkey  → Connect-XdrBySoftwarePasskey → session
-      sccauth direct    → Set-XdrConnectionSettings → session
+      Credentials+TOTP  -> Connect-XdrByCredential -> ESTSAUTH -> Connect-XdrByEstsCookie -> session
+      ESTS cookie       -> Connect-XdrByEstsCookie -> session
+      Software passkey  -> Connect-XdrBySoftwarePasskey -> session
+      sccauth direct    -> Set-XdrConnectionSettings -> session
 #>
 
 Set-StrictMode -Off
 
-#region ── State ─────────────────────────────────────────────────────────────
+#region -- State ------------------------------------------------------------------
 $script:Int_Connected    = $false
 $script:Int_AuthMethod   = $null     # 'Credential'|'Ests'|'Passkey'|'Direct'
 $script:Int_ReauthParams = $null     # stored for silent re-auth
 $script:Int_BaseUrl      = 'https://security.microsoft.com/apiproxy/mtp/liveResponseApi'
 #endregion
 
-#region ── Public: Connect-MDEInternal ───────────────────────────────────────
+#region -- Public: Connect-MDEInternal --------------------------------------------
 function Connect-MDEInternal {
     <#
     .SYNOPSIS
@@ -80,6 +80,7 @@ function Connect-MDEInternal {
         [string]$XdrModulePath
     )
 
+    # Load XDRInternals module
     _Int_LoadXdr -Hint $XdrModulePath
 
     $extraParams = @{}
@@ -92,10 +93,11 @@ function Connect-MDEInternal {
             if (-not $Password) { $Password = Read-Host 'Password' -AsSecureString }
 
             $credParams = @{ Username = $Username; Password = $Password }
-            if ($TotpSecret)  { $credParams['TotpSecret'] = $TotpSecret }
-            if ($TenantId)    { $credParams['TenantId']   = $TenantId }
+            if ($TotpSecret) { $credParams['TotpSecret'] = $TotpSecret }
+            if ($TenantId)   { $credParams['TenantId']   = $TenantId }
 
-            Write-Host "[Auth] Authenticating with credentials$(if($TotpSecret){' + TOTP'} else {''})..." -ForegroundColor Cyan
+            $mfaLabel = if ($TotpSecret) { ' + TOTP' } else { '' }
+            Write-Host "[Auth] Authenticating with credentials${mfaLabel}..." -ForegroundColor Cyan
             Connect-XdrByCredential @credParams
 
             $script:Int_AuthMethod   = 'Credential'
@@ -114,7 +116,8 @@ function Connect-MDEInternal {
             Write-Host "[Auth] Connecting via Software Passkey: $PasskeyPath" -ForegroundColor Cyan
             Connect-XdrBySoftwarePasskey -KeyFilePath $PasskeyPath @extraParams
             $script:Int_AuthMethod   = 'Passkey'
-            $script:Int_ReauthParams = @{ KeyFilePath = $PasskeyPath } + $extraParams
+            $script:Int_ReauthParams = @{ KeyFilePath = $PasskeyPath }
+            foreach ($k in $extraParams.Keys) { $script:Int_ReauthParams[$k] = $extraParams[$k] }
         }
 
         'Direct' {
@@ -130,21 +133,18 @@ function Connect-MDEInternal {
 }
 #endregion
 
-#region ── Public: Ensure-InternalSession ────────────────────────────────────
+#region -- Public: Ensure-InternalSession -----------------------------------------
 function Ensure-InternalSession {
     <#
     .SYNOPSIS
-        Verify the portal session is live. On 401/expiry:
-          - If credentials+TOTP stored → silently re-authenticate
-          - If passkey stored → silently re-authenticate
-          - Otherwise → prompt user to reconnect with helpful message
-        Called automatically before every internal API call.
+        Verify the portal session is live. Called automatically before every internal API call.
+        On 401/expiry: callers catch the error and invoke Invoke-InternalReauth.
     #>
     if (-not $script:Int_Connected) {
         throw "Not connected to Internal API.`nRun: Connect-MDEInternal -TotpSecret <secret>  (or -EstsCookie / -PasskeyPath)"
     }
-    # XSRF is auto-refreshed by XDRInternals — nothing to do here for it
-    # sccauth expiry is detected by callers catching 401 and calling this function with -ForceReauth
+    # XSRF is auto-refreshed by XDRInternals — nothing to do here
+    # sccauth expiry is detected by callers catching 401 and calling Invoke-InternalReauth
 }
 
 function Invoke-InternalReauth {
@@ -152,15 +152,23 @@ function Invoke-InternalReauth {
     .SYNOPSIS
         Called when a portal API call returns 401 (sccauth expired).
         Silently re-authenticates if params are stored, otherwise prompts user.
+    .OUTPUTS
+        [bool] $true if re-auth succeeded, $false if user must manually reconnect.
     #>
-    if ($script:Int_ReauthParams -and $script:Int_AuthMethod -in @('Credential','Passkey')) {
-        Write-Host "[Auth] Session expired — re-authenticating silently..." -ForegroundColor Yellow
-        switch ($script:Int_AuthMethod) {
-            'Credential' { Connect-XdrByCredential @script:Int_ReauthParams }
-            'Passkey'    { Connect-XdrBySoftwarePasskey @script:Int_ReauthParams }
+    if ($script:Int_ReauthParams -and ($script:Int_AuthMethod -eq 'Credential' -or $script:Int_AuthMethod -eq 'Passkey')) {
+        Write-Host "[Auth] Session expired -- re-authenticating silently..." -ForegroundColor Yellow
+        try {
+            switch ($script:Int_AuthMethod) {
+                'Credential' { Connect-XdrByCredential @script:Int_ReauthParams }
+                'Passkey'    { Connect-XdrBySoftwarePasskey @script:Int_ReauthParams }
+            }
+            Write-Host "[Auth] Re-authenticated successfully." -ForegroundColor Green
+            return $true
+        } catch {
+            Write-Host "[Auth] Silent re-auth failed: $($_.Exception.Message)" -ForegroundColor Red
+            $script:Int_Connected = $false
+            return $false
         }
-        Write-Host "[Auth] Re-authenticated successfully." -ForegroundColor Green
-        return $true
     } else {
         Write-Host ""
         Write-Host "[Auth] Portal session expired (sccauth)." -ForegroundColor Red
@@ -174,7 +182,7 @@ function Invoke-InternalReauth {
 }
 #endregion
 
-#region ── Public: Accessors ─────────────────────────────────────────────────
+#region -- Public: Accessors ------------------------------------------------------
 function Get-InternalRequestParams {
     <#
     .SYNOPSIS
@@ -198,11 +206,11 @@ function Get-InternalRequestParams {
     }
 }
 
-function Test-InternalConnected   { return $script:Int_Connected }
-function Get-InternalBaseUrl      { return $script:Int_BaseUrl }
+function Test-InternalConnected { return $script:Int_Connected }
+function Get-InternalBaseUrl    { return $script:Int_BaseUrl }
 #endregion
 
-#region ── Private: XDRInternals module loader ───────────────────────────────
+#region -- Private: XDRInternals module loader ------------------------------------
 function _Int_LoadXdr {
     param([string]$Hint)
 
@@ -210,10 +218,11 @@ function _Int_LoadXdr {
 
     $modPath = $null
 
+    # 1. Explicit hint path
     if ($Hint -and (Test-Path $Hint)) { $modPath = $Hint }
 
+    # 2. Well-known relative paths from this module directory
     if (-not $modPath) {
-        # Search well-known relative paths
         $here = $PSScriptRoot
         $candidates = @(
             (Join-Path $here '../../../xdrinternals/repo/XDRInternals/XDRInternals.psm1'),
@@ -226,10 +235,10 @@ function _Int_LoadXdr {
         }
     }
 
+    # 3. PSModulePath fallback
     if (-not $modPath) {
-        # PSModulePath fallback
-        $modPath = (Get-Module -ListAvailable XDRInternals -ErrorAction SilentlyContinue |
-                    Select-Object -First 1).Path
+        $found = Get-Module -ListAvailable XDRInternals -ErrorAction SilentlyContinue | Select-Object -First 1
+        if ($found) { $modPath = $found.Path }
     }
 
     if (-not $modPath) {

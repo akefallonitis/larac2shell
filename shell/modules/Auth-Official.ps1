@@ -8,13 +8,14 @@
 Set-StrictMode -Off
 
 #region --- State ---
-$script:OfficialToken      = $null
-$script:OfficialTokenExpiry = [datetime]::MinValue
-$script:OfficialHeaders    = $null
-$script:OfficialTenantId   = $null
-$script:OfficialBaseUrl    = 'https://api.securitycenter.microsoft.com/api'
-$script:OfficialScope      = 'https://api.securitycenter.microsoft.com/.default'
-$script:OfficialTokenUrl   = $null   # set on connect
+$script:OfficialToken        = $null
+$script:OfficialTokenExpiry  = [datetime]::MinValue
+$script:OfficialHeaders     = $null
+$script:OfficialTenantId    = $null
+$script:OfficialBaseUrl     = 'https://api.securitycenter.microsoft.com/api'
+$script:OfficialScope       = 'https://api.securitycenter.microsoft.com/.default'
+$script:OfficialTokenUrl    = $null   # set on connect
+$script:OfficialRefreshParams = $null  # stored for silent token refresh
 #endregion
 
 #region --- Public: Connect-MDEOfficial ---
@@ -54,10 +55,18 @@ function Connect-MDEOfficial {
         'Config' {
             if (-not (Test-Path $Config)) { throw "Config file not found: $Config" }
             $cfg = Get-Content $Config -Raw | ConvertFrom-Json
-            if ($cfg.useDeviceCode) {
-                return Connect-MDEOfficial -TenantIdDC $cfg.tenantId -ClientIdDC $cfg.clientId -UseDeviceCode
+            # Config nests official creds under the 'official' key
+            $oc = if ($cfg.official) { $cfg.official } else { $cfg }
+            if (-not $oc.tenantId -or -not $oc.clientId) {
+                throw "Config missing required fields: official.tenantId, official.clientId"
             }
-            return Connect-MDEOfficial -TenantId $cfg.tenantId -ClientId $cfg.clientId -ClientSecret $cfg.clientSecret
+            if ($oc.useDeviceCode) {
+                return Connect-MDEOfficial -TenantIdDC $oc.tenantId -ClientIdDC $oc.clientId -UseDeviceCode
+            }
+            if (-not $oc.clientSecret) {
+                throw "Config missing official.clientSecret (or set official.useDeviceCode=true)"
+            }
+            return Connect-MDEOfficial -TenantId $oc.tenantId -ClientId $oc.clientId -ClientSecret $oc.clientSecret
         }
         'DeviceCode' {
             $script:OfficialTenantId = $TenantIdDC
@@ -67,6 +76,7 @@ function Connect-MDEOfficial {
         default {
             $script:OfficialTenantId = $TenantId
             $script:OfficialTokenUrl = "https://login.microsoftonline.com/$TenantId/oauth2/v2.0"
+            $script:OfficialRefreshParams = @{ ClientId = $ClientId; ClientSecret = $ClientSecret }
             _MDE_ClientCredentialsFlow -ClientId $ClientId -ClientSecret $ClientSecret
         }
     }

@@ -1,10 +1,11 @@
 {
-  "_comment": "MDE Shell config — copy to shell-config.json, fill in values, never commit secrets",
+  "_comment": "MDE Shell config. Copy to shell-config.json, fill in values. NEVER commit secrets.",
+  "_security": "totpSecret, estsCookie, clientSecret are sensitive — store in config only, NEVER on CLI.",
 
   "mode": "official",
 
   "official": {
-    "_comment_auth": "Choose one: clientSecret (app registration) or useDeviceCode (browser login)",
+    "_comment": "App registration (client creds) or device code (browser login)",
     "tenantId":     "YOUR-TENANT-ID",
     "clientId":     "YOUR-CLIENT-ID",
     "clientSecret": "YOUR-CLIENT-SECRET",
@@ -12,7 +13,7 @@
   },
 
   "internal": {
-    "_comment_auth": "Choose one: totpSecret (credential+TOTP), estsCookie, or passkeyPath",
+    "_comment": "Choose one auth method. Priority: estsCookie > passkeyPath > credential+TOTP",
     "username":     "admin@contoso.com",
     "totpSecret":   "BASE32SECRETFROMQRCODE",
     "estsCookie":   "",
