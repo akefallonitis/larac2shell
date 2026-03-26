@@ -1,23 +1,57 @@
 # LaraC2-InteractiveShell — Project Instructions
 
 ## Authorization & Disclosure
-- **Researcher**: Alex Kefallonitis — https://www.linkedin.com/in/alex-kefallonitis-3a8739a7/
-- **Disclosure target**: Microsoft Security Response Center (MSRC) — https://msrc.microsoft.com/
-- **Lab**: Isolated research tenant + dedicated machines. No production systems.
-- **Prior MSRC**: MSRC 103330 (transcript persistence, "Won't Fix"). This repo = new separate findings.
-- All findings reported to MSRC before any public disclosure. See `DISCLAIMER.md`.
+- **Author**: Alex Kefallonitis — https://www.linkedin.com/in/alex-kefallonitis-3a8739a7/
+- **Authorized use only** — see DISCLAIMER.md and LICENSE.
+- Security research findings (F45–F79) archived in `research/` for MSRC reference only.
 
 ---
 
-## Project Focus
-Authorized security research into MDE Live Response API:
-- **Direct command execution** — zero-upload (Args injection) and stub-based (all 23 execution methods)
-- **Sandbox bypass** — AMSI, CLM, Authenticode, ExecutionPolicy
-- **Expansion targets** — F61–F68 (wrapper extraction, DLL planting, WDAC, ETW, IFEO, path traversal)
-- **API surface abuse** — input validation, HTTP 500 DoS, extension bypass, char injection
-- **DLL RE internals** — RunPsScript.dll, SenseIR, wrapper template, import table
-- **Execution environment** — DC scripts, PSModulePath, CimCmdlets, Types.ps1xml, transcript
-- **Detection gap** — Advanced Hunting zero-visibility
+## Current Focus: MDE Live Response Interactive Shell
+
+Production-ready interactive/non-interactive shell for MDE Live Response.
+Built on XDRInternals (https://github.com/MSCloudInternals/XDRInternals) + official API.
+
+### Two API Modes
+- **Internal** (`security.microsoft.com/apiproxy/mtp/liveResponseApi/`): persistent session, 1s polling, TOTP/passkey/ESTS auth via XDRInternals
+- **Official** (`api.securitycenter.microsoft.com/api/`): client creds / device code, 2s polling, multi-command batching
+
+### Key Files
+| File | Purpose |
+|------|---------|
+| `shell/Invoke-MDEShell.ps1` | Main REPL (entry point) |
+| `shell/modules/Auth-Official.ps1` | OAuth2 client creds + device code |
+| `shell/modules/Auth-Internal.ps1` | XDRInternals ESTS/passkey/TOTP wrapper |
+| `shell/modules/Rate-Limiter.ps1` | Transparent 429/backoff/ActiveRequest handling |
+| `shell/modules/Invoke-LRCommand.ps1` | Command execution (both modes, B64 stubs) |
+| `shell/modules/Get-Machines.ps1` | Machine list + picker |
+| `shell/modules/Manage-Library.ps1` | Library list/upload/delete + auto-init stubs |
+| `shell/modules/Manage-Actions.ps1` | Action list/cancel |
+| `stubs/executor_b64.ps1` | Windows PS B64 executor (auto-uploaded) |
+| `stubs/executor_b64.sh` | Linux/macOS bash B64 executor (auto-uploaded) |
+| `shell/config/shell-config.example.json` | Config template |
+| `research/` | Archived security research (F45–F79, MSRC reference) |
+
+### Architecture Notes
+- **B64 execution**: arbitrary commands encoded UTF-16-LE (Windows) or UTF-8 (Linux/macOS) → executor stub → ScriptBlock/bash
+- **Internal session**: auto-reconnects on 30-min inactivity; auto-reauths on sccauth expiry if TOTP/passkey stored
+- **XSRF**: handled transparently by XDRInternals (5-min cache, auto-refresh)
+- **Rate limits**: token bucket (10 LR/min, 50 lib/hr), 429 backoff, ActiveRequest cancel+retry — all invisible to user
+- **Cross-platform**: PowerShell Core 7.2+ only — identical on Windows/Linux/macOS
+
+### XDRInternals Auth Chain
+```
+Connect-XdrByCredential (username + password + TOTP)
+  └─→ ESTSAUTH cookie
+      └─→ Connect-XdrByEstsCookie
+          └─→ sccauth + XSRF-TOKEN
+              └─→ $script:session + $script:headers (XDRInternals module scope)
+```
+XSRF auto-refreshes every 5 min. sccauth lasts ~1hr — re-auth is silent when creds/passkey stored.
+
+### XDRInternals Location
+Expected at: `../xdrinternals/repo/XDRInternals/XDRInternals.psm1` (relative to repo root)
+Or pass `-XdrModulePath` to `shell/Invoke-MDEShell.ps1`.
 
 **NOT in scope**: LSASS, credentials, WMI/sched-task persistence, C2, lateral movement
 

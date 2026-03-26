@@ -1,6 +1,0 @@
-﻿
-script_name     exit_code script_output                                                                                
------------     --------- -------------                                                                                
-st3_b64exec.ps1         0 Transcript started, output file is C:\ProgramData\Microsoft\Windows Defender Advanced Thre...
-
-

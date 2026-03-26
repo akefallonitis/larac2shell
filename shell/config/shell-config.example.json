@@ -1,0 +1,31 @@
+{
+  "_comment": "MDE Shell config — copy to shell-config.json, fill in values, never commit secrets",
+
+  "mode": "official",
+
+  "official": {
+    "_comment_auth": "Choose one: clientSecret (app registration) or useDeviceCode (browser login)",
+    "tenantId":     "YOUR-TENANT-ID",
+    "clientId":     "YOUR-CLIENT-ID",
+    "clientSecret": "YOUR-CLIENT-SECRET",
+    "useDeviceCode": false
+  },
+
+  "internal": {
+    "_comment_auth": "Choose one: totpSecret (credential+TOTP), estsCookie, or passkeyPath",
+    "username":     "admin@contoso.com",
+    "totpSecret":   "BASE32SECRETFROMQRCODE",
+    "estsCookie":   "",
+    "passkeyPath":  "",
+    "tenantId":     ""
+  },
+
+  "xdrModulePath": "",
+
+  "defaults": {
+    "pollIntervalOfficial": 2,
+    "pollIntervalInternal": 1,
+    "commandTimeoutSeconds": 300,
+    "defaultMachine": ""
+  }
+}

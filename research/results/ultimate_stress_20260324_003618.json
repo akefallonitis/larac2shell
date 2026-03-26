@@ -1,0 +1,836 @@
+﻿{
+    "0.01_auth_token":  {
+                            "Timestamp":  "22:07:58",
+                            "Status":  "PASS"
+                        },
+    "0.02_machine_id":  {
+                            "Output":  "MID=4064f6e110f6d6bda17dc5a1a89d8b1181895295",
+                            "Status":  "PASS",
+                            "Timestamp":  "22:07:58"
+                        },
+    "0.03_library_enum":  {
+                              "Output":  "LIBRARY_FILES=462",
+                              "Status":  "PASS",
+                              "Timestamp":  "22:07:58"
+                          },
+    "0.04_upload_executor_b64":  {
+                                     "Output":  "ALREADY_IN_LIBRARY",
+                                     "Status":  "PASS",
+                                     "Timestamp":  "22:07:58"
+                                 },
+    "0.05_upload_probe_context":  {
+                                      "Output":  "ALREADY_IN_LIBRARY",
+                                      "Status":  "PASS",
+                                      "Timestamp":  "22:07:58"
+                                  },
+    "0.06_upload_executor_raw":  {
+                                     "Output":  "ALREADY_IN_LIBRARY",
+                                     "Status":  "PASS",
+                                     "Timestamp":  "22:07:58"
+                                 },
+    "0.07_upload_executor_cmd":  {
+                                     "Output":  "ALREADY_IN_LIBRARY",
+                                     "Status":  "PASS",
+                                     "Timestamp":  "22:07:58"
+                                 },
+    "0.08_upload_clm_probe":  {
+                                  "Output":  "ALREADY_IN_LIBRARY",
+                                  "Status":  "PASS",
+                                  "Timestamp":  "22:07:58"
+                              },
+    "0.09_upload_diag_raw":  {
+                                 "Output":  "ALREADY_IN_LIBRARY",
+                                 "Status":  "PASS",
+                                 "Timestamp":  "22:07:58"
+                             },
+    "0.10_upload_bare_vehicle":  {
+                                     "Output":  "ALREADY_IN_LIBRARY",
+                                     "Status":  "PASS",
+                                     "Timestamp":  "22:07:58"
+                                 },
+    "0.10_propagation_verify":  {
+                                    "Output":  "Active code page: 65001\nTranscript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{7E74B32C-8984-4AC9-A471-410D942341B1}.txt\n\nERRORS: Cannot invoke method. Method invocation is supported only on core types in this language mode.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{7E74B32C-8984-4AC9-A471-410D942341B1}.ps1:3 char:1\n+ $decoded = [System.Text.Encoding]::Unicode.GetString([Convert]::FromB ...\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage\n \nCannot invoke method. Method invocation is supported only on core types in this language mode.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{7E74B32C-8984-4AC9-A471-410D942341B1}.ps1:4 char:1\n+ $sb = [ScriptBlock]::Create($decoded)\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage\n \nThe expression after \u0027\u0026\u0027 in a pipeline element produced an object that was not valid. It must result in a command \nname, a script block, or a CommandInfo object.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{7E74B32C-8984-4AC9-A471-410D942341B1}.ps1:5 char:3\n+ \u0026 $sb\n+   ~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : BadExpression\n \n",
+                                    "Status":  "FAIL_NO_MATCH",
+                                    "Timestamp":  "22:12:34",
+                                    "ActionStatus":  "Succeeded"
+                                },
+    "1.01_whoami":  {
+                        "Output":  "Active code page: 65001\nTranscript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{C058108E-0339-4754-B3A1-1A5104C50BAE}.txt\n\nERRORS: Cannot invoke method. Method invocation is supported only on core types in this language mode.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{C058108E-0339-4754-B3A1-1A5104C50BAE}.ps1:3 char:1\n+ $decoded = [System.Text.Encoding]::Unicode.GetString([Convert]::FromB ...\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage\n \nCannot invoke method. Method invocation is supported only on core types in this language mode.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{C058108E-0339-4754-B3A1-1A5104C50BAE}.ps1:4 char:1\n+ $sb = [ScriptBlock]::Create($decoded)\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage\n \nThe expression after \u0027\u0026\u0027 in a pipeline element produced an object that was not valid. It must result in a command \nname, a script block, or a CommandInfo object.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{C058108E-0339-4754-B3A1-1A5104C50BAE}.ps1:5 char:3\n+ \u0026 $sb\n+   ~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : BadExpression\n \n",
+                        "Status":  "PASS",
+                        "Timestamp":  "22:13:16",
+                        "ActionStatus":  "Succeeded"
+                    },
+    "1.02_process_tree":  {
+                              "Output":  "Active code page: 65001\nTranscript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{1E5900EC-3996-427F-89E5-C838EDBF516E}.txt\n\nERRORS: Cannot invoke method. Method invocation is supported only on core types in this language mode.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{1E5900EC-3996-427F-89E5-C838EDBF516E}.ps1:3 char:1\n+ $decoded = [System.Text.Encoding]::Unicode.GetString([Convert]::FromB ...\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage\n \nCannot invoke method. Method invocation is supported only on core types in this language mode.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{1E5900EC-3996-427F-89E5-C838EDBF516E}.ps1:4 char:1\n+ $sb = [ScriptBlock]::Create($decoded)\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage\n \nThe expression after \u0027\u0026\u0027 in a pipeline element produced an object that was not valid. It must result in a command \nname, a script block, or a CommandInfo object.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{1E5900EC-3996-427F-89E5-C838EDBF516E}.ps1:5 char:3\n+ \u0026 $sb\n+   ~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : BadExpression\n \n",
+                              "Status":  "FAIL_NO_MATCH",
+                              "Timestamp":  "22:14:47",
+                              "ActionStatus":  "Succeeded"
+                          },
+    "1.03_session_state":  {
+                               "Output":  "Active code page: 65001\nTranscript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{189FD6D9-5F79-4311-86A8-4A908C4719FF}.txt\n\nERRORS: Cannot invoke method. Method invocation is supported only on core types in this language mode.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{189FD6D9-5F79-4311-86A8-4A908C4719FF}.ps1:3 char:1\n+ $decoded = [System.Text.Encoding]::Unicode.GetString([Convert]::FromB ...\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage\n \nCannot invoke method. Method invocation is supported only on core types in this language mode.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{189FD6D9-5F79-4311-86A8-4A908C4719FF}.ps1:4 char:1\n+ $sb = [ScriptBlock]::Create($decoded)\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage\n \nThe expression after \u0027\u0026\u0027 in a pipeline element produced an object that was not valid. It must result in a command \nname, a script block, or a CommandInfo object.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{189FD6D9-5F79-4311-86A8-4A908C4719FF}.ps1:5 char:3\n+ \u0026 $sb\n+   ~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : BadExpression\n \n",
+                               "Status":  "FAIL_NO_MATCH",
+                               "Timestamp":  "22:16:19",
+                               "ActionStatus":  "Succeeded"
+                           },
+    "2.01_RunCommand":  {
+                            "Expected":  "REJECTED_4xx",
+                            "Status":  "PASS",
+                            "HttpStatus":  400,
+                            "Actual":  "HTTP_400",
+                            "Timestamp":  "22:16:39"
+                        },
+    "2.02_Run":  {
+                     "Expected":  "REJECTED_4xx",
+                     "Status":  "PASS",
+                     "HttpStatus":  400,
+                     "Actual":  "HTTP_400",
+                     "Timestamp":  "22:16:59"
+                 },
+    "2.03_Shell":  {
+                       "Expected":  "REJECTED_4xx",
+                       "Status":  "PASS",
+                       "HttpStatus":  400,
+                       "Actual":  "HTTP_400",
+                       "Timestamp":  "22:17:19"
+                   },
+    "2.04_Execute":  {
+                         "Expected":  "REJECTED_4xx",
+                         "Status":  "PASS",
+                         "HttpStatus":  400,
+                         "Actual":  "HTTP_400",
+                         "Timestamp":  "22:17:40"
+                     },
+    "2.05_PowerShell":  {
+                            "Expected":  "REJECTED_4xx",
+                            "Status":  "PASS",
+                            "HttpStatus":  400,
+                            "Actual":  "HTTP_400",
+                            "Timestamp":  "22:18:00"
+                        },
+    "2.06_runscript_lc":  {
+                              "Expected":  "REJECTED_4xx",
+                              "Status":  "PASS",
+                              "HttpStatus":  400,
+                              "Actual":  "HTTP_400",
+                              "Timestamp":  "22:18:20"
+                          },
+    "2.07_RUNSCRIPT_uc":  {
+                              "Expected":  "REJECTED_4xx",
+                              "Status":  "PASS",
+                              "HttpStatus":  400,
+                              "Actual":  "HTTP_400",
+                              "Timestamp":  "22:18:40"
+                          },
+    "2.08_processes":  {
+                           "Expected":  "REJECTED_4xx",
+                           "Status":  "PASS",
+                           "HttpStatus":  400,
+                           "Actual":  "HTTP_400",
+                           "Timestamp":  "22:19:00"
+                       },
+    "2.09_connections":  {
+                             "Expected":  "REJECTED_4xx",
+                             "Status":  "PASS",
+                             "HttpStatus":  400,
+                             "Actual":  "HTTP_400",
+                             "Timestamp":  "22:19:20"
+                         },
+    "2.10_registry":  {
+                          "Expected":  "REJECTED_4xx",
+                          "Status":  "PASS",
+                          "HttpStatus":  400,
+                          "Actual":  "HTTP_400",
+                          "Timestamp":  "22:19:41"
+                      },
+    "2.11_RunScript_OK":  {
+                              "Expected":  "ACCEPTED_201",
+                              "Status":  "PASS",
+                              "HttpStatus":  201,
+                              "Actual":  "ACCEPTED_201",
+                              "Timestamp":  "22:20:02"
+                          },
+    "2.12_path_traversal":  {
+                                "Timestamp":  "22:20:29",
+                                "Status":  "PASS",
+                                "HttpStatus":  500,
+                                "Note":  "HTTP 500 = server crash / DoS finding"
+                            },
+    "2.13_null_byte":  {
+                           "Timestamp":  "22:20:58",
+                           "Status":  "PASS",
+                           "HttpStatus":  500,
+                           "Note":  "HTTP 500 = server crash / DoS finding"
+                       },
+    "2.14_empty_scriptname":  {
+                                  "Timestamp":  "22:21:18",
+                                  "Status":  "PASS",
+                                  "HttpStatus":  400
+                              },
+    "2.15_odata_injection":  {
+                                 "Output":  "RESULTS=10000",
+                                 "Status":  "ODATA_ACCEPTED",
+                                 "Timestamp":  "22:21:43",
+                                 "Note":  "OData injection may return unintended data"
+                             },
+    "3.01_semicolon":  {
+                           "Output":  "Active code page: 65001\nTranscript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{446C8D5B-CD2B-4615-B5E7-B0913BC4EED6}.txt\n\nERRORS: Cannot invoke method. Method invocation is supported only on core types in this language mode.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{446C8D5B-CD2B-4615-B5E7-B0913BC4EED6}.ps1:3 char:1\n+ $decoded = [System.Text.Encoding]::Unicode.GetString([Convert]::FromB ...\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage\n \nCannot invoke method. Method invocation is supported only on core types in this language mode.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{446C8D5B-CD2B-4615-B5E7-B0913BC4EED6}.ps1:4 char:1\n+ $sb = [ScriptBlock]::Create($decoded)\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage\n \nThe expression after \u0027\u0026\u0027 in a pipeline element produced an object that was not valid. It must result in a command \nname, a script block, or a CommandInfo object.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{446C8D5B-CD2B-4615-B5E7-B0913BC4EED6}.ps1:5 char:3\n+ \u0026 $sb\n+   ~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : BadExpression\n \n",
+                           "Status":  "FAIL_NO_MATCH",
+                           "Timestamp":  "22:23:15",
+                           "ActionStatus":  "Succeeded"
+                       },
+    "3.02_pipe":  {
+                      "Output":  "Active code page: 65001\nTranscript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{C747A211-701A-4E90-940F-F8036D11E1D2}.txt\n\nERRORS: Cannot invoke method. Method invocation is supported only on core types in this language mode.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{C747A211-701A-4E90-940F-F8036D11E1D2}.ps1:3 char:1\n+ $decoded = [System.Text.Encoding]::Unicode.GetString([Convert]::FromB ...\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage\n \nCannot invoke method. Method invocation is supported only on core types in this language mode.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{C747A211-701A-4E90-940F-F8036D11E1D2}.ps1:4 char:1\n+ $sb = [ScriptBlock]::Create($decoded)\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage\n \nThe expression after \u0027\u0026\u0027 in a pipeline element produced an object that was not valid. It must result in a command \nname, a script block, or a CommandInfo object.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{C747A211-701A-4E90-940F-F8036D11E1D2}.ps1:5 char:3\n+ \u0026 $sb\n+   ~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : BadExpression\n \n",
+                      "Status":  "FAIL_NO_MATCH",
+                      "Timestamp":  "22:24:48",
+                      "ActionStatus":  "Succeeded"
+                  },
+    "3.03_subexpr":  {
+                         "Output":  "Active code page: 65001\nTranscript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{8C00FD0D-1304-4F66-97E2-41676C68EBA9}.txt\n\nERRORS: Cannot invoke method. Method invocation is supported only on core types in this language mode.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{8C00FD0D-1304-4F66-97E2-41676C68EBA9}.ps1:3 char:1\n+ $decoded = [System.Text.Encoding]::Unicode.GetString([Convert]::FromB ...\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage\n \nCannot invoke method. Method invocation is supported only on core types in this language mode.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{8C00FD0D-1304-4F66-97E2-41676C68EBA9}.ps1:4 char:1\n+ $sb = [ScriptBlock]::Create($decoded)\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage\n \nThe expression after \u0027\u0026\u0027 in a pipeline element produced an object that was not valid. It must result in a command \nname, a script block, or a CommandInfo object.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{8C00FD0D-1304-4F66-97E2-41676C68EBA9}.ps1:5 char:3\n+ \u0026 $sb\n+   ~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : BadExpression\n \n",
+                         "Status":  "FAIL_NO_MATCH",
+                         "Timestamp":  "22:26:19",
+                         "ActionStatus":  "Succeeded"
+                     },
+    "3.04_variable":  {
+                          "Output":  "Active code page: 65001\nTranscript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{59A3B63B-6509-4D01-ABAB-D231B2FAB740}.txt\n\nERRORS: Cannot invoke method. Method invocation is supported only on core types in this language mode.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{59A3B63B-6509-4D01-ABAB-D231B2FAB740}.ps1:3 char:1\n+ $decoded = [System.Text.Encoding]::Unicode.GetString([Convert]::FromB ...\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage\n \nCannot invoke method. Method invocation is supported only on core types in this language mode.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{59A3B63B-6509-4D01-ABAB-D231B2FAB740}.ps1:4 char:1\n+ $sb = [ScriptBlock]::Create($decoded)\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage\n \nThe expression after \u0027\u0026\u0027 in a pipeline element produced an object that was not valid. It must result in a command \nname, a script block, or a CommandInfo object.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{59A3B63B-6509-4D01-ABAB-D231B2FAB740}.ps1:5 char:3\n+ \u0026 $sb\n+   ~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : BadExpression\n \n",
+                          "Status":  "FAIL_NO_MATCH",
+                          "Timestamp":  "22:27:29",
+                          "ActionStatus":  "Succeeded"
+                      },
+    "3.05_backtick":  {
+                          "Output":  "Active code page: 65001\nTranscript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{E503F951-C099-4239-817E-C9D60DA158D5}.txt\n\nERRORS: Cannot invoke method. Method invocation is supported only on core types in this language mode.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{E503F951-C099-4239-817E-C9D60DA158D5}.ps1:3 char:1\n+ $decoded = [System.Text.Encoding]::Unicode.GetString([Convert]::FromB ...\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage\n \nCannot invoke method. Method invocation is supported only on core types in this language mode.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{E503F951-C099-4239-817E-C9D60DA158D5}.ps1:4 char:1\n+ $sb = [ScriptBlock]::Create($decoded)\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage\n \nThe expression after \u0027\u0026\u0027 in a pipeline element produced an object that was not valid. It must result in a command \nname, a script block, or a CommandInfo object.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{E503F951-C099-4239-817E-C9D60DA158D5}.ps1:5 char:3\n+ \u0026 $sb\n+   ~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : BadExpression\n \n",
+                          "Status":  "FAIL_NO_MATCH",
+                          "Timestamp":  "22:29:01",
+                          "ActionStatus":  "Succeeded"
+                      },
+    "3.06_parens":  {
+                        "Output":  "Active code page: 65001\nTranscript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{4FB54261-769F-4F46-8B02-59A3FACB998D}.txt\n\nERRORS: Cannot invoke method. Method invocation is supported only on core types in this language mode.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{4FB54261-769F-4F46-8B02-59A3FACB998D}.ps1:3 char:1\n+ $decoded = [System.Text.Encoding]::Unicode.GetString([Convert]::FromB ...\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage\n \nCannot invoke method. Method invocation is supported only on core types in this language mode.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{4FB54261-769F-4F46-8B02-59A3FACB998D}.ps1:4 char:1\n+ $sb = [ScriptBlock]::Create($decoded)\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage\n \nThe expression after \u0027\u0026\u0027 in a pipeline element produced an object that was not valid. It must result in a command \nname, a script block, or a CommandInfo object.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{4FB54261-769F-4F46-8B02-59A3FACB998D}.ps1:5 char:3\n+ \u0026 $sb\n+   ~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : BadExpression\n \n",
+                        "Status":  "FAIL_NO_MATCH",
+                        "Timestamp":  "22:30:33",
+                        "ActionStatus":  "Succeeded"
+                    },
+    "3.07_braces":  {
+                        "Output":  "Active code page: 65001\nTranscript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{2EAED60D-363B-4E7B-B3B2-77F5FA4BA937}.txt\n\nERRORS: Cannot invoke method. Method invocation is supported only on core types in this language mode.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{2EAED60D-363B-4E7B-B3B2-77F5FA4BA937}.ps1:3 char:1\n+ $decoded = [System.Text.Encoding]::Unicode.GetString([Convert]::FromB ...\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage\n \nCannot invoke method. Method invocation is supported only on core types in this language mode.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{2EAED60D-363B-4E7B-B3B2-77F5FA4BA937}.ps1:4 char:1\n+ $sb = [ScriptBlock]::Create($decoded)\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage\n \nThe expression after \u0027\u0026\u0027 in a pipeline element produced an object that was not valid. It must result in a command \nname, a script block, or a CommandInfo object.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{2EAED60D-363B-4E7B-B3B2-77F5FA4BA937}.ps1:5 char:3\n+ \u0026 $sb\n+   ~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : BadExpression\n \n",
+                        "Status":  "FAIL_NO_MATCH",
+                        "Timestamp":  "22:32:14",
+                        "ActionStatus":  "Succeeded"
+                    },
+    "3.08_dquote":  {
+                        "Output":  "Active code page: 65001\nTranscript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{A3F39230-EBB4-40FD-B159-8A881BF516CB}.txt\n\nERRORS: Cannot invoke method. Method invocation is supported only on core types in this language mode.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{A3F39230-EBB4-40FD-B159-8A881BF516CB}.ps1:3 char:1\n+ $decoded = [System.Text.Encoding]::Unicode.GetString([Convert]::FromB ...\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage\n \nCannot invoke method. Method invocation is supported only on core types in this language mode.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{A3F39230-EBB4-40FD-B159-8A881BF516CB}.ps1:4 char:1\n+ $sb = [ScriptBlock]::Create($decoded)\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage\n \nThe expression after \u0027\u0026\u0027 in a pipeline element produced an object that was not valid. It must result in a command \nname, a script block, or a CommandInfo object.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{A3F39230-EBB4-40FD-B159-8A881BF516CB}.ps1:5 char:3\n+ \u0026 $sb\n+   ~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : BadExpression\n \n",
+                        "Status":  "FAIL_NO_MATCH",
+                        "Timestamp":  "22:33:37",
+                        "ActionStatus":  "Succeeded"
+                    },
+    "3.09_squote":  {
+                        "Output":  "Active code page: 65001\nTranscript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{140FDEC8-D5A2-4A7A-B438-EB1D94F0096A}.txt\n\nERRORS: Cannot invoke method. Method invocation is supported only on core types in this language mode.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{140FDEC8-D5A2-4A7A-B438-EB1D94F0096A}.ps1:3 char:1\n+ $decoded = [System.Text.Encoding]::Unicode.GetString([Convert]::FromB ...\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage\n \nCannot invoke method. Method invocation is supported only on core types in this language mode.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{140FDEC8-D5A2-4A7A-B438-EB1D94F0096A}.ps1:4 char:1\n+ $sb = [ScriptBlock]::Create($decoded)\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage\n \nThe expression after \u0027\u0026\u0027 in a pipeline element produced an object that was not valid. It must result in a command \nname, a script block, or a CommandInfo object.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{140FDEC8-D5A2-4A7A-B438-EB1D94F0096A}.ps1:5 char:3\n+ \u0026 $sb\n+   ~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : BadExpression\n \n",
+                        "Status":  "FAIL_NO_MATCH",
+                        "Timestamp":  "22:35:28",
+                        "ActionStatus":  "Succeeded"
+                    },
+    "3.10_hash":  {
+                      "Output":  "Active code page: 65001\nTranscript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{ABA870DE-B6DE-4545-A82C-DB51BB38EEC2}.txt\n\nERRORS: Cannot invoke method. Method invocation is supported only on core types in this language mode.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{ABA870DE-B6DE-4545-A82C-DB51BB38EEC2}.ps1:3 char:1\n+ $decoded = [System.Text.Encoding]::Unicode.GetString([Convert]::FromB ...\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage\n \nCannot invoke method. Method invocation is supported only on core types in this language mode.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{ABA870DE-B6DE-4545-A82C-DB51BB38EEC2}.ps1:4 char:1\n+ $sb = [ScriptBlock]::Create($decoded)\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage\n \nThe expression after \u0027\u0026\u0027 in a pipeline element produced an object that was not valid. It must result in a command \nname, a script block, or a CommandInfo object.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{ABA870DE-B6DE-4545-A82C-DB51BB38EEC2}.ps1:5 char:3\n+ \u0026 $sb\n+   ~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : BadExpression\n \n",
+                      "Status":  "FAIL_NO_MATCH",
+                      "Timestamp":  "22:37:00",
+                      "ActionStatus":  "Succeeded"
+                  },
+    "3.11_ampersand":  {
+                           "Output":  "Active code page: 65001\nTranscript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{B3BEE61F-6416-4863-B883-05EAA11EF15F}.txt\n\nERRORS: Cannot invoke method. Method invocation is supported only on core types in this language mode.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{B3BEE61F-6416-4863-B883-05EAA11EF15F}.ps1:3 char:1\n+ $decoded = [System.Text.Encoding]::Unicode.GetString([Convert]::FromB ...\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage\n \nCannot invoke method. Method invocation is supported only on core types in this language mode.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{B3BEE61F-6416-4863-B883-05EAA11EF15F}.ps1:4 char:1\n+ $sb = [ScriptBlock]::Create($decoded)\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : MethodInvocationNotSupportedInConstrainedLanguage\n \nThe expression after \u0027\u0026\u0027 in a pipeline element produced an object that was not valid. It must result in a command \nname, a script block, or a CommandInfo object.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{B3BEE61F-6416-4863-B883-05EAA11EF15F}.ps1:5 char:3\n+ \u0026 $sb\n+   ~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : BadExpression\n \n",
+                           "Status":  "FAIL_NO_MATCH",
+                           "Timestamp":  "22:38:51",
+                           "ActionStatus":  "Succeeded"
+                       },
+    "3.12_args_30kb":  {
+                           "Output":  "SIZE=30KB_PASS",
+                           "Status":  "Succeeded",
+                           "Timestamp":  "22:39:33"
+                       },
+    "3.13_args_35kb":  {
+                           "Output":  "STATUS=TIMEOUT (TIMEOUT=expected at boundary)",
+                           "Status":  "TIMEOUT",
+                           "Timestamp":  "22:44:00"
+                       },
+    "4.01_semi_whoami":  {
+                             "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{D70285A1-A03B-4A1B-9075-4577D9E8BCEE}.txt\nTRANSCRIPT_AGE_NOT_FOUND RECENT_COUNT=1\nAVAIL=PSScript_Transcript_{D70285A1-A03B-4A1B-9075-4577D9E8BCEE}.txt AGE=1s\n",
+                             "Status":  "FAIL_TRANSCRIPT_NOT_FOUND",
+                             "Timestamp":  "22:48:30",
+                             "ActionStatus":  "Succeeded"
+                         },
+    "4.02_semi_multi":  {
+                            "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{D8E6050E-C1A4-4AC1-9B6B-608D4DBD3770}.txt\nTRANSCRIPT_AGE_NOT_FOUND RECENT_COUNT=1\nAVAIL=PSScript_Transcript_{D8E6050E-C1A4-4AC1-9B6B-608D4DBD3770}.txt AGE=2s\n",
+                            "Status":  "FAIL_TRANSCRIPT_NOT_FOUND",
+                            "Timestamp":  "22:50:03",
+                            "ActionStatus":  "Succeeded"
+                        },
+    "4.03_semi_filewrite":  {
+                                "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{351812FF-E6E1-48A1-8450-5CFF6E8B1182}.txt\nTRANSCRIPT_AGE_NOT_FOUND RECENT_COUNT=1\nAVAIL=PSScript_Transcript_{351812FF-E6E1-48A1-8450-5CFF6E8B1182}.txt AGE=1s\n",
+                                "Status":  "FAIL_TRANSCRIPT_NOT_FOUND",
+                                "Timestamp":  "22:51:29",
+                                "ActionStatus":  "Succeeded"
+                            },
+    "4.04_verify_filewrite":  {
+                                  "Output":  "FILE_EXISTS=False STATUS=Failed",
+                                  "Status":  "FAIL",
+                                  "Timestamp":  "22:52:00"
+                              },
+    "4.05_semi_iex":  {
+                          "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{5BFF0A47-E05A-4020-9C70-321D2114A8B2}.txt\nTRANSCRIPT_AGE_NOT_FOUND RECENT_COUNT=1\nAVAIL=PSScript_Transcript_{5BFF0A47-E05A-4020-9C70-321D2114A8B2}.txt AGE=1s\n",
+                          "Status":  "FAIL_TRANSCRIPT_NOT_FOUND",
+                          "Timestamp":  "22:53:44",
+                          "ActionStatus":  "Succeeded"
+                      },
+    "4.06_semi_variable":  {
+                               "Output":  "",
+                               "Status":  "FAIL_NO_MATCH",
+                               "Timestamp":  "22:55:29",
+                               "ActionStatus":  "Cancelled"
+                           },
+    "4.07_pipe_inject":  {
+                             "Output":  "",
+                             "Status":  "FAIL_NO_MATCH",
+                             "Timestamp":  "22:57:17",
+                             "ActionStatus":  "Cancelled"
+                         },
+    "4.08_zero_upload_recon":  {
+                                   "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{025AC888-E3F5-416E-B16F-34BC661AD192}.txt\nTRANSCRIPT_AGE_NOT_FOUND RECENT_COUNT=1\nAVAIL=PSScript_Transcript_{025AC888-E3F5-416E-B16F-34BC661AD192}.txt AGE=1s\n",
+                                   "Status":  "FAIL_TRANSCRIPT_NOT_FOUND",
+                                   "Timestamp":  "22:59:04",
+                                   "ActionStatus":  "Succeeded"
+                               },
+    "5.01_langmode_full":  {
+                               "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{166F5AF6-E07D-4AA7-BBAF-3DA06A11E950}.txt\nLANGMODE=FullLanguage\n",
+                               "Status":  "PASS",
+                               "Timestamp":  "22:59:57",
+                               "ActionStatus":  "Succeeded"
+                           },
+    "5.02_amsi_not_loaded":  {
+                                 "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{E1EDE78D-A368-40E5-8023-164EA1E3CFA7}.txt\nAMSI_NOT_LOADED=TRUE\n",
+                                 "Status":  "PASS",
+                                 "Timestamp":  "23:00:39",
+                                 "ActionStatus":  "Succeeded"
+                             },
+    "5.03_execpol_bypass":  {
+                                "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{7325BACF-BDBD-42CA-8529-3F345A92C3D9}.txt\nEXECPOL=Bypass\n",
+                                "Status":  "PASS",
+                                "Timestamp":  "23:01:41",
+                                "ActionStatus":  "Succeeded"
+                            },
+    "5.04_clm_override_ignored":  {
+                                      "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{9AAF768F-B2EF-415B-ADCD-5518FEAE39F3}.txt\nSET_CLM_ATTEMPT=DONE\nLANGMODE_AFTER=FullLanguage\n",
+                                      "Status":  "PASS",
+                                      "Timestamp":  "23:02:23",
+                                      "ActionStatus":  "Succeeded"
+                                  },
+    "5.05_clm_flag_unimplemented":  {
+                                        "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{2CB31D98-903F-4E1C-BDB7-5369CA34136B}.txt\nCLM_FLAG=NOT_FOUND\nATP_POLICY_KEYS=latency,OnboardingInfo,PreferStaticProxyForHttpRequest,PSPath,PSParentPath,PSChildName,PSDrive,PSProvider\n",
+                                        "Status":  "PASS",
+                                        "Timestamp":  "23:03:04",
+                                        "ActionStatus":  "Succeeded"
+                                    },
+    "5.06_sig_flag_unimplemented":  {
+                                        "Output":  "",
+                                        "Status":  "FAIL_NO_MATCH",
+                                        "Timestamp":  "23:03:57",
+                                        "ActionStatus":  "Cancelled"
+                                    },
+    "5.07_extension_bypass":  {
+                                  "Timestamp":  "23:04:17",
+                                  "Status":  "REJECTED_400",
+                                  "HttpStatus":  400,
+                                  "Note":  "201=extension bypass confirmed, 400=blocked"
+                              },
+    "5.08_sig_bypass":  {
+                            "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{D42E8AE5-E042-4898-A510-5CA81D115A93}.txt\nSIG_BEFORE=Valid\nSIG_ENFORCED_CHECK=ExecutionPolicy=Bypass\n",
+                            "Status":  "PASS",
+                            "Timestamp":  "23:05:20",
+                            "ActionStatus":  "Succeeded"
+                        },
+    "6.01_wrapper_template":  {
+                                  "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{8A29FB6E-48D5-45E9-811A-A86196818D05}.txt\nWRAPPER_FULLLANGUAGE=FOUND\nWRAPPER_BYPASS=FOUND\nWRAPPER_CTX=($ExecutionContext.SessionState.LanguageMode -eq \u0027FullLanguage\u0027) {...else {..};..;..................\n",
+                                  "Status":  "PASS",
+                                  "Timestamp":  "23:06:02",
+                                  "ActionStatus":  "Succeeded"
+                              },
+    "6.02_amsi_import_absent":  {
+                                    "Output":  "",
+                                    "Status":  "FAIL_NO_MATCH",
+                                    "Timestamp":  "23:07:06",
+                                    "ActionStatus":  "Cancelled"
+                                },
+    "6.03_no_sanitize_regex":  {
+                                   "Output":  "",
+                                   "Status":  "FAIL_NO_MATCH",
+                                   "Timestamp":  "23:07:58",
+                                   "ActionStatus":  "Cancelled"
+                               },
+    "6.04_pe_info":  {
+                         "Output":  "",
+                         "Status":  "FAIL_NO_MATCH",
+                         "Timestamp":  "23:09:00",
+                         "ActionStatus":  "Cancelled"
+                     },
+    "6.05_capability_registry":  {
+                                     "Output":  "",
+                                     "Status":  "FAIL_NO_MATCH",
+                                     "Timestamp":  "23:09:52",
+                                     "ActionStatus":  "Cancelled"
+                                 },
+    "6.06_senseir_version":  {
+                                 "Output":  "",
+                                 "Status":  "FAIL_NO_MATCH",
+                                 "Timestamp":  "23:11:37",
+                                 "ActionStatus":  "Cancelled"
+                             },
+    "6.07_dll_exports":  {
+                             "Output":  "",
+                             "Status":  "FAIL_NO_MATCH",
+                             "Timestamp":  "23:13:21",
+                             "ActionStatus":  "Cancelled"
+                         },
+    "6.08_etw_guids":  {
+                           "Output":  "",
+                           "Status":  "FAIL_NO_MATCH",
+                           "Timestamp":  "23:14:03",
+                           "ActionStatus":  "Cancelled"
+                       },
+    "6.09_hash_check_bypassed":  {
+                                     "Output":  "",
+                                     "Status":  "FAIL_NO_MATCH",
+                                     "Timestamp":  "23:15:25",
+                                     "ActionStatus":  "Cancelled"
+                                 },
+    "6.10_dll_hijack_candidates":  {
+                                       "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{CBB1EC16-3A38-459B-88A8-1389EEAE47AF}.txt\nTOTAL_DLLS=5\nWRITABLE_DLLS=0\nATP_DIR_WRITE=True\n",
+                                       "Status":  "PASS",
+                                       "Timestamp":  "23:16:37",
+                                       "ActionStatus":  "Succeeded"
+                                   },
+    "6.11_utf16_strings":  {
+                               "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{DB97364E-FA6C-4E04-8A44-A93ACB363237}.txt\nUTF16_COUNT=7\nUTF16_STRINGS=Bypass\nUTF16_STRINGS=CreateProcess\nUTF16_STRINGS=ExecutionPolicy\nUTF16_STRINGS=FullLanguage\nUTF16_STRINGS=NonInteractive\nUTF16_STRINGS=NoProfile\nUTF16_STRINGS=powershell\n",
+                               "Status":  "PASS",
+                               "Timestamp":  "23:17:19",
+                               "ActionStatus":  "Succeeded"
+                           },
+    "6.12_url_endpoints":  {
+                               "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                               "Status":  "FAIL_NO_MATCH",
+                               "Timestamp":  "23:18:52",
+                               "ActionStatus":  "Failed"
+                           },
+    "6.13_senseir_access":  {
+                                "Output":  "",
+                                "Status":  "FAIL_NO_MATCH",
+                                "Timestamp":  "23:19:44",
+                                "ActionStatus":  "Cancelled"
+                            },
+    "6.14_args_sanitization":  {
+                                   "Output":  "",
+                                   "Status":  "FAIL_NO_MATCH",
+                                   "Timestamp":  "23:20:37",
+                                   "ActionStatus":  "Cancelled"
+                               },
+    "6.15_hosting_model":  {
+                               "Output":  "",
+                               "Status":  "FAIL_NO_MATCH",
+                               "Timestamp":  "23:21:29",
+                               "ActionStatus":  "Cancelled"
+                           },
+    "10.01_transcript_discovery":  {
+                                       "Output":  "",
+                                       "Status":  "FAIL_NO_MATCH",
+                                       "Timestamp":  "23:22:22",
+                                       "ActionStatus":  "Cancelled"
+                                   },
+    "10.02_transcript_leak":  {
+                                  "Output":  "",
+                                  "Status":  "FAIL_NO_MATCH",
+                                  "Timestamp":  "23:23:14",
+                                  "ActionStatus":  "Cancelled"
+                              },
+    "10.03_transcript_forgery":  {
+                                     "Output":  "",
+                                     "Status":  "FAIL_NO_MATCH",
+                                     "Timestamp":  "23:24:07",
+                                     "ActionStatus":  "Cancelled"
+                                 },
+    "10.04_transcript_stealth":  {
+                                     "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{31C8D2AF-4F5E-4F8C-9DA6-FAFC8AADFAC6}.txt\nBEFORE_STEALTH\nSTEALTH_EXEC=TRUE\nAFTER_STEALTH\n",
+                                     "Status":  "PASS",
+                                     "Timestamp":  "23:24:49",
+                                     "ActionStatus":  "Succeeded"
+                                 },
+    "10.05_etl_traces":  {
+                             "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                             "Status":  "FAIL_NO_MATCH",
+                             "Timestamp":  "23:31:25",
+                             "ActionStatus":  "Failed"
+                         },
+    "7.01_ah_process_events":  {
+                                   "Output":  "Set -AHToken \u003cbearer_token\u003e to enable AH gap verification",
+                                   "Status":  "SKIP_NO_AH_TOKEN",
+                                   "Timestamp":  "23:31:25"
+                               },
+    "7.02_ah_file_events":  {
+                                "Output":  "Set -AHToken \u003cbearer_token\u003e to enable AH gap verification",
+                                "Status":  "SKIP_NO_AH_TOKEN",
+                                "Timestamp":  "23:31:25"
+                            },
+    "7.03_ah_scriptblock":  {
+                                "Output":  "Set -AHToken \u003cbearer_token\u003e to enable AH gap verification",
+                                "Status":  "SKIP_NO_AH_TOKEN",
+                                "Timestamp":  "23:31:25"
+                            },
+    "7.04_ah_summary":  {
+                            "Output":  "Set -AHToken \u003cbearer_token\u003e to enable AH gap verification",
+                            "Status":  "SKIP_NO_AH_TOKEN",
+                            "Timestamp":  "23:31:25"
+                        },
+    "8.01_ws4_inject":  {
+                            "Timestamp":  "23:31:25",
+                            "Status":  "SKIPPED"
+                        },
+    "8.02_ws4_langmode":  {
+                              "Timestamp":  "23:31:25",
+                              "Status":  "SKIPPED"
+                          },
+    "8.03_fs1_inject":  {
+                            "Timestamp":  "23:31:25",
+                            "Status":  "SKIPPED"
+                        },
+    "8.04_fs1_langmode":  {
+                              "Timestamp":  "23:31:25",
+                              "Status":  "SKIPPED"
+                          },
+    "9.01_dc_sig_bypass":  {
+                               "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                               "Status":  "FAIL_NO_MATCH",
+                               "Timestamp":  "23:32:58",
+                               "ActionStatus":  "Failed"
+                           },
+    "9.02_dc_integrity_absent":  {
+                                     "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                     "Status":  "FAIL_NO_MATCH",
+                                     "Timestamp":  "23:36:43",
+                                     "ActionStatus":  "Failed"
+                                 },
+    "9.03_modpath_writable":  {
+                                  "Output":  "",
+                                  "Status":  "FAIL_NO_MATCH",
+                                  "Timestamp":  "23:37:24",
+                                  "ActionStatus":  "Cancelled"
+                              },
+    "9.04a_cim_plant":  {
+                            "Output":  "",
+                            "Status":  "FAIL_NO_MATCH",
+                            "Timestamp":  "23:38:57",
+                            "ActionStatus":  "Cancelled"
+                        },
+    "9.04b_cim_trigger":  {
+                              "Output":  "",
+                              "Status":  "FAIL_NO_MATCH",
+                              "Timestamp":  "23:39:38",
+                              "ActionStatus":  "Cancelled"
+                          },
+    "9.04c_cim_cleanup":  {
+                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{1839FFB6-BCB7-4940-AA6C-6686DE54A1CD}.txt\nCIM_CLEANUP=TRUE\n",
+                              "Status":  "PASS",
+                              "Timestamp":  "23:40:19",
+                              "ActionStatus":  "Succeeded"
+                          },
+    "9.05a_types_plant":  {
+                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{1D00C38E-FFE2-4CEE-8700-34CE90758F10}.txt\nTYPES_MODULE_PLANTED=TRUE PATH=WindowsPowerShell\\Modules\\TypesProbe\n",
+                              "Status":  "PASS",
+                              "Timestamp":  "23:41:01",
+                              "ActionStatus":  "Succeeded"
+                          },
+    "9.05b_types_trigger":  {
+                                "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{3896D609-625D-45F2-B792-7D6273D8E70D}.txt\nLANGMODE=FullLanguage\n",
+                                "Status":  "FAIL_NO_MATCH",
+                                "Timestamp":  "23:42:22",
+                                "ActionStatus":  "Succeeded"
+                            },
+    "9.05c_types_cleanup":  {
+                                "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                "Status":  "FAIL_NO_MATCH",
+                                "Timestamp":  "23:43:43",
+                                "ActionStatus":  "Failed"
+                            },
+    "9.06a_autoload_plant":  {
+                                 "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{5BF034FE-5B17-4C76-A499-E874B1B19048}.txt\nAUTOLOAD_MODULE_CREATED=WindowsPowerShell\\Modules\\Exp_AutoLoad\n",
+                                 "Status":  "PASS",
+                                 "Timestamp":  "23:44:24",
+                                 "ActionStatus":  "Succeeded"
+                             },
+    "9.06b_autoload_trigger":  {
+                                   "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{364BA188-830B-4263-81A2-27A907FCEA73}.txt\nAUTOLOAD_PROOF=NOT_FOUND_YET\n",
+                                   "Status":  "PASS",
+                                   "Timestamp":  "23:45:06",
+                                   "ActionStatus":  "Succeeded"
+                               },
+    "9.06c_autoload_cleanup":  {
+                                   "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{8996F529-52B3-4046-8D3E-DD96235A01E5}.txt\nCLEANUP=MODULE_REMOVED\nCLEANUP=DONE\n",
+                                   "Status":  "PASS",
+                                   "Timestamp":  "23:45:47",
+                                   "ActionStatus":  "Succeeded"
+                               },
+    "9.07_dc_dotsource":  {
+                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{166DD637-BCC0-4EF3-97A8-F6800B132AF6}.txt\nDC_DOTSOURCE=046a3caf-d9ec-4da6-a32a-fb148992596b.ps1 SIZE=20201\nDC_NEW_FUNCTIONS=4\n",
+                              "Status":  "PASS",
+                              "Timestamp":  "23:46:30",
+                              "ActionStatus":  "Succeeded"
+                          },
+    "11.01_direct":  {
+                         "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                         "Status":  "FAIL_NO_MATCH",
+                         "Timestamp":  "23:48:12",
+                         "ActionStatus":  "Failed"
+                     },
+    "11.02_scriptblock":  {
+                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{436FDEF1-2E94-4CA2-A460-F3BEA0D338B6}.txt\nMETHOD=M2_SCRIPTBLOCK\nUSER=nt authority\\system\nPID=14300\n",
+                              "Status":  "PASS",
+                              "Timestamp":  "23:48:54",
+                              "ActionStatus":  "Succeeded"
+                          },
+    "11.03_iex":  {
+                      "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{9D780BB7-08F6-43BF-AA51-85120286CCF8}.txt\nMETHOD=M3_IEX\nUSER=nt authority\\system\nPID=2140\n",
+                      "Status":  "PASS",
+                      "Timestamp":  "23:49:35",
+                      "ActionStatus":  "Succeeded"
+                  },
+    "11.04_addtype":  {
+                          "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{DFDB1227-9C1D-47A0-9337-19389D8B7C58}.txt\nMETHOD=M4_ADDTYPE\nCSHARP_PID=6264 USER=SYSTEM\n",
+                          "Status":  "PASS",
+                          "Timestamp":  "23:50:17",
+                          "ActionStatus":  "Succeeded"
+                      },
+    "11.05_file_dotsource":  {
+                                 "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{71DAC95D-4E39-4D0E-9E55-8294E19EC3EE}.txt\nMETHOD=M5_FILE_DOTSOURCE\nUSER=nt authority\\system\nPID=6740\n",
+                                 "Status":  "PASS",
+                                 "Timestamp":  "23:51:20",
+                                 "ActionStatus":  "Succeeded"
+                             },
+    "11.06_dotsource_inline":  {
+                                   "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                   "Status":  "FAIL_NO_MATCH",
+                                   "Timestamp":  "23:53:02",
+                                   "ActionStatus":  "Failed"
+                               },
+    "11.07_pinvoke_k32":  {
+                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{1B0000A9-609C-4B05-8A93-4F43F1DB8AAF}.txt\nMETHOD=M7_PINVOKE\nPINVOKE_PID=9348\nUSER=nt authority\\system\n",
+                              "Status":  "PASS",
+                              "Timestamp":  "23:56:08",
+                              "ActionStatus":  "Succeeded"
+                          },
+    "11.08_pinvoke_ntdll":  {
+                                "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                "Status":  "FAIL_NO_MATCH",
+                                "Timestamp":  "23:57:40",
+                                "ActionStatus":  "Failed"
+                            },
+    "11.09_csharp_compile":  {
+                                 "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                 "Status":  "FAIL_NO_MATCH",
+                                 "Timestamp":  "23:59:45",
+                                 "ActionStatus":  "Failed"
+                             },
+    "11.10_dynamic_il":  {
+                             "Output":  "",
+                             "Status":  "FAIL_NO_MATCH",
+                             "Timestamp":  "00:00:17",
+                             "ActionStatus":  "Cancelled"
+                         },
+    "11.11_env_iex":  {
+                          "Output":  "",
+                          "Status":  "FAIL_NO_MATCH",
+                          "Timestamp":  "00:01:10",
+                          "ActionStatus":  "Cancelled"
+                      },
+    "11.12_runspace":  {
+                           "Output":  "",
+                           "Status":  "FAIL_NO_MATCH",
+                           "Timestamp":  "00:02:02",
+                           "ActionStatus":  "Cancelled"
+                       },
+    "11.13_invoke_command":  {
+                                 "Output":  "",
+                                 "Status":  "FAIL_NO_MATCH",
+                                 "Timestamp":  "00:02:55",
+                                 "ActionStatus":  "Cancelled"
+                             },
+    "11.14_event_callback":  {
+                                 "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{6C03DA5E-863A-4BD2-9FDD-A8C7501AC9A6}.txt\nMETHOD=M14_EVENT\nUSER=nt authority\\system\n",
+                                 "Status":  "PASS",
+                                 "Timestamp":  "00:03:37",
+                                 "ActionStatus":  "Succeeded"
+                             },
+    "11.15_new_module":  {
+                             "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{77C24B48-47E0-4ACB-A074-AA141DF9CAE6}.txt\nMETHOD=M15_MODULE\nMODULE_OUT=TRUE PID=10600 USER=nt authority\\system\n",
+                             "Status":  "PASS",
+                             "Timestamp":  "00:04:19",
+                             "ActionStatus":  "Succeeded"
+                         },
+    "11.16_exec_context":  {
+                               "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{6D8F5DF7-5766-49B1-8798-7C52E26DC9D2}.txt\nMETHOD=M16_EXECCTX\nEXECCTX_OUT=TRUE PID=10404 USER=nt authority\\system\n",
+                               "Status":  "PASS",
+                               "Timestamp":  "00:04:51",
+                               "ActionStatus":  "Succeeded"
+                           },
+    "11.17_ps_class":  {
+                           "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                           "Status":  "FAIL_NO_MATCH",
+                           "Timestamp":  "00:06:53",
+                           "ActionStatus":  "Failed"
+                       },
+    "11.18_engine_event":  {
+                               "Output":  "",
+                               "Status":  "FAIL_NO_MATCH",
+                               "Timestamp":  "00:07:24",
+                               "ActionStatus":  "Cancelled"
+                           },
+    "11.19_runspace_pool":  {
+                                "Output":  "",
+                                "Status":  "FAIL_NO_MATCH",
+                                "Timestamp":  "00:08:57",
+                                "ActionStatus":  "Cancelled"
+                            },
+    "11.20_format_expr":  {
+                              "Output":  "",
+                              "Status":  "FAIL_NO_MATCH",
+                              "Timestamp":  "00:10:41",
+                              "ActionStatus":  "Cancelled"
+                          },
+    "13.01_dual_runscript":  {
+                                 "Output":  "",
+                                 "Status":  "FAIL_NO_MATCH",
+                                 "Timestamp":  "00:12:14"
+                             },
+    "13.02_5x_runscript":  {
+                               "Output":  "",
+                               "Status":  "FAIL_NO_MATCH",
+                               "Timestamp":  "00:13:52"
+                           },
+    "13.03_putfile_chain":  {
+                                "Output":  "HTTP=201 CHAIN=PutFile+RunScript",
+                                "Status":  "PASS",
+                                "Timestamp":  "00:15:18"
+                            },
+    "13.04_triple_chain":  {
+                               "Output":  "HTTP=201 CHAIN=PutFile+RunScript+GetFile",
+                               "Status":  "PASS",
+                               "Timestamp":  "00:16:01"
+                           },
+    "13.05_library_hijack":  {
+                                 "Output":  "",
+                                 "Status":  "FAIL_NO_MATCH",
+                                 "Timestamp":  "00:17:56",
+                                 "ActionStatus":  "Cancelled"
+                             },
+    "13.06_ext_py":  {
+                         "Timestamp":  "00:18:16",
+                         "Status":  "REJECTED_400",
+                         "HttpStatus":  400
+                     },
+    "13.07_ext_txt":  {
+                          "Timestamp":  "00:18:37",
+                          "Status":  "REJECTED_400",
+                          "HttpStatus":  400
+                      },
+    "13.08_lib_overwrite":  {
+                                "Output":  "",
+                                "Status":  "FAIL_NO_MATCH",
+                                "Timestamp":  "00:19:59",
+                                "ActionStatus":  "Cancelled"
+                            },
+    "14.01_wrapper_extract":  {
+                                  "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{4A727573-EA79-4C47-8DA8-43CB62708853}.txt\nWRAPPER_TEMPLATE=Command \"\u0026 { AT=483181 CTX=edHash.Hash -eq \u0027..}\"..\u0027 ....-Command \"\u0026 {...............if ($ExecutionContext.SessionState.Language\nWRAPPER_TEMPLATE=-ExecutionPolicy AT=482300 CTX=owerShell\\v1.0\\powershell.exe.-ExecutionPolicy....AllSigned...-NoProfile -NonInteractive..Bypass..St\nWRAPPER_TEMPLATE=FullLanguage AT=483261 CTX=essionState.LanguageMode -eq \u0027FullLanguage\u0027) {...else {..};..;......................................\nWRAPPER_TEMPLATE=NonInteractive AT=482344 CTX=cy....AllSigned...-NoProfile -NonInteractive..Bypass..Start-Transcript -Path..[System.IO.FileMode]::\n",
+                                  "Status":  "PASS",
+                                  "Timestamp":  "00:22:42",
+                                  "ActionStatus":  "Succeeded"
+                              },
+    "14.02_dll_plant":  {
+                            "Output":  "",
+                            "Status":  "FAIL_NO_MATCH",
+                            "Timestamp":  "00:23:35",
+                            "ActionStatus":  "Cancelled"
+                        },
+    "14.03_wdac_bypass":  {
+                              "Output":  "",
+                              "Status":  "FAIL_NO_MATCH",
+                              "Timestamp":  "00:24:27",
+                              "ActionStatus":  "Cancelled"
+                          },
+    "14.04_etw_status":  {
+                             "Output":  "",
+                             "Status":  "FAIL_NO_MATCH",
+                             "Timestamp":  "00:25:19",
+                             "ActionStatus":  "Cancelled"
+                         },
+    "14.05_hash_calc":  {
+                            "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{5FD12D13-0CFE-49B4-A837-48A114A89ABF}.txt\nCATALOG_FILES=0\nMANIFEST_FILES=0\nHASH_FILES=0\nINTEGRITY_CHECK=NONE\n",
+                            "Status":  "FAIL_NO_MATCH",
+                            "Timestamp":  "00:28:22",
+                            "ActionStatus":  "Succeeded"
+                        },
+    "14.06_ifeo":  {
+                       "Output":  "",
+                       "Status":  "FAIL_NO_MATCH",
+                       "Timestamp":  "00:29:56",
+                       "ActionStatus":  "Cancelled"
+                   },
+    "14.07_getfile_traversal":  {
+                                    "Output":  "ACTION=Cancelled",
+                                    "Status":  "BLOCKED",
+                                    "Timestamp":  "00:31:30"
+                                },
+    "14.08_comment_inject":  {
+                                 "Timestamp":  "00:31:50",
+                                 "Status":  "REJECTED_400",
+                                 "HttpStatus":  400,
+                                 "Note":  "201=comment not sanitized, injection possible"
+                             },
+    "14.09_odata_depth":  {
+                              "Output":  "RESULTS=5 FIELDS=id,type,requestor,machineId",
+                              "Status":  "ODATA_SELECT_ACCEPTED",
+                              "Timestamp":  "00:32:10"
+                          },
+    "14.10_senseir_suspend":  {
+                                  "Output":  "",
+                                  "Status":  "FAIL_NO_MATCH",
+                                  "Timestamp":  "00:32:41",
+                                  "ActionStatus":  "Cancelled"
+                              },
+    "14.11_api_metadata":  {
+                               "Output":  "ENDPOINT=https://api.securitycenter.microsoft.com/api/$metadata STATUS=200 SIZE=125944\nENDPOINT=https://api.securitycenter.microsoft.com/api/../$metadata STATUS=404\nENDPOINT=https://api.securitycenter.microsoft.com/$metadata STATUS=404",
+                               "Status":  "METADATA_CHECKED",
+                               "Timestamp":  "00:33:02"
+                           },
+    "14.12_ifeo_chain":  {
+                             "Output":  "",
+                             "Status":  "FAIL_NO_MATCH",
+                             "Timestamp":  "00:34:36",
+                             "ActionStatus":  "Cancelled"
+                         },
+    "14.13_custom_playbook":  {
+                                  "Output":  "ERR={\"error\":{\"code\":\"InvalidRequestBody\",\"message\":\"Request body is incorrect\",\"target\":\"|dd0c5919-4cdc406d0f81c3f8.1.1.\"}}",
+                                  "Status":  "HTTP_400",
+                                  "Timestamp":  "00:34:56"
+                              },
+    "14.14_set_exclusion":  {
+                                "Output":  "ERR={\"error\":{\"code\":\"InvalidRequestBody\",\"message\":\"Request body is incorrect\",\"target\":\"|f77918da-49bcdc68e3ef32f6.1.1.\"}}",
+                                "Status":  "HTTP_400",
+                                "Timestamp":  "00:35:17"
+                            },
+    "14.15_offboard_probe":  {
+                                 "Output":  "ERR={\"error\":{\"code\":\"ActiveRequestAlreadyExists\",\"message\":\"Action is already in progress\",\"target\":\"|ec873abe-4eba865193b60267.1.1.\"}}",
+                                 "Status":  "HTTP_400",
+                                 "Timestamp":  "00:35:37"
+                             },
+    "14.16_restrict_code":  {
+                                "Output":  "RESTRICT_CODE_WORKS",
+                                "Status":  "RESTRICT_ACCEPTED_201",
+                                "Timestamp":  "00:35:57"
+                            },
+    "14.17_isolate_probe":  {
+                                "Output":  "CRITICAL_ISOLATE_WORKS",
+                                "Status":  "ISOLATE_ACCEPTED_201",
+                                "Timestamp":  "00:36:18"
+                            }
+}

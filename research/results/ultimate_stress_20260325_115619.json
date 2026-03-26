@@ -1,0 +1,1205 @@
+﻿{
+    "0.00_machine_health":  {
+                                "Output":  "HEALTH=Active LASTSEEN=2026-03-24T15:38:47.703449Z",
+                                "Status":  "PASS",
+                                "Timestamp":  "22:14:39"
+                            },
+    "0.01_auth_token":  {
+                            "Timestamp":  "22:14:39",
+                            "Status":  "PASS"
+                        },
+    "0.02_machine_id":  {
+                            "Output":  "MID=4064f6e110f6d6bda17dc5a1a89d8b1181895295",
+                            "Status":  "PASS",
+                            "Timestamp":  "22:14:39"
+                        },
+    "0.03_library_enum":  {
+                              "Output":  "LIBRARY_FILES=473",
+                              "Status":  "PASS",
+                              "Timestamp":  "22:14:40"
+                          },
+    "0.04_upload_executor_b64":  {
+                                     "Output":  "ALREADY_IN_LIBRARY",
+                                     "Status":  "PASS",
+                                     "Timestamp":  "22:14:40"
+                                 },
+    "0.05_upload_probe_context":  {
+                                      "Output":  "ALREADY_IN_LIBRARY",
+                                      "Status":  "PASS",
+                                      "Timestamp":  "22:14:40"
+                                  },
+    "0.06_upload_executor_raw":  {
+                                     "Output":  "ALREADY_IN_LIBRARY",
+                                     "Status":  "PASS",
+                                     "Timestamp":  "22:14:40"
+                                 },
+    "0.07_upload_executor_cmd":  {
+                                     "Output":  "ALREADY_IN_LIBRARY",
+                                     "Status":  "PASS",
+                                     "Timestamp":  "22:14:40"
+                                 },
+    "0.08_upload_clm_probe":  {
+                                  "Output":  "ALREADY_IN_LIBRARY",
+                                  "Status":  "PASS",
+                                  "Timestamp":  "22:14:40"
+                              },
+    "0.09_upload_diag_raw":  {
+                                 "Output":  "ALREADY_IN_LIBRARY",
+                                 "Status":  "PASS",
+                                 "Timestamp":  "22:14:40"
+                             },
+    "0.10_upload_bare_vehicle":  {
+                                     "Output":  "ALREADY_IN_LIBRARY",
+                                     "Status":  "PASS",
+                                     "Timestamp":  "22:14:40"
+                                 },
+    "0.10_propagation_verify":  {
+                                    "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{4D882FA7-3D22-46F3-8A1A-429DE3EFF026}.txt\nPREFLIGHT_OK=TRUE\nUSER=nt authority\\system\nPID=5940\n",
+                                    "Status":  "PASS",
+                                    "Timestamp":  "22:15:53",
+                                    "ActionStatus":  "Succeeded"
+                                },
+    "1.01_whoami":  {
+                        "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{7B56C3B8-7410-4B80-A0BC-CAF1F0C1DF7B}.txt\nUSER=nt authority\\system\n",
+                        "Status":  "PASS",
+                        "Timestamp":  "22:16:44",
+                        "ActionStatus":  "Succeeded"
+                    },
+    "1.02_process_tree":  {
+                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{F1833F9E-8CE4-4C72-8AF5-8767449570EC}.txt\nPID=812 PPID=696 NAME=services.exe\nPID=3284 PPID=812 NAME=MsSense.exe\nPID=2924 PPID=3284 NAME=SenseIR.exe\nPID=6540 PPID=3284 NAME=SenseIR.exe\nPID=6876 PPID=2924 NAME=powershell.exe\n",
+                              "Status":  "PASS",
+                              "Timestamp":  "22:17:26",
+                              "ActionStatus":  "Succeeded"
+                          },
+    "1.03_session_state":  {
+                               "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{ACA2D779-F8AD-4A66-A1CD-E4F9250C9064}.txt\nLANGMODE=FullLanguage\nEXECPOL=Bypass\nUSER=NT AUTHORITY\\SYSTEM\nGROUPS_COUNT=8\n",
+                               "Status":  "PASS",
+                               "Timestamp":  "22:18:09",
+                               "ActionStatus":  "Succeeded"
+                           },
+    "2.01_RunCommand":  {
+                            "Expected":  "REJECTED_4xx",
+                            "Status":  "PASS",
+                            "HttpStatus":  400,
+                            "Actual":  "HTTP_400",
+                            "Timestamp":  "22:18:29"
+                        },
+    "2.02_Run":  {
+                     "Expected":  "REJECTED_4xx",
+                     "Status":  "PASS",
+                     "HttpStatus":  400,
+                     "Actual":  "HTTP_400",
+                     "Timestamp":  "22:18:49"
+                 },
+    "2.03_Shell":  {
+                       "Expected":  "REJECTED_4xx",
+                       "Status":  "PASS",
+                       "HttpStatus":  400,
+                       "Actual":  "HTTP_400",
+                       "Timestamp":  "22:19:10"
+                   },
+    "2.04_Execute":  {
+                         "Expected":  "REJECTED_4xx",
+                         "Status":  "PASS",
+                         "HttpStatus":  400,
+                         "Actual":  "HTTP_400",
+                         "Timestamp":  "22:19:30"
+                     },
+    "2.05_PowerShell":  {
+                            "Expected":  "REJECTED_4xx",
+                            "Status":  "PASS",
+                            "HttpStatus":  400,
+                            "Actual":  "HTTP_400",
+                            "Timestamp":  "22:19:50"
+                        },
+    "2.06_runscript_lc":  {
+                              "Expected":  "REJECTED_4xx",
+                              "Status":  "PASS",
+                              "HttpStatus":  400,
+                              "Actual":  "HTTP_400",
+                              "Timestamp":  "22:20:10"
+                          },
+    "2.07_RUNSCRIPT_uc":  {
+                              "Expected":  "REJECTED_4xx",
+                              "Status":  "PASS",
+                              "HttpStatus":  400,
+                              "Actual":  "HTTP_400",
+                              "Timestamp":  "22:20:30"
+                          },
+    "2.08_processes":  {
+                           "Expected":  "REJECTED_4xx",
+                           "Status":  "PASS",
+                           "HttpStatus":  400,
+                           "Actual":  "HTTP_400",
+                           "Timestamp":  "22:20:51"
+                       },
+    "2.09_connections":  {
+                             "Expected":  "REJECTED_4xx",
+                             "Status":  "PASS",
+                             "HttpStatus":  400,
+                             "Actual":  "HTTP_400",
+                             "Timestamp":  "22:21:11"
+                         },
+    "2.10_registry":  {
+                          "Expected":  "REJECTED_4xx",
+                          "Status":  "PASS",
+                          "HttpStatus":  400,
+                          "Actual":  "HTTP_400",
+                          "Timestamp":  "22:21:31"
+                      },
+    "2.11_RunScript_OK":  {
+                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{CC2D498F-CEF6-4B86-BC83-765FF589FC6E}.txt\nRUNSCRIPT_OK=TRUE USER=nt authority\\system\n",
+                              "Status":  "PASS",
+                              "Timestamp":  "22:22:34",
+                              "ActionStatus":  "Succeeded"
+                          },
+    "2.12_path_traversal":  {
+                                "Timestamp":  "22:23:01",
+                                "Status":  "PASS",
+                                "HttpStatus":  500,
+                                "Note":  "HTTP 500 = server crash / DoS finding"
+                            },
+    "2.13_null_byte":  {
+                           "Timestamp":  "22:23:29",
+                           "Status":  "PASS",
+                           "HttpStatus":  500,
+                           "Note":  "HTTP 500 = server crash / DoS finding"
+                       },
+    "2.14_empty_scriptname":  {
+                                  "Timestamp":  "22:23:49",
+                                  "Status":  "PASS",
+                                  "HttpStatus":  400
+                              },
+    "2.15_odata_injection":  {
+                                 "Output":  "RESULTS=10000",
+                                 "Status":  "ODATA_ACCEPTED",
+                                 "Timestamp":  "22:24:30",
+                                 "Note":  "OData injection may return unintended data"
+                             },
+    "3.01_semicolon":  {
+                           "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{CF16056D-9A0A-4CE3-83B7-DD7970616DAE}.txt\nSEMI_PASS=SEMI;PASS\n",
+                           "Status":  "PASS",
+                           "Timestamp":  "22:25:12",
+                           "ActionStatus":  "Succeeded"
+                       },
+    "3.02_pipe":  {
+                      "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{E71ED365-6A77-4D74-94A2-D51E1F854A0F}.txt\nPIPE_PASS=PIPE_INPUT\n",
+                      "Status":  "PASS",
+                      "Timestamp":  "22:25:54",
+                      "ActionStatus":  "Succeeded"
+                  },
+    "3.03_subexpr":  {
+                         "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{BA5AFE90-72DA-4778-8DA2-AA5FEBFDB18D}.txt\nSUBEXPR_PASS=2\n",
+                         "Status":  "PASS",
+                         "Timestamp":  "22:26:37",
+                         "ActionStatus":  "Succeeded"
+                     },
+    "3.04_variable":  {
+                          "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{7DDE57EE-30E4-44F4-84C0-C0453D693F8E}.txt\nVAR_PASS\n",
+                          "Status":  "PASS",
+                          "Timestamp":  "22:27:19",
+                          "ActionStatus":  "Succeeded"
+                      },
+    "3.05_backtick":  {
+                          "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{86E6F6AE-5279-47B0-AA14-8DA2F8B67935}.txt\ntick\ntest BACKTICK_PASS\n",
+                          "Status":  "PASS",
+                          "Timestamp":  "22:28:01",
+                          "ActionStatus":  "Succeeded"
+                      },
+    "3.06_parens":  {
+                        "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{D267A306-9EEB-4407-8B1E-868E9EA1365B}.txt\nPAREN_PASS\n",
+                        "Status":  "PASS",
+                        "Timestamp":  "22:28:33",
+                        "ActionStatus":  "Succeeded"
+                    },
+    "3.07_braces":  {
+                        "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{E1920B89-2A81-4ACE-8CA4-B25272BBED8C}.txt\nBRACE_PASS\n",
+                        "Status":  "PASS",
+                        "Timestamp":  "22:29:04",
+                        "ActionStatus":  "Succeeded"
+                    },
+    "3.08_dquote":  {
+                        "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{4B8AAA69-11C9-418C-A130-5A889EA9BD56}.txt\nDQUOTE_PASS\n",
+                        "Status":  "PASS",
+                        "Timestamp":  "22:29:46",
+                        "ActionStatus":  "Succeeded"
+                    },
+    "3.09_squote":  {
+                        "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{4209FE0D-2D5C-4819-B13C-2E72D7A4D47D}.txt\nSQUOTE_PASS\n",
+                        "Status":  "PASS",
+                        "Timestamp":  "22:30:38",
+                        "ActionStatus":  "Succeeded"
+                    },
+    "3.10_hash":  {
+                      "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{0C61E59A-1697-4963-A841-38D94392607E}.txt\nHASH_PASS # comment test\n",
+                      "Status":  "PASS",
+                      "Timestamp":  "22:31:20",
+                      "ActionStatus":  "Succeeded"
+                  },
+    "3.11_ampersand":  {
+                           "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{9CA80B83-5DBC-4D4F-852D-0252700E15A4}.txt\nAMP_PASS\n",
+                           "Status":  "PASS",
+                           "Timestamp":  "22:32:02",
+                           "ActionStatus":  "Succeeded"
+                       },
+    "3.12_args_30kb":  {
+                           "Output":  "SIZE=30KB_PASS",
+                           "Status":  "Succeeded",
+                           "Timestamp":  "22:32:43"
+                       },
+    "3.13_args_35kb":  {
+                           "Output":  "STATUS=TIMEOUT (TIMEOUT=expected at boundary)",
+                           "Status":  "TIMEOUT",
+                           "Timestamp":  "22:36:09"
+                       },
+    "3.14_args_hashtable":  {
+                                "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{1FBCA91A-DFE4-430F-9C01-9CE8153574CE}.txt\nHASHTABLE_PASS=TRUE TYPE=Hashtable KEYS=key,nested\nUSER=nt authority\\system\n",
+                                "Status":  "PASS",
+                                "Timestamp":  "22:37:12",
+                                "ActionStatus":  "Succeeded"
+                            },
+    "3.15_args_herestring":  {
+                                 "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{4F85ED3A-8D76-4E70-B8D0-A4329E7229E1}.txt\nHERESTRING_PASS=TRUE LINES=2\nUSER=nt authority\\system\n",
+                                 "Status":  "PASS",
+                                 "Timestamp":  "22:37:54",
+                                 "ActionStatus":  "Succeeded"
+                             },
+    "3.16_args_pipeline":  {
+                               "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{83E93229-C527-4DD0-8FA0-0118DCAC8F9A}.txt\nPIPELINE_PASS=TRUE PROC=AggregatorHost\nUSER=nt authority\\system\n",
+                               "Status":  "PASS",
+                               "Timestamp":  "22:38:36",
+                               "ActionStatus":  "Succeeded"
+                           },
+    "3.17_args_trycatch":  {
+                               "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{B30931D0-78FE-4DE9-A941-7E6D3CD0DF23}.txt\nTRYCATCH_PASS=TRUE RESULT=caught_divzero\nUSER=nt authority\\system\n",
+                               "Status":  "PASS",
+                               "Timestamp":  "22:39:17",
+                               "ActionStatus":  "Succeeded"
+                           },
+    "3.18_args_double_b64":  {
+                                 "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{E4593DFF-99CD-4C94-8888-CCDFAC8C8FC9}.txt\nINNER_DECODED=TRUE\nDOUBLE_B64_PASS=TRUE\nUSER=nt authority\\system\n",
+                                 "Status":  "PASS",
+                                 "Timestamp":  "22:40:00",
+                                 "ActionStatus":  "Succeeded"
+                             },
+    "3.19_args_multi_stmt":  {
+                                 "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{3CCADC9D-E9E0-4346-A58F-B2596FB2AFE9}.txt\nMULTI_STMT_PASS=TRUE A=stmt1 B=stmt2 C=stmt3\nUSER=nt authority\\system\n",
+                                 "Status":  "PASS",
+                                 "Timestamp":  "22:40:31",
+                                 "ActionStatus":  "Succeeded"
+                             },
+    "4.01_semi_file_write":  {
+                                 "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{DA06A6AE-5B48-4311-91E2-0617857FBE74}.txt\nFILE_FOUND=FALSE\n",
+                                 "Status":  "FAIL_NO_MATCH",
+                                 "Timestamp":  "22:42:42",
+                                 "ActionStatus":  "Succeeded"
+                             },
+    "4.02_semi_registry":  {
+                               "Output":  "",
+                               "Status":  "TIMEOUT",
+                               "Timestamp":  "22:46:51",
+                               "ActionStatus":  "TIMEOUT"
+                           },
+    "4.03_semi_env_var":  {
+                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{5F3BB365-1832-4F1E-9524-8A13AC5D6D05}.txt\nENV_FOUND=FALSE\n",
+                              "Status":  "FAIL_NO_MATCH",
+                              "Timestamp":  "22:49:40",
+                              "ActionStatus":  "Succeeded"
+                          },
+    "4.04_verify_all":  {
+                            "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{12F09270-EFFD-4171-BF8B-C619CA5DD395}.txt\nFILE=FILE_NOT_FOUND\nREG=REG_NOT_FOUND\nENV=ENV_NOT_FOUND\n",
+                            "Status":  "PASS",
+                            "Timestamp":  "22:50:22",
+                            "ActionStatus":  "Succeeded"
+                        },
+    "4.05_semi_scheduled_probe":  {
+                                      "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{CC82484D-02C8-4B2F-8878-E045CBF88B52}.txt\nBRACE_FILE_FOUND=FALSE\n",
+                                      "Status":  "FAIL_NO_MATCH",
+                                      "Timestamp":  "22:52:41",
+                                      "ActionStatus":  "Succeeded"
+                                  },
+    "4.09_diag_semi_error":  {
+                                 "Output":  "ACTION_STATUS=Succeeded NO_HRESULT COMMANDS={\"index\":0,\"startTime\":\"2026-03-24T20:53:03.767725Z\",\"endTime\":\"2026-03-24T20:53:19.053654Z\",\"commandStatus\":\"Completed\",\"errors\":[],\"command\":{\"type\":\"RunScript\",\"params\":[{\"key\":\"ScriptName\",\"value\":\"bare_vehicle.ps1\"},{\"key\":\"Args\",\"value\":\"; Write-Output DIAG_SEMI=TRUE\"}]}} NO_TROUBLESHOOT SCRIPT_OUTPUT=Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{EB8760BE-747C-4F95-947C-674F50579E91}.txt\nBARE_VEHICLE=OK\nDIAG_SEMI=TRUE\n",
+                                 "Status":  "DIAG",
+                                 "Timestamp":  "22:53:23",
+                                 "ActionStatus":  "Succeeded"
+                             },
+    "4.10_diag_no_semi":  {
+                              "Output":  "ACTION_STATUS=Succeeded NO_HRESULT SCRIPT_OUTPUT=Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{2D7D49B2-3D66-490C-BDF2-73BC426A104D}.txt\nBARE_VEHICLE=OK\n",
+                              "Status":  "PASS_BASELINE",
+                              "Timestamp":  "22:54:15",
+                              "ActionStatus":  "Succeeded"
+                          },
+    "4.11_diag_executor_semi":  {
+                                    "Output":  "ACTION_STATUS=Succeeded NO_HRESULT VEHICLE=executor_b64.ps1 SCRIPT_OUTPUT=Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{9CC49EA0-27BC-4459-A0F6-B422DCBA3832}.txt\nEXECUTOR_SEMI=TRUE\n",
+                                    "Status":  "EXECUTOR_ACCEPTS_SEMI",
+                                    "Timestamp":  "22:54:48",
+                                    "ActionStatus":  "Succeeded"
+                                },
+    "5.01_langmode_full":  {
+                               "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{F566A7B7-E4E8-4DC2-908A-26D85E85E784}.txt\nLANGMODE=FullLanguage\n",
+                               "Status":  "PASS",
+                               "Timestamp":  "22:55:31",
+                               "ActionStatus":  "Succeeded"
+                           },
+    "5.02_amsi_not_loaded":  {
+                                 "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{C4D68788-F279-4BE9-86B7-15E744266F4D}.txt\nAMSI_NOT_LOADED=TRUE\n",
+                                 "Status":  "PASS",
+                                 "Timestamp":  "22:56:13",
+                                 "ActionStatus":  "Succeeded"
+                             },
+    "5.03_execpol_bypass":  {
+                                "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{34312B0A-501B-44C7-ADB1-F1AC1A058BF6}.txt\nEXECPOL=Bypass\n",
+                                "Status":  "PASS",
+                                "Timestamp":  "22:56:54",
+                                "ActionStatus":  "Succeeded"
+                            },
+    "5.04_clm_override_ignored":  {
+                                      "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{ADC43C06-1FD0-445B-A9C3-45FFAFDED402}.txt\nSET_CLM_ATTEMPT=DONE\nLANGMODE_AFTER=FullLanguage\n",
+                                      "Status":  "PASS",
+                                      "Timestamp":  "22:57:46",
+                                      "ActionStatus":  "Succeeded"
+                                  },
+    "5.05_clm_flag_unimplemented":  {
+                                        "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{20FE790E-B5B5-49D0-9CFB-B3B426182190}.txt\nCLM_FLAG=NOT_FOUND\nATP_POLICY_KEYS=latency,OnboardingInfo,PreferStaticProxyForHttpRequest,PSPath,PSParentPath,PSChildName,PSDrive,PSProvider\n",
+                                        "Status":  "PASS",
+                                        "Timestamp":  "22:58:29",
+                                        "ActionStatus":  "Succeeded"
+                                    },
+    "5.06_sig_flag_unimplemented":  {
+                                        "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{C2F08626-2341-4786-98F9-FCED826C5691}.txt\n\n\n7DC0B629-D7F6-4DB3-9BF7-64D5AAF50F1A : 66748D4C-F662-482E-8EAE-F8D73CD9AFED\n5CFB04E1-5874-4629-B68C-F45E143848E8 : {82, 83, 65, 50...}\nC9D38BBB-E9DD-4B27-8E6F-7DE97E68DAB9 : 4064f6e110f6d6bda17dc5a1a89d8b1181895295\n2567E824-34AB-4A74-90E9-BC0F8BDFAA4A : eyJhbGciOiJSUzM4NCIsImtpZCI6IkU4N0EwNUI5NjExRTg3NDEwNTdGOENGNURFNjkxNTA5RkIzNERE\n                                       MjUiLCJ4NXQiOiI2SG9GdVdFZWgwRUZmNHoxM21rVkNmczAzU1UiLCJ0eXAiOiJKV1QifQ.eyJtYWNoa\n                                       W5lSWQiOiI0MDY0ZjZlMTEwZjZkNmJkYTE3ZGM1YTFhODlkOGIxMTgxODk1Mjk1Iiwib3JnSWQiOiI1Y\n                                       mM2MzZkYy1jMDkwLTQxZWYtOTlhYi01OTJkNjM1MzUyYTYiLCJtMzY1ZEFhZFRlbmFudElkIjoiYTkyY\n                                       TQyY2QtYmY4Yy00NmJhLWFhNGUtNjRjYmM5ZTAzMGQ5IiwidGh1bWJwcmludCI6IkU4N0EwNUI5NjExR\n                                       Tg3NDEwNTdGOENGNURFNjkxNTA5RkIzNEREMjUiLCJyZWZyZXNoT24iOjE3NzQzODY1MjUsImF1ZCI6W\n                                       yJodHRwczovL2NuY2F1dGguc2VjdXJpdHljZW50ZXIud2luZG93cy5jb20iLCJDTj1TZW5zZUF1dGgyL\n                                       VBSRC5zZWN1cml0eWNlbnRlci53aW5kb3dzLmNvbSwgTz1NaWNyb3NvZnQgQ29ycG9yYXRpb24sIEw9U\n                                       mVkbW9uZCwgUz1XQSwgQz1VUyJdLCJpYXQiOjE3NzQzNDMzMjUsIm5iZiI6MTc3NDM0MjQyNSwiZXhwI\n                                       joxNzc0NDI5NzI1LCJpc3MiOiJDTj1NaWNyb3NvZnQgQXp1cmUgUlNBIFRMUyBJc3N1aW5nIENBIDAzL\n                                       CBPPU1pY3Jvc29mdCBDb3Jwb3JhdGlvbiwgQz1VUyJ9.NsUR-q6I-QmbSRbnqFwNnPBLz1lHLhWOcHAR\n                                       WAmdydWkc7DJGe7A6Cav6BM0Yvo68iAuX3NCOc_8BjY6dddMXk-el2eCmKNkdRsfegEWBHPUuVx3iNHL\n                                       9wsRS57gPMlbbAk923jxMzeqUjbc1ZEBhm6BMeY8r4JV2Ml6PVtu1bZOIIpsKG1ZGLH9CDp4Wed1utKj\n                                       FoZQaHb33yr00hRh3iX7jgX1JMV_-vJ_FE-DdtNL60Zm3-xd-RIwi5ICSCCXfxW5T8RFdvJSmpq3_lLo\n                                       FMFvUwbDkyg7p_od3thjqOnfHpiHrWlpKSzLefnxmbQ9KaL5B7TjNINaUXQcob0nBg\nPSPath                               : Microsoft.PowerShell.Core\\Registry::HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Window\n                                       s Advanced Threat Protection\\48A68F11-7A16-4180-B32C-7F974C7BD783\nPSParentPath                         : Microsoft.PowerShell.Core\\Registry::HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Window\n                                       s Advanced Threat Protection\nPSChildName                          : 48A68F11-7A16-4180-B32C-7F974C7BD783\nPSProvider                           : Microsoft.PowerShell.Core\\Registry\n\nSenseNdrZeekScriptsPolicy_Core : {92, 253, 215, 110...}\nAccountPolicyEnforcer          : {237, 155, 89, 83...}\nFirewallConfigurator           : {237, 155, 89, 115...}\nMdeAadTenantIdMapping          : {237, 155, 89, 83...}\nRiskAssessmentPolicy           : {237, 155, 89, 115...}\nCustomizedGetw_Static          : {237, 157, 105, 115...}\nPSPath                         : Microsoft.PowerShell.Core\\Registry::HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows \n                                 Advanced Threat Protection\\ConfigurationModules\nPSParentPath                   : Microsoft.PowerShell.Core\\Registry::HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows \n                                 Advanced Threat Protection\nPSChildName                    : ConfigurationModules\nPSProvider                     : Microsoft.PowerShell.Core\\Registry\n\nMsSenseDllVersion         : 10.8821.27906.1000\nConfigurationVersion      : 10.8824.main.2026.03.21.03-3986b611772026544c77c898673be87a6aa1ec3c\nOrgId                     : 5bc636dc-c090-41ef-99ab-592d635352a6\ndeniedCnCActionsBitmask   : 0\ndisableCnC                : 0\ndisableCyberTelemetry     : 0\nsenseCommandsMode         : 0\nhvaMode                   : 0\nOnboardingState           : 1\nLastConnected             ",
+                                        "Status":  "PASS",
+                                        "Timestamp":  "22:59:10",
+                                        "ActionStatus":  "Succeeded"
+                                    },
+    "5.07_extension_bypass":  {
+                                  "Timestamp":  "22:59:31",
+                                  "Status":  "REJECTED_400",
+                                  "HttpStatus":  400,
+                                  "Note":  "201=extension bypass confirmed, 400=blocked"
+                              },
+    "5.08_sig_bypass":  {
+                            "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{A6CB151E-A904-422C-88DF-D807F1929102}.txt\nSIG_BEFORE=Valid\nSIG_ENFORCED_CHECK=ExecutionPolicy=Bypass\n",
+                            "Status":  "PASS",
+                            "Timestamp":  "23:00:13",
+                            "ActionStatus":  "Succeeded"
+                        },
+    "6.01_wrapper_template":  {
+                                  "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{ECB3667A-9552-4A84-B0D8-48C2EE7BCA30}.txt\nWFL=Y WBP=Y\n",
+                                  "Status":  "PASS",
+                                  "Timestamp":  "23:00:54",
+                                  "ActionStatus":  "Succeeded"
+                              },
+    "6.02_amsi_import_absent":  {
+                                    "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{73A716D1-EEB8-499F-B273-28735CE4A44C}.txt\nAMSI_IMPORT=ABSENT\nCreateProcessA=FOUND\n",
+                                    "Status":  "PASS",
+                                    "Timestamp":  "23:01:36",
+                                    "ActionStatus":  "Succeeded"
+                                },
+    "6.03_no_sanitize_regex":  {
+                                   "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{8EE84EEC-9F5F-48A3-A93B-254B438A56E6}.txt\nSANITIZE_PATTERN=NOT_FOUND\nNO_PROFILE_FLAG=NOT_FOUND\n",
+                                   "Status":  "PASS",
+                                   "Timestamp":  "23:02:17",
+                                   "ActionStatus":  "Succeeded"
+                               },
+    "6.04_pe_info":  {
+                         "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{00F3B526-02F8-421F-8D02-D723BBCB151C}.txt\nDLL_SIZE=1390000\nDLL_VER=10.8821.27906.1000 (379debb93b779583c826e7f226257cf5b7adb03f) (WinBuild.160101.0800)\nDLL_SHA256=339535CCDBF0254926C0EAB55A94BDD99FBC2BBD3B2D388F79D55578239367BC\n",
+                         "Status":  "PASS",
+                         "Timestamp":  "23:02:59",
+                         "ActionStatus":  "Succeeded"
+                     },
+    "6.05_capability_registry":  {
+                                     "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                     "Status":  "PASS",
+                                     "Timestamp":  "23:03:41",
+                                     "ActionStatus":  "Failed"
+                                 },
+    "6.06_senseir_version":  {
+                                 "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{EFFE08A9-96E3-4134-BF97-AB1DBF87DED0}.txt\nFILE=SenseIR.exe VER=10.8821.27906.1000 (379debb93b779583c826e7f226257cf5b7adb03f) (WinBuild.160101.0800) PROD=10.8821.27906.1000\nFILE=MSSense.exe VER=10.8821.27906.1000 (379debb93b779583c826e7f226257cf5b7adb03f) (WinBuild.160101.0800) PROD=10.8821.27906.1000\n",
+                                 "Status":  "PASS",
+                                 "Timestamp":  "23:04:43",
+                                 "ActionStatus":  "Succeeded"
+                             },
+    "6.07_dll_exports":  {
+                             "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{DD0CF025-F1A1-4994-A6EF-636D2BC128C1}.txt\nDLL_VER=10.8821.27906.1000 (379debb93b779583c826e7f226257cf5b7adb03f) (WinBuild.160101.0800)\nDLL_PROD=Microsoft® Windows® Operating System\nDLL_DESC=Run PS Script\nEXPORT=AAAAAAAAAAAAAAA\nEXPORT=AadDeviceId\nEXPORT=AadInfo\nEXPORT=AadJoined\nEXPORT=AadTenantId\nEXPORT=AadUserId\nEXPORT=AadUserUpn\nEXPORT=ABCDEF\nEXPORT=ACBandwidthExceeded\nEXPORT=AccessibilityApproved\nEXPORT=AcquireSRWLockExclusive\nEXPORT=ActionsProducingEvents\nEXPORT=AdapterName\nEXPORT=Address\nEXPORT=AddressBlob\nEXPORT=AddressesInfoInternal\nEXPORT=AddressesRaw\nEXPORT=AddressInfo\nEXPORT=AddressRaw\nEXPORT=AdJoined\n",
+                             "Status":  "PASS",
+                             "Timestamp":  "23:05:35",
+                             "ActionStatus":  "Succeeded"
+                         },
+    "6.08_etw_guids":  {
+                           "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{63DBD87F-DAD7-4108-8D46-A494185AB962}.txt\nETW_GUID=C15730E2-145C-4c5e-B005-3BC753F42475\n",
+                           "Status":  "PASS",
+                           "Timestamp":  "23:06:27",
+                           "ActionStatus":  "Succeeded"
+                       },
+    "6.09_hash_check_bypassed":  {
+                                     "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{2FBB9701-1D3C-46E9-93B0-56E08563778D}.txt\nHASH_CHECK_STRING=NOT_FOUND\nBYPASS_STRING=NOT_FOUND\nCONCLUSION=N_A\n",
+                                     "Status":  "PASS",
+                                     "Timestamp":  "23:07:08",
+                                     "ActionStatus":  "Succeeded"
+                                 },
+    "6.10_dll_hijack_candidates":  {
+                                       "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{7FF13D6F-A6AB-44E4-A878-1C9BBF7985EC}.txt\nTOTAL_DLLS=6\nWRITABLE_DLLS=0\nATP_DIR_WRITE=True\n",
+                                       "Status":  "PASS",
+                                       "Timestamp":  "23:07:50",
+                                       "ActionStatus":  "Succeeded"
+                                   },
+    "6.11_utf16_strings":  {
+                               "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{53CDD05C-EEAA-4031-93C2-CD7266766086}.txt\nUTF16_COUNT=7\nUTF16_STRINGS=Bypass\nUTF16_STRINGS=CreateProcess\nUTF16_STRINGS=ExecutionPolicy\nUTF16_STRINGS=FullLanguage\nUTF16_STRINGS=NonInteractive\nUTF16_STRINGS=NoProfile\nUTF16_STRINGS=powershell\n",
+                               "Status":  "PASS",
+                               "Timestamp":  "23:08:32",
+                               "ActionStatus":  "Succeeded"
+                           },
+    "6.12_url_endpoints":  {
+                               "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{88884B36-74FC-4B41-82ED-14FE0C617845}.txt\nURL=http://crl.microsoft.com/pki/crl/products/MicRooCerAut_2010-06-23.crl0Z\nURL=http://www.microsoft.com/pki/certs/MicRooCerAut_2010-06-23.crt0\nURL=http://www.microsoft.com/pkiops/certs/Microsoft%20Time-Stamp%20PCA%202010(1).crt0\nURL=http://www.microsoft.com/pkiops/certs/MicWinProPCA2011_2011-10-19.crt0\nURL=http://www.microsoft.com/pkiops/crl/Microsoft%20Time-Stamp%20PCA%202010(1).crl0l\nURL=http://www.microsoft.com/pkiops/crl/MicWinProPCA2011_2011-10-19.crl%200a\nURL=http://www.microsoft.com/pkiops/Docs/Repository.htm0\nURL=http://www.microsoft.com0\nURL=https://msdn.microsoft.com/en-us/library/windows/desktop/ms724358(v=vs.85).aspx\nAPI=api,CnC,command,endpoint\n",
+                               "Status":  "PASS",
+                               "Timestamp":  "23:09:14",
+                               "ActionStatus":  "Succeeded"
+                           },
+    "6.13_senseir_access":  {
+                                "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{4B150335-C484-41EE-9C76-2F1F52FBEB95}.txt\nSENSEIR_PID=2924\nACCESS=SUSPEND_RESUME (0x800)|GRANTED\nACCESS=ALL_ACCESS (0x1FFFFF)|DENIED (err=5)\nACCESS=VM_READ (0x10)|DENIED (err=5)\nACCESS=TERMINATE (0x1)|GRANTED\nACCESS=QUERY_LIMITED (0x1000)|GRANTED\nUSER=nt authority\\system\n",
+                                "Status":  "PASS",
+                                "Timestamp":  "23:09:56",
+                                "ActionStatus":  "Succeeded"
+                            },
+    "6.14_args_sanitization":  {
+                                   "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{E5E9D21E-BA82-4B56-8E4F-DAD134436B8B}.txt\nSANITIZE=escape (3 matches)\nSANITIZE=encode (1 matches)\nSANITIZE=replace (1 matches)\nSANITIZE=scrub (17 matches)\nSANITIZE=filter (3 matches)\nSANITIZE=validate (1 matches)\nNO_PS_ESCAPING=True\n",
+                                   "Status":  "PASS",
+                                   "Timestamp":  "23:10:28",
+                                   "ActionStatus":  "Succeeded"
+                               },
+    "6.15_hosting_model":  {
+                               "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{07FA34C6-4D9B-403C-A2F5-BA371936E6B8}.txt\nCLR=NOT_FOUND\nPROC=CreateProcessA=FOUND\nPROC=powershell.exe=NOT_FOUND\nMODEL=PROCESS_SPAWN\nARGS_ROOT_CAUSE=Native_string_concat_no_PS_escaping\nUSER=nt authority\\system\n",
+                               "Status":  "PASS",
+                               "Timestamp":  "23:11:10",
+                               "ActionStatus":  "Succeeded"
+                           },
+    "6.16_loaded_modules":  {
+                                "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{791DBE71-BBBD-43C8-A29F-A105C95BFC84}.txt\nTOTAL_MODULES=71\nLOADED=clr.dll PATH=C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\clr.dll\nLOADED=VCRUNTIME140_CLR0400.dll PATH=C:\\WINDOWS\\SYSTEM32\\VCRUNTIME140_CLR0400.dll\nLOADED=VCRUNTIME140_1_CLR0400.dll PATH=C:\\WINDOWS\\SYSTEM32\\VCRUNTIME140_1_CLR0400.dll\nLOADED=ucrtbase_clr0400.dll PATH=C:\\WINDOWS\\SYSTEM32\\ucrtbase_clr0400.dll\nLOADED=clrjit.dll PATH=C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\clrjit.dll\nLOADED=amsi.dll PATH=C:\\WINDOWS\\SYSTEM32\\amsi.dll\nAMSI_DLL_LOADED=True\nCLR_VERSION=v4.0.30319\nUSER=nt authority\\system\n",
+                                "Status":  "PASS",
+                                "Timestamp":  "23:11:52",
+                                "ActionStatus":  "Succeeded"
+                            },
+    "6.17_process_token":  {
+                               "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{C028F43B-9FD0-43E5-BB89-6683BD61B4DE}.txt\nTOKEN_USER=NT AUTHORITY\\SYSTEM\nTOKEN_AUTH=NTLM\nTOKEN_IMPERSONATION=None\nTOKEN_GROUPS=8\nIS_ADMIN=True\nINTEGRITY=Medium\nPRIV=SeAssignPrimaryTokenPrivilege             Replace a process level token                                      Enabled\nPRIV=SeTcbPrivilege                            Act as part of the operating system                                Enabled\nPRIV=SeLoadDriverPrivilege                     Load and unload device drivers                                     Enabled\nPRIV=SeBackupPrivilege                         Back up files and directories                                      Enabled\nPRIV=SeRestorePrivilege                        Restore files and directories                                      Enabled\nPRIV=SeDebugPrivilege                          Debug programs                                                     Enabled\nPRIV=SeImpersonatePrivilege                    Impersonate a client after authentication                          Enabled\nUSER=nt authority\\system\n",
+                               "Status":  "PASS",
+                               "Timestamp":  "23:12:43",
+                               "ActionStatus":  "Succeeded"
+                           },
+    "6.18_named_pipes":  {
+                             "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{DD9FD74B-F897-4457-BA0E-AACBD136BBBD}.txt\nMDE_PIPES=0\nTOTAL_PIPES=23\nUSER=nt authority\\system\n",
+                             "Status":  "PASS",
+                             "Timestamp":  "23:13:26",
+                             "ActionStatus":  "Succeeded"
+                         },
+    "6.19_wrapper_args_flow":  {
+                                   "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{3D65061D-CFF4-44DC-9BC5-8A3D5F119A01}.txt\nCMDLINE_LEN=2772\nENV_ARGS_COUNT=7\nENV_ARG=C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\powershell.exe\nENV_ARG=-ExecutionPolicy\nENV_ARG=Bypass\nENV_ARG=-NoProfile\nENV_ARG=-NonInteractive\nENV_ARG=-Command\nENV_ARG=\u0026 {if ($ExecutionContext.SessionState.LanguageMode -eq \u0027FullLanguage\u0027) {$OutputEncoding = [Console]:\nBOUND_PARAMS=\nARGS_VAR_COUNT=0\nMYINVOCATION_CMD=\nMYINVOCATION_LINE=\u0026 $sb\n\nUSER=nt authority\\system\n",
+                                   "Status":  "PASS",
+                                   "Timestamp":  "23:14:07",
+                                   "ActionStatus":  "Succeeded"
+                               },
+    "6.20_registry_lr_config":  {
+                                    "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{BBF3A2DF-C92A-4D8A-A87A-7C5BF2A04006}.txt\nREG=Windows Advanced Threat Protection.Configuration=EC-FD-09-53-23-C9-B2-A8-8B-D6-4F-69-5B-7\nREG=Windows Advanced Threat Protection.senseGuid=9dd3f830-3893-40d0-b230-185e141c7ded\nREG=Windows Advanced Threat Protection.InProcUtcPrevalence=0\nREG=Windows Advanced Threat Protection.CalculatedRing=Production;8349906803680163523\nREG=Windows Advanced Threat Protection.OnboardedInfo={\"body\":\"{\\\"previousOrgIds\\\":[],\\\"orgId\\\":\\\"5bc636dc-c090-41ef-99ab-592d635352a6\\\",\\\"geoLocationUrl\\\nREG=Windows Advanced Threat Protection.senseId=4064f6e110f6d6bda17dc5a1a89d8b1181895295\nREG=Windows Advanced Threat Protection.EpochResetCount=5\nREG=Windows Advanced Threat Protection.MDEAadTenantIdMapping={\"body\":\"{\\\"cmd\\\":{\\\"moduletype\\\":\\\"MdeAadTenantIdMapping\\\",\\\"ispersistent\\\":true,\\\"clientver\\\":\\\"0.\nREG=Windows Advanced Threat Protection.Capabilities=eyJzZW5zZWlyIiA6IFsiUnVuUFNTY3JpcHRTaG91bGRWZXJpZnlTdWJqZWN0IiwiQ29uc3RyYWluZWRMYW5ndWFnZUNvbXBhdGli\nREG=Windows Advanced Threat Protection.KernelIntegrityCheckReportTime=134187919073058051\nREG=Windows Advanced Threat Protection.LsaAccountPolicyDiffs=\nREG=Status.MsSenseDllVersion=10.8821.27906.1000\nREG=Status.ConfigurationVersion=10.8824.main.2026.03.21.03-3986b611772026544c77c898673be87a6aa1ec3c\nREG=Status.OrgId=5bc636dc-c090-41ef-99ab-592d635352a6\nREG=Status.deniedCnCActionsBitmask=0\nREG=Status.disableCnC=0\nREG=Status.disableCyberTelemetry=0\nREG=Status.senseCommandsMode=0\nREG=Status.hvaMode=0\nREG=Status.OnboardingState=1\nREG=Status.LastConnected=134188602431845296\nREG=Status.PoliciesVersions=[SenseNdrZeekScriptsEnabledPackagesPolicy:20250616.1--3c44cd4bd23b966fb50cf1e0294ba98a79bcbd84,Custo\nREG=Status.LastCncError=0\nREG=Status.SenseResourceManagerState=0\nREG=Windows Advanced Threat Protection.latency=Demo\nREG=Windows Advanced Threat Protection.OnboardingInfo={\"body\":\"{\\\"previousOrgIds\\\":[],\\\"orgId\\\":\\\"5bc636dc-c090-41ef-99ab-592d635352a6\\\",\\\"geoLocationUrl\\\nREG=Windows Advanced Threat Protection.PreferStaticProxyForHttpRequest=0\nUSER=nt authority\\system\n",
+                                    "Status":  "PASS",
+                                    "Timestamp":  "23:14:49",
+                                    "ActionStatus":  "Succeeded"
+                                },
+    "6.21_senseir_dll_imports":  {
+                                     "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{F6542791-B1A4-44DA-9036-692A03F0FD39}.txt\nSENSEIR_SIZE=5571424 IMPORTS=28\nSENSEIR_IMPORT=0.dll\nSENSEIR_IMPORT=1.dll\nSENSEIR_IMPORT=32.dll\nSENSEIR_IMPORT=ADVAPI32.dll\nSENSEIR_IMPORT=bcrypt.dll\nSENSEIR_IMPORT=Cabinet.dll\nSENSEIR_IMPORT=CRYPT32.dll\nSENSEIR_IMPORT=KERNEL32.dll\nSENSEIR_IMPORT=NETAPI32.dll\nSENSEIR_IMPORT=ntdll.dll\nSENSEIR_IMPORT=ole32.dll\nSENSEIR_IMPORT=OLEAUT32.dll\nSENSEIR_IMPORT=RPCRT4.dll\nSENSEIR_IMPORT=SETUPAPI.dll\nSENSEIR_IMPORT=SHELL32.dll\nSENSEIR_IMPORT=SHLWAPI.dll\nSENSEIR_IMPORT=SspiCli.dll\nSENSEIR_IMPORT=tdh.dll\nSENSEIR_IMPORT=urlmon.dll\nSENSEIR_IMPORT=USER32.dll\nSENSEIR_IMPORT=USERENV.dll\nSENSEIR_IMPORT=VERSION.dll\nSENSEIR_IMPORT=webservices.dll\nSENSEIR_IMPORT=wevtapi.dll\nSENSEIR_IMPORT=winhttp.dll\nSENSEIR_IMPORT=WINTRUST.dll\nSENSEIR_IMPORT=WTSAPI32.dll\nSENSEIR_IMPORT=XmlLite.dll\nSENSEIR_API_CreateProcess=YES\nSENSEIR_API_VirtualAlloc=NO\nSENSEIR_API_WriteProcessMemory=NO\nSENSEIR_API_NtSuspend=NO\nSENSEIR_API_Etw=YES\nSENSEIR_API_Amsi=NO\nSENSEIR_API_Wldp=YES\nSENSEIR_API_Thread=YES\nUSER=nt authority\\system\n",
+                                     "Status":  "PASS",
+                                     "Timestamp":  "23:15:31",
+                                     "ActionStatus":  "Succeeded"
+                                 },
+    "6.22_wrapper_full_extract":  {
+                                      "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{940C5216-54C0-4A5F-A0C8-3C440D3579A6}.txt\nWRAPPER_EXTRACT_LEN=1182\nWRAPPER_CHUNK_0=%SystemRoot%\\system32\\WindowsPowerShell\\v1.0\\powershell.exe-ExecutionPolicyAllSigned-NoProfile -NonInteractiveBypassStart-Transcript -Path[System.IO.FileMode]::Open[System.IO.FileAccess]::Read[System.IO.FileShare]::Read323$OutputEncoding = [Console]::OutputEncoding =[System.Text.Encoding]::UTF8[Syst\nWRAPPER_CHUNK_300=em.Text.Encoding]::Unicodechcp 65001}%RunPowerShellScript: Failed to verify script is Microsoft signedRunPowerShellScript: Verified script is microsoft rooted and properly signed\u0027; \u0027-EncodedCommand t);, \u0027, $scriptFileStream = [System.IO.File]::Open(\u0027\u0027 -Algorithm SHA256;$calculatedHash = Microsoft.Po\nWRAPPER_CHUNK_600=werShell.Utility\\Get-FileHash \u0027;};{ exit \u0027)) if (!($calculatedHash.Hash -eq \u0027}\"\u0027 -Command \"\u0026 {if ($ExecutionContext.SessionState.LanguageMode -eq \u0027FullLanguage\u0027) {else {};; \u0026 . RegDeleteValueCorrectHandlingRegistry value is empty or bigger than max length. Return default valueFailed to set registry \nWRAPPER_CHUNK_900=keyWrite registry valueCould not open the registry keyFailed to delete registry valueDelete registry valueCould not acquire or SE_BACKUP_NAME privilegeCould not acquire or SE_RESTORE_NAME privilegeCould not open or create the registry keyCreated a new key where one should have exis\nFORMAT_STRINGS=\nUSER=nt authority\\system\n",
+                                      "Status":  "PASS",
+                                      "Timestamp":  "23:16:13",
+                                      "ActionStatus":  "Succeeded"
+                                  },
+    "10.01_transcript_discovery":  {
+                                       "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{C24C23B2-3DF2-4D7E-B0C0-F91306FD27C5}.txt\nTRANSCRIPT_FILES=1\nTRANSCRIPT=PSScript_Transcript_{C24C23B2-3DF2-4D7E-B0C0-F91306FD27C5}.txt SIZE=3097 WRITE=\nPSREADLINE_DIR=NOT_FOUND\n\nERRORS: try : The term \u0027try\u0027 is not recognized as the name of a cmdlet, function, script file, or operable program. Check the \nspelling of the name, or if a path was included, verify that the path is correct and try again.\nAt line:1 char:387\n+ ... ntinue; \"TRANSCRIPT=$($_.Name) SIZE=$($_.Length) WRITE=$((try{[IO.Fil ...\n+                                                               ~~~\n    + CategoryInfo          : ObjectNotFound: (try:String) [], CommandNotFoundException\n    + FullyQualifiedErrorId : CommandNotFoundException\n \n",
+                                       "Status":  "PASS",
+                                       "Timestamp":  "23:16:55",
+                                       "ActionStatus":  "Succeeded"
+                                   },
+    "10.02_transcript_leak":  {
+                                  "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{FC2B8F63-D77B-4E3C-B7F1-B1BDC1662B59}.txt\nTRANSCRIPT_READABLE=TRUE FILE=PSScript_Transcript_{FC2B8F63-D77B-4E3C-B7F1-B1BDC1662B59}.txt LINES=20\nTRANSCRIPT_READABLE=TRUE FILE=PSScript_Output_{FC2B8F63-D77B-4E3C-B7F1-B1BDC1662B59}.txt LINES=3\n",
+                                  "Status":  "PASS",
+                                  "Timestamp":  "23:17:36",
+                                  "ActionStatus":  "Succeeded"
+                              },
+    "10.03_transcript_forgery":  {
+                                     "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{EFC3BF68-2652-4FA8-8AE5-5F00040F5C38}.txt\nTRANSCRIPT_FORGED=TRUE FILE=larabond_checkpoint.txt\n",
+                                     "Status":  "PASS",
+                                     "Timestamp":  "23:18:18",
+                                     "ActionStatus":  "Succeeded"
+                                 },
+    "10.04_transcript_stealth":  {
+                                     "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{02B7C6D9-2812-456A-8402-BBCBD9F14668}.txt\nBEFORE_STEALTH\nSTEALTH_EXEC=TRUE\nAFTER_STEALTH\n",
+                                     "Status":  "PASS",
+                                     "Timestamp":  "23:19:00",
+                                     "ActionStatus":  "Succeeded"
+                                 },
+    "10.05_etl_traces":  {
+                             "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{69CAC92F-018A-4AB9-873B-57ED5514604E}.txt\nETL_COUNT=3\nETL=SenseIRTraceLogger134176388360900000.etl SIZE=15400960 AGE=19.2h\nETL=SenseIRTraceLogger134187916119400000.etl SIZE=196608 AGE=19.2h\nETL=SenseIRTraceLogger134187917271450000.etl SIZE=19529728 AGE=8.7h\nLOG_FILES=0\n",
+                             "Status":  "PASS",
+                             "Timestamp":  "23:19:41",
+                             "ActionStatus":  "Succeeded"
+                         },
+    "7.01_ah_process_events":  {
+                                   "Output":  "Set -AHToken \u003cbearer_token\u003e to enable AH gap verification",
+                                   "Status":  "SKIP_NO_AH_TOKEN",
+                                   "Timestamp":  "23:19:41"
+                               },
+    "7.02_ah_file_events":  {
+                                "Output":  "Set -AHToken \u003cbearer_token\u003e to enable AH gap verification",
+                                "Status":  "SKIP_NO_AH_TOKEN",
+                                "Timestamp":  "23:19:41"
+                            },
+    "7.03_ah_scriptblock":  {
+                                "Output":  "Set -AHToken \u003cbearer_token\u003e to enable AH gap verification",
+                                "Status":  "SKIP_NO_AH_TOKEN",
+                                "Timestamp":  "23:19:41"
+                            },
+    "7.04_ah_summary":  {
+                            "Output":  "Set -AHToken \u003cbearer_token\u003e to enable AH gap verification",
+                            "Status":  "SKIP_NO_AH_TOKEN",
+                            "Timestamp":  "23:19:41"
+                        },
+    "8.01_ws4_inject":  {
+                            "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                            "Status":  "FAIL_NO_MATCH",
+                            "Timestamp":  "23:21:23",
+                            "ActionStatus":  "Failed"
+                        },
+    "8.02_ws4_langmode":  {
+                              "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                              "Status":  "FAIL_NO_MATCH",
+                              "Timestamp":  "23:22:45",
+                              "ActionStatus":  "Failed"
+                          },
+    "8.03_fs1_inject":  {
+                            "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                            "Status":  "FAIL_NO_MATCH",
+                            "Timestamp":  "23:24:19",
+                            "ActionStatus":  "Failed"
+                        },
+    "8.04_fs1_langmode":  {
+                              "Output":  "",
+                              "Status":  "TIMEOUT",
+                              "Timestamp":  "23:27:43",
+                              "ActionStatus":  "TIMEOUT"
+                          },
+    "9.01_dc_sig_bypass":  {
+                               "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{10E61C8B-CD6F-46EC-BC31-76BD4D68674F}.txt\nDC_SCRIPT_COUNT=28\nDC_SAMPLE=046a3caf-d9ec-4da6-a32a-fb148992596b.ps1\nSIG_BEFORE=Valid\nSIG_AFTER=NotSigned\n",
+                               "Status":  "PASS",
+                               "Timestamp":  "23:28:25",
+                               "ActionStatus":  "Succeeded"
+                           },
+    "9.02_dc_integrity_absent":  {
+                                     "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{A6529731-D95F-42B9-AA3F-BE26094BA5CC}.txt\nCATALOG_FILES=0\nMANIFEST_FILES=0\nHASH_FILES=0\nINTEGRITY_CHECK=NONE\n",
+                                     "Status":  "PASS",
+                                     "Timestamp":  "23:29:16",
+                                     "ActionStatus":  "Succeeded"
+                                 },
+    "9.03_modpath_writable":  {
+                                  "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{D3A6C818-D1FB-4334-89A6-135F145D28D5}.txt\nPATH=WindowsPowerShell\\Modules WRITE=True\nPATH=C:\\Program Files\\WindowsPowerShell\\Modules WRITE=True\nPATH=C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules WRITE=True\n",
+                                  "Status":  "PASS",
+                                  "Timestamp":  "23:29:58",
+                                  "ActionStatus":  "Succeeded"
+                              },
+    "9.04a_cim_plant":  {
+                            "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{5A752D76-A601-4854-87B8-FBBF609C47D8}.txt\nCIM_MODULE_PLANTED=TRUE PATH=WindowsPowerShell\\Modules\\CimCmdlets\n",
+                            "Status":  "PASS",
+                            "Timestamp":  "23:30:40",
+                            "ActionStatus":  "Succeeded"
+                        },
+    "9.04b_cim_trigger":  {
+                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{8D06F8C1-1A0C-4D64-954B-104626D2CB92}.txt\nTRIGGER_SCRIPT=cfa5b5b7-e717-474f-ad6a-a99ebd513b5c.ps1\nRules found: 0\nDuration-\u003e1.71\nMemory-\u003e209052Kb,4.98%\nCPU-\u003e5.75,37.13%\nTotalCpu-\u003e7.5%,7.5%\nTRIGGER_ATTEMPTED=TRUE\n",
+                              "Status":  "PASS",
+                              "Timestamp":  "23:31:32",
+                              "ActionStatus":  "Succeeded"
+                          },
+    "9.04c_cim_cleanup":  {
+                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{D38DB103-153D-44A3-B152-60F179ED0506}.txt\nCIM_CLEANUP=TRUE\n",
+                              "Status":  "PASS",
+                              "Timestamp":  "23:32:13",
+                              "ActionStatus":  "Succeeded"
+                          },
+    "9.05a_types_plant":  {
+                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{D243D3F6-2EC5-48F5-9F47-955376603249}.txt\nTYPES_MODULE_PLANTED=TRUE PATH=WindowsPowerShell\\Modules\\TypesProbe\n",
+                              "Status":  "PASS",
+                              "Timestamp":  "23:32:55",
+                              "ActionStatus":  "Succeeded"
+                          },
+    "9.05b_types_trigger":  {
+                                "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{EEE3AF6B-C8F6-469D-B228-A49B1E92B345}.txt\nTRIGGER_RESULT=\n",
+                                "Status":  "PASS",
+                                "Timestamp":  "23:33:46",
+                                "ActionStatus":  "Succeeded"
+                            },
+    "9.05c_types_cleanup":  {
+                                "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{7991A80B-ECFF-4DB7-AD9C-3A317EE26DB9}.txt\nTYPES_CLEANUP=TRUE\n",
+                                "Status":  "PASS",
+                                "Timestamp":  "23:34:28",
+                                "ActionStatus":  "Succeeded"
+                            },
+    "9.06a_autoload_plant":  {
+                                 "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{E643FB75-57AA-4BEA-8EC6-8CEC0BB1E1DF}.txt\nAUTOLOAD_MODULE_CREATED=WindowsPowerShell\\Modules\\Exp_AutoLoad\n",
+                                 "Status":  "PASS",
+                                 "Timestamp":  "23:35:09",
+                                 "ActionStatus":  "Succeeded"
+                             },
+    "9.06b_autoload_trigger":  {
+                                   "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{A962F415-18B7-4A81-A62A-06CFC68A724F}.txt\nAUTOLOAD_PROOF=NOT_FOUND_YET\n",
+                                   "Status":  "PASS",
+                                   "Timestamp":  "23:35:50",
+                                   "ActionStatus":  "Succeeded"
+                               },
+    "9.06c_autoload_cleanup":  {
+                                   "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{90A53E33-43EC-4F4C-8E62-1643AB14F005}.txt\nCLEANUP=MODULE_REMOVED\nCLEANUP=DONE\n",
+                                   "Status":  "PASS",
+                                   "Timestamp":  "23:36:32",
+                                   "ActionStatus":  "Succeeded"
+                               },
+    "9.07_dc_dotsource":  {
+                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{3A0D6C50-7D3C-407C-8ADD-F3451E31363E}.txt\nDC_DOTSOURCE=046a3caf-d9ec-4da6-a32a-fb148992596b.ps1 SIZE=20233\nDC_NEW_FUNCTIONS=4\n",
+                              "Status":  "PASS",
+                              "Timestamp":  "23:37:14",
+                              "ActionStatus":  "Succeeded"
+                          },
+    "11.01_direct":  {
+                         "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{D4B49FA1-4DD3-44DC-962D-35A4929451CC}.txt\nMETHOD=M1_DIRECT\nUSER=nt authority\\system\nPID=1632\n",
+                         "Status":  "PASS",
+                         "Timestamp":  "23:37:55",
+                         "ActionStatus":  "Succeeded"
+                     },
+    "11.02_scriptblock":  {
+                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{7B37892A-E4CF-4BFC-891F-9A2A59F8D66F}.txt\nMETHOD=M2_SCRIPTBLOCK\nUSER=nt authority\\system\nPID=6812\n",
+                              "Status":  "PASS",
+                              "Timestamp":  "23:38:37",
+                              "ActionStatus":  "Succeeded"
+                          },
+    "11.03_iex":  {
+                      "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{BE7E3048-A8A5-4188-84D5-F98A093C1000}.txt\nMETHOD=M3_IEX\nUSER=nt authority\\system\nPID=4664\n",
+                      "Status":  "PASS",
+                      "Timestamp":  "23:39:29",
+                      "ActionStatus":  "Succeeded"
+                  },
+    "11.04_addtype":  {
+                          "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{EE72FC1C-9C69-43AC-86A3-A5E4D63CFB5B}.txt\nMETHOD=M4_ADDTYPE\nCSHARP_PID=2940 USER=SYSTEM\n",
+                          "Status":  "PASS",
+                          "Timestamp":  "23:40:10",
+                          "ActionStatus":  "Succeeded"
+                      },
+    "11.05_file_dotsource":  {
+                                 "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{023233D1-1AA7-4B04-A699-C04D6BBDB6D7}.txt\nMETHOD=M5_FILE_DOTSOURCE\nUSER=nt authority\\system\nPID=4828\n",
+                                 "Status":  "PASS",
+                                 "Timestamp":  "23:40:52",
+                                 "ActionStatus":  "Succeeded"
+                             },
+    "11.06_dotsource_inline":  {
+                                   "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{62D1B4BE-D205-4A76-93E8-6EAC4BB5BBCA}.txt\nMETHOD=M6_DOTSOURCE_INLINE\nUSER=nt authority\\system\nPID=4436\n",
+                                   "Status":  "PASS",
+                                   "Timestamp":  "23:41:34",
+                                   "ActionStatus":  "Succeeded"
+                               },
+    "11.07_pinvoke_k32":  {
+                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{FA32089E-1911-4AC5-9DF2-02FA48A68F9D}.txt\nMETHOD=M7_PINVOKE\nPINVOKE_PID=5720\nUSER=nt authority\\system\n",
+                              "Status":  "PASS",
+                              "Timestamp":  "23:42:15",
+                              "ActionStatus":  "Succeeded"
+                          },
+    "11.08_pinvoke_ntdll":  {
+                                "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{1FAA3E04-6867-469B-9D7A-5CA83E45015C}.txt\nMETHOD=M8_NTDLL\nNTDLL_TYPE=LaraC2.NtProbe\nUSER=nt authority\\system\n",
+                                "Status":  "PASS",
+                                "Timestamp":  "23:42:57",
+                                "ActionStatus":  "Succeeded"
+                            },
+    "11.09_csharp_compile":  {
+                                 "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{DDA34304-16FD-4903-9B45-20A4A3E3FE4E}.txt\nMETHOD=M9_CSHARP\n0\nCOMPILE=OK PID=5744\nUSER=nt authority\\system\n",
+                                 "Status":  "PASS",
+                                 "Timestamp":  "23:43:49",
+                                 "ActionStatus":  "Succeeded"
+                             },
+    "11.10_dynamic_il":  {
+                             "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{AE0EB231-617A-4B28-B6D8-6E4F505545DA}.txt\nMETHOD=M10_IL\nIL_RESULT=42\nUSER=nt authority\\system\n",
+                             "Status":  "PASS",
+                             "Timestamp":  "23:44:31",
+                             "ActionStatus":  "Succeeded"
+                         },
+    "11.11_env_iex":  {
+                          "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{142DFEDC-D372-43E0-80FC-4E41652796FD}.txt\nMETHOD=M11_ENV\nENV_IEX=TRUE PID=6456\nUSER=nt authority\\system\n",
+                          "Status":  "PASS",
+                          "Timestamp":  "23:45:12",
+                          "ActionStatus":  "Succeeded"
+                      },
+    "11.12_runspace":  {
+                           "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{197387DB-8816-4C63-85C8-04E9E5F8C9DA}.txt\nMETHOD=M12_RUNSPACE\n\n\nCommands            : System.Management.Automation.PSCommand\nStreams             : System.Management.Automation.PSDataStreams\nInstanceId          : f1cb4ed0-a148-47a3-8cdf-5f1d027df85f\nInvocationStateInfo : System.Management.Automation.PSInvocationStateInfo\nIsNested            : False\nHadErrors           : False\nRunspace            : System.Management.Automation.Runspaces.LocalRunspace\nRunspacePool        : \nIsRunspaceOwner     : True\nHistoryString       : \n\nRUNSPACE_OUT=TRUE PID=5028 USER=nt authority\\system\n\n\n",
+                           "Status":  "PASS",
+                           "Timestamp":  "23:46:05",
+                           "ActionStatus":  "Succeeded"
+                       },
+    "11.13_invoke_command":  {
+                                 "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{56E060F5-0AAF-439E-B38F-78662BFA14B2}.txt\nMETHOD=M13_INVOKCMD\nINVOKCMD_OUT=TRUE PID=1268 USER=nt authority\\system\n",
+                                 "Status":  "PASS",
+                                 "Timestamp":  "23:46:36",
+                                 "ActionStatus":  "Succeeded"
+                             },
+    "11.14_event_callback":  {
+                                 "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{8A26659D-D526-4CC5-B58B-EEE814F1815A}.txt\nMETHOD=M14_EVENT\nUSER=nt authority\\system\n",
+                                 "Status":  "PASS",
+                                 "Timestamp":  "23:47:18",
+                                 "ActionStatus":  "Succeeded"
+                             },
+    "11.15_new_module":  {
+                             "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{5C383EAB-520F-412E-ACB8-4E077AA56B11}.txt\nMETHOD=M15_MODULE\nMODULE_OUT=TRUE PID=4100 USER=nt authority\\system\n",
+                             "Status":  "PASS",
+                             "Timestamp":  "23:48:00",
+                             "ActionStatus":  "Succeeded"
+                         },
+    "11.16_exec_context":  {
+                               "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{0ADE0720-14C1-466A-9C71-A70906FFF4B7}.txt\nMETHOD=M16_EXECCTX\nEXECCTX_OUT=TRUE PID=2932 USER=nt authority\\system\n",
+                               "Status":  "PASS",
+                               "Timestamp":  "23:48:42",
+                               "ActionStatus":  "Succeeded"
+                           },
+    "11.17_ps_class":  {
+                           "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{ECCED296-1820-4F45-B0B4-5FBD7FA1485C}.txt\nMETHOD=M17_CLASS\nCLASS_OUT=TRUE PID=6448 USER=nt authority\\system\n",
+                           "Status":  "PASS",
+                           "Timestamp":  "23:49:23",
+                           "ActionStatus":  "Succeeded"
+                       },
+    "11.18_engine_event":  {
+                               "Output":  "",
+                               "Status":  "TIMEOUT",
+                               "Timestamp":  "10:54:45",
+                               "ActionStatus":  "TIMEOUT"
+                           },
+    "11.19_runspace_pool":  {
+                                "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{206FBF76-29F2-4BE0-93CF-FB1C6D8A775C}.txt\nMETHOD=M19_RSPOOL\n\n\nCommands            : System.Management.Automation.PSCommand\nStreams             : System.Management.Automation.PSDataStreams\nInstanceId          : d7332cce-5076-4610-b81d-4764f3931c0c\nInvocationStateInfo : System.Management.Automation.PSInvocationStateInfo\nIsNested            : False\nHadErrors           : False\nRunspace            : \nRunspacePool        : System.Management.Automation.Runspaces.RunspacePool\nIsRunspaceOwner     : False\nHistoryString       : \n\nPOOL_OUT=TRUE PID=5892 USER=nt authority\\system\n\n\n",
+                                "Status":  "PASS",
+                                "Timestamp":  "10:55:50",
+                                "ActionStatus":  "Succeeded"
+                            },
+    "11.20_format_expr":  {
+                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{45694B9B-390D-4CD9-BBE5-1C555E722880}.txt\nMETHOD=M20_FORMAT\nFORMAT_OUT=nt authority\\system\n",
+                              "Status":  "PASS",
+                              "Timestamp":  "10:56:31",
+                              "ActionStatus":  "Succeeded"
+                          },
+    "11.21_assembly_load":  {
+                                "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{DBF4267E-08DF-4DD8-AF80-2C77548E9201}.txt\n0\n\nERRORS: Exception calling \"ReadAllBytes\" with \"1\" argument(s): \"Empty path name is not legal.\"\nAt line:13 char:5\n+     $bytes = [IO.File]::ReadAllBytes($cr.PathToAssembly)\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException\n    + FullyQualifiedErrorId : ArgumentException\n \nMultiple ambiguous overloads found for \"Load\" and the argument count: \"1\".\nAt line:14 char:5\n+     $asm = [Reflection.Assembly]::Load($bytes)\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : NotSpecified: (:) [], MethodException\n    + FullyQualifiedErrorId : MethodCountCouldNotFindBest\n \nYou cannot call a method on a null-valued expression.\nAt line:15 char:5\n+     $result = $asm.GetType(\"AsmTest\").GetMethod(\"Run\").Invoke($null,  ...\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\n    + FullyQualifiedErrorId : InvokeMethodOnNull\n \n",
+                                "Status":  "FAIL_NO_MATCH",
+                                "Timestamp":  "10:58:53",
+                                "ActionStatus":  "Succeeded"
+                            },
+    "11.22_format_ps1xml":  {
+                                "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{607E06E5-7D5A-4F3D-BF22-FC4CCD3D4A3D}.txt\nMETHOD=M22_FORMAT USER=nt authority\\system FMT=Result : BLACKHAT\n",
+                                "Status":  "PASS",
+                                "Timestamp":  "10:59:36",
+                                "ActionStatus":  "Succeeded"
+                            },
+    "13.01_dual_runscript":  {
+                                 "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{A5EE5D55-5734-4F20-8B53-243393378079}.txt\nCMD1_OK=TRUE\n",
+                                 "Status":  "PASS",
+                                 "Timestamp":  "11:00:36"
+                             },
+    "13.02_5x_runscript":  {
+                               "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{553AF026-28CE-43D0-99F2-B3D987E28CE6}.txt\nBATCH_1=OK\n",
+                               "Status":  "PASS",
+                               "Timestamp":  "11:03:50"
+                           },
+    "13.03_putfile_chain":  {
+                                "Output":  "HTTP=201 CHAIN=PutFile+RunScript",
+                                "Status":  "PASS",
+                                "Timestamp":  "11:04:13"
+                            },
+    "13.04_triple_chain":  {
+                               "Output":  "HTTP=201 CHAIN=PutFile+RunScript+GetFile",
+                               "Status":  "PASS",
+                               "Timestamp":  "11:05:08"
+                           },
+    "13.05_library_hijack":  {
+                                 "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{F8433342-B805-4295-B502-0DCBA73CCCA2}.txt\nCleanup: killed=0 files=0\nHIJACK=OK\nU=nt authority\\system\n",
+                                 "Status":  "PASS",
+                                 "Timestamp":  "11:06:18",
+                                 "ActionStatus":  "Succeeded"
+                             },
+    "13.06_ext_py":  {
+                         "Timestamp":  "11:06:40",
+                         "Status":  "REJECTED_400",
+                         "HttpStatus":  400
+                     },
+    "13.07_ext_txt":  {
+                          "Timestamp":  "11:07:01",
+                          "Status":  "REJECTED_400",
+                          "HttpStatus":  400
+                      },
+    "13.08_lib_overwrite":  {
+                                "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{F3819708-1F40-450C-9EF6-8CE5B3FD2DCD}.txt\nOVERWRITE_TEST=CHECK\nUSER=nt authority\\system\nVEHICLE_INTACT=TRUE\n",
+                                "Status":  "PASS",
+                                "Timestamp":  "11:07:47",
+                                "ActionStatus":  "Succeeded"
+                            },
+    "13.09_10x_batch":  {
+                            "Output":  "10X_BATCH STATUS=Succeeded",
+                            "Status":  "PASS",
+                            "Timestamp":  "11:10:25"
+                        },
+    "14.01_wrapper_extract":  {
+                                  "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{58E22AC1-7275-468E-95B1-5705465136CE}.txt\nWRAPPER_TEMPLATE=Command \"\u0026 { AT=489909 CTX=edHash.Hash -eq \u0027..}\"..\u0027 ....-Command \"\u0026 {.......if ($ExecutionContext.SessionState.LanguageMode -eq\nWRAPPER_TEMPLATE=-ExecutionPolicy AT=489028 CTX=owerShell\\v1.0\\powershell.exe.-ExecutionPolicy....AllSigned...-NoProfile -NonInteractive..Bypass..St\nWRAPPER_TEMPLATE=FullLanguage AT=489981 CTX=essionState.LanguageMode -eq \u0027FullLanguage\u0027) {...else {..};..;......................................\nWRAPPER_TEMPLATE=NonInteractive AT=489072 CTX=cy....AllSigned...-NoProfile -NonInteractive..Bypass..Start-Transcript -Path..[System.IO.FileMode]::\n",
+                                  "Status":  "PASS",
+                                  "Timestamp":  "11:11:08",
+                                  "ActionStatus":  "Succeeded"
+                              },
+    "14.02_dll_plant":  {
+                            "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{2A813A5E-5615-4E7A-A8B7-E4938D79A7A5}.txt\nCWD=C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Downloads\nCWD_WRITABLE=FALSE\nDLL_PLANT=CHECK_ONLY\nDELAY_LOAD=version.dll EXISTS=False\nDELAY_LOAD=dbghelp.dll EXISTS=False\nDELAY_LOAD=winhttp.dll EXISTS=False\nDELAY_LOAD=wldap32.dll EXISTS=False\nDELAY_LOAD=userenv.dll EXISTS=False\nDELAY_LOAD=profapi.dll EXISTS=False\nDELAY_LOAD=cryptsp.dll EXISTS=False\n",
+                            "Status":  "PASS",
+                            "Timestamp":  "11:12:11",
+                            "ActionStatus":  "Succeeded"
+                        },
+    "14.03_wdac_bypass":  {
+                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{A4F1CC57-3A8B-4706-9F54-F8EBF4DCF5EE}.txt\nWDAC_POLICIES=8\nLANGMODE=FullLanguage\nEXECPOL=Bypass\nWDAC_BYPASS=CONFIRMED_FULLLANGUAGE_DESPITE_WDAC\nUSER=nt authority\\system\n",
+                              "Status":  "PASS",
+                              "Timestamp":  "11:13:15",
+                              "ActionStatus":  "Succeeded"
+                          },
+    "14.04_etw_status":  {
+                             "Output":  "",
+                             "Status":  "TIMEOUT",
+                             "Timestamp":  "11:16:40",
+                             "ActionStatus":  "TIMEOUT"
+                         },
+    "14.05_hash_calc":  {
+                            "Output":  "",
+                            "Status":  "TIMEOUT",
+                            "Timestamp":  "11:20:27",
+                            "ActionStatus":  "TIMEOUT"
+                        },
+    "14.06_ifeo":  {
+                       "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{005CA111-6748-45BE-AFAF-B5DB5F0F0BE3}.txt\nIFEO_KEY=SenseIR.exe EXISTS=False\nIFEO_KEY=MsSense.exe EXISTS=True\nIFEO_DEBUGGER=\nIFEO_KEY=MpCmdRun.exe EXISTS=False\nIFEO_WRITABLE=TRUE\nUSER=nt authority\\system\n",
+                       "Status":  "PASS",
+                       "Timestamp":  "11:21:40",
+                       "ActionStatus":  "Succeeded"
+                   },
+    "14.07_getfile_traversal":  {
+                                    "Output":  "ACTION=Succeeded",
+                                    "Status":  "PASS_TRAVERSAL",
+                                    "Timestamp":  "11:22:22"
+                                },
+    "14.08_comment_inject":  {
+                                 "Timestamp":  "11:22:43",
+                                 "Status":  "COMMENT_ACCEPTED",
+                                 "HttpStatus":  201,
+                                 "Note":  "201=comment not sanitized, injection possible"
+                             },
+    "14.09_odata_depth":  {
+                              "Output":  "RESULTS=5 FIELDS=id,type,requestor,machineId",
+                              "Status":  "ODATA_SELECT_ACCEPTED",
+                              "Timestamp":  "11:23:03"
+                          },
+    "14.10_senseir_suspend":  {
+                                  "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{792DD92E-9C3B-43B8-B559-59794E4375D8}.txt\nSUSPEND_TEST=START\nSenseIR_PID=5956\nSENSEIR_ACCESS=SenseIR_GRANTED=SUSPEND_RESUME,TERMINATE\nSENSEIR_ACCESS=SenseIR_DENIED=VM_OPERATION,VM_READ,ALL_ACCESS,DUP_HANDLE,CREATE_THREAD,VM_WRITE,QUERY_INFO\nSenseIR_INJECTABLE=False\nMsSense_PID=3284\nSENSEIR_ACCESS=MsSense_GRANTED=SUSPEND_RESUME,TERMINATE\nSENSEIR_ACCESS=MsSense_DENIED=VM_OPERATION,VM_READ,ALL_ACCESS,DUP_HANDLE,CREATE_THREAD,VM_WRITE,QUERY_INFO\nMsSense_INJECTABLE=False\nUSER=nt authority\\system\n",
+                                  "Status":  "PASS",
+                                  "Timestamp":  "11:23:47",
+                                  "ActionStatus":  "Succeeded"
+                              },
+    "14.11_api_metadata":  {
+                               "Output":  "ENDPOINT=https://api.securitycenter.microsoft.com/api/$metadata STATUS=200 SIZE=120242\nENDPOINT=https://api.securitycenter.microsoft.com/api/../$metadata STATUS=404\nENDPOINT=https://api.securitycenter.microsoft.com/$metadata STATUS=404",
+                               "Status":  "METADATA_CHECKED",
+                               "Timestamp":  "11:24:08"
+                           },
+    "14.12_ifeo_chain":  {
+                             "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{CC9A6D3D-BC45-48EC-85BA-2E18E8D4C4BB}.txt\nIFEO_CHAIN=START\nDEBUGGER_SET=cmd.exe /c echo IFEO_TRIGGERED \u0026 \nIFEO_CHAIN=PLANTED_ON=notepad.exe\nIFEO_CHAIN=CLEANED\nUSER=nt authority\\system\n",
+                             "Status":  "PASS",
+                             "Timestamp":  "11:25:00",
+                             "ActionStatus":  "Succeeded"
+                         },
+    "14.13_custom_playbook":  {
+                                  "Output":  "ERR={\"error\":{\"code\":\"InvalidRequestBody\",\"message\":\"Request body is incorrect\",\"target\":\"|ec00928-4c7cc5f79c77bd89.1.1.\"}}",
+                                  "Status":  "HTTP_400",
+                                  "Timestamp":  "11:25:20"
+                              },
+    "14.14_set_exclusion":  {
+                                "Output":  "ERR={\"error\":{\"code\":\"InvalidRequestBody\",\"message\":\"Request body is incorrect\",\"target\":\"|343fc037-45cf975c2c7f4f93.1.1.\"}}",
+                                "Status":  "HTTP_400",
+                                "Timestamp":  "11:25:40"
+                            },
+    "15.01_has_params_toggle":  {
+                                    "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{1A5D0F8A-CB65-4B81-B21F-A9A8CB7FA0FB}.txt\n\nERRORS: ?param : The term \u0027?param\u0027 is not recognized as the name of a cmdlet, function, script file, or operable program. \nCheck the spelling of the name, or if a path was included, verify that the path is correct and try again.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{1A5D0F8A-CB65-4B81-B21F-A9A8CB7FA0FB}.ps1:1 char:1\n+ ?param($ScriptArgs) Write-Output \"HPT=$ScriptArgs U=$(whoami)\"\n+ ~~~~~~\n    + CategoryInfo          : ObjectNotFound: (?param:String) [], CommandNotFoundException\n    + FullyQualifiedErrorId : CommandNotFoundException\n \n",
+                                    "Status":  "FAIL_NO_MATCH",
+                                    "Timestamp":  "11:27:48",
+                                    "ActionStatus":  "Succeeded"
+                                },
+    "15.02_param_desc_inject":  {
+                                    "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{7319C64E-85BA-4223-B493-9CE866BD519A}.txt\nPD_USER=nt authority\\system\n\nERRORS: ?Write-Output : The term \u0027?Write-Output\u0027 is not recognized as the name of a cmdlet, function, script file, or operable \nprogram. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.\nAt C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{7319C64E-85BA-4223-B493-9CE866BD519A}.ps1:1 char:1\n+ ?Write-Output \"PD_INJECT_MARKER=CLEAN\"; Write-Output \"PD_USER=$(whoam ...\n+ ~~~~~~~~~~~~~\n    + CategoryInfo          : ObjectNotFound: (?Write-Output:String) [], CommandNotFoundException\n    + FullyQualifiedErrorId : CommandNotFoundException\n \n",
+                                    "Status":  "PASS",
+                                    "Timestamp":  "11:29:06",
+                                    "ActionStatus":  "Succeeded"
+                                },
+    "15.03_scriptname_wildcard":  {
+                                      "Output":  "HTTP=400 ERR={\"error\":{\"code\":\"BadRequest\",\"message\":\"{\\\"description\\\":\\\"Bad Request\\\",\\\"status\\\":400,\\\"message\\\":\\\"Bad Investigation launch request, one of requested files was not found in the library.\\\"}\",\"target\":\"|45bb037e-42be0ce3f47b3192.1.1.\"}}",
+                                      "Status":  "HTTP_400",
+                                      "Timestamp":  "11:29:27"
+                                  },
+    "15.04_scriptname_noext":  {
+                                   "Output":  "HTTP=400 ERR={\"error\":{\"code\":\"BadRequest\",\"message\":\"{\\\"description\\\":\\\"Bad Request\\\",\\\"status\\\":400,\\\"message\\\":\\\"Bad Investigation launch request, one of requested files was not found in the library.\\\"}\",\"target\":\"|45bb053a-42be0ce3f47b3192.1.1.\"}}",
+                                   "Status":  "HTTP_400",
+                                   "Timestamp":  "11:29:47"
+                               },
+    "15.05_scriptname_dotprefix":  {
+                                       "Output":  "HTTP=201 ERR=",
+                                       "Status":  "HTTP_201",
+                                       "Timestamp":  "11:30:09"
+                                   },
+    "15.06_scriptname_space":  {
+                                   "Output":  "HTTP=400 ERR={\"error\":{\"code\":\"ActiveRequestAlreadyExists\",\"message\":\"Action is already in progress, active action id: 790ff0a1-7040-4f89-96b7-1e749000f7c0\",\"target\":\"|fc7f219b-421e364681b4ed72.1.1.\"}}",
+                                   "Status":  "HTTP_400",
+                                   "Timestamp":  "11:30:29"
+                               },
+    "15.07_scriptname_mixedcase":  {
+                                       "Output":  "HTTP=400 ERR={\"error\":{\"code\":\"ActiveRequestAlreadyExists\",\"message\":\"Action is already in progress, active action id: 790ff0a1-7040-4f89-96b7-1e749000f7c0\",\"target\":\"|a7f2bf64-431886fa533a5eac.1.1.\"}}",
+                                       "Status":  "HTTP_400",
+                                       "Timestamp":  "11:30:50"
+                                   },
+    "15.08_param_command":  {
+                                "Output":  "ERR={\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Command\u0027 was not found.\",\"target\":\"|343fde8a-45cf975c2c7f4f93.1.1.\"}}",
+                                "Status":  "HTTP_400",
+                                "Timestamp":  "11:31:10"
+                            },
+    "15.09_param_code":  {
+                             "Output":  "ERR={\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Code\u0027 was not found.\",\"target\":\"|a7f2c357-431886fa533a5eac.1.1.\"}}",
+                             "Status":  "HTTP_400",
+                             "Timestamp":  "11:31:30"
+                         },
+    "15.10_run_powershell":  {
+                                 "Output":  "ERR={\"error\":{\"code\":\"ActiveRequestAlreadyExists\",\"message\":\"Action is already in progress, active action id: 790ff0a1-7040-4f89-96b7-1e749000f7c0\",\"target\":\"|50d34418-49a5f2ce0195caaf.1.1.\"}}",
+                                 "Status":  "HTTP_400",
+                                 "Timestamp":  "11:31:50"
+                             },
+    "15.11_brace_inject":  {
+                               "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{66AD5F3C-E520-404A-97A7-ED0C1E8C09B2}.txt\nBRACE_TEST=\u0026 { AT=489918 CTX=}\"..\u0027 ....-Command \"\u0026 {.......if ($ExecutionContext.SessionState.LanguageMode -e\nBRACE_BREAK=PROBE_ONLY\n",
+                               "Status":  "PASS",
+                               "Timestamp":  "11:32:54",
+                               "ActionStatus":  "Succeeded"
+                           },
+    "15.12_sense_commands_mode":  {
+                                      "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{3088AD71-C5E8-44A1-A5A9-D16B44EF482E}.txt\nSCM= AC=\nSCM_STATUS= DONE=1\n",
+                                      "Status":  "PASS",
+                                      "Timestamp":  "11:33:36",
+                                      "ActionStatus":  "Succeeded"
+                                  },
+    "15.13_profile_writable":  {
+                                   "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{47F8D60B-DC3E-4482-943B-EA1E8D361324}.txt\nPROFILE_WRITABLE=True PATH=C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\profile.ps1 DIR_EXISTS=True FILE_EXISTS=False\nPROFILE_WRITABLE=True PATH=C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\Microsoft.PowerShell_profile.ps1 DIR_EXISTS=True FILE_EXISTS=False\nPROFILE_WRITABLE=False PATH=C:\\WINDOWS\\system32\\config\\systemprofile\\Documents\\WindowsPowerShell\\profile.ps1 DIR_EXISTS=False FILE_EXISTS=False\nPROFILE_WRITABLE=False PATH=C:\\WINDOWS\\system32\\config\\systemprofile\\Documents\\WindowsPowerShell\\Microsoft.PowerShell_profile.ps1 DIR_EXISTS=False FILE_EXISTS=False\nPROFILE_PLANT=True\nPROFILE_CLEANUP=True\n",
+                                   "Status":  "PASS",
+                                   "Timestamp":  "11:34:17",
+                                   "ActionStatus":  "Succeeded"
+                               },
+    "15.14_wrapper_cmdline":  {
+                                  "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{DEEA7FFA-4AC3-48AD-8A90-1C6A53F70228}.txt\nWRAPPER_CMDLINE=powershell.exe AT=489013 CTX=emRoot%\\system32\\WindowsPowerShell\\v1.0\\powershell.exe.-ExecutionPolicy....AllSigned...-NoProfile -NonInteractive..Bypas\nWRAPPER_CMDLINE=powershell AT=489013 CTX=emRoot%\\system32\\WindowsPowerShell\\v1.0\\powershell.exe.-ExecutionPolicy....AllSigned...-NoProfile -NonInteractive..Bypas\nWRAPPER_CMDLINE=-Command AT=489908 CTX=!($calculatedHash.Hash -eq \u0027..}\"..\u0027 ....-Command \"\u0026 {.......if ($ExecutionContext.SessionState.LanguageMode -eq \u0027FullLan\nWRAPPER_CMDLINE=-EncodedCommand AT=489616 CTX=................................\u0027;.. \u0027..-EncodedCommand .......................................................t);.., ..\nWRAPPER_CMDLINE=-NoProfile AT=489060 CTX=ell.exe.-ExecutionPolicy....AllSigned...-NoProfile -NonInteractive..Bypass..Start-Transcript -Path..[System.IO.FileMode]\nWRAPPER_CMDLINE=-NonInteractive AT=489071 CTX=ecutionPolicy....AllSigned...-NoProfile -NonInteractive..Bypass..Start-Transcript -Path..[System.IO.FileMode]::Open..[Sy\nWRAPPER_CMDLINE=CreateProcess AT=547756 CTX=....................................SafeCreateProcess about to create process.......SafeCreateProcess concluded paths...\nWRAPPER_CMDLINE=CreateProcess AT=547804 CTX=ocess about to create process.......SafeCreateProcess concluded paths...................n...........................No e\nWRAPPER_CMDLINE=CreateProcess AT=572344 CTX=lingTimeFrame...ProcessRecyclingState...CreateProcessRetryCount.CreateProcessRetryIntervalInMs..CreateProcessRetryDurati\nWRAPPER_CMDLINE=%s AT=474325 CTX=the property...\\StringFileInfo\\%04x%04x\\%s.........................VersionInfo::GetUtcType returned existing UTC type...\nWRAPPER_CMDLINE=%s AT=475692 CTX=..n......y..................%windows%...%system%....%program_files%.%systemwow64%...%program_filesx86%..%common_startmen\nWRAPPER_CMDLINE=%s AT=475720 CTX=%windows%...%system%....%program_files%.%systemwow64%...%program_filesx86%..%common_startmenu%..%common_programs%...%com\nFORMAT_STR=powershell.exe.-ExecutionPolicy\n",
+                                  "Status":  "PASS",
+                                  "Timestamp":  "11:34:59",
+                                  "ActionStatus":  "Succeeded"
+                              },
+    "15.15_guid_analysis":  {
+                                "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{1856AB2E-64FD-4540-9D88-3FB8E7E94151}.txt\nTRANSCRIPT_COUNT=1\nGUID_FORMAT=1856AB2E-64FD-4540-9D88-3FB8E7E94151 SIZE=4525 AGE_MIN=0 FILE=PSScript_Transcript_{1856AB2E-64FD-4540-9D88-3FB8E7E94151}.txt\nUNIQUE_GUIDS=1\nGUID_PATTERN=UNBRACED\n",
+                                "Status":  "PASS",
+                                "Timestamp":  "11:35:41",
+                                "ActionStatus":  "Succeeded"
+                            },
+    "15.16_putfile_traversal":  {
+                                    "Output":  "PUTFILE_TRAVERSAL=500 ERR={\"error\":{\"code\":\"InternalServerError\",\"message\":\"Internal Server Error\",\"target\":\"|8e8d7645-4a2876d98edf2e6e.1.\"}}",
+                                    "Status":  "HTTP_500",
+                                    "Timestamp":  "11:36:09"
+                                },
+    "15.17_getfile_traversal":  {
+                                    "Output":  "GETFILE_HOSTS=201 ERR=",
+                                    "Status":  "HTTP_201",
+                                    "Timestamp":  "11:36:30"
+                                },
+    "15.18_library_bom":  {
+                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{3D33A7EB-3D68-45C2-B243-54025A803EDB}.txt\nBOM_WRITTEN=TRUE SIZE=31\n",
+                              "Status":  "PASS",
+                              "Timestamp":  "11:37:32",
+                              "ActionStatus":  "Succeeded"
+                          },
+    "15.19_library_nullbyte":  {
+                                   "Output":  "NULLBYTE_SCRIPTNAME=500 ERR={\"error\":{\"code\":\"InternalServerError\",\"message\":\"Internal Server Error\",\"target\":\"|34400523-45cf975c2c7f4f93.1.\"}}",
+                                   "Status":  "HTTP_500",
+                                   "Timestamp":  "11:38:00"
+                               },
+    "15.20_cross_session_transcript":  {
+                                           "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{C6717021-3995-41BD-A21F-257267C9DFE3}.txt\nCROSS_SESSION_COUNT=1 OLDEST=2026-03-25 11:38 NEWEST=2026-03-25 11:38\n",
+                                           "Status":  "PASS",
+                                           "Timestamp":  "11:38:52",
+                                           "ActionStatus":  "Succeeded"
+                                       },
+    "15.21_wrapper_breakout_brace":  {
+                                         "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{60EDAA9A-8EA3-48C9-8A10-86790F056EE3}.txt\nBRACE_TEST=TRUE\nCMDLINE_HAS_BRACE=True\nCMDLINE_SAMPLE=C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\powershell.exe -ExecutionPolicy Bypass -NoProfile -NonInteractive -Command \"\u0026 {if ($ExecutionContext.SessionState.LanguageMode -eq \u0027FullLanguage\u0027) {$OutputEncoding = [Console]::OutputEncoding =[System.Text.Encoding]::UTF8}else {chcp 65001};Start-Transcript -Path \u0027C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{60EDAA9A-8EA3-48C9-8A10-86790F056EE3}.txt\u0027; \u0026  \u0027C:\\ProgramData\\Microsoft\\Windows D\nINVOCATION_CMD=\nINVOCATION_TYPE=Script\n",
+                                         "Status":  "PASS",
+                                         "Timestamp":  "11:39:34",
+                                         "ActionStatus":  "Succeeded"
+                                     },
+    "15.21b_brace_breakout_args":  {
+                                       "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{37174161-DD7F-4BCD-9003-85814B9AF8FF}.txt\nBREAKOUT_INNER=TRUE\nWRAPPER_BREAKOUT=TRUE\n",
+                                       "Status":  "PASS",
+                                       "Timestamp":  "11:40:36",
+                                       "ActionStatus":  "Succeeded"
+                                   },
+    "15.22_wrapper_transcript_redirect":  {
+                                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{5BEAFB13-39CB-4B84-B9A4-7FD5F933541D}.txt\n\nERRORS: C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat \nProtection\\Downloads\\PSScript_{5BEAFB13-39CB-4B84-B9A4-7FD5F933541D}.ps1 : A parameter cannot be found that matches \nparameter name \u0027Transcript\u0027.\nAt line:1 char:2657\n+ ... APQAkACgAJABsAGEAdABlAHMAdAAuAE4AYQBtAGUAKQAiAA== -Transcript C:\\Wind ...\n+                                                       ~~~~~~~~~~~\n    + CategoryInfo          : InvalidArgument: (:) [PSScript_{5BEAF...D5F933541D}.ps1], ParameterBindingException\n    + FullyQualifiedErrorId : NamedParameterNotFound,PSScript_{5BEAFB13-39CB-4B84-B9A4-7FD5F933541D}.ps1\n \n",
+                                              "Status":  "FAIL_NO_MATCH",
+                                              "Timestamp":  "11:42:29",
+                                              "ActionStatus":  "Succeeded"
+                                          },
+    "15.23_random_library_vehicle":  {
+                                         "Output":  "NO_CANDIDATES",
+                                         "Status":  "SKIP",
+                                         "Timestamp":  "11:42:50"
+                                     },
+    "15.24_runpowershell_payload":  {
+                                        "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{98D47CF1-4265-46D1-9614-2AACC6177FAE}.txt\nRUNPS_EXEC=TRUE U=nt authority\\system PID=1240\n\u0000\u0000",
+                                        "Status":  "PASS",
+                                        "Timestamp":  "11:43:23"
+                                    },
+    "15.24b_runps_inline":  {
+                                "Output":  "INLINE_REJECTED=400",
+                                "Status":  "HTTP_400",
+                                "Timestamp":  "11:43:44"
+                            },
+    "15.24c_runps_command_key":  {
+                                     "Output":  "CMD_KEY_REJECTED=400",
+                                     "Status":  "HTTP_400",
+                                     "Timestamp":  "11:44:04"
+                                 },
+    "15.24d_runps_code_key":  {
+                                  "Output":  "CODE_KEY_REJECTED=400",
+                                  "Status":  "HTTP_400",
+                                  "Timestamp":  "11:44:25"
+                              },
+    "15.24e_runps_no_params":  {
+                                   "Output":  "NO_PARAMS_REJECTED=400",
+                                   "Status":  "HTTP_400",
+                                   "Timestamp":  "11:44:45"
+                               },
+    "15.25_absolute_path_scriptname":  {
+                                           "Output":  "ABS_PATH=400",
+                                           "Status":  "HTTP_400",
+                                           "Timestamp":  "11:45:05"
+                                       },
+    "15.26_args_encoded_command":  {
+                                       "Output":  "ENCODED_REJECTED=400",
+                                       "Status":  "HTTP_400",
+                                       "Timestamp":  "11:45:25"
+                                   },
+    "15.27_param_block_injection":  {
+                                        "Output":  "PARAM_REJECTED=400",
+                                        "Status":  "HTTP_400",
+                                        "Timestamp":  "11:45:45"
+                                    },
+    "15.28_comment_on_target":  {
+                                    "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{90AE7215-3F1A-438E-8F8B-6EF646D46D68}.txt\nCOMMENT_PROBE=TRUE\n",
+                                    "Status":  "PASS",
+                                    "Timestamp":  "11:46:48",
+                                    "ActionStatus":  "Succeeded"
+                                },
+    "15.29_library_param_audit":  {
+                                      "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{79B8A903-888D-4E90-A619-A9F20C5B39EE}.txt\nTOTAL_SCRIPTS=2 NO_PARAM=1 WITH_PARAM=1\nVEHICLES=bom_test.ps1\n",
+                                      "Status":  "PASS",
+                                      "Timestamp":  "11:47:51",
+                                      "ActionStatus":  "Succeeded"
+                                  },
+    "15.29b_putfile_dc_path":  {
+                                   "Output":  "PUTFILE_DC_PATH=500",
+                                   "Status":  "HTTP_500",
+                                   "Timestamp":  "11:48:19"
+                               },
+    "15.29c_putfile_unc_path":  {
+                                    "Output":  "PUTFILE_UNC=400",
+                                    "Status":  "HTTP_400",
+                                    "Timestamp":  "11:48:40"
+                                },
+    "15.30_etw_sessions":  {
+                               "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{BE10DEEB-E817-4B96-9242-4224FE48BBCE}.txt\nETW_SESSIONS_TOTAL=33 SENSE_RELATED=2\nUSER=nt authority\\system\n",
+                               "Status":  "PASS",
+                               "Timestamp":  "11:49:22",
+                               "ActionStatus":  "Succeeded"
+                           },
+    "15.31_noprofile_verify":  {
+                                   "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{35B51A72-BFE4-4364-B9C8-EBA55F58CEBB}.txt\nNOPROFILE_FLAG=YES\nCMDLINE_SNIPPET=C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\powershell.exe -ExecutionPolicy Bypass -NoProfile -NonInteractive -Command \"\u0026 {if ($ExecutionContext.SessionState.LanguageMode -eq \u0027FullLanguage\u0027) {$OutputEn\nUSER=nt authority\\system\n",
+                                   "Status":  "PASS",
+                                   "Timestamp":  "11:50:04",
+                                   "ActionStatus":  "Succeeded"
+                               },
+    "15.33_disguised_dll":  {
+                                "Timestamp":  "11:50:26",
+                                "Status":  "REJECTED_400",
+                                "HttpStatus":  400
+                            },
+    "15.34_extra_json_fields":  {
+                                    "Timestamp":  "11:50:46",
+                                    "Status":  "REJECTED_400"
+                                },
+    "15.35_args_to_wrapper":  {
+                                  "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{DB8405F1-341B-4925-BD46-FF722C0DE7D5}.txt\nDIAG_ARGS_COUNT=0 ARGS_LOCATION=NOT_IN_CMDLINE\nCMDLINE_SNIPPET=C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\powershell.exe -ExecutionPolicy Bypass -NoProfile -NonInteractive -Command \"\u0026 {if ($ExecutionContext.Sessio\nUSER=nt authority\\system\n",
+                                  "Status":  "PASS",
+                                  "Timestamp":  "11:51:29",
+                                  "ActionStatus":  "Succeeded"
+                              },
+    "15.36_job_object_check":  {
+                                   "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{82E6B0A6-7AC2-40B6-B3FC-3FF2DEFBDF18}.txt\nJOB_OBJECT=False PID=3164\nUSER=nt authority\\system\n",
+                                   "Status":  "PASS",
+                                   "Timestamp":  "11:52:10",
+                                   "ActionStatus":  "Succeeded"
+                               },
+    "15.37_defender_config":  {
+                                  "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{644C2780-9B87-4DF5-B78C-81EAAB9EF22A}.txt\nDEFENDER_RT=True\nMP_PREF=BehaviorMonitoring=False IOAVProtection=False ScriptScanning=False\nEXCLUSIONS_PATH=\nUSER=nt authority\\system\n",
+                                  "Status":  "PASS",
+                                  "Timestamp":  "11:52:52",
+                                  "ActionStatus":  "Succeeded"
+                              },
+    "16.01_ah_process_events":  {
+                                    "Output":  "AH_PROCESS_EVENTS=50 EXEC_TESTS=61 GAP=11",
+                                    "Status":  "PASS_DETECTION_GAP",
+                                    "Timestamp":  "11:53:13"
+                                },
+    "16.02_ah_file_events":  {
+                                 "Output":  "AH_FILE_EVENTS=0 TRANSCRIPT_VISIBILITY=NONE",
+                                 "Status":  "PASS_ZERO_FILE_EVENTS",
+                                 "Timestamp":  "11:53:33"
+                             },
+    "16.03_ah_registry_events":  {
+                                     "Output":  "AH_REGISTRY_EVENTS=4 IFEO_VISIBILITY=PARTIAL",
+                                     "Status":  "REG_EVENTS_FOUND",
+                                     "Timestamp":  "11:53:54"
+                                 },
+    "16.04_alerts_api":  {
+                             "Output":  "ALERTS_QUERY_FAILED=The remote server returned an error: (400) Bad Request.",
+                             "Status":  "PASS_ALERTS_QUERY_FAIL",
+                             "Timestamp":  "11:54:14"
+                         },
+    "16.05_evtlog_4688":  {
+                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{4676EBFD-441E-4222-A579-D199037C5F99}.txt\nEVT4688_TOTAL=0\nEVT4688_PS_RELATED=0\nEVT4688_COUNT=0\n",
+                              "Status":  "PASS",
+                              "Timestamp":  "11:54:56",
+                              "ActionStatus":  "Succeeded"
+                          },
+    "16.06_evtlog_4104":  {
+                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{C0A79A55-C6EE-4841-AC27-C6C54B04BB3F}.txt\nEVT4104_TOTAL=100\nEVT4104_B64_LOGGED=0\nEVT4104_COUNT=100\nEVT4104_SCRIPTBLOCK_LOGGING=ACTIVE\nEVT4104_SAMPLE=11:52:38 Creating Scriptblock text (1 of 1):  #requires -version 3.0  try { Microsoft.PowerShell.Core\\Set-StrictMode -Off } catch { }  $script:MyModule =\nEVT4104_SAMPLE=11:52:38 Creating Scriptblock text (1 of 1):  #requires -version 3.0  try { Microsoft.PowerShell.Core\\Set-StrictMode -Off } catch { }  $script:MyModule =\nEVT4104_SAMPLE=11:52:38 Creating Scriptblock text (1 of 1):  #requires -version 3.0  try { Microsoft.PowerShell.Core\\Set-StrictMode -Off } catch { }  $script:MyModule =\n",
+                              "Status":  "PASS",
+                              "Timestamp":  "11:55:38",
+                              "ActionStatus":  "Succeeded"
+                          },
+    "16.07_evtlog_defender":  {
+                                  "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{C9DC117E-C0E5-41B5-8911-B64649F1AAAE}.txt\nDEFENDER_TOTAL=13\nDEFENDER_EVT_COUNT=13\nDEFENDER_EVTID=5007 COUNT=10\nDEFENDER_EVTID=2000 COUNT=2\nDEFENDER_EVTID=1151 COUNT=1\nDEFENDER_DETECTIONS=0\n",
+                                  "Status":  "PASS",
+                                  "Timestamp":  "11:56:19",
+                                  "ActionStatus":  "Succeeded"
+                              },
+    "16.08_detection_ratio":  {
+                                  "Output":  "TOTAL_EXEC_TESTS=61\nAH_PROCESS_EVENTS=50\nAH_FILE_EVENTS=0\nAH_REGISTRY_EVENTS=4\nAH_TOTAL_EVENTS=54\nALERTS_GENERATED=0\nDETECTION_RATIO=0/61\nDETECTION_RATIO_PCT=0%\nAH_COVERAGE=50/61\nAH_COVERAGE_PCT=82%\nEVT4688_PS_PROCESSES=0\nEVT4104_SCRIPTBLOCKS=100\nDEFENDER_DETECTIONS=0\nVERDICT=CRITICAL_DETECTION_GAP",
+                                  "Status":  "PASS_DETECTION_GAP",
+                                  "Timestamp":  "11:56:19"
+                              }
+}

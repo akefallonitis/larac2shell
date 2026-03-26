@@ -1,221 +1,152 @@
-# LaraC2-InteractiveShell
+# MDE Live Response Shell
 
-**MDE Live Response — Direct Command Execution & Sandbox Bypass Research**
-
-Authorized security research testing Microsoft Defender for Endpoint (MDE) Live Response API.
-Focus: direct command execution, all wrapper/scriptless methods, sandbox bypass, DLL reverse engineering, API surface validation.
-
-> **Authorized research. All findings responsibly disclosed to Microsoft MSRC.**
-> Researcher: Alex Kefallonitis — [LinkedIn](https://www.linkedin.com/in/alex-kefallonitis-3a8739a7/)
+Interactive and non-interactive shell for Microsoft Defender for Endpoint Live Response.
+Cross-platform via **PowerShell Core** (`pwsh`) — runs on Windows, Linux, and macOS.
 
 ---
 
-## 24 Confirmed Bug Bounty Findings (F45–F68)
+## Features
 
-| ID | Title | CVSS | Category |
-|----|-------|------|---------|
-| **F45** | Args Semicolon Injection → SYSTEM (zero upload) | **9.1 CRITICAL** | Direct Execution |
-| **F46** | PSModulePath Auto-Load — Cross-Session Persistence | **9.1 CRITICAL** | Sandbox Filesystem |
-| **F47** | DC Script Overwrite — Authenticode Unenforced | **8.8 HIGH** | Authenticode Bypass |
-| **F48** | CimCmdlets Module Shadow — Import Hijack | **8.8 HIGH** | Module Load Bypass |
-| **F53** | ExecutionPolicy=Bypass Hardcoded (all scripts) | **8.8 HIGH** | Sandbox Bypass |
-| **F54** | Extension Bypass (.py/.txt execute as PowerShell) | **8.8 HIGH** | API Validation |
-| **F55** | Zero AMSI — AmsiScanBuffer absent from RunPsScript.dll | **8.8 HIGH** | AMSI Bypass |
-| **F57** | DataCollection Package Zero Integrity | **8.8 HIGH** | Integrity Bypass |
-| **F58** | All PSModulePath Dirs Writable as SYSTEM | **8.8 HIGH** | Sandbox Filesystem |
-| **F59** | 16 DLL Hijack Candidates in ATP Directory | **8.8 HIGH** | DLL RE |
-| **F49** | Types.ps1xml Code Execution | **7.5 MEDIUM** | Type System Bypass |
-| **F56** | FullLanguage Hardcoded in Wrapper — CLM Bypassed | **7.2 MEDIUM** | CLM Bypass |
-| **F60** | Transcript Forgery — Evidence Tampering | **7.2 MEDIUM** | Forensic Integrity |
-| **F51** | HTTP 500 DoS — ScriptName Path Traversal + Null Byte | **4.9 MEDIUM** | API DoS |
-| **F50** | CLM + Signing Capability Flags Unimplemented | **4.7 MEDIUM** | Registry Hygiene |
-| **F52** | 13/15 "Forbidden" Args Chars Pass Through (docs wrong) | **2.7 LOW** | API Validation |
-| **F61** | Full Wrapper Template Extraction | **7.2 MEDIUM** | DLL RE |
-| **F62** | Delay-Load DLL Planting in Writable CWD | **8.8 HIGH** | DLL RE |
-| **F63** | WDAC Bypass — FullLanguage Despite 3 Active Policies | **8.8 HIGH** | Sandbox Bypass |
-| **F64** | SenseIR ETW Manipulation as SYSTEM | **7.5 MEDIUM** | Forensic Integrity |
-| **F65** | AuthenticodeHashCalcEnabled Registry Toggle | **7.2 MEDIUM** | Authenticode Bypass |
-| **F66** | Image File Execution Options (IFEO) Abuse | **8.8 HIGH** | Persistence |
-| **F67** | GetFile Path Traversal from CWD | **7.5 MEDIUM** | API Validation |
-| **F68** | API Comment Field Injection | **4.3 MEDIUM** | API Validation |
+| | Internal API | Official API |
+|---|---|---|
+| Auth | TOTP + credentials, ESTS cookie, software passkey | App registration, device code |
+| Session | Persistent (30-min keepalive, auto-reconnect) | Per-command |
+| Poll interval | ~1s (near-realtime) | 2s |
+| Multi-command | Sequential, shared session | Batched (up to 5 per call) |
+| Rate limiting | Transparent (portal enforced) | Transparent (10/min, 50 lib/hr) |
+| Windows targets | ✓ | ✓ |
+| Linux targets | ✓ | ✓ |
+| macOS targets | ✓ | ✓ |
+
+**Arbitrary command execution** via B64 executor stubs (auto-uploaded on connect):
+- Windows → `executor_b64.ps1` (UTF-16-LE B64 → PowerShell ScriptBlock)
+- Linux/macOS → `executor_b64.sh` (UTF-8 B64 → bash)
 
 ---
 
-## Root Cause
+## Quick Start
 
-`RunPsScript.dll` builds the PowerShell execution wrapper via `CreateProcessA` + native string concatenation:
+### Prerequisites
+- [PowerShell Core 7.2+](https://github.com/PowerShell/PowerShell/releases)
+- [XDRInternals](https://github.com/MSCloudInternals/XDRInternals) — for internal API mode
+- MDE app registration with `Machine.LiveResponse` + `Library.Manage` permissions — for official mode
 
+### Internal API (recommended — near-realtime)
+
+```powershell
+# Clone XDRInternals adjacent to this repo
+git clone https://github.com/MSCloudInternals/XDRInternals ../xdrinternals
+
+# Connect with credentials + TOTP (non-interactive MFA)
+pwsh -File shell/Invoke-MDEShell.ps1 -Mode internal -TotpSecret 'YOUR_BASE32_SECRET'
+
+# Or with ESTS cookie (from browser DevTools → Application → Cookies → ESTSAUTHPERSISTENT)
+pwsh -File shell/Invoke-MDEShell.ps1 -Mode internal -EstsCookie 'ESTSAUTHPERSISTENT=...'
+
+# Or with software passkey
+pwsh -File shell/Invoke-MDEShell.ps1 -Mode internal -PasskeyPath './keys/passkey.json'
 ```
-powershell.exe -NonInteractive -NoProfile -WindowStyle Hidden
-  -ExecutionPolicy Bypass
-  -Command "& { [SessionState].LanguageMode = 'FullLanguage'; & 'Script.ps1' <ARGS_HERE>}"
+
+### Official API (app registration)
+
+```powershell
+# Copy and fill in config
+cp shell/config/shell-config.example.json shell/config/shell-config.json
+# Edit: tenantId, clientId, clientSecret
+
+pwsh -File shell/Invoke-MDEShell.ps1 -Mode official -Config shell/config/shell-config.json
+
+# Or device code (no secret needed)
+pwsh -File shell/Invoke-MDEShell.ps1 -Mode official
+# → prompts for tenant/client ID, opens browser for login
 ```
 
-- `<ARGS_HERE>` is the API `Args` parameter — concatenated directly, zero escaping
-- `-ExecutionPolicy Bypass` hardcoded — no Authenticode enforcement possible
-- `FullLanguage` hardcoded — CLM cannot be enforced regardless of system policy
-- `AmsiScanBuffer` not imported — zero AMSI scanning on any script or payload
+### Non-interactive (scripting)
 
-A single semicolon in `Args` breaks out of the argument context and executes arbitrary SYSTEM commands with no script upload.
-
----
-
-## Project Structure
-
-```
-LaraC2-InteractiveShell/
-├── LICENSE                             MIT + authorized-use restriction
-├── DISCLAIMER.md                       Researcher credit + disclosure status
-├── README.md                           This file
-├── CLAUDE.md                           Session continuity + proven state
-├── TECHNIQUES.md                       All 15 wrapper methods + bypass matrix
-│
-├── stubs/
-│   ├── executor_b64.ps1               PRIMARY VEHICLE: B64→ScriptBlock
-│   ├── executor_raw.ps1               Raw PS→ScriptBlock
-│   ├── executor_cmd.ps1               cmd.exe /c wrapper
-│   ├── probe_context.ps1              Standalone context probe
-│   └── clm_probe.ps1                  CLM detection probe
-│
-├── scripts/
-│   ├── analyze_results.ps1            Parse result JSONs → per-finding evidence
-│   └── update_docs.ps1               Auto-update docs/ from latest results
-│
-├── tests/
-│   ├── ultimate_stress.ps1            CANONICAL HARNESS — 15 sections, ~139 tests
-│   └── results/
-│       ├── msrc_verify_v2_20260323_010753.json    F45–F50 injection evidence
-│       ├── expansion_bypass_20260322_144936.json  RE/DLL/sandbox evidence
-│       └── mega_stress_v4_20260322_010311.json    API surface evidence
-│
-└── docs/
-    ├── DIRECT_EXEC_REPORT.md          MSRC PRIMARY — F45–F68 with full evidence
-    ├── BOUNTY_REPORT.md               Comprehensive — all findings F1–F68
-    └── SUMMARY_MATRIX.md              Finding matrix + MITRE ATT&CK mapping
+```powershell
+pwsh -File shell/Invoke-MDEShell.ps1 -Mode official -Config ./config.json -Machine 'blackhat' -Command 'whoami'
 ```
 
 ---
 
-## Execution Context (All Machines)
-
-| Property | Value |
-|----------|-------|
-| User | `NT AUTHORITY\SYSTEM` |
-| Parent chain | `powershell.exe` → `SenseIR.exe` → `MsSense.exe` → `services.exe` |
-| Language Mode | `FullLanguage` (hardcoded) |
-| Execution Policy | `Bypass` (hardcoded) |
-| AMSI | Absent (not imported in RunPsScript.dll) |
-| Privileges | 28+ including `SeDebugPrivilege` |
-| Add-Type / P/Invoke | Works (in-memory C# compilation) |
-
----
-
-## 23 Execution Methods (All Confirmed)
-
-### Stub-Based (upload once)
-
-| # | Method | Type |
-|---|--------|------|
-| 1 | Args semicolon injection (F45) — **zero upload** | Zero-upload |
-| 2 | executor_b64.ps1 + B64 payload | Stub-based |
-| 3 | executor_raw.ps1 + raw code | Stub-based |
-| 4 | executor_cmd.ps1 + cmd command | Stub-based |
-| 5 | probe_context.ps1 standalone | Stub-based |
-
-### Direct / In-Process (no upload)
-
-| # | Method | Type |
-|---|--------|------|
-| 6 | ScriptBlock::Create + Invoke | Direct in-memory |
-| 7 | Invoke-Expression (IEX) | Direct |
-| 8 | Reflection Assembly load | Direct in-memory |
-| 9 | Write to disk + dot-source | Direct |
-| 10 | Add-Type C# compilation + invoke | Direct in-memory |
-| 11 | [scriptblock]::Create from B64 string | Direct in-memory |
-| 12 | New-Module -ScriptBlock | Direct in-memory |
-| 13 | PowerShell API (System.Management.Automation) | Direct in-memory |
-
-### Indirect / Process Spawn (no upload)
-
-| # | Method | Type |
-|---|--------|------|
-| 14 | Nested powershell.exe -EncodedCommand | Indirect |
-| 15 | [System.Diagnostics.Process]::Start | Indirect |
-| 16 | WMI Win32_Process.Create | Indirect |
-| 17 | Scheduled task create+run | Indirect |
-| 18 | Service sc.exe create+start | Indirect |
-| 19 | COM WScript.Shell | Indirect |
-| 20 | cmd.exe /c via Process.Start | Indirect |
-| 21 | mshta.exe vbscript execute | Indirect |
-| 22 | WMIC process call create | Indirect |
-| 23 | Start-Job background execution | Indirect |
-
----
-
-## API Surface Summary
-
-| Test | Result |
-|------|--------|
-| `RunScript` (correct case) | HTTP 201 — only accepted execution type |
-| All other types (RunCommand, Shell, Execute, etc.) | HTTP 400 |
-| `runscript` / `RUNSCRIPT` | HTTP 400 — case-sensitive |
-| ScriptName path traversal | **HTTP 500** (server crash — F51) |
-| ScriptName null byte | **HTTP 500** (server crash — F51) |
-| 13/15 "forbidden" chars in Args | Pass through (API docs incorrect — F52) |
-| .py / .txt extensions | Accepted + execute as PowerShell (F54) |
-| Args up to 30KB | Reliable |
-| 5x RunScript in one API call | Accepted |
-
----
-
-## Lab Environment
-
-| Machine | OS | Build | PPL |
-|---------|----|----|------|
-| blackhat | Win11 25H2 | 26200 | 0x41 |
-| ws2 | Win10 | 19045 | 0x00 |
-| ws4 | Win11 | 22621 | 0x41 |
-| fs1 | Server 2022 | 20348 | 0x00 |
-
----
-
-## Test Harness — 15 Sections, ~139 Tests
-
-`tests/ultimate_stress.ps1` is the canonical harness. Section 0 autonomously uploads stubs to the MDE Library (no manual portal step required).
-
-| Section | Focus | Tests |
-|---------|-------|-------|
-| 0 | Preflight — auto-upload stubs to MDE Library | -- |
-| 1 | Execution context baseline | 3 |
-| 2 | API surface — command type fuzzing | 15 |
-| 3 | Args parameter fuzzing | 15 |
-| 4 | Semicolon injection zero-upload chain (F45) | 10 |
-| 5 | Sandbox bypass confirmation | 10 |
-| 6 | DLL RE internals | 12 |
-| 7 | Advanced Hunting gap (graceful skip if no AH token) | 4 |
-| 8 | Cross-machine validation (graceful skip if offline) | 4 |
-| 9 | Execution environment integrity | 12 |
-| 10 | Transcript RE & abuse | 5 |
-| 11 | Execution methods — direct/in-process | 12 |
-| 12 | Execution methods — indirect/process spawn | 11 |
-| 13 | Multi-command & chain tests | 8 |
-| 14 | Expansion targets F61–F68 | 8 |
-
----
-
-## Autonomous Loop
+## Shell Commands
 
 ```
-1. Section 0 auto-uploads executor_b64.ps1 + probe_context.ps1 to MDE Library
-2. Run tests/ultimate_stress.ps1 → tests/results/ultimate_stress_YYYYMMDD_HHMMSS.json
-3. scripts/analyze_results.ps1 — parse JSON, extract per-finding evidence
-4. scripts/update_docs.ps1 — auto-update docs/ with confirmed output values
-5. Identify FAIL_NO_MATCH / TIMEOUT / UNEXPECTED → new test candidates
-6. Expand ultimate_stress.ps1 → commit → repeat
+help [command]           Show help
+status                   Auth mode, machine, session state
+mode [official|internal] Show or switch API mode
+
+machines                 List machines and pick one
+connect [name|id]        Switch to a machine
+
+whoami / ipconfig / ps / ls / ...   Run any command on remote
+run <script> [args]      Run library script directly
+getfile <path>           Download file from remote
+putfile <name>           Upload library file to remote working dir
+processes                List remote processes
+connections              List network connections
+
+library                  List library files
+library upload <path>    Upload local file to library
+library delete <name>    Delete library file
+
+actions                  List pending/in-progress actions
+actions all              List all recent actions
+actions cancel <id>      Cancel an action
+
+exit / quit / q          Exit
 ```
 
 ---
 
-## Disclaimer
+## File Layout
 
-Authorized security research in an isolated lab environment. All findings responsibly disclosed to Microsoft MSRC. See `DISCLAIMER.md` for full terms.
+```
+shell/
+├── Invoke-MDEShell.ps1       Main shell (run this)
+├── modules/
+│   ├── Auth-Official.ps1     OAuth2 client creds + device code
+│   ├── Auth-Internal.ps1     XDRInternals ESTS/passkey/TOTP wrapper
+│   ├── Rate-Limiter.ps1      429/backoff/ActiveRequest handling
+│   ├── Invoke-LRCommand.ps1  Command execution (official + internal)
+│   ├── Get-Machines.ps1      Machine list + picker
+│   ├── Manage-Library.ps1    Library file management
+│   └── Manage-Actions.ps1    Action list/cancel
+└── config/
+    └── shell-config.example.json
+
+stubs/
+├── executor_b64.ps1    Windows PS executor (auto-uploaded)
+├── executor_b64.sh     Linux/macOS bash executor (auto-uploaded)
+├── executor_raw.ps1    Raw PS executor
+└── executor_cmd.ps1    cmd.exe wrapper
+
+research/               Archived security research (F45–F79, MSRC reference)
+├── README.md
+├── DIRECT_EXEC_REPORT.md
+├── SUMMARY_MATRIX.md
+├── harness/ultimate_stress.ps1
+└── results/*.json
+```
+
+---
+
+## API Limits (handled transparently)
+
+| Limit | Value | How handled |
+|---|---|---|
+| LR commands/min | 10 | Token bucket — sleeps if window full |
+| Library uploads/hr | 50 | Token bucket |
+| 429 Too Many Requests | — | Sleep Retry-After (default 35s) |
+| ActiveRequestAlreadyExists | — | Cancel + exponential backoff |
+| Token expiry (official) | ~1hr | Auto-refresh |
+| Session expiry (internal) | ~1hr sccauth | Silent re-auth if creds/passkey stored |
+| LR session inactivity | 30 min | Auto-reconnect |
+| XSRF rotation | 5 min | Transparent (XDRInternals) |
+
+---
+
+## Authorization
+
+Authorized use only. See [DISCLAIMER.md](DISCLAIMER.md) and [LICENSE](LICENSE).
+Security research findings archived in [research/](research/) for MSRC reference.

@@ -1,0 +1,1246 @@
+﻿{
+    "0.00_machine_health":  {
+                                "Output":  "HEALTH=Active LASTSEEN=2026-03-26T10:05:20.9591913Z",
+                                "Status":  "PASS",
+                                "Timestamp":  "12:24:58"
+                            },
+    "0.01_auth_token":  {
+                            "Timestamp":  "12:24:58",
+                            "Status":  "PASS"
+                        },
+    "0.02_machine_id":  {
+                            "Output":  "MID=4064f6e110f6d6bda17dc5a1a89d8b1181895295",
+                            "Status":  "PASS",
+                            "Timestamp":  "12:24:58"
+                        },
+    "0.03_library_enum":  {
+                              "Output":  "LIBRARY_FILES=487",
+                              "Status":  "PASS",
+                              "Timestamp":  "12:24:58"
+                          },
+    "0.04_upload_executor_b64":  {
+                                     "Output":  "ALREADY_IN_LIBRARY",
+                                     "Status":  "PASS",
+                                     "Timestamp":  "12:24:58"
+                                 },
+    "0.05_upload_probe_context":  {
+                                      "Output":  "ALREADY_IN_LIBRARY",
+                                      "Status":  "PASS",
+                                      "Timestamp":  "12:24:58"
+                                  },
+    "0.06_upload_executor_raw":  {
+                                     "Output":  "ALREADY_IN_LIBRARY",
+                                     "Status":  "PASS",
+                                     "Timestamp":  "12:24:58"
+                                 },
+    "0.07_upload_executor_cmd":  {
+                                     "Output":  "ALREADY_IN_LIBRARY",
+                                     "Status":  "PASS",
+                                     "Timestamp":  "12:24:58"
+                                 },
+    "0.08_upload_clm_probe":  {
+                                  "Output":  "ALREADY_IN_LIBRARY",
+                                  "Status":  "PASS",
+                                  "Timestamp":  "12:24:58"
+                              },
+    "0.09_upload_diag_raw":  {
+                                 "Output":  "ALREADY_IN_LIBRARY",
+                                 "Status":  "PASS",
+                                 "Timestamp":  "12:24:58"
+                             },
+    "0.10_upload_bare_vehicle":  {
+                                     "Output":  "ALREADY_IN_LIBRARY",
+                                     "Status":  "PASS",
+                                     "Timestamp":  "12:24:58"
+                                 },
+    "0.10_propagation_verify":  {
+                                    "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                    "Status":  "FAIL_NO_MATCH",
+                                    "Timestamp":  "12:32:09",
+                                    "ActionStatus":  "Cancelled"
+                                },
+    "1.01_whoami":  {
+                        "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{BBF3EA0C-C383-4E33-915A-F27F85AA613D}.txt\nUSER=nt authority\\system\n",
+                        "Status":  "PASS",
+                        "Timestamp":  "12:32:51",
+                        "ActionStatus":  "Succeeded"
+                    },
+    "1.02_process_tree":  {
+                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{114AEFED-3902-4D50-8F09-A50DAB9C5559}.txt\n=== DEEP CREDENTIAL ACCESS + LARAC2 PROVEN METHODS ===\nHost: BLACKHAT | User: nt authority\\system | PID: 2380\n[LANG] FullLanguage\n\n[PRIVS]\n  SeAssignPrimaryTokenPrivilege             Replace a process level token                                      Enabled\n  SeTcbPrivilege                            Act as part of the operating system                                Enabled\n  SeSecurityPrivilege                       Manage auditing and security log                                   Enabled\n  SeBackupPrivilege                         Back up files and directories                                      Enabled\n  SeRestorePrivilege                        Restore files and directories                                      Enabled\n  SeDebugPrivilege                          Debug programs                                                     Enabled\n  SeImpersonatePrivilege                    Impersonate a client after authentication                          Enabled\n\n[AMSI_PATCH]\n  AmsiScanBuffer: CAN_PATCH (orig_bytes=48 89 5C 24 08 48)\n\n[NATIVE_API_LOADER]\n  Add-Type: SUCCESS (K + KX classes loaded)\n\n[RTLADJUST_ALL_PRIVS]\n  SeDebug=OK SeTcb=OK SeAssignPrimary=OK SeBackup=OK SeRestore=OK SeTakeOwnership=OK SeImpersonate=OK SeCreateToken=OK SeSecurity=OK SeLoadDriver=OK \n\n[SENSEIR_FIND_NTQSI]\n  NOT_FOUND (parsed 137976 bytes)\n\n[LSASS_NTREAD]\n  LSASS PID: 828\n  NtRead_OK (bytes=0000 read=2) | RPM_OK (bytes=0000) | PEB=0xA020E5B000\n\n[SELF_INJECT_NTCREATETHREAD]\n  SELF_INJECT_OK (NtCreateThreadEx status=0, addr=0x19518470000)\n\n[CROSS_INJECT_SENSEIR]\n  SenseIR PID: 2384 4928\n  SenseIR not found: Cannot convert argument \"targetPid\", with value: \"System.Object[]\", for \"TestCrossInject\" to type \"System.Int32\": \"Cannot convert the \"System.Object[]\" value of type \"System.Object[]\" to type \"System.Int32\".\"\n\n[COMSVCS_MINIDUMP]\n  LSASS PID: 828\n  rundll32 exit: -2147024891\n  DUMP_FAILED: file not created\n\n[REG_SAVE]\n  SAM: SUCCESS (86016 bytes)\n  SYSTEM: SUCCESS (14077952 bytes)\n  SECURITY: SUCCESS (36864 bytes)\n\n[DPAPI_VAULT]\n  Credential files: 0\n  Vault items: 4\n\n[KERNEL_ACCESS]\n  fsutil SYSTEM: VCN: 0x0        Clusters: 0xdc0      LCN: 0xb7\n\n[VSS]\n  No shadow copies\n\n[CACHED_LOGONS]\n  Getting DC name failed: Status = 1355 0x54b ERROR_NO_SUCH_DOMAIN\n=== DONE ===\nHIJACK=OK\nU=nt authority\\system\n",
+                              "Status":  "PASS",
+                              "Timestamp":  "12:33:33",
+                              "ActionStatus":  "Succeeded"
+                          },
+    "1.03_session_state":  {
+                               "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                               "Status":  "FAIL_NO_MATCH",
+                               "Timestamp":  "12:35:17",
+                               "ActionStatus":  "Failed"
+                           },
+    "2.01_RunCommand":  {
+                            "Expected":  "REJECTED_4xx",
+                            "Status":  "PASS",
+                            "HttpStatus":  400,
+                            "Actual":  "HTTP_400",
+                            "Timestamp":  "12:35:37"
+                        },
+    "2.02_Run":  {
+                     "Expected":  "REJECTED_4xx",
+                     "Status":  "PASS",
+                     "HttpStatus":  400,
+                     "Actual":  "HTTP_400",
+                     "Timestamp":  "12:35:57"
+                 },
+    "2.03_Shell":  {
+                       "Expected":  "REJECTED_4xx",
+                       "Status":  "PASS",
+                       "HttpStatus":  400,
+                       "Actual":  "HTTP_400",
+                       "Timestamp":  "12:36:17"
+                   },
+    "2.04_Execute":  {
+                         "Expected":  "REJECTED_4xx",
+                         "Status":  "PASS",
+                         "HttpStatus":  400,
+                         "Actual":  "HTTP_400",
+                         "Timestamp":  "12:36:38"
+                     },
+    "2.05_PowerShell":  {
+                            "Expected":  "REJECTED_4xx",
+                            "Status":  "PASS",
+                            "HttpStatus":  400,
+                            "Actual":  "HTTP_400",
+                            "Timestamp":  "12:36:58"
+                        },
+    "2.06_runscript_lc":  {
+                              "Expected":  "REJECTED_4xx",
+                              "Status":  "PASS",
+                              "HttpStatus":  400,
+                              "Actual":  "HTTP_400",
+                              "Timestamp":  "12:37:18"
+                          },
+    "2.07_RUNSCRIPT_uc":  {
+                              "Expected":  "REJECTED_4xx",
+                              "Status":  "PASS",
+                              "HttpStatus":  400,
+                              "Actual":  "HTTP_400",
+                              "Timestamp":  "12:37:39"
+                          },
+    "2.08_processes":  {
+                           "Expected":  "REJECTED_4xx",
+                           "Status":  "PASS",
+                           "HttpStatus":  400,
+                           "Actual":  "HTTP_400",
+                           "Timestamp":  "12:37:59"
+                       },
+    "2.09_connections":  {
+                             "Expected":  "REJECTED_4xx",
+                             "Status":  "PASS",
+                             "HttpStatus":  400,
+                             "Actual":  "HTTP_400",
+                             "Timestamp":  "12:38:19"
+                         },
+    "2.10_registry":  {
+                          "Expected":  "REJECTED_4xx",
+                          "Status":  "PASS",
+                          "HttpStatus":  400,
+                          "Actual":  "HTTP_400",
+                          "Timestamp":  "12:38:39"
+                      },
+    "2.11_RunScript_OK":  {
+                              "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                              "Status":  "FAIL_NO_MATCH",
+                              "Timestamp":  "12:40:38",
+                              "ActionStatus":  "Cancelled"
+                          },
+    "2.12_path_traversal":  {
+                                "Timestamp":  "12:40:59",
+                                "Status":  "BLOCKED_400",
+                                "HttpStatus":  400,
+                                "Note":  "HTTP 500 = server crash / DoS finding"
+                            },
+    "2.13_null_byte":  {
+                           "Timestamp":  "12:41:26",
+                           "Status":  "PASS",
+                           "HttpStatus":  500,
+                           "Note":  "HTTP 500 = server crash / DoS finding"
+                       },
+    "2.14_empty_scriptname":  {
+                                  "Timestamp":  "12:41:46",
+                                  "Status":  "PASS",
+                                  "HttpStatus":  400
+                              },
+    "2.15_odata_injection":  {
+                                 "Output":  "RESULTS=10000",
+                                 "Status":  "ODATA_ACCEPTED",
+                                 "Timestamp":  "12:42:10",
+                                 "Note":  "OData injection may return unintended data"
+                             },
+    "3.01_semicolon":  {
+                           "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{772A438C-A4F5-4066-8E1F-C8184AB6C006}.txt\nSEMI_PASS=SEMI;PASS\n",
+                           "Status":  "PASS",
+                           "Timestamp":  "12:43:13",
+                           "ActionStatus":  "Succeeded"
+                       },
+    "3.02_pipe":  {
+                      "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{94CEAE87-7182-4E53-BFD7-FD2C52B7310C}.txt\nPIPE_PASS=PIPE_INPUT\n",
+                      "Status":  "PASS",
+                      "Timestamp":  "12:44:16",
+                      "ActionStatus":  "Succeeded"
+                  },
+    "3.03_subexpr":  {
+                         "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                         "Status":  "FAIL_NO_MATCH",
+                         "Timestamp":  "12:45:15",
+                         "ActionStatus":  "Cancelled"
+                     },
+    "3.04_variable":  {
+                          "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                          "Status":  "FAIL_NO_MATCH",
+                          "Timestamp":  "12:46:47",
+                          "ActionStatus":  "Failed"
+                      },
+    "3.05_backtick":  {
+                          "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{423745D9-C9C3-4AEE-82CD-A96DD5383E33}.txt\ntick\ntest BACKTICK_PASS\n",
+                          "Status":  "PASS",
+                          "Timestamp":  "12:47:30",
+                          "ActionStatus":  "Succeeded"
+                      },
+    "3.06_parens":  {
+                        "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{53D05F6E-2263-4E87-856D-703E2AB18A9F}.txt\nPAREN_PASS\n",
+                        "Status":  "PASS",
+                        "Timestamp":  "12:48:12",
+                        "ActionStatus":  "Succeeded"
+                    },
+    "3.07_braces":  {
+                        "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                        "Status":  "FAIL_NO_MATCH",
+                        "Timestamp":  "12:49:46",
+                        "ActionStatus":  "Failed"
+                    },
+    "3.08_dquote":  {
+                        "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{C44FF7DB-4996-48A0-B9FB-60E46083EBD4}.txt\nDQUOTE_PASS\n",
+                        "Status":  "PASS",
+                        "Timestamp":  "12:50:39",
+                        "ActionStatus":  "Succeeded"
+                    },
+    "3.09_squote":  {
+                        "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{900C15E2-AF33-48ED-B180-372D705604C3}.txt\nSQUOTE_PASS\n",
+                        "Status":  "PASS",
+                        "Timestamp":  "12:51:21",
+                        "ActionStatus":  "Succeeded"
+                    },
+    "3.10_hash":  {
+                      "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                      "Status":  "FAIL_NO_MATCH",
+                      "Timestamp":  "12:53:03",
+                      "ActionStatus":  "Cancelled"
+                  },
+    "3.11_ampersand":  {
+                           "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{E73369AA-E512-402A-859D-2E732D4065DE}.txt\nAMP_PASS\n",
+                           "Status":  "PASS",
+                           "Timestamp":  "12:54:06",
+                           "ActionStatus":  "Succeeded"
+                       },
+    "3.12_args_30kb":  {
+                           "Output":  "SIZE=30KB_PASS",
+                           "Status":  "Succeeded",
+                           "Timestamp":  "12:55:09"
+                       },
+    "3.13_args_35kb":  {
+                           "Output":  "STATUS=Succeeded (TIMEOUT=expected at boundary)",
+                           "Status":  "Succeeded",
+                           "Timestamp":  "12:55:51"
+                       },
+    "3.14_args_hashtable":  {
+                                "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                "Status":  "FAIL_NO_MATCH",
+                                "Timestamp":  "12:56:51",
+                                "ActionStatus":  "Cancelled"
+                            },
+    "3.15_args_herestring":  {
+                                 "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{AFE89945-A20D-4918-B474-6665BCB289AD}.txt\nHERESTRING_PASS=TRUE LINES=2\nUSER=nt authority\\system\n",
+                                 "Status":  "PASS",
+                                 "Timestamp":  "12:58:14",
+                                 "ActionStatus":  "Succeeded"
+                             },
+    "3.16_args_pipeline":  {
+                               "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                               "Status":  "FAIL_NO_MATCH",
+                               "Timestamp":  "12:59:37",
+                               "ActionStatus":  "Cancelled"
+                           },
+    "3.17_args_trycatch":  {
+                               "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{8540A55A-BAB5-496D-8180-BBFB40F18EC2}.txt\nTRANSCRIPT_GUID_NOT_FOUND=b756fefd-f076-4a28-837c-853f10c57e14\nAVAILABLE=PSScript_Transcript_{8540A55A-BAB5-496D-8180-BBFB40F18EC2}.txt\nAVAILABLE=PSScript_Stderr_{2C7FB600-E068-4511-8F8E-493A7CDB6F7E}.txt\nAVAILABLE=PSScript_Output_{2C7FB600-E068-4511-8F8E-493A7CDB6F7E}.txt\nAVAILABLE=PSScript_Stderr_{8540A55A-BAB5-496D-8180-BBFB40F18EC2}.txt\nAVAILABLE=PSScript_Output_{8540A55A-BAB5-496D-8180-BBFB40F18EC2}.txt\n",
+                               "Status":  "FAIL_NO_MATCH",
+                               "Timestamp":  "13:02:32",
+                               "ActionStatus":  "Succeeded"
+                           },
+    "3.18_args_double_b64":  {
+                                 "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                 "Status":  "FAIL_NO_MATCH",
+                                 "Timestamp":  "13:05:18",
+                                 "ActionStatus":  "Cancelled"
+                             },
+    "3.19_args_multi_stmt":  {
+                                 "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                 "Status":  "FAIL_NO_MATCH",
+                                 "Timestamp":  "13:08:02",
+                                 "ActionStatus":  "Cancelled"
+                             },
+    "4.01_semi_file_write":  {
+                                 "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                 "Status":  "FAIL_NO_MATCH",
+                                 "Timestamp":  "13:10:51",
+                                 "ActionStatus":  "Cancelled"
+                             },
+    "4.02_semi_registry":  {
+                               "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                               "Status":  "FAIL_NO_MATCH",
+                               "Timestamp":  "13:15:11",
+                               "ActionStatus":  "Cancelled"
+                           },
+    "4.03_semi_env_var":  {
+                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{B58ACF98-9F43-4562-8F85-D8FF0AE2589B}.txt\nENV_FOUND=FALSE\n",
+                              "Status":  "FAIL_NO_MATCH",
+                              "Timestamp":  "13:20:52",
+                              "ActionStatus":  "Succeeded"
+                          },
+    "4.04_verify_all":  {
+                            "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                            "Status":  "FAIL_NO_MATCH",
+                            "Timestamp":  "13:26:55",
+                            "ActionStatus":  "Cancelled"
+                        },
+    "4.05_semi_scheduled_probe":  {
+                                      "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                      "Status":  "FAIL_NO_MATCH",
+                                      "Timestamp":  "13:29:22",
+                                      "ActionStatus":  "Cancelled"
+                                  },
+    "4.09_diag_semi_error":  {
+                                 "Output":  "ACTION_STATUS=Cancelled ERROR_HRESULT=-2147467260 COMMANDS={\"index\":0,\"startTime\":\"2026-03-26T11:30:07.730425Z\",\"endTime\":\"2026-03-26T11:30:11.117807Z\",\"commandStatus\":\"Failed\",\"errors\":[],\"command\":{\"type\":\"RunScript\",\"params\":[{\"key\":\"ScriptName\",\"value\":\"bare_vehicle.ps1\"},{\"key\":\"Args\",\"value\":\"; Write-Output DIAG_SEMI=TRUE\"}]}} NO_TROUBLESHOOT SCRIPT_OUTPUT=FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                 "Status":  "DIAG",
+                                 "Timestamp":  "13:30:16",
+                                 "ActionStatus":  "Cancelled"
+                             },
+    "4.10_diag_no_semi":  {
+                              "Output":  "ACTION_STATUS=Failed ERROR_HRESULT=-2147467260 SCRIPT_OUTPUT=FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                              "Status":  "DIAG_Failed",
+                              "Timestamp":  "13:30:58",
+                              "ActionStatus":  "Failed"
+                          },
+    "4.11_diag_executor_semi":  {
+                                    "Output":  "ACTION_STATUS=Cancelled ERROR_HRESULT=-2147467260 VEHICLE=executor_b64.ps1 SCRIPT_OUTPUT=FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                    "Status":  "EXECUTOR_Cancelled",
+                                    "Timestamp":  "13:32:49",
+                                    "ActionStatus":  "Cancelled"
+                                },
+    "5.01_langmode_full":  {
+                               "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                               "Status":  "FAIL_NO_MATCH",
+                               "Timestamp":  "13:34:10",
+                               "ActionStatus":  "Cancelled"
+                           },
+    "5.02_amsi_not_loaded":  {
+                                 "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                 "Status":  "FAIL_NO_MATCH",
+                                 "Timestamp":  "13:35:54",
+                                 "ActionStatus":  "Failed"
+                             },
+    "5.03_execpol_bypass":  {
+                                "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                "Status":  "FAIL_NO_MATCH",
+                                "Timestamp":  "13:37:38",
+                                "ActionStatus":  "Failed"
+                            },
+    "5.04_clm_override_ignored":  {
+                                      "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                      "Status":  "FAIL_NO_MATCH",
+                                      "Timestamp":  "13:38:37",
+                                      "ActionStatus":  "Cancelled"
+                                  },
+    "5.05_clm_flag_unimplemented":  {
+                                        "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{9E41C2D4-CAE3-46F3-A3BE-452A24387455}.txt\nCLM_FLAG=NOT_FOUND\nATP_POLICY_KEYS=latency,OnboardingInfo,PreferStaticProxyForHttpRequest,PSPath,PSParentPath,PSChildName,PSDrive,PSProvider\n",
+                                        "Status":  "PASS",
+                                        "Timestamp":  "13:40:25",
+                                        "ActionStatus":  "Succeeded"
+                                    },
+    "5.06_sig_flag_unimplemented":  {
+                                        "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{4C59D628-ACC7-4079-8B22-7C6E3D9EDEC4}.txt\n\n\n7DC0B629-D7F6-4DB3-9BF7-64D5AAF50F1A : 66748D4C-F662-482E-8EAE-F8D73CD9AFED\n5CFB04E1-5874-4629-B68C-F45E143848E8 : {82, 83, 65, 50...}\nC9D38BBB-E9DD-4B27-8E6F-7DE97E68DAB9 : 4064f6e110f6d6bda17dc5a1a89d8b1181895295\n2567E824-34AB-4A74-90E9-BC0F8BDFAA4A : eyJhbGciOiJSUzM4NCIsImtpZCI6IkU4N0EwNUI5NjExRTg3NDEwNTdGOENGNURFNjkxNTA5RkIzNERE\n                                       MjUiLCJ4NXQiOiI2SG9GdVdFZWgwRUZmNHoxM21rVkNmczAzU1UiLCJ0eXAiOiJKV1QifQ.eyJtYWNoa\n                                       W5lSWQiOiI0MDY0ZjZlMTEwZjZkNmJkYTE3ZGM1YTFhODlkOGIxMTgxODk1Mjk1Iiwib3JnSWQiOiI1Y\n                                       mM2MzZkYy1jMDkwLTQxZWYtOTlhYi01OTJkNjM1MzUyYTYiLCJtMzY1ZEFhZFRlbmFudElkIjoiYTkyY\n                                       TQyY2QtYmY4Yy00NmJhLWFhNGUtNjRjYmM5ZTAzMGQ5IiwidGh1bWJwcmludCI6IkU4N0EwNUI5NjExR\n                                       Tg3NDEwNTdGOENGNURFNjkxNTA5RkIzNEREMjUiLCJyZWZyZXNoT24iOjE3NzQ1NjYyNDIsImF1ZCI6W\n                                       yJodHRwczovL2NuY2F1dGguc2VjdXJpdHljZW50ZXIud2luZG93cy5jb20iLCJDTj1TZW5zZUF1dGgyL\n                                       VBSRC5zZWN1cml0eWNlbnRlci53aW5kb3dzLmNvbSwgTz1NaWNyb3NvZnQgQ29ycG9yYXRpb24sIEw9U\n                                       mVkbW9uZCwgUz1XQSwgQz1VUyJdLCJpYXQiOjE3NzQ1MjMwNDIsIm5iZiI6MTc3NDUyMjE0MiwiZXhwI\n                                       joxNzc0NjA5NDQyLCJpc3MiOiJDTj1NaWNyb3NvZnQgQXp1cmUgUlNBIFRMUyBJc3N1aW5nIENBIDAzL\n                                       CBPPU1pY3Jvc29mdCBDb3Jwb3JhdGlvbiwgQz1VUyJ9.I6PwC39sx2ILXCvXpxH9hD_FMG7LOd6-h3a4\n                                       NVRUrfZx5X1JU27V8NXIXao8HnryT_ydExHQiIWqIIjH5udFVcrzxgZ9x8eYx9pXugxIdQiWj3zzk3Tu\n                                       5mXaARGkg2wmlx5181pM3vSupoDasyh9mlUuDJqP3KIUPxh38D8ekCrDXKDZSkRgqfEOKSv6RfBcbmt0\n                                       FOx-bXjwVHdUhd0bxWR-Wd9cP9WOl_-cm7HmtR7zvfNK_Ew3pcCC16gh03WDAIds9_CjPsQCHr9bgnSn\n                                       mEDn60klBusJzdaVY7oBWaNklBT1qXs_QHT4jW6NH1ng7ohce-o1Cn9opCIu_g80BA\nPSPath                               : Microsoft.PowerShell.Core\\Registry::HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Window\n                                       s Advanced Threat Protection\\48A68F11-7A16-4180-B32C-7F974C7BD783\nPSParentPath                         : Microsoft.PowerShell.Core\\Registry::HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Window\n                                       s Advanced Threat Protection\nPSChildName                          : 48A68F11-7A16-4180-B32C-7F974C7BD783\nPSProvider                           : Microsoft.PowerShell.Core\\Registry\n\nSenseNdrZeekScriptsPolicy_Core : {92, 253, 215, 110...}\nAccountPolicyEnforcer          : {237, 155, 89, 83...}\nFirewallConfigurator           : {237, 155, 89, 115...}\nMdeAadTenantIdMapping          : {237, 155, 89, 83...}\nRiskAssessmentPolicy           : {237, 155, 89, 115...}\nCustomizedGetw_Static          : {237, 157, 105, 115...}\nPSPath                         : Microsoft.PowerShell.Core\\Registry::HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows \n                                 Advanced Threat Protection\\ConfigurationModules\nPSParentPath                   : Microsoft.PowerShell.Core\\Registry::HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows \n                                 Advanced Threat Protection\nPSChildName                    : ConfigurationModules\nPSProvider                     : Microsoft.PowerShell.Core\\Registry\n\nMsSenseDllVersion         : 10.8805.27858.1000\nConfigurationVersion      : 10.8824.main.2026.03.23.13-a05779b166db9f0db0f6645138ed72d203c4abee\nOrgId                     : 5bc636dc-c090-41ef-99ab-592d635352a6\ndeniedCnCActionsBitmask   : 0\ndisableCnC                : 0\ndisableCyberTelemetry     : 0\nsenseCommandsMode         : 0\nhvaMode                   : 0\nOnboardingState           : 1\nLastConnected             ",
+                                        "Status":  "PASS",
+                                        "Timestamp":  "13:41:29",
+                                        "ActionStatus":  "Succeeded"
+                                    },
+    "5.07_extension_bypass":  {
+                                  "Timestamp":  "13:41:51",
+                                  "Status":  "REJECTED_400",
+                                  "HttpStatus":  400,
+                                  "Note":  "201=extension bypass confirmed, 400=blocked"
+                              },
+    "5.08_sig_bypass":  {
+                            "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{2C0DB176-72CB-4422-8637-9E3095EDF145}.txt\nSEMI_PASS=SEMI;PASS\n",
+                            "Status":  "FAIL_NO_MATCH",
+                            "Timestamp":  "13:44:00",
+                            "ActionStatus":  "Succeeded"
+                        },
+    "6.01_wrapper_template":  {
+                                  "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{C68DEF7A-D8A9-4A38-941E-0896D12054AA}.txt\nWFL=Y WBP=Y\n",
+                                  "Status":  "PASS",
+                                  "Timestamp":  "13:47:42",
+                                  "ActionStatus":  "Succeeded"
+                              },
+    "6.02_amsi_import_absent":  {
+                                    "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                    "Status":  "FAIL_NO_MATCH",
+                                    "Timestamp":  "13:49:42",
+                                    "ActionStatus":  "Cancelled"
+                                },
+    "6.03_no_sanitize_regex":  {
+                                   "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{B69B95AD-738F-4610-BB28-97484C3D1C86}.txt\nSANITIZE_PATTERN=NOT_FOUND\nNO_PROFILE_FLAG=NOT_FOUND\n",
+                                   "Status":  "PASS",
+                                   "Timestamp":  "13:50:23",
+                                   "ActionStatus":  "Succeeded"
+                               },
+    "6.04_pe_info":  {
+                         "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                         "Status":  "FAIL_NO_MATCH",
+                         "Timestamp":  "13:52:24",
+                         "ActionStatus":  "Cancelled"
+                     },
+    "6.05_capability_registry":  {
+                                     "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                     "Status":  "PASS",
+                                     "Timestamp":  "13:53:43",
+                                     "ActionStatus":  "Failed"
+                                 },
+    "6.06_senseir_version":  {
+                                 "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                 "Status":  "FAIL_NO_MATCH",
+                                 "Timestamp":  "13:56:20",
+                                 "ActionStatus":  "Failed"
+                             },
+    "6.07_dll_exports":  {
+                             "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                             "Status":  "FAIL_NO_MATCH",
+                             "Timestamp":  "13:57:39",
+                             "ActionStatus":  "Cancelled"
+                         },
+    "6.08_etw_guids":  {
+                           "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{E52114E3-AD5C-4E7E-93A5-FB3E090D577F}.txt\nETW_GUID=C15730E2-145C-4c5e-B005-3BC753F42475\n",
+                           "Status":  "PASS",
+                           "Timestamp":  "14:03:27",
+                           "ActionStatus":  "Succeeded"
+                       },
+    "6.09_hash_check_bypassed":  {
+                                     "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                     "Status":  "FAIL_NO_MATCH",
+                                     "Timestamp":  "14:08:40",
+                                     "ActionStatus":  "Failed"
+                                 },
+    "6.10_dll_hijack_candidates":  {
+                                       "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                       "Status":  "FAIL_NO_MATCH",
+                                       "Timestamp":  "14:09:58",
+                                       "ActionStatus":  "Cancelled"
+                                   },
+    "6.11_utf16_strings":  {
+                               "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{7B711031-B909-4BD3-87D9-17A211D9C5D6}.txt\nUTF16_COUNT=7\nUTF16_STRINGS=Bypass\nUTF16_STRINGS=CreateProcess\nUTF16_STRINGS=ExecutionPolicy\nUTF16_STRINGS=FullLanguage\nUTF16_STRINGS=NonInteractive\nUTF16_STRINGS=NoProfile\nUTF16_STRINGS=powershell\n",
+                               "Status":  "PASS",
+                               "Timestamp":  "14:10:40",
+                               "ActionStatus":  "Succeeded"
+                           },
+    "6.12_url_endpoints":  {
+                               "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{D08E0EC6-2ACE-4FBB-822E-938BAD1BFC20}.txt\nURL=http://crl.microsoft.com/pki/crl/products/MicRooCerAut_2010-06-23.crl0Z\nURL=http://www.microsoft.com/pki/certs/MicRooCerAut_2010-06-23.crt0\nURL=http://www.microsoft.com/pkiops/certs/Microsoft%20Time-Stamp%20PCA%202010(1).crt0\nURL=http://www.microsoft.com/pkiops/certs/MicWinProPCA2011_2011-10-19.crt0\nURL=http://www.microsoft.com/pkiops/crl/Microsoft%20Time-Stamp%20PCA%202010(1).crl0l\nURL=http://www.microsoft.com/pkiops/crl/MicWinProPCA2011_2011-10-19.crl%200a\nURL=http://www.microsoft.com/pkiops/Docs/Repository.htm0\nURL=http://www.microsoft.com0\nURL=https://msdn.microsoft.com/en-us/library/windows/desktop/ms724358(v=vs.85).aspx\nAPI=api,CnC,command,endpoint\n",
+                               "Status":  "PASS",
+                               "Timestamp":  "14:11:22",
+                               "ActionStatus":  "Succeeded"
+                           },
+    "6.13_senseir_access":  {
+                                "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                "Status":  "FAIL_NO_MATCH",
+                                "Timestamp":  "14:13:22",
+                                "ActionStatus":  "Cancelled"
+                            },
+    "6.14_args_sanitization":  {
+                                   "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{677A56D0-BF79-47DB-B989-30A30408F4A7}.txt\nSANITIZE=escape (3 matches)\nSANITIZE=encode (1 matches)\nSANITIZE=replace (1 matches)\nSANITIZE=scrub (17 matches)\nSANITIZE=filter (3 matches)\nSANITIZE=validate (1 matches)\nNO_PS_ESCAPING=True\n",
+                                   "Status":  "PASS",
+                                   "Timestamp":  "14:14:06",
+                                   "ActionStatus":  "Succeeded"
+                               },
+    "6.15_hosting_model":  {
+                               "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{3292375B-B7B6-4910-9FDA-85CFA3C841A9}.txt\nCLR=NOT_FOUND\nPROC=CreateProcessA=FOUND\nPROC=powershell.exe=NOT_FOUND\nMODEL=PROCESS_SPAWN\nARGS_ROOT_CAUSE=Native_string_concat_no_PS_escaping\nUSER=nt authority\\system\n",
+                               "Status":  "PASS",
+                               "Timestamp":  "14:15:13",
+                               "ActionStatus":  "Succeeded"
+                           },
+    "6.16_loaded_modules":  {
+                                "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                "Status":  "FAIL_NO_MATCH",
+                                "Timestamp":  "14:17:57",
+                                "ActionStatus":  "Failed"
+                            },
+    "6.17_process_token":  {
+                               "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                               "Status":  "FAIL_NO_MATCH",
+                               "Timestamp":  "14:20:00",
+                               "ActionStatus":  "Failed"
+                           },
+    "6.18_named_pipes":  {
+                             "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{7EA5E199-5D50-48A5-8A2F-B14BB94C475A}.txt\nMDE_PIPES=0\nTOTAL_PIPES=24\nUSER=nt authority\\system\n",
+                             "Status":  "PASS",
+                             "Timestamp":  "14:22:33",
+                             "ActionStatus":  "Succeeded"
+                         },
+    "6.19_wrapper_args_flow":  {
+                                   "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{36D24F5C-D059-4FFD-A167-5566E96B109F}.txt\nCMDLINE_LEN=2772\nENV_ARGS_COUNT=7\nENV_ARG=C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\powershell.exe\nENV_ARG=-ExecutionPolicy\nENV_ARG=Bypass\nENV_ARG=-NoProfile\nENV_ARG=-NonInteractive\nENV_ARG=-Command\nENV_ARG=\u0026 {if ($ExecutionContext.SessionState.LanguageMode -eq \u0027FullLanguage\u0027) {$OutputEncoding = [Console]:\nBOUND_PARAMS=\nARGS_VAR_COUNT=0\nMYINVOCATION_CMD=\nMYINVOCATION_LINE=\u0026 $sb\n\nUSER=nt authority\\system\n",
+                                   "Status":  "PASS",
+                                   "Timestamp":  "14:23:14",
+                                   "ActionStatus":  "Succeeded"
+                               },
+    "6.20_registry_lr_config":  {
+                                    "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                    "Status":  "FAIL_NO_MATCH",
+                                    "Timestamp":  "14:25:22",
+                                    "ActionStatus":  "Failed"
+                                },
+    "6.21_senseir_dll_imports":  {
+                                     "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{7848CE3E-CC77-4388-9A91-0EF87692E3AF}.txt\nSENSEIR_SIZE=5625144 IMPORTS=28\nSENSEIR_IMPORT=0.dll\nSENSEIR_IMPORT=1.dll\nSENSEIR_IMPORT=32.dll\nSENSEIR_IMPORT=ADVAPI32.dll\nSENSEIR_IMPORT=bcrypt.dll\nSENSEIR_IMPORT=Cabinet.dll\nSENSEIR_IMPORT=CRYPT32.dll\nSENSEIR_IMPORT=KERNEL32.dll\nSENSEIR_IMPORT=NETAPI32.dll\nSENSEIR_IMPORT=ntdll.dll\nSENSEIR_IMPORT=ole32.dll\nSENSEIR_IMPORT=OLEAUT32.dll\nSENSEIR_IMPORT=RPCRT4.dll\nSENSEIR_IMPORT=SETUPAPI.dll\nSENSEIR_IMPORT=SHELL32.dll\nSENSEIR_IMPORT=SHLWAPI.dll\nSENSEIR_IMPORT=SspiCli.dll\nSENSEIR_IMPORT=tdh.dll\nSENSEIR_IMPORT=urlmon.dll\nSENSEIR_IMPORT=USER32.dll\nSENSEIR_IMPORT=USERENV.dll\nSENSEIR_IMPORT=VERSION.dll\nSENSEIR_IMPORT=webservices.dll\nSENSEIR_IMPORT=wevtapi.dll\nSENSEIR_IMPORT=winhttp.dll\nSENSEIR_IMPORT=WINTRUST.dll\nSENSEIR_IMPORT=WTSAPI32.dll\nSENSEIR_IMPORT=XmlLite.dll\nSENSEIR_API_CreateProcess=YES\nSENSEIR_API_VirtualAlloc=NO\nSENSEIR_API_WriteProcessMemory=NO\nSENSEIR_API_NtSuspend=NO\nSENSEIR_API_Etw=YES\nSENSEIR_API_Amsi=NO\nSENSEIR_API_Wldp=YES\nSENSEIR_API_Thread=YES\nUSER=nt authority\\system\n",
+                                     "Status":  "PASS",
+                                     "Timestamp":  "14:27:06",
+                                     "ActionStatus":  "Succeeded"
+                                 },
+    "6.22_wrapper_full_extract":  {
+                                      "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{B70F76F7-3F9A-48BF-A6F7-D9DC680C2733}.txt\nWRAPPER_EXTRACT_LEN=1156\nWRAPPER_CHUNK_0=%SystemRoot%\\system32\\WindowsPowerShell\\v1.0\\powershell.exe-ExecutionPolicyAllSigned-NoProfile -NonInteractiveBypassStart-Transcript -Path[System.IO.FileMode]::Open[System.IO.FileAccess]::Read[System.IO.FileShare]::Read323$OutputEncoding = [Console]::OutputEncoding =[System.Text.Encoding]::UTF8[Syst\nWRAPPER_CHUNK_300=em.Text.Encoding]::Unicodechcp 65001}%RunPowerShellScript: Failed to verify script is Microsoft signedRunPowerShellScript: Verified script is microsoft rooted and properly signed\u0027; \u0027-EncodedCommand t);, \u0027, $scriptFileStream = [System.IO.File]::Open(\u0027\u0027 -Algorithm SHA256;$calculatedHash = Microsoft.Po\nWRAPPER_CHUNK_600=werShell.Utility\\Get-FileHash \u0027;};{ exit \u0027)) if (!($calculatedHash.Hash -eq \u0027}\"\u0027 -Command \"\u0026 {if ($ExecutionContext.SessionState.LanguageMode -eq \u0027FullLanguage\u0027) {else {};; \u0026 . Registry value is empty or bigger than max length. Return default valueFailed to set registry keyWrite registry valueCould \nWRAPPER_CHUNK_900=not open the registry keyFailed to delete registry valueDelete registry valueCould not acquire or SE_BACKUP_NAME privilegeCould not acquire or SE_RESTORE_NAME privilegeCould not open or create the registry keyCreated a new key where one should have existed\nFORMAT_STRINGS=\nUSER=nt authority\\system\n",
+                                      "Status":  "PASS",
+                                      "Timestamp":  "14:27:58",
+                                      "ActionStatus":  "Succeeded"
+                                  },
+    "10.01_transcript_discovery":  {
+                                       "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{EC2D245E-B37F-42FF-96CB-6C1F756228FD}.txt\nTRANSCRIPT_FILES=1\nTRANSCRIPT=PSScript_Transcript_{EC2D245E-B37F-42FF-96CB-6C1F756228FD}.txt SIZE=3096 WRITE=\nPSREADLINE_DIR=NOT_FOUND\n\nERRORS: try : The term \u0027try\u0027 is not recognized as the name of a cmdlet, function, script file, or operable program. Check the \nspelling of the name, or if a path was included, verify that the path is correct and try again.\nAt line:1 char:387\n+ ... ntinue; \"TRANSCRIPT=$($_.Name) SIZE=$($_.Length) WRITE=$((try{[IO.Fil ...\n+                                                               ~~~\n    + CategoryInfo          : ObjectNotFound: (try:String) [], CommandNotFoundException\n    + FullyQualifiedErrorId : CommandNotFoundException\n \n",
+                                       "Status":  "PASS",
+                                       "Timestamp":  "14:28:40",
+                                       "ActionStatus":  "Succeeded"
+                                   },
+    "10.02_transcript_leak":  {
+                                  "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                  "Status":  "FAIL_NO_MATCH",
+                                  "Timestamp":  "14:30:52",
+                                  "ActionStatus":  "Cancelled"
+                              },
+    "10.03_transcript_forgery":  {
+                                     "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                     "Status":  "FAIL_NO_MATCH",
+                                     "Timestamp":  "14:32:31",
+                                     "ActionStatus":  "Cancelled"
+                                 },
+    "10.04_transcript_stealth":  {
+                                     "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{A14393DC-2CF8-4CB5-8C4D-3E497779B299}.txt\nBEFORE_STEALTH\nSTEALTH_EXEC=TRUE\nAFTER_STEALTH\n",
+                                     "Status":  "PASS",
+                                     "Timestamp":  "14:33:13",
+                                     "ActionStatus":  "Succeeded"
+                                 },
+    "10.05_etl_traces":  {
+                             "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                             "Status":  "FAIL_NO_MATCH",
+                             "Timestamp":  "14:35:34",
+                             "ActionStatus":  "Cancelled"
+                         },
+    "7.01_ah_process_events":  {
+                                   "Output":  "Set -AHToken \u003cbearer_token\u003e to enable AH gap verification",
+                                   "Status":  "SKIP_NO_AH_TOKEN",
+                                   "Timestamp":  "14:35:34"
+                               },
+    "7.02_ah_file_events":  {
+                                "Output":  "Set -AHToken \u003cbearer_token\u003e to enable AH gap verification",
+                                "Status":  "SKIP_NO_AH_TOKEN",
+                                "Timestamp":  "14:35:34"
+                            },
+    "7.03_ah_scriptblock":  {
+                                "Output":  "Set -AHToken \u003cbearer_token\u003e to enable AH gap verification",
+                                "Status":  "SKIP_NO_AH_TOKEN",
+                                "Timestamp":  "14:35:34"
+                            },
+    "7.04_ah_summary":  {
+                            "Output":  "Set -AHToken \u003cbearer_token\u003e to enable AH gap verification",
+                            "Status":  "SKIP_NO_AH_TOKEN",
+                            "Timestamp":  "14:35:34"
+                        },
+    "8.01_ws4_inject":  {
+                            "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                            "Status":  "FAIL_NO_MATCH",
+                            "Timestamp":  "14:36:58",
+                            "ActionStatus":  "Failed"
+                        },
+    "8.02_ws4_langmode":  {
+                              "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                              "Status":  "FAIL_NO_MATCH",
+                              "Timestamp":  "14:38:20",
+                              "ActionStatus":  "Failed"
+                          },
+    "8.03_fs1_inject":  {
+                            "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                            "Status":  "FAIL_NO_MATCH",
+                            "Timestamp":  "14:39:42",
+                            "ActionStatus":  "Failed"
+                        },
+    "8.04_fs1_langmode":  {
+                              "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                              "Status":  "FAIL_NO_MATCH",
+                              "Timestamp":  "14:41:06",
+                              "ActionStatus":  "Failed"
+                          },
+    "9.01_dc_sig_bypass":  {
+                               "Output":  "The remote server returned an error: (500) Internal Server Error. BODY={\"error\":{\"code\":\"InternalServerError\",\"message\":\"Internal Server Error\",\"target\":\"|cbba8f26-409eba5edcaf38ac.1.\"}}",
+                               "Status":  "SUBMIT_FAIL",
+                               "Timestamp":  "14:43:38"
+                           },
+    "9.02_dc_integrity_absent":  {
+                                     "Output":  "The remote server returned an error: (500) Internal Server Error. BODY={\"error\":{\"code\":\"InternalServerError\",\"message\":\"Internal Server Error\",\"target\":\"|8e50d99e-400aa7d073bae267.1.\"}}",
+                                     "Status":  "SUBMIT_FAIL",
+                                     "Timestamp":  "14:44:04"
+                                 },
+    "9.03_modpath_writable":  {
+                                  "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{5A165606-92B7-48E1-B184-4988731CB33C}.txt\nBARE_VEHICLE=OK\n",
+                                  "Status":  "FAIL_NO_MATCH",
+                                  "Timestamp":  "14:48:13",
+                                  "ActionStatus":  "Succeeded"
+                              },
+    "9.04a_cim_plant":  {
+                            "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                            "Status":  "FAIL_NO_MATCH",
+                            "Timestamp":  "14:49:20",
+                            "ActionStatus":  "Cancelled"
+                        },
+    "9.04b_cim_trigger":  {
+                              "Output":  "MAX_RETRIES",
+                              "Status":  "SUBMIT_FAIL",
+                              "Timestamp":  "15:00:08"
+                          },
+    "9.04c_cim_cleanup":  {
+                              "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                              "Status":  "FAIL_NO_MATCH",
+                              "Timestamp":  "15:01:26",
+                              "ActionStatus":  "Cancelled"
+                          },
+    "9.05a_types_plant":  {
+                              "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                              "Status":  "FAIL_NO_MATCH",
+                              "Timestamp":  "15:04:11",
+                              "ActionStatus":  "Failed"
+                          },
+    "9.05b_types_trigger":  {
+                                "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{339748E8-E1A9-4747-BDC9-AA2E472C54F5}.txt\nTRIGGER_RESULT=\n",
+                                "Status":  "PASS",
+                                "Timestamp":  "15:04:55",
+                                "ActionStatus":  "Succeeded"
+                            },
+    "9.05c_types_cleanup":  {
+                                "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                "Status":  "FAIL_NO_MATCH",
+                                "Timestamp":  "15:08:07",
+                                "ActionStatus":  "Failed"
+                            },
+    "9.06a_autoload_plant":  {
+                                 "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                 "Status":  "FAIL_NO_MATCH",
+                                 "Timestamp":  "15:10:41",
+                                 "ActionStatus":  "Failed"
+                             },
+    "9.06b_autoload_trigger":  {
+                                   "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                   "Status":  "FAIL_NO_MATCH",
+                                   "Timestamp":  "15:11:50",
+                                   "ActionStatus":  "Cancelled"
+                               },
+    "9.06c_autoload_cleanup":  {
+                                   "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                   "Status":  "FAIL_NO_MATCH",
+                                   "Timestamp":  "15:14:21",
+                                   "ActionStatus":  "Cancelled"
+                               },
+    "9.07_dc_dotsource":  {
+                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{8E233779-96F6-41D4-B5C5-996FDCA8CD87}.txt\nDC_DOTSOURCE=046a3caf-d9ec-4da6-a32a-fb148992596b.ps1 SIZE=20233\nDC_NEW_FUNCTIONS=4\n",
+                              "Status":  "PASS",
+                              "Timestamp":  "15:15:14",
+                              "ActionStatus":  "Succeeded"
+                          },
+    "11.01_direct":  {
+                         "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{C73DB73D-B14F-4948-A41D-C6A10BA2AFE4}.txt\nMETHOD=M1_DIRECT\nUSER=nt authority\\system\nPID=6352\n",
+                         "Status":  "PASS",
+                         "Timestamp":  "15:16:08",
+                         "ActionStatus":  "Succeeded"
+                     },
+    "11.02_scriptblock":  {
+                              "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                              "Status":  "FAIL_NO_MATCH",
+                              "Timestamp":  "15:19:51",
+                              "ActionStatus":  "Cancelled"
+                          },
+    "11.03_iex":  {
+                      "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                      "Status":  "FAIL_NO_MATCH",
+                      "Timestamp":  "15:22:13",
+                      "ActionStatus":  "Cancelled"
+                  },
+    "11.04_addtype":  {
+                          "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                          "Status":  "FAIL_NO_MATCH",
+                          "Timestamp":  "15:24:37",
+                          "ActionStatus":  "Failed"
+                      },
+    "11.05_file_dotsource":  {
+                                 "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{AA318539-7D4C-4FF3-9817-F0B9C73CCA8A}.txt\nMETHOD=M5_FILE_DOTSOURCE\nUSER=nt authority\\system\nPID=3912\n",
+                                 "Status":  "PASS",
+                                 "Timestamp":  "15:26:06",
+                                 "ActionStatus":  "Succeeded"
+                             },
+    "11.06_dotsource_inline":  {
+                                   "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                   "Status":  "FAIL_NO_MATCH",
+                                   "Timestamp":  "15:28:08",
+                                   "ActionStatus":  "Cancelled"
+                               },
+    "11.07_pinvoke_k32":  {
+                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{00806852-692A-461B-B9D4-2B08275306D3}.txt\nMETHOD=M7_PINVOKE\nPINVOKE_PID=3164\nUSER=nt authority\\system\n",
+                              "Status":  "PASS",
+                              "Timestamp":  "15:28:49",
+                              "ActionStatus":  "Succeeded"
+                          },
+    "11.08_pinvoke_ntdll":  {
+                                "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{8C1E25A4-9BBC-4A02-A724-4B534727A41B}.txt\nMETHOD=M8_NTDLL\nNTDLL_TYPE=LaraC2.NtProbe\nUSER=nt authority\\system\n",
+                                "Status":  "PASS",
+                                "Timestamp":  "15:30:34",
+                                "ActionStatus":  "Succeeded"
+                            },
+    "11.09_csharp_compile":  {
+                                 "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{1699131F-1B0E-44B2-B544-7BE2DCC8CC32}.txt\nCLR=NOT_FOUND\nPROC=CreateProcessA=FOUND\nPROC=powershell.exe=NOT_FOUND\nMODEL=PROCESS_SPAWN\nARGS_ROOT_CAUSE=Native_string_concat_no_PS_escaping\nUSER=nt authority\\system\n",
+                                 "Status":  "FAIL_NO_MATCH",
+                                 "Timestamp":  "15:32:39",
+                                 "ActionStatus":  "Succeeded"
+                             },
+    "11.10_dynamic_il":  {
+                             "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{197F42C8-9270-41F0-8EED-BB0343C73259}.txt\nMETHOD=M10_IL\nIL_RESULT=42\nUSER=nt authority\\system\n",
+                             "Status":  "PASS",
+                             "Timestamp":  "15:33:42",
+                             "ActionStatus":  "Succeeded"
+                         },
+    "11.11_env_iex":  {
+                          "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                          "Status":  "FAIL_NO_MATCH",
+                          "Timestamp":  "15:35:01",
+                          "ActionStatus":  "Cancelled"
+                      },
+    "11.12_runspace":  {
+                           "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{1C5FB7FC-E5B5-43A4-ABF3-18B500507851}.txt\nMETHOD=M12_RUNSPACE\n\n\nCommands            : System.Management.Automation.PSCommand\nStreams             : System.Management.Automation.PSDataStreams\nInstanceId          : 1a5a2247-a8fc-4b0c-91b4-510420650a27\nInvocationStateInfo : System.Management.Automation.PSInvocationStateInfo\nIsNested            : False\nHadErrors           : False\nRunspace            : System.Management.Automation.Runspaces.LocalRunspace\nRunspacePool        : \nIsRunspaceOwner     : True\nHistoryString       : \n\nRUNSPACE_OUT=TRUE PID=616 USER=nt authority\\system\n\n\n",
+                           "Status":  "PASS",
+                           "Timestamp":  "15:35:43",
+                           "ActionStatus":  "Succeeded"
+                       },
+    "11.13_invoke_command":  {
+                                 "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                 "Status":  "FAIL_NO_MATCH",
+                                 "Timestamp":  "15:38:30",
+                                 "ActionStatus":  "Failed"
+                             },
+    "11.14_event_callback":  {
+                                 "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                 "Status":  "FAIL_NO_MATCH",
+                                 "Timestamp":  "15:40:11",
+                                 "ActionStatus":  "Cancelled"
+                             },
+    "11.15_new_module":  {
+                             "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                             "Status":  "FAIL_NO_MATCH",
+                             "Timestamp":  "15:42:04",
+                             "ActionStatus":  "Failed"
+                         },
+    "11.16_exec_context":  {
+                               "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                               "Status":  "FAIL_NO_MATCH",
+                               "Timestamp":  "15:43:02",
+                               "ActionStatus":  "Cancelled"
+                           },
+    "11.17_ps_class":  {
+                           "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{FA0FD82F-BA05-48C2-A42E-8EE593EAAC55}.txt\nMETHOD=M17_CLASS\nCLASS_OUT=TRUE PID=2856 USER=nt authority\\system\n",
+                           "Status":  "PASS",
+                           "Timestamp":  "15:43:44",
+                           "ActionStatus":  "Succeeded"
+                       },
+    "11.18_engine_event":  {
+                               "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{47BAFC3B-931D-4651-A0BB-83B8EED9F102}.txt\nMETHOD=M18_ENGINE\nENGINE_OUT=TRUE PID=4628\nUSER=nt authority\\system\n",
+                               "Status":  "PASS",
+                               "Timestamp":  "15:44:26",
+                               "ActionStatus":  "Succeeded"
+                           },
+    "11.19_runspace_pool":  {
+                                "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{E24AF78B-F48B-4B91-986E-3B88465C46A7}.txt\nMETHOD=M19_RSPOOL\n\n\nCommands            : System.Management.Automation.PSCommand\nStreams             : System.Management.Automation.PSDataStreams\nInstanceId          : 343bb8d4-bd17-4fa4-8bd0-892e2635a878\nInvocationStateInfo : System.Management.Automation.PSInvocationStateInfo\nIsNested            : False\nHadErrors           : False\nRunspace            : \nRunspacePool        : System.Management.Automation.Runspaces.RunspacePool\nIsRunspaceOwner     : False\nHistoryString       : \n\nPOOL_OUT=TRUE PID=4212 USER=nt authority\\system\n\n\n",
+                                "Status":  "PASS",
+                                "Timestamp":  "15:45:08",
+                                "ActionStatus":  "Succeeded"
+                            },
+    "11.20_format_expr":  {
+                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{A21A9968-DF29-4CFF-984D-EAA07BC9A3B6}.txt\nMETHOD=M20_FORMAT\nFORMAT_OUT=nt authority\\system\n",
+                              "Status":  "PASS",
+                              "Timestamp":  "15:45:50",
+                              "ActionStatus":  "Succeeded"
+                          },
+    "11.21_assembly_load":  {
+                                "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                "Status":  "FAIL_NO_MATCH",
+                                "Timestamp":  "15:47:21",
+                                "ActionStatus":  "Failed"
+                            },
+    "11.22_format_ps1xml":  {
+                                "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{6574FB95-64C1-4F96-B079-CC43E9547A01}.txt\nMETHOD=M22_FORMAT USER=nt authority\\system FMT=Result : BLACKHAT\n",
+                                "Status":  "PASS",
+                                "Timestamp":  "15:49:16",
+                                "ActionStatus":  "Succeeded"
+                            },
+    "13.01_dual_runscript":  {
+                                 "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{26F5E5F2-9720-496E-BECE-346FA9A8F8DB}.txt\nCMD1_OK=TRUE\n",
+                                 "Status":  "PASS",
+                                 "Timestamp":  "15:55:19"
+                             },
+    "13.02_5x_runscript":  {
+                               "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                               "Status":  "FAIL_NO_MATCH",
+                               "Timestamp":  "15:55:54"
+                           },
+    "13.03_putfile_chain":  {
+                                "Output":  "HTTP=201 CHAIN=PutFile+RunScript",
+                                "Status":  "PASS",
+                                "Timestamp":  "15:57:21"
+                            },
+    "13.04_triple_chain":  {
+                               "Output":  "HTTP=201 CHAIN=PutFile+RunScript+GetFile",
+                               "Status":  "PASS",
+                               "Timestamp":  "15:57:43"
+                           },
+    "13.05_library_hijack":  {
+                                 "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                 "Status":  "FAIL_NO_MATCH",
+                                 "Timestamp":  "15:59:37",
+                                 "ActionStatus":  "Failed"
+                             },
+    "13.06_ext_py":  {
+                         "Timestamp":  "15:59:57",
+                         "Status":  "REJECTED_400",
+                         "HttpStatus":  400
+                     },
+    "13.07_ext_txt":  {
+                          "Timestamp":  "16:00:18",
+                          "Status":  "REJECTED_400",
+                          "HttpStatus":  400
+                      },
+    "13.08_lib_overwrite":  {
+                                "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                "Status":  "FAIL_NO_MATCH",
+                                "Timestamp":  "16:02:20",
+                                "ActionStatus":  "Cancelled"
+                            },
+    "13.09_10x_batch":  {
+                            "Output":  "10X_BATCH STATUS=Cancelled",
+                            "Status":  "Cancelled",
+                            "Timestamp":  "16:03:19"
+                        },
+    "14.01_wrapper_extract":  {
+                                  "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                  "Status":  "FAIL_NO_MATCH",
+                                  "Timestamp":  "16:04:38",
+                                  "ActionStatus":  "Cancelled"
+                              },
+    "14.02_dll_plant":  {
+                            "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{4670AD63-58DD-4D20-8A19-BD7FDAE5BC50}.txt\nCWD=C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Downloads\nCWD_WRITABLE=FALSE\nDLL_PLANT=CHECK_ONLY\nDELAY_LOAD=version.dll EXISTS=False\nDELAY_LOAD=dbghelp.dll EXISTS=False\nDELAY_LOAD=winhttp.dll EXISTS=False\nDELAY_LOAD=wldap32.dll EXISTS=False\nDELAY_LOAD=userenv.dll EXISTS=False\nDELAY_LOAD=profapi.dll EXISTS=False\nDELAY_LOAD=cryptsp.dll EXISTS=False\n",
+                            "Status":  "PASS",
+                            "Timestamp":  "16:06:29",
+                            "ActionStatus":  "Succeeded"
+                        },
+    "14.03_wdac_bypass":  {
+                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{C2714BD6-70D4-45BE-8647-94B073948240}.txt\nWDAC_POLICIES=8\nLANGMODE=FullLanguage\nEXECPOL=Bypass\nWDAC_BYPASS=CONFIRMED_FULLLANGUAGE_DESPITE_WDAC\nUSER=nt authority\\system\n",
+                              "Status":  "PASS",
+                              "Timestamp":  "16:07:11",
+                              "ActionStatus":  "Succeeded"
+                          },
+    "14.04_etw_status":  {
+                             "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{31AA96EC-DCE0-45B7-9861-86C1AE21F6A4}.txt\nETW_PROVIDERS=4\nSENSE_ETW={b6d775ef-1436-4fe6-bad3-9e436319e218} NAME= LEVEL=0\nSENSE_ETW={fae96d09-ade1-5223-0098-af7b67348531} NAME= LEVEL=0\nSENSE_ETW={B6D775EF-1436-4FE6-BAD3-9E436319E218} NAME= LEVEL=255\nSENSE_ETW={FAE96D09-ADE1-5223-0098-AF7B67348531} NAME= LEVEL=255\nETW_SESSIONS=0\nUSER=nt authority\\system\n\nERRORS: Get-EtwTraceSession : Cannot process command because of one or more missing mandatory parameters: Name.\nAt line:4 char:13\n+ $sessions = Get-EtwTraceSession -EA SilentlyContinue\n+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidArgument: (:) [Get-EtwTraceSession], ParameterBindingException\n    + FullyQualifiedErrorId : MissingMandatoryParameter,Get-EtwTraceSession\n \n",
+                             "Status":  "PASS",
+                             "Timestamp":  "16:07:52",
+                             "ActionStatus":  "Succeeded"
+                         },
+    "14.05_hash_calc":  {
+                            "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                            "Status":  "FAIL_NO_MATCH",
+                            "Timestamp":  "16:09:14",
+                            "ActionStatus":  "Failed"
+                        },
+    "14.06_ifeo":  {
+                       "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                       "Status":  "FAIL_NO_MATCH",
+                       "Timestamp":  "16:10:57",
+                       "ActionStatus":  "Failed"
+                   },
+    "14.07_getfile_traversal":  {
+                                    "Output":  "ACTION=Succeeded",
+                                    "Status":  "PASS_TRAVERSAL",
+                                    "Timestamp":  "16:11:38"
+                                },
+    "14.08_comment_inject":  {
+                                 "Timestamp":  "16:11:59",
+                                 "Status":  "REJECTED_400",
+                                 "HttpStatus":  400,
+                                 "Note":  "201=comment not sanitized, injection possible"
+                             },
+    "14.09_odata_depth":  {
+                              "Output":  "RESULTS=5 FIELDS=id,type,requestor,machineId",
+                              "Status":  "ODATA_SELECT_ACCEPTED",
+                              "Timestamp":  "16:12:19"
+                          },
+    "14.10_senseir_suspend":  {
+                                  "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{2F1974C7-6BFA-4A5B-8D51-D4FF7344CD35}.txt\nSUSPEND_TEST=START\nSenseIR_PID=4228\nSENSEIR_ACCESS=SenseIR_GRANTED=SUSPEND_RESUME,TERMINATE\nSENSEIR_ACCESS=SenseIR_DENIED=VM_OPERATION,VM_READ,ALL_ACCESS,DUP_HANDLE,CREATE_THREAD,VM_WRITE,QUERY_INFO\nSenseIR_INJECTABLE=False\nMsSense_PID=3840\nSENSEIR_ACCESS=MsSense_GRANTED=SUSPEND_RESUME,TERMINATE\nSENSEIR_ACCESS=MsSense_DENIED=VM_OPERATION,VM_READ,ALL_ACCESS,DUP_HANDLE,CREATE_THREAD,VM_WRITE,QUERY_INFO\nMsSense_INJECTABLE=False\nUSER=nt authority\\system\n",
+                                  "Status":  "PASS",
+                                  "Timestamp":  "16:13:01",
+                                  "ActionStatus":  "Succeeded"
+                              },
+    "14.11_api_metadata":  {
+                               "Output":  "ENDPOINT=https://api.securitycenter.microsoft.com/api/$metadata STATUS=200 SIZE=120242\nENDPOINT=https://api.securitycenter.microsoft.com/api/../$metadata STATUS=404\nENDPOINT=https://api.securitycenter.microsoft.com/$metadata STATUS=404",
+                               "Status":  "METADATA_CHECKED",
+                               "Timestamp":  "16:13:22"
+                           },
+    "14.12_ifeo_chain":  {
+                             "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{854E8177-6CDE-44B8-B33E-F2A8C4665E89}.txt\nIFEO_CHAIN=START\nDEBUGGER_SET=cmd.exe /c echo IFEO_TRIGGERED \u0026 \nIFEO_CHAIN=PLANTED_ON=notepad.exe\nIFEO_CHAIN=CLEANED\nUSER=nt authority\\system\n",
+                             "Status":  "PASS",
+                             "Timestamp":  "16:14:52",
+                             "ActionStatus":  "Succeeded"
+                         },
+    "14.13_custom_playbook":  {
+                                  "Output":  "ERR={\"error\":{\"code\":\"InvalidRequestBody\",\"message\":\"Request body is incorrect\",\"target\":\"|33bd26e2-4c9c6c8ba1b2763f.1.1.\"}}",
+                                  "Status":  "HTTP_400",
+                                  "Timestamp":  "16:15:12"
+                              },
+    "14.14_set_exclusion":  {
+                                "Output":  "ERR={\"error\":{\"code\":\"InvalidRequestBody\",\"message\":\"Request body is incorrect\",\"target\":\"|89bf9cb8-447de57fadc3b0b5.1.1.\"}}",
+                                "Status":  "HTTP_400",
+                                "Timestamp":  "16:15:32"
+                            },
+    "14.20_cross_session_plant":  {
+                                      "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{D2160358-F9F8-4FE5-9AA5-7B19F61DE9C3}.txt\nPLANTED=WindowsPowerShell\\Modules\\F46CrossTest EXISTS=True\n",
+                                      "Status":  "PASS",
+                                      "Timestamp":  "16:17:02",
+                                      "ActionStatus":  "Succeeded"
+                                  },
+    "14.21_cross_session_verify":  {
+                                       "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                       "Status":  "FAIL_NO_MATCH",
+                                       "Timestamp":  "16:18:00",
+                                       "ActionStatus":  "Cancelled"
+                                   },
+    "14.22_getfile_sam":  {
+                              "Output":  "HTTP=201 ERR=",
+                              "Status":  "EXFILTRABLE_201",
+                              "HttpStatus":  201,
+                              "Note":  "201=SAM hive exfiltrable via GetFile, 400/403=blocked",
+                              "Timestamp":  "16:18:21"
+                          },
+    "14.23_getfile_mde_config":  {
+                                     "Output":  "HTTP=400 ERR={\"error\":{\"code\":\"ActiveRequestAlreadyExists\",\"message\":\"Action is already in progress, active action id: c56c5a89-107e-4e96-881c-9e25509bb386\",\"target\":\"|fca77a3a-421e364681b4ed72.1.1.\"}}",
+                                     "Status":  "BLOCKED",
+                                     "HttpStatus":  400,
+                                     "Note":  "201=MDE config exfiltrable, 400/403=blocked",
+                                     "Timestamp":  "16:18:42"
+                                 },
+    "14.24_putfile_dc_traversal":  {
+                                       "Output":  "HTTP=400 ERR={\"error\":{\"code\":\"BadRequest\",\"message\":\"{\\\"description\\\":\\\"Bad Request\\\",\\\"status\\\":400,\\\"message\\\":\\\"Bad Investigation launch request, one of requested files was not found in the library.\\\"}\",\"target\":\"|a81b1775-431886fa533a5eac.1.1.\"}}",
+                                       "Status":  "BLOCKED",
+                                       "HttpStatus":  400,
+                                       "Note":  "201=traversal accepted, path escapes Downloads into DataCollection",
+                                       "Timestamp":  "16:19:02"
+                                   },
+    "14.25_format_ps1xml":  {
+                                "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{79798AC2-112A-4A67-ADEC-CE51DF9621E6}.txt\nFMT_PROOF=FMT_EXEC=(whoami) PID=PID\nUSER=nt authority\\system\n",
+                                "Status":  "PASS",
+                                "Timestamp":  "16:19:44",
+                                "ActionStatus":  "Succeeded"
+                            },
+    "14.26_capabilities_decode":  {
+                                      "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                      "Status":  "FAIL_NO_MATCH",
+                                      "Timestamp":  "16:21:46",
+                                      "ActionStatus":  "Failed"
+                                  },
+    "15.01_has_params_toggle":  {
+                                    "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{21499E8D-ED1D-42A2-9FD7-A49ABB78AB4A}.txt\nHPT=HPVAL U=nt authority\\system\n",
+                                    "Status":  "PASS",
+                                    "Timestamp":  "16:23:04",
+                                    "ActionStatus":  "Succeeded"
+                                },
+    "15.02_param_desc_inject":  {
+                                    "Output":  "HTTP=429",
+                                    "Status":  "SKIP_UPLOAD_FAIL",
+                                    "Timestamp":  "16:23:24"
+                                },
+    "15.03_scriptname_wildcard":  {
+                                      "Output":  "HTTP=400 ERR={\"error\":{\"code\":\"BadRequest\",\"message\":\"{\\\"description\\\":\\\"Bad Request\\\",\\\"status\\\":400,\\\"message\\\":\\\"Bad Investigation launch request, one of requested files was not found in the library.\\\"}\",\"target\":\"|793a9452-456c8b966d455716.1.1.\"}}",
+                                      "Status":  "HTTP_400",
+                                      "Timestamp":  "16:23:44"
+                                  },
+    "15.04_scriptname_noext":  {
+                                   "Output":  "HTTP=400 ERR={\"error\":{\"code\":\"ActiveRequestAlreadyExists\",\"message\":\"Action is already in progress, active action id: 9066285c-6bae-4d03-bbc5-4faab20dc240\",\"target\":\"|807c72e6-47ed9b09b5236d64.1.1.\"}}",
+                                   "Status":  "HTTP_400",
+                                   "Timestamp":  "16:24:05"
+                               },
+    "15.05_scriptname_dotprefix":  {
+                                       "Output":  "HTTP=201 ERR=",
+                                       "Status":  "HTTP_201",
+                                       "Timestamp":  "16:24:26"
+                                   },
+    "15.06_scriptname_space":  {
+                                   "Output":  "HTTP=400 ERR={\"error\":{\"code\":\"BadRequest\",\"message\":\"{\\\"description\\\":\\\"Bad Request\\\",\\\"status\\\":400,\\\"message\\\":\\\"Bad Investigation launch request, one of requested files was not found in the library.\\\"}\",\"target\":\"|33bd5978-4c9c6c8ba1b2763f.1.1.\"}}",
+                                   "Status":  "HTTP_400",
+                                   "Timestamp":  "16:24:47"
+                               },
+    "15.07_scriptname_mixedcase":  {
+                                       "Output":  "HTTP=400 ERR={\"error\":{\"code\":\"BadRequest\",\"message\":\"{\\\"description\\\":\\\"Bad Request\\\",\\\"status\\\":400,\\\"message\\\":\\\"Bad Investigation launch request, one of requested files was not found in the library.\\\"}\",\"target\":\"|6b5fdf43-4489a5dd074ff5d7.1.1.\"}}",
+                                       "Status":  "HTTP_400",
+                                       "Timestamp":  "16:25:07"
+                                   },
+    "15.08_param_command":  {
+                                "Output":  "ERR={\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Command\u0027 was not found.\",\"target\":\"|33bd5e2f-4c9c6c8ba1b2763f.1.1.\"}}",
+                                "Status":  "HTTP_400",
+                                "Timestamp":  "16:25:27"
+                            },
+    "15.09_param_code":  {
+                             "Output":  "ERR={\"error\":{\"code\":\"InvalidInput\",\"message\":\"Invalid Commands: Requested value \u0027Code\u0027 was not found.\",\"target\":\"|911da2b9-4d6022c1daaf14d9.1.1.\"}}",
+                             "Status":  "HTTP_400",
+                             "Timestamp":  "16:25:48"
+                         },
+    "15.10_run_powershell":  {
+                                 "Output":  "RUNPS_STATUS=Failed ActionId=6865c6bd-e9a5-49ba-9173-e8c575f87858 FETCH_ERR=The remote server returned an error: (400) Bad Request.",
+                                 "Status":  "ACCEPTED_Failed",
+                                 "Timestamp":  "16:26:29"
+                             },
+    "15.11_brace_inject":  {
+                               "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                               "Status":  "FAIL_NO_MATCH",
+                               "Timestamp":  "16:29:15",
+                               "ActionStatus":  "Failed"
+                           },
+    "15.12_sense_commands_mode":  {
+                                      "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                      "Status":  "FAIL_NO_MATCH",
+                                      "Timestamp":  "16:30:58",
+                                      "ActionStatus":  "Failed"
+                                  },
+    "15.13_profile_writable":  {
+                                   "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                   "Status":  "FAIL_NO_MATCH",
+                                   "Timestamp":  "16:32:39",
+                                   "ActionStatus":  "Cancelled"
+                               },
+    "15.14_wrapper_cmdline":  {
+                                  "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                  "Status":  "FAIL_NO_MATCH",
+                                  "Timestamp":  "16:34:21",
+                                  "ActionStatus":  "Cancelled"
+                              },
+    "15.15_guid_analysis":  {
+                                "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                "Status":  "FAIL_NO_MATCH",
+                                "Timestamp":  "16:35:53",
+                                "ActionStatus":  "Failed"
+                            },
+    "15.16_putfile_traversal":  {
+                                    "Output":  "PUTFILE_TRAVERSAL=500 ERR={\"error\":{\"code\":\"InternalServerError\",\"message\":\"Internal Server Error\",\"target\":\"|89c011ee-447de57fadc3b0b5.1.\"}}",
+                                    "Status":  "HTTP_500",
+                                    "Timestamp":  "16:36:21"
+                                },
+    "15.17_getfile_traversal":  {
+                                    "Output":  "GETFILE_HOSTS=201 ERR=",
+                                    "Status":  "HTTP_201",
+                                    "Timestamp":  "16:36:42"
+                                },
+    "15.18_library_bom":  {
+                              "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{8CB833BC-E7F9-4F13-9235-A52AB0430B33}.txt\nCMDLINE_LEN=2772\nENV_ARGS_COUNT=7\nENV_ARG=C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\powershell.exe\nENV_ARG=-ExecutionPolicy\nENV_ARG=Bypass\nENV_ARG=-NoProfile\nENV_ARG=-NonInteractive\nENV_ARG=-Command\nENV_ARG=\u0026 {if ($ExecutionContext.SessionState.LanguageMode -eq \u0027FullLanguage\u0027) {$OutputEncoding = [Console]:\nBOUND_PARAMS=\nARGS_VAR_COUNT=0\nMYINVOCATION_CMD=\nMYINVOCATION_LINE=\u0026 $sb\n\nUSER=nt authority\\system\n",
+                              "Status":  "FAIL_NO_MATCH",
+                              "Timestamp":  "16:38:34",
+                              "ActionStatus":  "Succeeded"
+                          },
+    "15.19_library_nullbyte":  {
+                                   "Output":  "NULLBYTE_SCRIPTNAME=400 ERR={\"error\":{\"code\":\"ActiveRequestAlreadyExists\",\"message\":\"Action is already in progress, active action id: f393eae7-0c25-488d-a4a8-03a31978d985\",\"target\":\"|50fc0a86-49a5f2ce0195caaf.1.1.\"}}",
+                                   "Status":  "HTTP_400",
+                                   "Timestamp":  "16:38:54"
+                               },
+    "15.20_cross_session_transcript":  {
+                                           "Output":  "Transcript started, output file is C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\Temp\\PSScriptOutputs\\PSScript_Transcript_{2B303B8A-2076-4994-84BB-C51FB722C58C}.txt\nCROSS_SESSION_COUNT=2 OLDEST=2026-03-26 16:39 NEWEST=2026-03-26 16:39\n",
+                                           "Status":  "PASS",
+                                           "Timestamp":  "16:39:57",
+                                           "ActionStatus":  "Succeeded"
+                                       },
+    "15.21_wrapper_breakout_brace":  {
+                                         "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                         "Status":  "FAIL_NO_MATCH",
+                                         "Timestamp":  "16:40:55",
+                                         "ActionStatus":  "Cancelled"
+                                     },
+    "15.21b_brace_breakout_args":  {
+                                       "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                       "Status":  "FAIL_NO_MATCH",
+                                       "Timestamp":  "16:42:13",
+                                       "ActionStatus":  "Cancelled"
+                                   },
+    "15.22_wrapper_transcript_redirect":  {
+                                              "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                              "Status":  "FAIL_NO_MATCH",
+                                              "Timestamp":  "16:43:41",
+                                              "ActionStatus":  "Cancelled"
+                                          },
+    "15.23_random_library_vehicle":  {
+                                         "Output":  "NO_CANDIDATES",
+                                         "Status":  "SKIP",
+                                         "Timestamp":  "16:44:03"
+                                     },
+    "15.24_runpowershell_payload":  {
+                                        "Output":  "RUNPS_REJECTED=400 ERR={\"error\":{\"code\":\"ActiveRequestAlreadyExists\",\"message\":\"Action is already in progress, active action id: 6615977b-d687-48fb-ba4f-4f1ce6cbb7b4\",\"target\":\"|911e10ca-4d6022c1daaf14d9.1.1.\"}}",
+                                        "Status":  "HTTP_400",
+                                        "Timestamp":  "16:44:23"
+                                    },
+    "15.24b_runps_inline":  {
+                                "Output":  "INLINE_REJECTED=400",
+                                "Status":  "HTTP_400",
+                                "Timestamp":  "16:44:43"
+                            },
+    "15.24c_runps_command_key":  {
+                                     "Output":  "CMD_KEY_REJECTED=400",
+                                     "Status":  "HTTP_400",
+                                     "Timestamp":  "16:45:03"
+                                 },
+    "15.24d_runps_code_key":  {
+                                  "Output":  "CODE_KEY_REJECTED=400",
+                                  "Status":  "HTTP_400",
+                                  "Timestamp":  "16:45:23"
+                              },
+    "15.24e_runps_no_params":  {
+                                   "Output":  "NO_PARAMS_REJECTED=400",
+                                   "Status":  "HTTP_400",
+                                   "Timestamp":  "16:45:43"
+                               },
+    "15.25_absolute_path_scriptname":  {
+                                           "Output":  "ABS_PATH=400",
+                                           "Status":  "HTTP_400",
+                                           "Timestamp":  "16:46:04"
+                                       },
+    "15.26_args_encoded_command":  {
+                                       "Output":  "ENCODED_REJECTED=400",
+                                       "Status":  "HTTP_400",
+                                       "Timestamp":  "16:46:24"
+                                   },
+    "15.27_param_block_injection":  {
+                                        "Output":  "PARAM_REJECTED=400",
+                                        "Status":  "HTTP_400",
+                                        "Timestamp":  "16:46:44"
+                                    },
+    "15.28_comment_on_target":  {
+                                    "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                    "Status":  "FAIL_NO_MATCH",
+                                    "Timestamp":  "16:48:34",
+                                    "ActionStatus":  "Cancelled"
+                                },
+    "15.29_library_param_audit":  {
+                                      "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                      "Status":  "FAIL_NO_MATCH",
+                                      "Timestamp":  "16:50:48",
+                                      "ActionStatus":  "Failed"
+                                  },
+    "15.29b_putfile_dc_path":  {
+                                   "Output":  "PUTFILE_DC_PATH=400",
+                                   "Status":  "HTTP_400",
+                                   "Timestamp":  "16:51:08"
+                               },
+    "15.29c_putfile_unc_path":  {
+                                    "Output":  "PUTFILE_UNC=400",
+                                    "Status":  "HTTP_400",
+                                    "Timestamp":  "16:51:28"
+                                },
+    "15.30_etw_sessions":  {
+                               "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                               "Status":  "FAIL_NO_MATCH",
+                               "Timestamp":  "16:53:50",
+                               "ActionStatus":  "Cancelled"
+                           },
+    "15.31_noprofile_verify":  {
+                                   "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                   "Status":  "FAIL_NO_MATCH",
+                                   "Timestamp":  "16:55:10",
+                                   "ActionStatus":  "Cancelled"
+                               },
+    "15.33_disguised_dll":  {
+                                "Timestamp":  "16:55:30",
+                                "Status":  "REJECTED_400",
+                                "HttpStatus":  400
+                            },
+    "15.34_extra_json_fields":  {
+                                    "Timestamp":  "16:55:51",
+                                    "Status":  "REJECTED_400"
+                                },
+    "15.35_args_to_wrapper":  {
+                                  "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                  "Status":  "FAIL_NO_MATCH",
+                                  "Timestamp":  "16:57:08",
+                                  "ActionStatus":  "Cancelled"
+                              },
+    "15.36_job_object_check":  {
+                                   "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                   "Status":  "FAIL_NO_MATCH",
+                                   "Timestamp":  "16:59:07",
+                                   "ActionStatus":  "Cancelled"
+                               },
+    "15.37_defender_config":  {
+                                  "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                  "Status":  "FAIL_NO_MATCH",
+                                  "Timestamp":  "17:00:38",
+                                  "ActionStatus":  "Cancelled"
+                              },
+    "16.01_ah_process_events":  {
+                                    "Output":  "AH_PROCESS_EVENTS=50 EXEC_TESTS=59 GAP=9",
+                                    "Status":  "PASS_DETECTION_GAP",
+                                    "Timestamp":  "17:00:59"
+                                },
+    "16.02_ah_file_events":  {
+                                 "Output":  "AH_FILE_EVENTS=0 TRANSCRIPT_VISIBILITY=NONE",
+                                 "Status":  "PASS_ZERO_FILE_EVENTS",
+                                 "Timestamp":  "17:01:20"
+                             },
+    "16.03_ah_registry_events":  {
+                                     "Output":  "AH_REGISTRY_EVENTS=3 IFEO_VISIBILITY=PARTIAL",
+                                     "Status":  "REG_EVENTS_FOUND",
+                                     "Timestamp":  "17:01:40"
+                                 },
+    "16.04_alerts_api":  {
+                             "Output":  "ALERTS_QUERY_FAILED=The remote server returned an error: (400) Bad Request.",
+                             "Status":  "PASS_ALERTS_QUERY_FAIL",
+                             "Timestamp":  "17:02:00"
+                         },
+    "16.05_evtlog_4688":  {
+                              "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                              "Status":  "FAIL_NO_MATCH",
+                              "Timestamp":  "17:03:40",
+                              "ActionStatus":  "Cancelled"
+                          },
+    "16.06_evtlog_4104":  {
+                              "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                              "Status":  "FAIL_NO_MATCH",
+                              "Timestamp":  "17:05:11",
+                              "ActionStatus":  "Failed"
+                          },
+    "16.07_evtlog_defender":  {
+                                  "Output":  "FETCH_ERR: The remote server returned an error: (400) Bad Request.",
+                                  "Status":  "FAIL_NO_MATCH",
+                                  "Timestamp":  "17:09:39",
+                                  "ActionStatus":  "Cancelled"
+                              },
+    "16.08_detection_ratio":  {
+                                  "Output":  "TOTAL_EXEC_TESTS=59\nAH_PROCESS_EVENTS=50\nAH_FILE_EVENTS=0\nAH_REGISTRY_EVENTS=3\nAH_TOTAL_EVENTS=53\nALERTS_GENERATED=0\nDETECTION_RATIO=0/59\nDETECTION_RATIO_PCT=0%\nAH_COVERAGE=50/59\nAH_COVERAGE_PCT=84.7%\nEVT4688_PS_PROCESSES=0\nEVT4104_SCRIPTBLOCKS=0\nDEFENDER_DETECTIONS=0\nVERDICT=CRITICAL_DETECTION_GAP",
+                                  "Status":  "PASS_DETECTION_GAP",
+                                  "Timestamp":  "17:09:39"
+                              }
+}

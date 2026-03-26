@@ -1,0 +1,255 @@
+﻿#Requires -Version 7.0
+<#
+.SYNOPSIS
+    Transparent rate limiting, retry, and backoff for MDE API calls.
+    Handles: 429, ActiveRequestAlreadyExists, 401, connection stalls.
+    All callers use Invoke-MDERequest — never call Invoke-RestMethod directly.
+#>
+
+Set-StrictMode -Off
+
+#region --- State ---
+$script:LRTimestamps    = [System.Collections.Generic.Queue[datetime]]::new()  # LR command timestamps
+$script:LibTimestamps   = [System.Collections.Generic.Queue[datetime]]::new()  # Library upload timestamps
+$script:LRWindow        = 60     # seconds
+$script:LRLimit         = 10     # max LR commands per window
+$script:LibWindow       = 3600   # seconds
+$script:LibLimit        = 50     # max library uploads per window
+$script:MaxRetries      = 5
+#endregion
+
+#region --- Public: Invoke-MDERequest ---
+function Invoke-MDERequest {
+    <#
+    .SYNOPSIS
+        Execute an MDE API REST call with transparent rate-limit, retry, and backoff.
+    .PARAMETER Uri
+        Full API URI.
+    .PARAMETER Method
+        HTTP method (GET, POST, DELETE, etc.).
+    .PARAMETER Body
+        Request body (string or hashtable — converted to JSON if hashtable).
+    .PARAMETER Headers
+        Auth headers hashtable.
+    .PARAMETER WebSession
+        WebRequestSession (for internal API / XDRInternals calls).
+    .PARAMETER ContentType
+        Content-Type header. Default: application/json.
+    .PARAMETER IsLRCommand
+        Mark this as a Live Response command call (subject to 10/min rate limit).
+    .PARAMETER IsLibraryUpload
+        Mark this as a library upload call (subject to 50/hr rate limit).
+    .PARAMETER OnTokenExpired
+        ScriptBlock to call on 401 — should refresh and return new headers hashtable.
+    .PARAMETER Form
+        Multipart form body (hashtable) — used for library file uploads.
+    #>
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)][string]$Uri,
+        [string]$Method = 'GET',
+        [object]$Body,
+        [hashtable]$Headers,
+        [System.Net.Http.HttpClient]$HttpClient,
+        [Microsoft.PowerShell.Commands.WebRequestSession]$WebSession,
+        [string]$ContentType = 'application/json',
+        [switch]$IsLRCommand,
+        [switch]$IsLibraryUpload,
+        [scriptblock]$OnTokenExpired,
+        [hashtable]$Form
+    )
+
+    # Rate-limit gate
+    if ($IsLRCommand)     { _Wait-RateLimit -Queue $script:LRTimestamps  -Limit $script:LRLimit  -Window $script:LRWindow  -Label 'LR' }
+    if ($IsLibraryUpload) { _Wait-RateLimit -Queue $script:LibTimestamps -Limit $script:LibLimit -Window $script:LibWindow -Label 'Library' }
+
+    $attempt = 0
+    $lastErr  = $null
+
+    while ($attempt -lt $script:MaxRetries) {
+        $attempt++
+        try {
+            $irm = @{ Uri = $Uri; Method = $Method; UseBasicParsing = $true }
+
+            if ($WebSession) { $irm['WebSession'] = $WebSession }
+            if ($Headers)    { $irm['Headers']    = $Headers }
+
+            if ($Form) {
+                # Multipart form — build boundary manually for PS Core compatibility
+                $boundary = [System.Guid]::NewGuid().ToString()
+                $irm['ContentType'] = "multipart/form-data; boundary=$boundary"
+                $irm['Body']        = _Build-MultipartBody -Fields $Form -Boundary $boundary
+            } elseif ($Body) {
+                $irm['ContentType'] = $ContentType
+                $irm['Body']        = if ($Body -is [string]) { $Body } else { $Body | ConvertTo-Json -Depth 10 }
+            }
+
+            $result = Invoke-RestMethod @irm
+
+            # Record LR/library timestamp on success
+            if ($IsLRCommand)     { $script:LRTimestamps.Enqueue([datetime]::UtcNow) }
+            if ($IsLibraryUpload) { $script:LibTimestamps.Enqueue([datetime]::UtcNow) }
+
+            return $result
+
+        } catch {
+            $lastErr  = $_
+            $httpCode = try { [int]$_.Exception.Response.StatusCode } catch { 0 }
+            $errBody  = ''
+
+            try {
+                $stream = $_.Exception.Response.GetResponseStream()
+                if ($stream) {
+                    $reader = [System.IO.StreamReader]::new($stream)
+                    $errBody = $reader.ReadToEnd()
+                }
+            } catch {}
+
+            # Also check ErrorDetails (PS 7 populates this)
+            if (-not $errBody -and $null -ne $_.ErrorDetails) { $errBody = "$($_.ErrorDetails.Message)" }
+
+            Write-Verbose "[Rate-Limiter] Attempt $attempt failed — HTTP $httpCode — $errBody"
+
+            # 401 — token expired
+            if ($httpCode -eq 401) {
+                if ($OnTokenExpired) {
+                    Write-Verbose "[Rate-Limiter] 401 — refreshing token..."
+                    $newHeaders = & $OnTokenExpired
+                    if ($newHeaders) { $Headers = $newHeaders; $irm['Headers'] = $Headers }
+                    Start-Sleep -Seconds 2
+                    continue
+                }
+                throw
+            }
+
+            # 429 — rate limited
+            if ($httpCode -eq 429 -or $errBody -match '429|TooManyRequests') {
+                $retryAfter = try { [int]$_.Exception.Response.Headers['Retry-After'] } catch { 35 }
+                if ($retryAfter -le 0) { $retryAfter = 35 }
+                Write-Host "[Rate-Limiter] 429 — sleeping ${retryAfter}s..." -ForegroundColor Yellow
+                Start-Sleep -Seconds $retryAfter
+                continue
+            }
+
+            # ActiveRequestAlreadyExists — cancel and retry with backoff
+            if ($errBody -match 'ActiveRequestAlreadyExists') {
+                Write-Host "[Rate-Limiter] ActiveRequestAlreadyExists — cancelling and retrying..." -ForegroundColor Yellow
+                _Cancel-ActiveRequests -Headers $Headers -ErrBody $errBody
+                $backoff = [math]::Pow(2, $attempt) * 5
+                Write-Verbose "[Rate-Limiter] Backoff ${backoff}s"
+                Start-Sleep -Seconds $backoff
+                continue
+            }
+
+            # 503 / 502 / connection errors — transient, backoff
+            if ($httpCode -in @(502, 503, 504) -or $_.Exception.Message -match 'timeout|connection') {
+                $backoff = [math]::Min([math]::Pow(2, $attempt) * 3, 60)
+                Write-Verbose "[Rate-Limiter] Transient error — backoff ${backoff}s"
+                Start-Sleep -Seconds $backoff
+                continue
+            }
+
+            # Non-retryable
+            throw
+        }
+    }
+
+    throw "Max retries ($script:MaxRetries) exceeded. Last error: $($lastErr.Exception.Message)"
+}
+#endregion
+
+#region --- Private: Rate limit window enforcement ---
+function _Wait-RateLimit {
+    param(
+        [System.Collections.Generic.Queue[datetime]]$Queue,
+        [int]$Limit,
+        [int]$Window,
+        [string]$Label
+    )
+
+    $now = [datetime]::UtcNow
+    $cutoff = $now.AddSeconds(-$Window)
+
+    # Evict expired entries
+    while ($Queue.Count -gt 0 -and $Queue.Peek() -lt $cutoff) { $Queue.Dequeue() | Out-Null }
+
+    if ($Queue.Count -ge $Limit) {
+        $oldest  = $Queue.Peek()
+        $waitSec = [math]::Ceiling(($oldest.AddSeconds($Window) - $now).TotalSeconds) + 1
+        if ($waitSec -gt 0) {
+            Write-Host "[Rate-Limiter] $Label limit reached ($Limit/${Window}s) — waiting ${waitSec}s..." -ForegroundColor Yellow
+            Start-Sleep -Seconds $waitSec
+        }
+        # Re-evict after sleep
+        $now    = [datetime]::UtcNow
+        $cutoff = $now.AddSeconds(-$Window)
+        while ($Queue.Count -gt 0 -and $Queue.Peek() -lt $cutoff) { $Queue.Dequeue() | Out-Null }
+    }
+}
+#endregion
+
+#region --- Private: Cancel active requests ---
+function _Cancel-ActiveRequests {
+    param([hashtable]$Headers, [string]$ErrBody)
+
+    # Try to extract action ID from error body
+    if ($ErrBody -match '"id"\s*:\s*"([0-9a-f-]{36})"') {
+        $actionId = $Matches[1]
+        try {
+            $cancelUrl = "$(Get-OfficialBaseUrl)/machineactions/$actionId/cancel"
+            Invoke-RestMethod -Uri $cancelUrl -Method POST -Headers $Headers `
+                -Body '{"Comment":"cancelled by MDE shell — ActiveRequestAlreadyExists"}' `
+                -ContentType 'application/json' | Out-Null
+            Write-Verbose "[Rate-Limiter] Cancelled action $actionId"
+        } catch { Write-Verbose "[Rate-Limiter] Cancel failed: $_" }
+        return
+    }
+
+    # Fallback: query all InProgress/Pending actions for target machine and cancel
+    if ($script:CurrentMachineId -and $Headers) {
+        try {
+            $filter  = "machineId eq '$script:CurrentMachineId' and (status eq 'InProgress' or status eq 'Pending')"
+            $acts    = Invoke-RestMethod -Uri "$(Get-OfficialBaseUrl)/machineactions?`$filter=$filter" -Headers $Headers
+            foreach ($act in $acts.value) {
+                try {
+                    Invoke-RestMethod -Uri "$(Get-OfficialBaseUrl)/machineactions/$($act.id)/cancel" `
+                        -Method POST -Headers $Headers `
+                        -Body '{"Comment":"cancelled by MDE shell"}' `
+                        -ContentType 'application/json' | Out-Null
+                    Write-Verbose "[Rate-Limiter] Cancelled $($act.id)"
+                } catch {}
+            }
+        } catch { Write-Verbose "[Rate-Limiter] Cancel query failed: $_" }
+    }
+}
+#endregion
+
+#region --- Private: Multipart form builder ---
+function _Build-MultipartBody {
+    param([hashtable]$Fields, [string]$Boundary)
+
+    $sb = [System.Text.StringBuilder]::new()
+    $CRLF = "`r`n"
+
+    foreach ($key in $Fields.Keys) {
+        $val = $Fields[$key]
+        $null = $sb.Append("--$Boundary$CRLF")
+
+        if ($val -is [System.IO.FileInfo] -or ($val -is [hashtable] -and $val.ContainsKey('_file'))) {
+            # File field
+            $fi = if ($val -is [System.IO.FileInfo]) { $val } else { [System.IO.FileInfo]$val['_file'] }
+            $null = $sb.Append("Content-Disposition: form-data; name=`"$key`"; filename=`"$($fi.Name)`"$CRLF")
+            $null = $sb.Append("Content-Type: application/octet-stream$CRLF$CRLF")
+            $null = $sb.Append([System.Text.Encoding]::UTF8.GetString([System.IO.File]::ReadAllBytes($fi.FullName)))
+        } else {
+            $null = $sb.Append("Content-Disposition: form-data; name=`"$key`"$CRLF$CRLF")
+            $null = $sb.Append("$val")
+        }
+        $null = $sb.Append($CRLF)
+    }
+    $null = $sb.Append("--$Boundary--$CRLF")
+    return $sb.ToString()
+}
+#endregion
+
+Export-ModuleMember -Function Invoke-MDERequest

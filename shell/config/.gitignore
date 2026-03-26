@@ -1,0 +1,3 @@
+shell-config.json
+*.json
+!shell-config.example.json
