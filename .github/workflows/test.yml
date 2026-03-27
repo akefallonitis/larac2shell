@@ -9,8 +9,8 @@ on:
 
 jobs:
   offline-tests:
-    name: "Offline Tests (${{ matrix.os }})"
-    runs-on: "${{ matrix.os }}"
+    name: Offline Tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
@@ -24,4 +24,4 @@ jobs:
 
       - name: Run offline tests
         shell: pwsh
-        run: Invoke-Pester -Path './tests/shell/LaraC2Shell.Offline.Tests.ps1' -Output Detailed -CI
+        run: Invoke-Pester -Path ./tests/shell/LaraC2Shell.Offline.Tests.ps1 -Output Detailed -CI
