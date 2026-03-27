@@ -18,6 +18,7 @@ BeforeAll {
 
     # Source modules in dependency order (same as Invoke-MDEShell.ps1)
     . (Join-Path $modulesDir 'Rate-Limiter.ps1')
+    . (Join-Path $modulesDir 'Auth-Crypto.ps1')
     . (Join-Path $modulesDir 'Auth-Official.ps1')
     . (Join-Path $modulesDir 'Auth-Internal.ps1')
     . (Join-Path $modulesDir 'Invoke-LRCommand.ps1')
@@ -32,6 +33,10 @@ BeforeAll {
 Describe 'Module Loading' {
     It 'should source Rate-Limiter.ps1 without errors' {
         { . (Join-Path $modulesDir 'Rate-Limiter.ps1') } | Should -Not -Throw
+    }
+
+    It 'should source Auth-Crypto.ps1 without errors' {
+        { . (Join-Path $modulesDir 'Auth-Crypto.ps1') } | Should -Not -Throw
     }
 
     It 'should source Auth-Official.ps1 without errors' {
@@ -757,5 +762,78 @@ Describe 'Reset-LRSessions' {
         $script:LR_Sessions['machine-2'] = @{ SessionId = 'sid-2' }
         Reset-LRSessions
         $script:LR_Sessions.Count | Should -Be 0
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 18. Auth-Crypto: _Int_ComputeTotp (RFC 6238)
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Auth-Crypto: _Int_ComputeTotp' {
+    It 'should produce a 6-digit string from a known secret' {
+        $result = _Int_ComputeTotp -Secret 'JBSWY3DPEHPK3PXP'
+        $result | Should -Match '^\d{6}$'
+    }
+
+    It 'should produce consistent output for the same time window' {
+        $a = _Int_ComputeTotp -Secret 'JBSWY3DPEHPK3PXP'
+        $b = _Int_ComputeTotp -Secret 'JBSWY3DPEHPK3PXP'
+        $a | Should -BeExactly $b
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 19. Auth-Crypto: _Int_ToBase64Url / _Int_FromBase64Url round-trip
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Auth-Crypto: Base64Url round-trip' {
+    It 'should round-trip arbitrary bytes' {
+        $original = [byte[]](0, 1, 2, 63, 128, 255)
+        $encoded  = _Int_ToBase64Url -Bytes $original
+        $decoded  = _Int_FromBase64Url -Base64Url $encoded
+        $decoded | Should -Be $original
+    }
+
+    It 'should not contain +, /, or = characters' {
+        $bytes   = [byte[]](0..255)
+        $encoded = _Int_ToBase64Url -Bytes $bytes
+        $encoded | Should -Not -Match '[+/=]'
+    }
+
+    It 'should round-trip empty byte array' {
+        $original = [byte[]]@()
+        $encoded  = _Int_ToBase64Url -Bytes $original
+        $decoded  = _Int_FromBase64Url -Base64Url $encoded
+        $decoded.Length | Should -Be 0
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 20. Auth-Crypto: _Int_UuidToBase64Url
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Auth-Crypto: _Int_UuidToBase64Url' {
+    It 'should convert a known UUID to the expected Base64Url value' {
+        # UUID 00000000-0000-0000-0000-000000000000 -> all-zero GUID bytes
+        $result = _Int_UuidToBase64Url -Uuid '00000000-0000-0000-0000-000000000000'
+        $expected = _Int_ToBase64Url -Bytes ([guid]::Parse('00000000-0000-0000-0000-000000000000').ToByteArray())
+        $result | Should -BeExactly $expected
+    }
+
+    It 'should return the input unchanged for non-UUID strings' {
+        $result = _Int_UuidToBase64Url -Uuid 'not-a-uuid'
+        $result | Should -BeExactly 'not-a-uuid'
+    }
+
+    It 'should produce a URL-safe string (no +, /, =)' {
+        $result = _Int_UuidToBase64Url -Uuid 'ffffffff-ffff-ffff-ffff-ffffffffffff'
+        $result | Should -Not -Match '[+/=]'
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 21. Get-InternalRequestParams throws when not connected
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Get-InternalRequestParams guard' {
+    It 'should throw when not connected' {
+        $script:Int_Connected = $false
+        { Get-InternalRequestParams } | Should -Throw '*Not connected*'
     }
 }

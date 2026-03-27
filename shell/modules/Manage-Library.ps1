@@ -15,15 +15,6 @@ $script:Lib_CacheExpiry = [datetime]::MinValue
 #region -- Private helpers --------------------------------------------------------
 function _NL { param($V,$D) if ($null -ne $V -and "$V" -ne '') { $V } else { $D } }
 
-function _GetInternalParams {
-    $mod = Get-Module XDRInternals -ErrorAction SilentlyContinue
-    if (-not $mod) { throw "XDRInternals not loaded. Run auth first." }
-    $sess = & $mod { $script:session }
-    $hdrs = & $mod { $script:headers }
-    if (-not $sess) { throw "No active portal session. Reconnect with: mode internal" }
-    return @{ WebSession = $sess; Headers = $hdrs }
-}
-
 function _Build-InternalMultipartBody {
     <#
     .SYNOPSIS Build a byte-array multipart body for internal API library upload.
@@ -110,7 +101,7 @@ function Get-MDELibrary {
     if ($script:ShellMode -eq 'internal') {
         # Internal API
         try {
-            $p   = _GetInternalParams
+            $p   = Get-InternalRequestParams
             $url = 'https://security.microsoft.com/apiproxy/mtp/liveResponseApi/library/get_files?useV3Api=true'
             $raw = Invoke-RestMethod -Uri $url -Method GET -WebSession $p.WebSession -Headers $p.Headers
 
@@ -213,7 +204,7 @@ function Add-MDELibraryFile {
     if ($script:ShellMode -eq 'internal') {
         # Internal API: multipart byte-array upload
         try {
-            $p = _GetInternalParams
+            $p = Get-InternalRequestParams
             $mp = _Build-InternalMultipartBody `
                 -FilePath $fi.FullName `
                 -FileName $fi.Name `
@@ -292,7 +283,7 @@ function Remove-MDELibraryFile {
                 $lastUpdated = _NL $target._raw.last_updated_time ''
             }
 
-            $p = _GetInternalParams
+            $p = Get-InternalRequestParams
             $deleteUrl = 'https://security.microsoft.com/apiproxy/mtp/liveResponseApi/library/delete_file?useV3Api=true'
             $deleteBody = @{
                 file_id           = $null
@@ -345,8 +336,7 @@ function Initialize-MDELibraryStubs {
 
     $required = @(
         @{ Name='executor_b64.ps1'; Params=$true;  Desc='MDE Shell: Windows PS B64 executor' },
-        @{ Name='executor_b64.sh';  Params=$true;  Desc='MDE Shell: Linux/macOS bash B64 executor' },
-        @{ Name='executor_raw.ps1'; Params=$true;  Desc='MDE Shell: Windows PS raw executor' }
+        @{ Name='executor_b64.sh';  Params=$true;  Desc='MDE Shell: Linux/macOS bash B64 executor' }
     )
 
     Write-Host "[Library] Checking stubs..." -ForegroundColor DarkGray

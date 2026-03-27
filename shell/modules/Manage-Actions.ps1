@@ -9,15 +9,6 @@ Set-StrictMode -Off
 
 #region -- Private helpers --------------------------------------------------------
 function _NA { param($V,$D) if ($null -ne $V -and "$V" -ne '') { $V } else { $D } }
-
-function _GetInternalParams {
-    $mod = Get-Module XDRInternals -ErrorAction SilentlyContinue
-    if (-not $mod) { throw "XDRInternals not loaded. Run auth first." }
-    $sess = & $mod { $script:session }
-    $hdrs = & $mod { $script:headers }
-    if (-not $sess) { throw "No active portal session. Reconnect with: mode internal" }
-    return @{ WebSession = $sess; Headers = $hdrs }
-}
 #endregion
 
 #region -- Public: Get-MDEActions -------------------------------------------------
@@ -38,7 +29,7 @@ function Get-MDEActions {
         if (-not $deviceId) { throw "No machine selected. Run 'machines' first." }
 
         try {
-            $p   = _GetInternalParams
+            $p   = Get-InternalRequestParams
             $url = "https://security.microsoft.com/apiproxy/mtp/responseApiPortal/requests/latest?machineId=$([uri]::EscapeDataString($deviceId))&tenantIds="
             $raw = Invoke-RestMethod -Uri $url -Method GET -WebSession $p.WebSession -Headers $p.Headers
 
@@ -189,7 +180,7 @@ function Stop-MDEAction {
         }
 
         try {
-            $p = _GetInternalParams
+            $p = Get-InternalRequestParams
             $encodedComment = [uri]::EscapeDataString($Comment)
             $cancelUrl = "https://security.microsoft.com/apiproxy/mtp/responseApiPortal/requests/cancelbyid?requestGuid=$ActionId&comment=$encodedComment"
             Invoke-RestMethod -Uri $cancelUrl -Method POST `

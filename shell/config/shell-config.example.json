@@ -21,8 +21,6 @@
     "tenantId":     ""
   },
 
-  "xdrModulePath": "",
-
   "defaults": {
     "pollIntervalOfficial": 2,
     "pollIntervalInternal": 1,

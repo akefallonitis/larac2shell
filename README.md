@@ -1,4 +1,4 @@
-# LaraC2 Shell -- MDE Live Response Interactive Shell
+﻿# LaraC2 Shell -- MDE Live Response Interactive Shell
 
 **Cross-platform interactive shell for Microsoft Defender for Endpoint Live Response.**
 
@@ -37,7 +37,6 @@ LaraC2 Shell connects to MDE Live Response through two independent API paths -- 
 ### Prerequisites
 
 - [PowerShell Core 7.0+](https://github.com/PowerShell/PowerShell/releases)
-- [XDRInternals](https://github.com/MSCloudInternals/XDRInternals) -- required for internal mode only
 - An MDE app registration with `Machine.LiveResponse` and `Library.Manage` permissions -- for official mode
 
 ### Official API Mode (app registration)
@@ -56,9 +55,6 @@ pwsh -File shell/Invoke-MDEShell.ps1 -Mode official
 ### Internal API Mode (portal -- near-realtime)
 
 ```powershell
-# Clone XDRInternals adjacent to this repo
-git clone https://github.com/MSCloudInternals/XDRInternals ../xdrinternals
-
 # Credentials + TOTP (non-interactive MFA)
 pwsh -File shell/Invoke-MDEShell.ps1 -Mode internal -Config shell/config/shell-config.json
 
@@ -100,8 +96,6 @@ The shell reads settings from a JSON config file. Copy `shell/config/shell-confi
     "tenantId":    ""
   },
 
-  "xdrModulePath": "",
-
   "defaults": {
     "pollIntervalOfficial": 2,
     "pollIntervalInternal": 1,
@@ -121,7 +115,6 @@ The shell reads settings from a JSON config file. Copy `shell/config/shell-confi
 | `internal` | `totpSecret` | Base32 TOTP secret for non-interactive MFA |
 | `internal` | `estsCookie` | ESTSAUTHPERSISTENT cookie value (from browser) |
 | `internal` | `passkeyPath` | Path to software passkey JSON file |
-| `xdrModulePath` | -- | Custom path to XDRInternals.psm1 (auto-discovered if empty) |
 | `defaults` | `defaultMachine` | Pre-select machine on startup (name substring or ID prefix) |
 | `defaults` | `commandTimeoutSeconds` | Max wait time for command results (default 300) |
 
@@ -135,7 +128,7 @@ The shell reads settings from a JSON config file. Copy `shell/config/shell-confi
 |------|--------|-------------|-------------|
 | Official | Client credentials | `clientId` + `clientSecret` | App registration with M2M OAuth2 |
 | Official | Device code | `useDeviceCode: true` | Browser-based login, no secret needed |
-| Internal | Credentials + TOTP | `username` + `totpSecret` | Non-interactive MFA via XDRInternals |
+| Internal | Credentials + TOTP | `username` + `totpSecret` | Non-interactive MFA (self-contained TOTP + Entra auth) |
 | Internal | ESTS cookie | `estsCookie` | From browser DevTools (Application > Cookies) |
 | Internal | Software passkey | `passkeyPath` or `-PasskeyPath` | Passkey JSON file path |
 | Internal | sccauth cookie | (advanced) | Direct portal auth token |
@@ -218,19 +211,21 @@ Any input that does not match a built-in command is treated as an arbitrary comm
 | Session | Persistent (30-min keepalive, auto-reconnect) | Per-command (stateless) |
 | Poll interval | ~1s (near-realtime) | 2s |
 | Multi-command | Sequential within shared session | Batched (up to 5 per API call) |
-| Auth | XDRInternals (ESTS/passkey/TOTP -> sccauth) | OAuth2 client credentials or device code |
+| Auth | Self-contained (ESTS/passkey/TOTP -> sccauth) | OAuth2 client credentials or device code |
 
-### Internal Mode Auth Chain (XDRInternals)
+### Internal Mode Auth Chain
 
 ```
-Connect-XdrByCredential (username + password + TOTP)
-  --> ESTSAUTH cookie
-      --> Connect-XdrByEstsCookie
-          --> sccauth + XSRF-TOKEN
-              --> Portal API calls with session headers
+Connect-MDEInternal (username + password + TOTP)
+  --> _Int_ConnectByCredential
+      --> Entra /authorize + /SAS/BeginAuth + /SAS/EndAuth + /SAS/ProcessAuth
+          --> ESTSAUTH cookie
+              --> _Int_ConnectByEstsCookie
+                  --> sccauth + XSRF-TOKEN
+                      --> $script:Int_Session + $script:Int_Headers
 ```
 
-XDRInternals handles XSRF token rotation (5-minute refresh) and sccauth expiry (~1 hour). When TOTP secret or passkey is stored, re-authentication is silent and automatic.
+Auth-Internal.ps1 handles XSRF token rotation (5-minute refresh) and sccauth expiry (~1 hour). When TOTP secret or passkey is stored, re-authentication is silent and automatic. Internal mode authentication flows are based on XDRInternals by Fabian Bader & Nathan McNulty (https://github.com/MSCloudInternals/XDRInternals).
 
 ### Rate Limiting (Transparent)
 
@@ -243,7 +238,7 @@ XDRInternals handles XSRF token rotation (5-minute refresh) and sccauth expiry (
 | Bearer token expiry (official) | ~1 hour | Auto-refresh before expiry |
 | sccauth expiry (internal) | ~1 hour | Silent re-auth if credentials stored |
 | LR session inactivity | 30 minutes | Auto-reconnect |
-| XSRF rotation | 5 minutes | Transparent (XDRInternals) |
+| XSRF rotation | 5 minutes | Transparent (Auth-Internal.ps1) |
 
 ---
 
@@ -254,7 +249,8 @@ shell/
   Invoke-MDEShell.ps1           Main shell entry point
   modules/
     Auth-Official.ps1           OAuth2 client credentials + device code
-    Auth-Internal.ps1           XDRInternals ESTS/passkey/TOTP wrapper
+    Auth-Internal.ps1           Self-contained ESTS/passkey/TOTP authentication
+    Auth-Crypto.ps1             Crypto helpers: TOTP, WebAuthn, passkey signing
     Rate-Limiter.ps1            429/backoff/ActiveRequest handling
     Invoke-LRCommand.ps1        Command execution (both modes, B64 stubs)
     Get-Machines.ps1            Machine list + picker
@@ -266,10 +262,6 @@ shell/
 stubs/
   executor_b64.ps1              Windows PS B64 executor (auto-uploaded)
   executor_b64.sh               Linux/macOS bash B64 executor (auto-uploaded)
-  executor_raw.ps1              Raw PS executor (direct ScriptBlock)
-  executor_cmd.ps1              cmd.exe /c wrapper
-  probe_context.ps1             Standalone execution context probe
-  clm_probe.ps1                 CLM detection probe
 
 scripts/
   analyze_results.ps1           Post-run gap analysis + regression detection
@@ -321,11 +313,10 @@ The shell itself is the production tool. The research artifacts are preserved fo
 | Requirement | Detail |
 |-------------|--------|
 | PowerShell Core | 7.0 or later (`pwsh`) |
-| XDRInternals | Required for internal mode only ([GitHub](https://github.com/MSCloudInternals/XDRInternals)) |
 | MDE App Registration | Required for official mode (`Machine.LiveResponse` + `Library.Manage` permissions) |
 | Operating System | Windows, Linux, or macOS (shell runs on any; targets can be any MDE-enrolled OS) |
 
-XDRInternals is expected at `../xdrinternals/repo/XDRInternals/XDRInternals.psm1` relative to the repo root. Override with `-XdrModulePath` or the `xdrModulePath` config field.
+All authentication is self-contained -- no external modules are required. Internal mode authentication flows are based on XDRInternals by Fabian Bader & Nathan McNulty (https://github.com/MSCloudInternals/XDRInternals).
 
 ---
 

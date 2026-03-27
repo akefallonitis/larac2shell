@@ -8,7 +8,7 @@
     Provides an interactive shell for Microsoft Defender for Endpoint
     Live Response, supporting two API modes:
 
-    INTERNAL MODE  (security.microsoft.com portal API via XDRInternals)
+    INTERNAL MODE  (security.microsoft.com portal API)
       - Persistent session per machine (30-min inactivity, auto-reconnect)
       - Near-realtime 1s poll interval
       - Auth: ESTS cookie, software passkey, or username+password+TOTP
@@ -37,8 +37,6 @@
     Pre-select machine by name substring or ID prefix.
 .PARAMETER Command
     Run a single command non-interactively and exit.
-.PARAMETER XdrModulePath
-    Path to XDRInternals.psm1 (auto-discovered if not specified).
 .PARAMETER PasskeyPath
     Path to software passkey JSON file (not a secret, just a file path).
 
@@ -62,7 +60,6 @@ param(
     [string]$Config,
     [string]$Machine,
     [string]$Command,
-    [string]$XdrModulePath,
     [string]$PasskeyPath
 )
 
@@ -73,7 +70,7 @@ $ErrorActionPreference = 'Stop'
 $here = $PSScriptRoot
 $modulesDir = Join-Path $here 'modules'
 
-foreach ($mod in @('Rate-Limiter','Auth-Official','Auth-Internal','Invoke-LRCommand','Get-Machines','Manage-Library','Manage-Actions')) {
+foreach ($mod in @('Rate-Limiter','Auth-Official','Auth-Crypto','Auth-Internal','Invoke-LRCommand','Get-Machines','Manage-Library','Manage-Actions')) {
     $modPath = Join-Path $modulesDir "$mod.ps1"
     if (-not (Test-Path $modPath)) { throw "Module not found: $modPath" }
     . $modPath
@@ -151,13 +148,6 @@ function _Connect {
     # Helper: read a field from an object, return empty string if absent
     function _CfgStr { param($Obj,$Field) if ($Obj -and $Obj.$Field -and "$($Obj.$Field)" -ne '') { "$($Obj.$Field)" } else { '' } }
 
-    # Resolve XDRInternals path: CLI param > config top-level field > auto-discover
-    $xdrPath = if ($XdrModulePath)                                    { $XdrModulePath }
-               elseif ($script:Cfg -and (_CfgStr $script:Cfg 'xdrModulePath')) { $script:Cfg.xdrModulePath }
-               else                                                   { '' }
-    $xdrExtra = @{}
-    if ($xdrPath) { $xdrExtra['XdrModulePath'] = $xdrPath }
-
     if ($script:ShellMode -eq 'internal') {
         #── Internal mode ──────────────────────────────────────────────
         # No secrets on CLI. Read from config or prompt interactively.
@@ -184,14 +174,12 @@ function _Connect {
             _Out-Info "[Auth] Connecting via ESTS cookie (from config)..."
             $p = @{ EstsCookie = $effEstsCookie }
             if ($effTenantId) { $p['TenantId'] = $effTenantId }
-            Connect-MDEInternal @p @xdrExtra
-
+            Connect-MDEInternal @p
         } elseif ($effPasskeyPath) {
             _Out-Info "[Auth] Connecting via software passkey..."
             $p = @{ PasskeyPath = $effPasskeyPath }
             if ($effTenantId) { $p['TenantId'] = $effTenantId }
-            Connect-MDEInternal @p @xdrExtra
-
+            Connect-MDEInternal @p
         } elseif ($hasConfigAuth) {
             # Credential + TOTP from config
             _Out-Info "[Auth] Connecting via credentials + TOTP..."
@@ -199,13 +187,12 @@ function _Connect {
             if ($effUsername) { $p['Username'] = $effUsername } else { $p['Username'] = Read-Host "  Username (UPN)" }
             if ($effTotp)     { $p['TotpSecret'] = $effTotp }
             if ($effTenantId) { $p['TenantId']   = $effTenantId }
-            if ($xdrPath)     { $p['XdrModulePath'] = $xdrPath }
             Connect-MDEInternal @p
 
         } else {
             # No config — interactive auth
-            # Auth chain is fully transparent: XDRInternals handles
-            # credential→MFA→ESTS→sccauth internally, user never sees it
+            # Auth chain is fully transparent: Auth-Internal handles
+            # credential->MFA->ESTS->sccauth internally, user never sees it
             Write-Host ""
             Write-Host "  Internal API authentication:" -ForegroundColor Cyan
             Write-Host "    1  Credentials + MFA   (username + password, MFA handled automatically)" -ForegroundColor White
@@ -219,15 +206,13 @@ function _Connect {
             if ($authChoice -eq '2') {
                 $keyPath = Read-Host "  Passkey JSON file path"
                 $p['PasskeyPath'] = $keyPath
-                Connect-MDEInternal @p @xdrExtra
-            } else {
+                Connect-MDEInternal @p            } else {
                 # Credential + MFA (default)
                 # Password prompted securely by Connect-MDEInternal (Read-Host -AsSecureString)
-                # MFA handled transparently by XDRInternals (auto-TOTP, push notification, SMS)
+                # MFA handled transparently (auto-TOTP, push notification, SMS)
                 $p['Username'] = Read-Host "  Username (UPN)"
                 $totpInput = Read-Host "  TOTP secret (base32, Enter to skip for push/SMS MFA)"
                 if ($totpInput) { $p['TotpSecret'] = $totpInput }
-                if ($xdrPath) { $p['XdrModulePath'] = $xdrPath }
                 Connect-MDEInternal @p
             }
         }
@@ -498,7 +483,7 @@ $script:HelpText = @{
 
   Examples:
     run myscript.ps1
-    run probe_context.ps1 -Verbose
+    run myscript.ps1 -Param1 value1
     run executor_b64.ps1 -B64 <encoded-string>
 
 "@
@@ -598,7 +583,7 @@ function _Show-Status {
             $authState = 'Not connected / token expired'
         }
     } elseif ($script:ShellMode -eq 'internal') {
-        $authMethod = 'XDRInternals (ESTS/Passkey/TOTP)'
+        $authMethod = 'Internal (ESTS/Passkey/Credential+TOTP)'
         if (Test-InternalConnected) {
             $authState = 'Connected (portal session active)'
             # Session info

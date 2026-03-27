@@ -32,7 +32,7 @@ function Invoke-MDERequest {
     .PARAMETER Headers
         Auth headers hashtable.
     .PARAMETER WebSession
-        WebRequestSession (for internal API / XDRInternals calls).
+        WebRequestSession (for internal API calls).
     .PARAMETER ContentType
         Content-Type header. Default: application/json.
     .PARAMETER IsLRCommand

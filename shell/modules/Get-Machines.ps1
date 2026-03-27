@@ -19,15 +19,6 @@ $script:CurrentDeviceId    = $null   # 40-char hex SenseMachineId (for internal 
 #region -- Private helpers --------------------------------------------------------
 function _Nv { param($V,$D) if ($null -ne $V -and "$V" -ne '') { $V } else { $D } }
 
-function _GetInternalParams {
-    $mod = Get-Module XDRInternals -ErrorAction SilentlyContinue
-    if (-not $mod) { throw "XDRInternals not loaded. Run auth first." }
-    $sess = & $mod { $script:session }
-    $hdrs = & $mod { $script:headers }
-    if (-not $sess) { throw "No active portal session. Reconnect with: mode internal" }
-    return @{ WebSession = $sess; Headers = $hdrs }
-}
-
 function _Mach_ShortOs {
     param([string]$Os)
     switch -Wildcard ($Os) {
@@ -78,7 +69,7 @@ function Get-MDEMachines {
     if ($script:ShellMode -eq 'internal') {
         # Internal: direct REST call to portal NDR endpoint
         try {
-            $p = _GetInternalParams
+            $p = Get-InternalRequestParams
             $url = 'https://security.microsoft.com/apiproxy/mtp/ndr/machines?hideLowFidelityDevices=true&lookingBackIndays=30&pageIndex=1&pageSize=50&sortByField=lastseen&sortOrder=Descending'
             if ($Filter) {
                 $url += '&machineSearchPrefix=' + [uri]::EscapeDataString($Filter)
@@ -112,7 +103,7 @@ function Get-MDEMachines {
                 }
             })
         } catch {
-            throw "Failed to fetch machines (internal): $($_.Exception.Message)`nEnsure XDRInternals is connected."
+            throw "Failed to fetch machines (internal): $($_.Exception.Message)`nEnsure internal auth is connected."
         }
     } else {
         # Official API
