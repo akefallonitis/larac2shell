@@ -130,7 +130,7 @@ function Invoke-MDERequest {
                     $ra = [int]$_.Exception.Response.Headers['Retry-After']
                     if ($ra -gt 0) { $retryAfter = $ra }
                 } catch {}
-                Write-Host "[Rate-Limiter] 429 -- sleeping ${retryAfter}s..." -ForegroundColor Yellow
+                Write-Host "[RateLimit] Server throttled (429), retrying in ${retryAfter}s..." -ForegroundColor Yellow
                 Start-Sleep -Seconds $retryAfter
                 continue
             }
@@ -139,9 +139,9 @@ function Invoke-MDERequest {
             if ($errBody -match 'ActiveRequestAlreadyExists') {
                 Write-Host "[Rate-Limiter] ActiveRequestAlreadyExists -- cancelling and retrying..." -ForegroundColor Yellow
                 _Cancel-ActiveRequests -Headers $Headers -ErrBody $errBody
-                $backoff = [math]::Pow(2, $attempt) * 5
-                Write-Verbose "[Rate-Limiter] Backoff ${backoff}s"
-                Start-Sleep -Seconds $backoff
+                $backoffSec = [math]::Pow(2, $attempt) * 5
+                Write-Host "[RateLimit] Active request conflict, backing off ${backoffSec}s..." -ForegroundColor Yellow
+                Start-Sleep -Seconds $backoffSec
                 continue
             }
 
@@ -181,7 +181,7 @@ function _Wait-RateLimit {
         $oldest  = $Queue.Peek()
         $waitSec = [math]::Ceiling(($oldest.AddSeconds($Window) - $now).TotalSeconds) + 1
         if ($waitSec -gt 0) {
-            Write-Host "[Rate-Limiter] $Label limit reached ($Limit/${Window}s) -- waiting ${waitSec}s..." -ForegroundColor Yellow
+            Write-Host "[RateLimit] Approaching limit, waiting ${waitSec}s..." -ForegroundColor Yellow
             Start-Sleep -Seconds $waitSec
         }
         # Re-evict after sleep

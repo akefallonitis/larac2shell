@@ -268,35 +268,56 @@ scripts/
   update_docs.ps1               Auto-update docs with test evidence
 
 tests/
-  ultimate_stress.ps1           Canonical test harness (15 sections, ~139 tests)
-  debug_b64.ps1                 B64 encoding debug utility
-  results/                      Test result JSON files
+  shell/                        Pester tests (offline, online, stress)
 
 research/                       Archived security research (F45-F79, MSRC reference)
+  harness/                      Legacy test harnesses (ultimate_stress, debug_b64, etc.)
+  results/                      Legacy test result JSON files
 ```
 
 ---
 
 ## Testing
 
-### Test Harness
-
-The canonical test harness is `tests/ultimate_stress.ps1`. It contains 15 sections (0-14) covering API surface validation, execution methods, and security research probes. Section 0 auto-uploads required stubs to the MDE Library.
+### Prerequisites
 
 ```powershell
-# Run the full harness (requires MDE API credentials in the script config)
-pwsh -File tests/ultimate_stress.ps1
+# Install Pester test framework (one-time)
+Install-Module -Name Pester -MinimumVersion 5.0.0 -Force -Scope CurrentUser
 ```
 
-### Post-Run Analysis
+### Offline Tests (no tenant required)
+
+Unit tests covering module loading, B64 encoding, command building, alias resolution, tokenizer, rate limiter, auth crypto, and error paths.
 
 ```powershell
-# Gap analysis and regression check against previous results
-pwsh -File scripts/analyze_results.ps1
-
-# Auto-update documentation with latest evidence
-pwsh -File scripts/update_docs.ps1
+Invoke-Pester ./tests/shell/LaraC2Shell.Offline.Tests.ps1 -Output Detailed
 ```
+
+### Online Tests (requires MDE tenant)
+
+Integration tests covering authentication, machine listing, library operations, command execution, and action management.
+
+```powershell
+# Official API mode (client credentials)
+$env:LARAC2_CONFIG = './shell/config/shell-config.json'
+Invoke-Pester ./tests/shell/LaraC2Shell.Online.Tests.ps1 -Output Detailed
+
+# Exclude internal-only tests
+Invoke-Pester ./tests/shell/LaraC2Shell.Online.Tests.ps1 -ExcludeTag 'Internal' -Output Detailed
+```
+
+### Stress Tests (throughput and reliability)
+
+```powershell
+pwsh -File tests/shell/LaraC2Shell.Stress.Tests.ps1 -Mode official -Rounds 5
+pwsh -File tests/shell/LaraC2Shell.Stress.Tests.ps1 -Mode internal -Rounds 3
+```
+
+### CI/CD
+
+Offline tests run automatically on every push via GitHub Actions (ubuntu + windows).
+Online tests run when `LARAC2_ONLINE_TESTS` variable is set to `true` and `LARAC2_CONFIG` secret contains the JSON config (client credentials only -- no interactive auth in CI).
 
 ---
 

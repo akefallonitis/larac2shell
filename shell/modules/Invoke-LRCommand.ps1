@@ -294,6 +294,7 @@ function Invoke-LRCommandInternal {
         if (_LR_IsSessionExpired $_) {
             Write-Verbose "[LR] Session expired -- reconnecting..."
             $script:LR_Sessions.Remove($MachineId)
+            Write-Host "[Session] Reconnecting (idle timeout)..." -ForegroundColor Cyan
             $session = _LR_EnsureInternalSession -MachineId $MachineId -DeviceName $DeviceName -OsPlatform $OsPlatform
             $sid = $session.SessionId
             # Rebuild body with new session ID

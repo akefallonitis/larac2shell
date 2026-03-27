@@ -536,6 +536,24 @@ $script:HelpText = @{
     help library      Help for library management
 
 "@
+
+    'processes' = "Usage: processes`nList running processes on the target machine.`nShows PID, name, memory, CPU for all processes.`n`nBoth modes: Executes as native LR command.`n`nExample:`n  processes"
+
+    'connections' = "Usage: connections`nList active network connections on the target machine.`nShows local/remote addresses, ports, protocols, and owning processes.`n`nBoth modes: Executes as native LR command.`n`nExample:`n  connections"
+
+    'cd' = "Usage: cd <path>`nChange the working directory on the target machine.`nInternal mode: Updates the session working directory.`nOfficial mode: Wrapped in B64 executor (Set-Location).`n`nExamples:`n  cd C:\Windows\Temp`n  cd /tmp"
+
+    'trace' = "Usage: trace -etl`nCapture a diagnostic ETW trace on the target machine.`nCollects system diagnostic data for analysis.`n`nBoth modes: Executes as native LR command.`nNote: Can take up to 10 minutes (600s timeout).`n`nExample:`n  trace -etl"
+
+    'remediate' = "Usage: remediate file <path>`nRemediate a detected threat file on the target machine.`nQuarantines the specified file.`n`nBoth modes: Executes as native LR command.`n`nExample:`n  remediate file C:\malware\suspicious.exe"
+
+    'undo' = "Usage: undo file <path>`nUndo a previous remediation action.`nRestores a previously quarantined file.`n`nBoth modes: Executes as native LR command.`n`nExample:`n  undo file C:\restored\file.exe"
+
+    'registry' = "Usage: registry HKLM\<path>`nQuery registry keys and values on the target machine.`nRead-only — enumerates subkeys and values.`n`nBoth modes: Executes as native LR command.`n`nExamples:`n  registry HKLM\Software\Microsoft`n  registry HKLM\System\CurrentControlSet\Services"
+
+    'scheduledtasks' = "Usage: scheduledtasks`nList scheduled tasks on the target machine.`nShows task names, status, triggers, and actions.`n`nBoth modes: Executes as native LR command.`n`nExample:`n  scheduledtasks"
+
+    'persistence' = "Usage: persistence`nCheck common persistence mechanisms on the target machine.`nScans autorun entries, services, scheduled tasks, and other persistence locations.`n`nBoth modes: Executes as native LR command.`n`nExample:`n  persistence"
 }
 
 function _Show-Help {
@@ -705,6 +723,7 @@ function _Dispatch {
                 if ($newMode -eq $script:ShellMode) {
                     _Out-Info "  Already in $newMode mode."
                 } else {
+                    _Disconnect-Current
                     $script:ShellMode = $newMode
                     _Out-Info "  Mode switched to: $script:ShellMode"
                     _Out-Info "  Re-authenticating..."
@@ -825,6 +844,8 @@ function _Dispatch {
                     if ($result.Status -and $result.Status -notin @('Succeeded','')) {
                         _Out-Warn "Status: $($result.Status)"
                     }
+                    $ec = if ($result.ExitCode) { $result.ExitCode } else { 0 }
+                    if ($ec -ne 0) { _Out-Warn "[Exit code: $ec]" }
                 } else {
                     $results = Invoke-LRCommandOfficial -MachineId $mid -Command @($trimmed) -OsPlatform $os
                     foreach ($r in $results) {
@@ -837,6 +858,8 @@ function _Dispatch {
                         if ($r.Status -and $r.Status -notin @('Succeeded','')) {
                             _Out-Warn "Status: $($r.Status)"
                         }
+                        $ec = if ($r.ExitCode) { $r.ExitCode } else { 0 }
+                        if ($ec -ne 0) { _Out-Warn "[Exit code: $ec]" }
                     }
                 }
             } catch {

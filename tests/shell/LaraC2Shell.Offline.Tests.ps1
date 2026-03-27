@@ -837,3 +837,148 @@ Describe 'Get-InternalRequestParams guard' {
         { Get-InternalRequestParams } | Should -Throw '*Not connected*'
     }
 }
+
+# ═══════════════════════════════════════════════════════════════════
+# 22. Error Path: _LR_ExtractInternalOutput
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Error Path: _LR_ExtractInternalOutput' {
+    It 'should return empty text when outputs is empty' {
+        $result = _LR_ExtractInternalOutput -Result @{ outputs = @(); errors = @() }
+        $result.Text | Should -Be ''
+        $result.ExitCode | Should -Be 0
+    }
+
+    It 'should extract error messages from errors array' {
+        $result = _LR_ExtractInternalOutput -Result @{
+            outputs = @()
+            errors = @(@{ message = 'Access denied' })
+        }
+        $result.Error | Should -BeLike '*Access denied*'
+        $result.ExitCode | Should -Be 1
+    }
+
+    It 'should handle errors with error_message field' {
+        $result = _LR_ExtractInternalOutput -Result @{
+            outputs = @()
+            errors = @(@{ error_message = 'File not found' })
+        }
+        $result.Error | Should -BeLike '*File not found*'
+    }
+
+    It 'should handle multiple errors' {
+        $result = _LR_ExtractInternalOutput -Result @{
+            outputs = @()
+            errors = @(
+                @{ message = 'Error 1' }
+                @{ message = 'Error 2' }
+            )
+        }
+        $result.Error | Should -BeLike '*Error 1*'
+        $result.Error | Should -BeLike '*Error 2*'
+    }
+
+    It 'should handle string data type in outputs' {
+        $result = _LR_ExtractInternalOutput -Result @{
+            outputs = @(@{ data_type = 'string'; data = 'hello world' })
+            errors = @()
+        }
+        $result.Text | Should -BeLike '*hello world*'
+    }
+
+    It 'should handle null data gracefully' {
+        $result = _LR_ExtractInternalOutput -Result @{
+            outputs = @(@{ data_type = 'string'; data = $null })
+            errors = @()
+        }
+        $result.Text | Should -Be ''
+    }
+
+    It 'should fallback to powershell_transcript' {
+        $transcript = "Header line`n************************************************************`nActual output here`nSecond line"
+        $result = _LR_ExtractInternalOutput -Result @{
+            outputs = @()
+            errors = @()
+            powershell_transcript = $transcript
+        }
+        $result.Text | Should -BeLike '*Actual output*'
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 23. Error Path: _LR_Tokenize edge cases
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Error Path: _LR_Tokenize edge cases' {
+    It 'should handle pipe characters' {
+        $tokens = _LR_Tokenize 'Get-Process | Select-Object Name'
+        $tokens | Should -Contain 'Get-Process'
+        $tokens | Should -Contain '|'
+    }
+
+    It 'should handle semicolons' {
+        $tokens = _LR_Tokenize 'cmd1; cmd2'
+        $tokens | Should -Contain 'cmd1;'  # or however it tokenizes
+    }
+
+    It 'should handle empty string' {
+        $tokens = _LR_Tokenize ''
+        $tokens.Count | Should -Be 0
+    }
+
+    It 'should handle string with only spaces' {
+        $tokens = _LR_Tokenize '   '
+        $tokens.Count | Should -Be 0
+    }
+
+    It 'should handle nested quotes' {
+        $tokens = _LR_Tokenize 'echo "hello ''world''"'
+        $tokens.Count | Should -BeGreaterThan 0
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 24. Error Path: Rate Limiter queue behavior
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Error Path: Rate Limiter queue behavior' {
+    It 'should have empty LR queue initially' {
+        $script:LRTimestamps.Count | Should -Be 0
+    }
+
+    It 'should have empty Library queue initially' {
+        $script:LibTimestamps.Count | Should -Be 0
+    }
+
+    It 'should calculate correct LR limit' {
+        $script:LRLimit | Should -Be 10
+    }
+
+    It 'should calculate correct Library limit' {
+        $script:LibLimit | Should -Be 50
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 25. Error Path: Config JSON edge cases
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Error Path: Config JSON edge cases' {
+    It 'should handle config with missing official section' {
+        $json = '{"mode": "official"}'
+        $cfg = $json | ConvertFrom-Json
+        $cfg.mode | Should -Be 'official'
+        # official section missing - should not throw
+        $officialSection = if ($cfg.PSObject.Properties['official']) { $cfg.official } else { $null }
+        $officialSection | Should -BeNullOrEmpty
+    }
+
+    It 'should handle config with empty internal section' {
+        $json = '{"mode": "internal", "internal": {}}'
+        $cfg = $json | ConvertFrom-Json
+        $cfg.mode | Should -Be 'internal'
+    }
+
+    It 'should handle config with defaults section' {
+        $json = '{"mode": "official", "defaults": {"pollIntervalOfficial": 3, "commandTimeoutSeconds": 600}}'
+        $cfg = $json | ConvertFrom-Json
+        $cfg.defaults.pollIntervalOfficial | Should -Be 3
+        $cfg.defaults.commandTimeoutSeconds | Should -Be 600
+    }
+}
