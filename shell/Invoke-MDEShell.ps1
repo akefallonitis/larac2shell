@@ -825,7 +825,10 @@ function _Dispatch {
 
         #── Everything else: remote execution ─────────────────────────
         default {
-            if (-not (Test-MachineSelected)) { return }
+            if (-not (Test-MachineSelected)) {
+                _Out-Error "No machine selected. Use 'machines' to pick one, or 'connect <name>' to connect directly."
+                return
+            }
 
             $mid  = Get-CurrentMachineId
             $name = Get-CurrentMachineName
