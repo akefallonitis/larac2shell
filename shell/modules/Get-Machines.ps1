@@ -226,5 +226,3 @@ function Test-MachineSelected {
     return $true
 }
 #endregion
-
-Export-ModuleMember -Function Get-MDEMachines, Show-MDEMachines, Select-MDEMachine, Get-CurrentMachineId, Get-CurrentMachineName, Get-CurrentMachineOs, Get-CurrentDeviceId, Test-MachineSelected

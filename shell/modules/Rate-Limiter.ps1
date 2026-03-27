@@ -263,5 +263,3 @@ function _Build-MultipartBody {
     return $sb.ToString()
 }
 #endregion
-
-Export-ModuleMember -Function Invoke-MDERequest

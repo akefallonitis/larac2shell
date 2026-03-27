@@ -243,5 +243,3 @@ function Get-MDEActionStatus {
     }
 }
 #endregion
-
-Export-ModuleMember -Function Get-MDEActions, Show-MDEActions, Stop-MDEAction, Get-MDEActionStatus

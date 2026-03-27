@@ -1196,5 +1196,3 @@ function _Int_ExtractEstsCookie {
     return $null
 }
 #endregion
-
-Export-ModuleMember -Function Connect-MDEInternal, Ensure-InternalSession, Invoke-InternalReauth, Get-InternalRequestParams, Test-InternalConnected, Get-InternalBaseUrl

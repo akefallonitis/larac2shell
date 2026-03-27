@@ -371,5 +371,3 @@ function Initialize-MDELibraryStubs {
     }
 }
 #endregion
-
-Export-ModuleMember -Function Get-MDELibrary, Show-MDELibrary, Add-MDELibraryFile, Remove-MDELibraryFile, Initialize-MDELibraryStubs

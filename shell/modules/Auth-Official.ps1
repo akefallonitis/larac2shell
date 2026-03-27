@@ -193,5 +193,3 @@ function Test-OfficialConnected {
     return ($null -ne $script:OfficialToken -and (Get-Date) -lt $script:OfficialTokenExpiry)
 }
 #endregion
-
-Export-ModuleMember -Function Connect-MDEOfficial, Ensure-OfficialToken, Get-OfficialHeaders, Get-OfficialBaseUrl, Test-OfficialConnected
