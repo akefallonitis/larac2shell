@@ -150,70 +150,49 @@ function _Connect {
 
     if ($script:ShellMode -eq 'internal') {
         #── Internal mode ──────────────────────────────────────────────
-        # No secrets on CLI. Read from config or prompt interactively.
-        $cfgInt = if ($script:Cfg -and $script:Cfg.internal) { $script:Cfg.internal } else { $null }
+        # Always interactive — no secrets in config files.
+        # CLI params: -PasskeyPath, -EstsCookie (for scripted use)
+        # Auth chain: credential->MFA->ESTS->sccauth (no browser needed)
 
-        $cfgEstsCookie  = _CfgStr $cfgInt 'estsCookie'
-        $cfgPasskeyPath = _CfgStr $cfgInt 'passkeyPath'
-        $cfgUsername     = _CfgStr $cfgInt 'username'
-        $cfgTotp         = _CfgStr $cfgInt 'totpSecret'
-        $cfgTenantId     = _CfgStr $cfgInt 'tenantId'
+        $effPasskeyPath = if ($PasskeyPath) { $PasskeyPath } else { '' }
 
-        # Effective values: CLI overrides config (only non-secret params on CLI)
-        $effEstsCookie  = if ($cfgEstsCookie)  { $cfgEstsCookie  } else { '' }
-        $effPasskeyPath = if ($PasskeyPath) { $PasskeyPath } elseif ($cfgPasskeyPath) { $cfgPasskeyPath } else { '' }
-        $effTotp        = if ($cfgTotp)        { $cfgTotp        } else { '' }
-        $effUsername     = if ($cfgUsername)     { $cfgUsername     } else { '' }
-        $effTenantId    = if ($cfgTenantId)    { $cfgTenantId    } else { '' }
-
-        # If config provides auth creds, auto-select method (priority: estsCookie > passkey > credential+TOTP)
-        # If no config, present interactive auth method picker
-        $hasConfigAuth = ($effEstsCookie -or $effPasskeyPath -or $effUsername -or $effTotp)
-
-        if ($effEstsCookie) {
-            _Out-Info "[Auth] Connecting via ESTS cookie (from config)..."
-            $p = @{ EstsCookie = $effEstsCookie }
-            if ($effTenantId) { $p['TenantId'] = $effTenantId }
-            Connect-MDEInternal @p
-        } elseif ($effPasskeyPath) {
+        if ($effPasskeyPath) {
+            # Passkey provided via CLI param
             _Out-Info "[Auth] Connecting via software passkey..."
             $p = @{ PasskeyPath = $effPasskeyPath }
-            if ($effTenantId) { $p['TenantId'] = $effTenantId }
             Connect-MDEInternal @p
-        } elseif ($hasConfigAuth) {
-            # Credential + TOTP from config
-            _Out-Info "[Auth] Connecting via credentials + TOTP..."
-            $p = @{}
-            if ($effUsername) { $p['Username'] = $effUsername } else { $p['Username'] = Read-Host "  Username (UPN)" }
-            if ($effTotp)     { $p['TotpSecret'] = $effTotp }
-            if ($effTenantId) { $p['TenantId']   = $effTenantId }
-            Connect-MDEInternal @p
-
         } else {
-            # No config — interactive auth
-            # Auth chain is fully transparent: Auth-Internal handles
-            # credential->MFA->ESTS->sccauth internally, user never sees it
+            # Interactive auth picker
             Write-Host ""
-            Write-Host "  Internal API authentication:" -ForegroundColor Cyan
-            Write-Host "    1  Credentials + MFA   (username + password, MFA handled automatically)" -ForegroundColor White
+            Write-Host "  Internal API authentication (no browser required):" -ForegroundColor Cyan
+            Write-Host "    1  Credentials + MFA   (username + password, TOTP/push/SMS)" -ForegroundColor White
             Write-Host "    2  Software passkey    (FIDO2/WebAuthn JSON key file)" -ForegroundColor White
+            Write-Host "    3  ESTS cookie         (from browser DevTools, expires ~1hr)" -ForegroundColor White
             Write-Host ""
-            $authChoice = Read-Host "  Auth method (1/2)"
+            $authChoice = Read-Host "  Auth method (1/2/3)"
 
             $p = @{}
-            if ($effTenantId) { $p['TenantId'] = $effTenantId }
 
-            if ($authChoice -eq '2') {
-                $keyPath = Read-Host "  Passkey JSON file path"
-                $p['PasskeyPath'] = $keyPath
-                Connect-MDEInternal @p            } else {
-                # Credential + MFA (default)
-                # Password prompted securely by Connect-MDEInternal (Read-Host -AsSecureString)
-                # MFA handled transparently (auto-TOTP, push notification, SMS)
-                $p['Username'] = Read-Host "  Username (UPN)"
-                $totpInput = Read-Host "  TOTP secret (base32, Enter to skip for push/SMS MFA)"
-                if ($totpInput) { $p['TotpSecret'] = $totpInput }
-                Connect-MDEInternal @p
+            switch ($authChoice) {
+                '2' {
+                    $keyPath = Read-Host "  Passkey JSON file path"
+                    $p['PasskeyPath'] = $keyPath
+                    Connect-MDEInternal @p
+                }
+                '3' {
+                    $cookie = Read-Host "  ESTSAUTHPERSISTENT cookie value"
+                    $p['EstsCookie'] = $cookie
+                    Connect-MDEInternal @p
+                }
+                default {
+                    # Credential + MFA (default)
+                    # Password prompted securely by Connect-MDEInternal
+                    # MFA handled transparently (auto-TOTP, push, SMS)
+                    $p['Username'] = Read-Host "  Username (UPN)"
+                    $totpInput = Read-Host "  TOTP secret (base32, Enter to skip for push/SMS)"
+                    if ($totpInput) { $p['TotpSecret'] = $totpInput }
+                    Connect-MDEInternal @p
+                }
             }
         }
 

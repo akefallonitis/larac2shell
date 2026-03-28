@@ -79,7 +79,7 @@ pwsh -File shell/Invoke-MDEShell.ps1 -Mode official -Config config.json -Machine
 
 ## Configuration
 
-The shell reads settings from a JSON config file. Copy `shell/config/shell-config.example.json` to create yours.
+Config files are **only needed for official API mode** (app registration). Internal mode authentication is always interactive -- no secrets stored on disk.
 
 ```json
 {
@@ -90,14 +90,6 @@ The shell reads settings from a JSON config file. Copy `shell/config/shell-confi
     "clientId":     "YOUR-CLIENT-ID",
     "clientSecret": "YOUR-CLIENT-SECRET",
     "useDeviceCode": false
-  },
-
-  "internal": {
-    "username":    "admin@contoso.com",
-    "totpSecret":  "BASE32SECRETFROMQRCODE",
-    "estsCookie":  "",
-    "passkeyPath": "",
-    "tenantId":    ""
   },
 
   "defaults": {
@@ -115,29 +107,27 @@ The shell reads settings from a JSON config file. Copy `shell/config/shell-confi
 | `official` | `clientId` | App registration client ID |
 | `official` | `clientSecret` | App registration client secret |
 | `official` | `useDeviceCode` | `true` to use device code flow instead of client credentials |
-| `internal` | `username` | UPN for credential-based auth |
-| `internal` | `totpSecret` | Base32 TOTP secret for non-interactive MFA |
-| `internal` | `estsCookie` | ESTSAUTHPERSISTENT cookie value (from browser) |
-| `internal` | `passkeyPath` | Path to software passkey JSON file |
 | `defaults` | `defaultMachine` | Pre-select machine on startup (name substring or ID prefix) |
 | `defaults` | `commandTimeoutSeconds` | Max wait time for command results (default 300) |
+| `defaults` | `pollIntervalOfficial` | Official API poll interval in seconds (default 2) |
+| `defaults` | `pollIntervalInternal` | Internal API poll interval in seconds (default 1) |
 
-**Security**: Never commit your config file. The example contains placeholder values only. Sensitive fields (`clientSecret`, `totpSecret`, `estsCookie`) must never appear on the command line -- they are only read from the config file or prompted interactively.
+**Security**: Never commit your config file. The `clientSecret` must never appear on the command line -- it is only read from the config file. Internal mode credentials (username, password, TOTP) are always prompted interactively.
 
 ---
 
 ## Authentication Methods
 
-| Mode | Method | Config Field | Description |
-|------|--------|-------------|-------------|
-| Official | Client credentials | `clientId` + `clientSecret` | App registration with M2M OAuth2 |
-| Official | Device code | `useDeviceCode: true` | Browser-based login, no secret needed |
-| Internal | Credentials + TOTP | `username` + `totpSecret` | Non-interactive MFA (self-contained TOTP + Entra auth) |
-| Internal | ESTS cookie | `estsCookie` | From browser DevTools (Application > Cookies) |
-| Internal | Software passkey | `passkeyPath` or `-PasskeyPath` | Passkey JSON file path |
-| Internal | sccauth cookie | (advanced) | Direct portal auth token |
+| Mode | Method | How | Description |
+|------|--------|-----|-------------|
+| Official | Client credentials | Config file | App registration with M2M OAuth2 (auto-refreshes) |
+| Official | Device code | Interactive | Browser-based login, no secret needed (~1hr, no auto-refresh) |
+| Internal | Credentials + TOTP | Interactive prompt | Username + password + TOTP code (no browser, auto-refreshes) |
+| Internal | Software passkey | `-PasskeyPath` param | FIDO2/WebAuthn JSON key file (auto-refreshes) |
+| Internal | ESTS cookie | Interactive prompt | From browser DevTools (~1hr, no auto-refresh) |
+| Internal | sccauth cookie | (advanced) | Direct portal auth token (~1hr, no auto-refresh) |
 
-Internal mode authentication priority: ESTS cookie > passkey > credential + TOTP.
+Internal mode is always interactive -- credentials are prompted at runtime, never stored in config files. The full Entra auth chain (credential submission, MFA verification, cookie exchange) runs without a browser.
 
 ---
 
