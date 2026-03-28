@@ -256,7 +256,7 @@ Auth-Internal.ps1 handles XSRF token rotation (5-minute refresh) and sccauth exp
 | Limit | Value | Handling |
 |-------|-------|----------|
 | LR commands per minute | 10 | Token bucket -- sleeps if window full |
-| Library uploads per hour | 50 | Token bucket |
+| Library uploads per minute | 100 | Token bucket (both modes) |
 | HTTP 429 Too Many Requests | -- | Sleep for Retry-After header (default 35s) |
 | ActiveRequestAlreadyExists | -- | Cancel conflicting action + exponential backoff |
 | Bearer token expiry (official) | ~1 hour | Auto-refresh before expiry |
@@ -400,7 +400,8 @@ The shell itself is the production tool. The research artifacts are preserved fo
 | MDE App Registration | Required for official mode (`Machine.LiveResponse` + `Library.Manage` permissions) |
 | Operating System | Windows, Linux, or macOS (shell runs on any; targets can be any MDE-enrolled OS) |
 
-All authentication is self-contained -- no external modules are required. Internal mode authentication flows are based on XDRInternals by Fabian Bader & Nathan McNulty (https://github.com/MSCloudInternals/XDRInternals).
+All authentication is self-contained -- no external modules are required. Internal mode authentication flows are based on [XDRInternals](https://github.com/MSCloudInternals/XDRInternals) by Fabian Bader & Nathan McNulty.
+
 
 ---
 

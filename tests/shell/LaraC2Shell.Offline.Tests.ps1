@@ -524,11 +524,11 @@ Describe 'Rate Limiter State' {
     }
 
     It 'should have Library limit of 50' {
-        $script:LibLimit | Should -Be 50
+        $script:LibLimit | Should -Be 100
     }
 
     It 'should have Library window of 3600 seconds' {
-        $script:LibWindow | Should -Be 3600
+        $script:LibWindow | Should -Be 60
     }
 
     It 'should have max retries of 5' {
@@ -952,7 +952,7 @@ Describe 'Error Path: Rate Limiter queue behavior' {
     }
 
     It 'should calculate correct Library limit' {
-        $script:LibLimit | Should -Be 50
+        $script:LibLimit | Should -Be 100
     }
 }
 
@@ -1306,5 +1306,91 @@ Describe 'Docs: README covers key sections' {
 
     It 'should document PSScriptAnalyzer in CI' {
         $readme | Should -Match 'PSScriptAnalyzer'
+    }
+
+    It 'should document library uploads per minute (not per hour)' {
+        $readme | Should -Match 'Library uploads per minute.*100'
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 38. Rate limiter: library limits match MS API docs
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Rate Limiter: library limits match MS API (100/min)' {
+    It 'should have LibLimit of 100 (MS docs: 100/min)' {
+        $script:LibLimit | Should -Be 100
+    }
+
+    It 'should have LibWindow of 60 seconds (per minute)' {
+        $script:LibWindow | Should -Be 60
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 39. Session pruning function exists
+# ═══════════════════════════════════════════════════════════════════
+Describe 'LR Sessions: stale session pruning' {
+    It 'should define _LR_PruneStaleSessions function' {
+        Get-Command _LR_PruneStaleSessions -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+    }
+
+    It 'should not crash on empty sessions' {
+        _LR_PruneStaleSessions
+        $script:LR_Sessions.Count | Should -Be 0
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 40. Command timeout overrides match MS API limits
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Command Timeouts: match MS API limits' {
+    It 'should have findfile timeout of 1800s (30 min)' {
+        $script:LR_CmdTimeouts['findfile'] | Should -Be 1800
+    }
+
+    It 'should have getfile timeout of 1800s (30 min)' {
+        $script:LR_CmdTimeouts['getfile'] | Should -Be 1800
+    }
+
+    It 'should have analyze timeout of 600s (10 min)' {
+        $script:LR_CmdTimeouts['analyze'] | Should -Be 600
+    }
+
+    It 'should have trace timeout of 600s (10 min)' {
+        $script:LR_CmdTimeouts['trace'] | Should -Be 600
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 41. ActiveRequestAlreadyExists: mode-aware handling
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Rate Limiter: mode-aware ActiveRequest handling' {
+    BeforeAll {
+        $rlCode = Get-Content (Join-Path $PSScriptRoot '../../shell/modules/Rate-Limiter.ps1') -Raw
+    }
+
+    It 'should check for official mode before cancelling' {
+        $rlCode | Should -Match 'Test-OfficialConnected'
+    }
+
+    It 'should have fallback message for internal mode' {
+        $rlCode | Should -Match 'waiting for previous command to complete'
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 42. Internal library uploads are rate-limited
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Library: internal mode uploads use rate limiting' {
+    BeforeAll {
+        $libCode = Get-Content (Join-Path $PSScriptRoot '../../shell/modules/Manage-Library.ps1') -Raw
+    }
+
+    It 'should call _Wait-RateLimit before internal uploads' {
+        $libCode | Should -Match '_Wait-RateLimit.*Library'
+    }
+
+    It 'should enqueue timestamp after internal upload success' {
+        $libCode | Should -Match 'LibTimestamps\.Enqueue'
     }
 }

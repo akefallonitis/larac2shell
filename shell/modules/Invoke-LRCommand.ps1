@@ -36,6 +36,19 @@ $script:LR_PollIntervalOfficial = 0   # 0 = use default (2s)
 $script:LR_PollIntervalInternal = 0   # 0 = use default (1s)
 $script:LR_CommandTimeout       = 0   # 0 = use default (300s)
 
+# Prune stale sessions (called before each command to prevent memory leaks in long-running shells)
+function _LR_PruneStaleSessions {
+    $cutoff = (Get-Date).AddMinutes(-60)
+    $stale = @($script:LR_Sessions.Keys | Where-Object {
+        $s = $script:LR_Sessions[$_]
+        $s.LastUsedAt -and $s.LastUsedAt -lt $cutoff
+    })
+    foreach ($mid in $stale) {
+        Write-Verbose "[LR] Pruning stale session for $mid (unused >60 min)"
+        $script:LR_Sessions.Remove($mid)
+    }
+}
+
 # Last official action ID (for cancel/retry)
 $script:LR_LastAction = $null
 
@@ -61,9 +74,10 @@ $script:LR_Aliases = @{
 
 # Per-command timeout overrides (seconds) for internal API
 $script:LR_CmdTimeouts = @{
-    'analyze'  = 600
-    'findfile' = 300
-    'trace'    = 600
+    'analyze'  = 600    # 10 min
+    'findfile' = 1800   # 30 min (MS API limit)
+    'trace'    = 600    # 10 min
+    'getfile'  = 1800   # 30 min (MS API limit for file download)
 }
 
 #endregion
@@ -250,6 +264,9 @@ function Invoke-LRCommandInternal {
     if ($PollIntervalSeconds -le 0) {
         $PollIntervalSeconds = if ($script:LR_PollIntervalInternal -gt 0) { $script:LR_PollIntervalInternal } else { 1 }
     }
+
+    # Prune stale sessions to prevent memory leaks in long-running shells
+    _LR_PruneStaleSessions
 
     # Ensure LR session exists (auto-create / auto-reconnect)
     $session = _LR_EnsureInternalSession -MachineId $MachineId -DeviceName $DeviceName -OsPlatform $OsPlatform

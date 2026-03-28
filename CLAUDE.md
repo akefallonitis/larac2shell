@@ -84,7 +84,7 @@ For official mode, standard OAuth2 flows are used (client credentials or device 
 
 Handled transparently in `Rate-Limiter.ps1`:
 
-- Token bucket: 10 LR commands/min, 50 library uploads/hr
+- Token bucket: 10 LR commands/min, 100 library uploads/min
 - HTTP 429: sleep for `Retry-After` header value (default 35s)
 - `ActiveRequestAlreadyExists`: cancel conflicting action + exponential backoff + retry
 - All rate limiting is invisible to the user
@@ -215,7 +215,7 @@ pwsh -File tests/shell/LaraC2Shell.Stress.Tests.ps1 -Mode official -Rounds 5
 - **Args limits**: 30KB reliable, 35KB timeout, 40KB+ rejected
 - **Multi-command**: Up to 5 RunScript commands in one API call
 - **Race window**: NOT viable -- `ActiveRequestAlreadyExists` enforces sequential execution
-- **Rate limits**: 10 LR commands/min, 50 library uploads/hour
+- **Rate limits**: 10 LR commands/min, 100 library uploads/min
 - **Preferred executor**: `executor_b64.ps1` -- auto-uploaded by shell on connect and by Section 0 of harness
 
 ---

@@ -13,8 +13,8 @@ $script:LRTimestamps    = [System.Collections.Generic.Queue[datetime]]::new()  #
 $script:LibTimestamps   = [System.Collections.Generic.Queue[datetime]]::new()  # Library upload timestamps
 $script:LRWindow        = 60     # seconds
 $script:LRLimit         = 10     # max LR commands per window
-$script:LibWindow       = 3600   # seconds
-$script:LibLimit        = 50     # max library uploads per window
+$script:LibWindow       = 60     # seconds (MS docs: 100/min for official API)
+$script:LibLimit        = 100    # max library uploads per window
 $script:MaxRetries      = 5
 #endregion
 
@@ -135,12 +135,16 @@ function Invoke-MDERequest {
                 continue
             }
 
-            # ActiveRequestAlreadyExists -- cancel and retry with backoff
+            # ActiveRequestAlreadyExists -- cancel (official mode) or wait (internal mode) and retry
             if ($errBody -match 'ActiveRequestAlreadyExists') {
-                Write-Host "[Rate-Limiter] ActiveRequestAlreadyExists -- cancelling and retrying..." -ForegroundColor Yellow
-                _Cancel-ActiveRequests -Headers $Headers -ErrBody $errBody
                 $backoffSec = [math]::Pow(2, $attempt) * 5
-                Write-Host "[RateLimit] Active request conflict, backing off ${backoffSec}s..." -ForegroundColor Yellow
+                if ($Headers -and (Get-Command Get-OfficialBaseUrl -ErrorAction SilentlyContinue) -and (Test-OfficialConnected -ErrorAction SilentlyContinue)) {
+                    Write-Host "[Rate-Limiter] ActiveRequestAlreadyExists -- cancelling conflicting action..." -ForegroundColor Yellow
+                    _Cancel-ActiveRequests -Headers $Headers -ErrBody $errBody
+                } else {
+                    Write-Host "[Rate-Limiter] ActiveRequestAlreadyExists -- waiting for previous command to complete..." -ForegroundColor Yellow
+                }
+                Write-Host "[RateLimit] Backing off ${backoffSec}s before retry..." -ForegroundColor Yellow
                 Start-Sleep -Seconds $backoffSec
                 continue
             }

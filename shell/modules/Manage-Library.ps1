@@ -202,7 +202,8 @@ function Add-MDELibraryFile {
     $fi = Get-Item $Path
 
     if ($script:ShellMode -eq 'internal') {
-        # Internal API: multipart byte-array upload
+        # Internal API: multipart byte-array upload (rate-limited)
+        _Wait-RateLimit -Queue $script:LibTimestamps -Limit $script:LibLimit -Window $script:LibWindow -Label 'Library'
         try {
             $p = Get-InternalRequestParams
             $mp = _Build-InternalMultipartBody `
@@ -217,6 +218,7 @@ function Add-MDELibraryFile {
             Invoke-RestMethod -Uri $uploadUrl -Method POST `
                 -Body $mp.Body -ContentType $mp.ContentType `
                 -WebSession $p.WebSession -Headers $p.Headers | Out-Null
+            $script:LibTimestamps.Enqueue([datetime]::UtcNow)
 
             $script:Lib_Cache = $null
             Write-Host "[Library] Uploaded: $($fi.Name)" -ForegroundColor Green
