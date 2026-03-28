@@ -54,10 +54,12 @@ Self-contained authentication for both internal (portal) and official (public) A
 | `stubs/executor_b64.sh` | Linux/macOS bash B64 executor (auto-uploaded on connect) |
 | `scripts/analyze_results.ps1` | Post-run gap analysis + regression detection |
 | `scripts/update_docs.ps1` | Auto-update docs with test evidence |
-| `tests/ultimate_stress.ps1` | Canonical test harness -- 15 sections (0-14), ~139 tests |
-| `tests/debug_b64.ps1` | B64 encoding debug utility |
-| `tests/results/*.json` | Test result artifacts |
+| `tests/shell/LaraC2Shell.Offline.Tests.ps1` | Pester unit tests (~106 tests, no tenant needed) |
+| `tests/shell/LaraC2Shell.Online.Tests.ps1` | Pester integration tests (~18 tests, MDE tenant required) |
+| `tests/shell/LaraC2Shell.Stress.Tests.ps1` | Stress/throughput tests (parametrized driver script) |
 | `research/` | Archived security research (F45-F79, MSRC reference) |
+| `research/harness/` | Legacy test harnesses (ultimate_stress, debug_b64) |
+| `PSScriptAnalyzerSettings.psd1` | PSScriptAnalyzer linter configuration |
 
 ---
 
@@ -170,31 +172,37 @@ The shell detects target OS from the machine object's `osPlatform` field and sel
 
 | File | Purpose |
 |------|---------|
-| `tests/ultimate_stress.ps1` | Canonical harness -- 15 sections (0-14), ~139 tests. Section 0 auto-uploads stubs. |
-| `tests/debug_b64.ps1` | B64 encoding verification |
+| `tests/shell/LaraC2Shell.Offline.Tests.ps1` | Pester unit tests (~106 tests): module loading, B64 encoding, command building, alias resolution, tokenizer, rate limiter, auth crypto, error paths |
+| `tests/shell/LaraC2Shell.Online.Tests.ps1` | Pester integration tests (~18 tests): auth, machines, library, commands, actions, batching |
+| `tests/shell/LaraC2Shell.Stress.Tests.ps1` | Stress/throughput driver: configurable rounds, latency stats, pass/fail rates |
 | `scripts/analyze_results.ps1` | Gap analysis + regression check against prior results |
 | `scripts/update_docs.ps1` | Auto-update documentation with latest test evidence |
 
 ### Running Tests
 
 ```powershell
-# Full harness (requires MDE API credentials configured in the script)
-pwsh -File tests/ultimate_stress.ps1
+# Offline unit tests (no tenant needed)
+Invoke-Pester ./tests/shell/LaraC2Shell.Offline.Tests.ps1 -Output Detailed
 
-# Post-run analysis
-pwsh -File scripts/analyze_results.ps1
+# Online integration tests (requires config with app registration)
+$env:LARAC2_CONFIG = './shell/config/shell-config.json'
+Invoke-Pester ./tests/shell/LaraC2Shell.Online.Tests.ps1 -Output Detailed
 
-# Update docs with evidence
-pwsh -File scripts/update_docs.ps1
+# Stress tests
+pwsh -File tests/shell/LaraC2Shell.Stress.Tests.ps1 -Mode official -Rounds 5
 ```
 
-### Autonomous Test Loop
+### CI/CD Pipeline
 
 ```
-1. Run tests/ultimate_stress.ps1 (Section 0 auto-uploads stubs to Library)
-2. Run scripts/analyze_results.ps1 -> gap analysis + regression check
-3. Run scripts/update_docs.ps1 -> auto-update evidence in docs
-4. Identify FAIL/TIMEOUT patterns -> new test candidates
+1. PSScriptAnalyzer lint (errors fail the build, warnings reported)
+2. Offline tests on Ubuntu + Windows (every push/PR)
+3. Online tests on Ubuntu (gated by LARAC2_ONLINE_TESTS variable + LARAC2_CONFIG secret)
+   - Client credentials only (device code, ESTS, passkey require interactive auth)
+   - Internal API tests excluded via -ExcludeTag Internal
+```
+
+### Test Loop (Research Iterations)
 5. Expand ultimate_stress.ps1 with new tests
 6. Commit -> repeat
 ```

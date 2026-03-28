@@ -350,6 +350,7 @@ function Invoke-LRCommandInternal {
                 Write-Host ""
                 $script:LR_Sessions.Remove($MachineId)
                 return @{
+                    Index      = 0
                     Output     = ''
                     ExitCode   = -1
                     Status     = 'SessionExpired'
@@ -373,6 +374,7 @@ function Invoke-LRCommandInternal {
 
     if (-not ($cmdResult -and $cmdResult.completed_on)) {
         return @{
+            Index      = 0
             Output     = ''
             ExitCode   = -1
             Status     = 'Timeout'
@@ -410,6 +412,7 @@ function Invoke-LRCommandInternal {
     if ($newDir) { $currentDir = $newDir }
 
     return @{
+        Index      = 0
         Output     = $finalOutput
         ExitCode   = $output.ExitCode
         Status     = if ($cmdResult.status -eq 1) { 'Succeeded' } else { 'Failed' }

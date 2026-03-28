@@ -144,6 +144,8 @@ function Connect-MDEInternal {
             _Int_ConnectByEstsCookie -EstsCookieValue $EstsCookie -TenantId $TenantId
             $script:Int_AuthMethod   = 'Ests'
             $script:Int_ReauthParams = $null   # cannot re-auth from cookie alone
+            Write-Host "[Auth] Note: ESTS cookie auth cannot auto-refresh. Session will expire in ~1 hour." -ForegroundColor Yellow
+            Write-Host "[Auth] To enable auto-refresh, use credential+TOTP or passkey auth instead." -ForegroundColor Yellow
         }
 
         'Passkey' {
@@ -173,6 +175,7 @@ function Connect-MDEInternal {
             _Int_SetConnectionSettings -SccAuth $SccAuthCookie -TenantId $TenantId
             $script:Int_AuthMethod   = 'Direct'
             $script:Int_ReauthParams = $null
+            Write-Host "[Auth] Note: Direct sccauth cookie cannot auto-refresh. Session will expire in ~1 hour." -ForegroundColor Yellow
         }
     }
 

@@ -6,7 +6,7 @@
 |---------|--------|
 | Platform | PowerShell Core 7.0+ (Windows, Linux, macOS) |
 | API modes | Internal (portal, near-realtime) and Official (public, stateless) |
-| Execution | Arbitrary commands + 28 native LR commands |
+| Execution | Arbitrary commands + 23 native LR commands |
 | Auth | Six authentication methods across both modes |
 | License | MIT + authorized-use restriction |
 
@@ -18,7 +18,7 @@ LaraC2 Shell connects to MDE Live Response through two independent API paths -- 
 
 - Two API modes (internal + official) with transparent authentication chaining
 - Interactive and non-interactive (single command) modes
-- 28 native LR commands plus arbitrary command execution via B64 executor
+- 23 native LR commands plus arbitrary command execution via B64 executor
 - Cross-OS targeting: Windows, Linux, and macOS endpoints (auto-selects executor and encoding)
 - Transparent rate limiting (10 commands/min, 429 backoff, ActiveRequest cancel+retry)
 - Auto-upload of executor stubs to the MDE Library on connect
@@ -27,7 +27,11 @@ LaraC2 Shell connects to MDE Live Response through two independent API paths -- 
 - Machine picker with cached machine list
 - Library management (list, upload, delete)
 - Action management (list, cancel)
-- Complete help system with per-command help (`help <command>`)
+- Complete help system with per-command help (`help <command>`) and command aliases
+- Tab completion for shell commands, native LR commands, subcommands, and machine names
+- Auth expiry warnings for non-refreshable methods (ESTS cookie, device code, direct sccauth)
+- Context-aware error messages (403/404/429 with mode-specific guidance)
+- PSScriptAnalyzer linting in CI pipeline
 - No secrets on CLI -- credentials are read from config file or prompted interactively
 
 ---
@@ -157,7 +161,7 @@ Internal mode authentication priority: ESTS cookie > passkey > credential + TOTP
 | `machines [refresh]` | List machines and select one (refresh = force reload) |
 | `connect [name\|id]` | Connect to a machine by name substring or ID prefix |
 
-### Native Live Response Commands
+### Native Live Response Commands (23 total)
 
 | Command | Description |
 |---------|-------------|
@@ -167,17 +171,37 @@ Internal mode authentication priority: ESTS cookie > passkey > credential + TOTP
 | `processes` | List running processes |
 | `connections` | List active network connections |
 | `cd <path>` | Change working directory (internal mode) |
+| `dir [path]` | List directory contents |
+| `findfile <name>` | Search for a file by name across all drives |
 | `trace` | Show diagnostic trace information |
 | `analyze <path>` | Submit a file for deep analysis |
 | `remediate <path>` | Quarantine/remediate a file |
 | `undo <actionId>` | Undo a previous remediation action |
-| `registry` | Query registry keys/values (internal mode) |
-| `scheduledtasks` | List scheduled tasks (internal mode) |
-| `persistence` | Check common persistence locations (internal mode) |
+| `registry <key>` | Query registry keys/values (Windows only) |
+| `scheduledtasks` | List scheduled tasks |
+| `persistence` | Check common persistence locations |
+| `drivers` | List loaded drivers (Windows only) |
+| `services` | List services |
+| `startupfolders` | List startup folder contents (Windows only) |
+| `fileinfo <path>` | Get detailed file information |
+| `prefetch` | List prefetch data (Windows only) |
+| `log` | View diagnostic logs |
+| `jobs` | List background jobs (internal mode) |
+| `fg <jobId>` | Foreground a background job (internal mode) |
+
+### Command Aliases
+
+| Alias | Resolves To |
+|-------|-------------|
+| `ls` | `dir` |
+| `ps` | `processes` |
+| `download` | `getfile` |
+| `process` | `processes` |
+| `netstat` | `connections` |
 
 ### Arbitrary Commands
 
-Any input that does not match a built-in command is treated as an arbitrary command and executed on the remote machine via the B64 executor stub. Examples: `whoami`, `ipconfig`, `dir`, `cat /etc/hostname`, `ps aux`.
+Any input that does not match a built-in command is treated as an arbitrary command and executed on the remote machine via the B64 executor stub. Examples: `whoami`, `ipconfig`, `cat /etc/hostname`.
 
 - Windows targets: command is UTF-16-LE Base64-encoded and executed via `executor_b64.ps1` (PowerShell ScriptBlock)
 - Linux/macOS targets: command is UTF-8 Base64-encoded and executed via `executor_b64.sh` (bash)
@@ -239,6 +263,35 @@ Auth-Internal.ps1 handles XSRF token rotation (5-minute refresh) and sccauth exp
 | sccauth expiry (internal) | ~1 hour | Silent re-auth if credentials stored |
 | LR session inactivity | 30 minutes | Auto-reconnect |
 | XSRF rotation | 5 minutes | Transparent (Auth-Internal.ps1) |
+
+### API Technical Constraints
+
+| Constraint | Value |
+|------------|-------|
+| Valid command types | `RunScript`, `PutFile`, `GetFile` (case-sensitive) |
+| Command args size | 30 KB reliable, 35 KB timeout risk, 40 KB+ rejected |
+| Multi-command batch | Up to 5 `RunScript` commands per API call (official mode) |
+| RunScript timeout | 10 minutes |
+| GetFile / FindFile timeout | 30 minutes |
+| Library file upload size | 20 MB max |
+| GetFile download size | 3 GB max |
+| FileInfo size limit | 30 GB |
+| Concurrent sessions (tenant) | 25 max |
+| Concurrent sessions (user) | 10 max |
+| Session queue wait | Up to 2 hours if machine unavailable |
+
+### Error Handling (Transparent)
+
+All errors below are handled automatically by `Rate-Limiter.ps1`. The user sees retry feedback but does not need to intervene.
+
+| HTTP Code | Cause | Handling |
+|-----------|-------|----------|
+| 400 | Invalid request or `ActiveRequestAlreadyExists` | Cancel conflicting action + exponential backoff (max 5 retries) |
+| 401 | Token expired | Auto-refresh token + retry (2s delay) |
+| 403 | Insufficient permissions | Error shown to user (no retry) |
+| 404 | Machine not found | Error shown to user (no retry) |
+| 429 | Rate limited | Sleep for `Retry-After` header value (default 35s) + retry |
+| 502/503/504 | Transient server error | Exponential backoff up to 60s (max 5 retries) |
 
 ---
 
@@ -314,10 +367,20 @@ pwsh -File tests/shell/LaraC2Shell.Stress.Tests.ps1 -Mode official -Rounds 5
 pwsh -File tests/shell/LaraC2Shell.Stress.Tests.ps1 -Mode internal -Rounds 3
 ```
 
-### CI/CD
+### CI/CD (GitHub Actions)
 
-Offline tests run automatically on every push via GitHub Actions (ubuntu + windows).
-Online tests run when `LARAC2_ONLINE_TESTS` variable is set to `true` and `LARAC2_CONFIG` secret contains the JSON config (client credentials only -- no interactive auth in CI).
+The CI pipeline runs three jobs in sequence: **lint** -> **offline tests** -> **online tests**.
+
+| Job | Trigger | Platforms | Requirements |
+|-----|---------|-----------|--------------|
+| PSScriptAnalyzer Lint | Every push/PR | Ubuntu | None |
+| Offline Tests | Every push/PR | Ubuntu + Windows | None |
+| Online Tests | Conditional | Ubuntu | `LARAC2_ONLINE_TESTS` variable + `LARAC2_CONFIG` secret |
+
+**To enable online tests in CI:**
+1. Go to repo Settings -> Variables -> Actions -> add `LARAC2_ONLINE_TESTS` = `true`
+2. Go to repo Settings -> Secrets -> Actions -> add `LARAC2_CONFIG` with full JSON config (client credentials)
+3. Online tests use **client credentials only** (app registration). Device code, ESTS cookie, and passkey require interactive auth and are excluded from CI via `-ExcludeTag Internal`.
 
 ---
 

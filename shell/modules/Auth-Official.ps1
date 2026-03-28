@@ -72,6 +72,9 @@ function Connect-MDEOfficial {
             $script:OfficialTenantId = $TenantIdDC
             $script:OfficialTokenUrl = "https://login.microsoftonline.com/$TenantIdDC/oauth2/v2.0"
             _MDE_DeviceCodeFlow -ClientId $ClientIdDC
+            # Device code uses delegated permissions — cannot silently refresh without user interaction
+            Write-Host "[Auth] Note: Device code tokens expire in ~1 hour. You will need to re-authenticate." -ForegroundColor Yellow
+            Write-Host "[Auth] For unattended operation, use client credentials (app registration with client secret)." -ForegroundColor Yellow
         }
         default {
             $script:OfficialTenantId = $TenantId

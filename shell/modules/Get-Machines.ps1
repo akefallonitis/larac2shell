@@ -16,6 +16,10 @@ $script:CurrentMachineOs   = 'Windows'
 $script:CurrentDeviceId    = $null   # 40-char hex SenseMachineId (for internal API)
 #endregion
 
+#region -- Cache accessor (for tab completion) ------------------------------------
+function Get-MDEMachinesCache { return $script:Mach_Cache }
+#endregion
+
 #region -- Private helpers --------------------------------------------------------
 function _Nv { param($V,$D) if ($null -ne $V -and "$V" -ne '') { $V } else { $D } }
 

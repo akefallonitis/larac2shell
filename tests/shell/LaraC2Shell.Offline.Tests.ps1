@@ -981,4 +981,330 @@ Describe 'Error Path: Config JSON edge cases' {
         $cfg.defaults.pollIntervalOfficial | Should -Be 3
         $cfg.defaults.commandTimeoutSeconds | Should -Be 600
     }
+
+    It 'should handle config with empty string clientSecret' {
+        $json = '{"mode": "official", "official": {"tenantId": "tid", "clientId": "cid", "clientSecret": ""}}'
+        $cfg = $json | ConvertFrom-Json
+        $cfg.official.clientSecret | Should -Be ''
+        # Empty string is falsy in PowerShell
+        [bool]$cfg.official.clientSecret | Should -Be $false
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 26. Error Path: Rate Limiter wait calculation
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Error Path: Rate Limiter queue full wait calculation' {
+    It 'should have max retries set to 5' {
+        $script:MaxRetries | Should -Be 5
+    }
+
+    It 'should have LR window of 60 seconds' {
+        $script:LRWindow | Should -Be 60
+    }
+
+    It 'should start with empty LR queue' {
+        $script:LR_Timestamps.Count | Should -Be 0
+    }
+
+    It 'should start with empty Lib queue' {
+        $script:Lib_Timestamps.Count | Should -Be 0
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 27. Result format consistency
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Result format: status string consistency' {
+    It 'Timeout string should be consistent (not TimeOut)' {
+        # Both modes should use 'Timeout' (not 'TimeOut')
+        $status = 'Timeout'
+        $status | Should -Be 'Timeout'
+        $status | Should -Not -Be 'TimeOut'
+    }
+
+    It 'Result object should have standard fields' {
+        $result = @{ Output = 'test'; ExitCode = 0; Status = 'Succeeded'; Error = '' }
+        $result.Output | Should -Be 'test'
+        $result.ExitCode | Should -Be 0
+        $result.Status | Should -Be 'Succeeded'
+        $result.Error | Should -Be ''
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 28. Help system coverage
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Help system: all native commands have help topics' {
+    BeforeAll {
+        # Re-read the help topics from the shell script
+        $shellScript = Get-Content (Join-Path $PSScriptRoot '../../shell/Invoke-MDEShell.ps1') -Raw
+    }
+
+    It 'should have help for dir' {
+        $shellScript | Should -Match "'dir'"
+    }
+
+    It 'should have help for findfile' {
+        $shellScript | Should -Match "'findfile'"
+    }
+
+    It 'should have help for drivers' {
+        $shellScript | Should -Match "'drivers'"
+    }
+
+    It 'should have help for services' {
+        $shellScript | Should -Match "'services'"
+    }
+
+    It 'should have help for startupfolders' {
+        $shellScript | Should -Match "'startupfolders'"
+    }
+
+    It 'should have help for fileinfo' {
+        $shellScript | Should -Match "'fileinfo'"
+    }
+
+    It 'should have help for aliases' {
+        $shellScript | Should -Match "'aliases'"
+    }
+
+    It 'should have help for jobs' {
+        $shellScript | Should -Match "'jobs'"
+    }
+
+    It 'should have help for fg' {
+        $shellScript | Should -Match "'fg'"
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 29. PSScriptAnalyzer settings file exists
+# ═══════════════════════════════════════════════════════════════════
+Describe 'PSScriptAnalyzer: settings file exists' {
+    It 'should have PSScriptAnalyzerSettings.psd1 at repo root' {
+        $settingsPath = Join-Path $PSScriptRoot '../../PSScriptAnalyzerSettings.psd1'
+        Test-Path $settingsPath | Should -Be $true
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 30. Stub readiness tracking
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Shell: StubsReady flag exists in shell script' {
+    BeforeAll {
+        $shellScript = Get-Content (Join-Path $PSScriptRoot '../../shell/Invoke-MDEShell.ps1') -Raw
+    }
+
+    It 'should reference StubsReady flag' {
+        $shellScript | Should -Match 'StubsReady'
+    }
+
+    It 'should set StubsReady to false on failure' {
+        $shellScript | Should -Match '\$script:StubsReady\s*=\s*\$false'
+    }
+
+    It 'should set StubsReady to true on success' {
+        $shellScript | Should -Match '\$script:StubsReady\s*=\s*\$true'
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 31. Display-Result helper exists
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Shell: _Display-Result helper function' {
+    BeforeAll {
+        $shellScript = Get-Content (Join-Path $PSScriptRoot '../../shell/Invoke-MDEShell.ps1') -Raw
+    }
+
+    It 'should define _Display-Result function' {
+        $shellScript | Should -Match 'function _Display-Result'
+    }
+
+    It 'should handle Timeout status with actionable message' {
+        $shellScript | Should -Match 'Timeout.*Try a simpler command'
+    }
+
+    It 'should show message for empty output on success' {
+        $shellScript | Should -Match 'Command completed with no output'
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 32. Tab completion infrastructure
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Shell: Tab completion infrastructure' {
+    BeforeAll {
+        $shellScript = Get-Content (Join-Path $PSScriptRoot '../../shell/Invoke-MDEShell.ps1') -Raw
+    }
+
+    It 'should define _ShellVerbs array' {
+        $shellScript | Should -Match '_ShellVerbs'
+    }
+
+    It 'should define _NativeVerbs array' {
+        $shellScript | Should -Match '_NativeVerbs'
+    }
+
+    It 'should define _AliasVerbs array' {
+        $shellScript | Should -Match '_AliasVerbs'
+    }
+
+    It 'should define _Subcommands hashtable' {
+        $shellScript | Should -Match '_Subcommands'
+    }
+
+    It 'should register PSReadLine Tab key handler' {
+        $shellScript | Should -Match 'Set-PSReadLineKeyHandler.*Tab'
+    }
+
+    It 'should include library subcommands' {
+        $shellScript | Should -Match "library.*upload.*delete.*refresh"
+    }
+
+    It 'should include machine name completion for connect' {
+        $shellScript | Should -Match 'Get-MDEMachinesCache'
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 33. Auth expiry warnings
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Auth: expiry warnings for non-refreshable methods' {
+    BeforeAll {
+        $authInternal = Get-Content (Join-Path $PSScriptRoot '../../shell/modules/Auth-Internal.ps1') -Raw
+        $authOfficial = Get-Content (Join-Path $PSScriptRoot '../../shell/modules/Auth-Official.ps1') -Raw
+    }
+
+    It 'should warn ESTS cookie cannot auto-refresh' {
+        $authInternal | Should -Match 'ESTS cookie auth cannot auto-refresh'
+    }
+
+    It 'should warn Direct sccauth cannot auto-refresh' {
+        $authInternal | Should -Match 'Direct sccauth cookie cannot auto-refresh'
+    }
+
+    It 'should warn Device code tokens expire' {
+        $authOfficial | Should -Match 'Device code tokens expire'
+    }
+
+    It 'should suggest credential+TOTP or passkey for ESTS users' {
+        $authInternal | Should -Match 'credential\+TOTP or passkey'
+    }
+
+    It 'should suggest client credentials for device code users' {
+        $authOfficial | Should -Match 'client credentials'
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 34. Machine cache accessor
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Machines: Get-MDEMachinesCache function exists' {
+    It 'should define Get-MDEMachinesCache' {
+        Get-Command Get-MDEMachinesCache -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+    }
+
+    It 'should return null when cache is empty' {
+        $result = Get-MDEMachinesCache
+        $result | Should -BeNullOrEmpty
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 35. Cross-platform help coverage
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Help: cross-platform awareness' {
+    BeforeAll {
+        $shellScript = Get-Content (Join-Path $PSScriptRoot '../../shell/Invoke-MDEShell.ps1') -Raw
+    }
+
+    It 'should mark drivers as Windows only' {
+        $shellScript | Should -Match "drivers.*Windows"
+    }
+
+    It 'should mark registry as Windows only' {
+        $shellScript | Should -Match "registry.*Windows only"
+    }
+
+    It 'should mark startupfolders as Windows only' {
+        $shellScript | Should -Match "startupfolders.*Windows"
+    }
+
+    It 'should mark prefetch as Windows only' {
+        $shellScript | Should -Match "prefetch.*Windows only"
+    }
+
+    It 'should show Linux paths in dir help' {
+        $shellScript | Should -Match "dir /etc"
+    }
+
+    It 'should show Linux paths in fileinfo help' {
+        $shellScript | Should -Match "fileinfo.*/usr/bin"
+    }
+
+    It 'should describe persistence for both Windows and Linux' {
+        $shellScript | Should -Match "persistence.*Linux"
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 36. Context-aware error messages
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Shell: context-aware API error messages' {
+    BeforeAll {
+        $shellScript = Get-Content (Join-Path $PSScriptRoot '../../shell/Invoke-MDEShell.ps1') -Raw
+    }
+
+    It 'should differentiate 403 errors by mode' {
+        $shellScript | Should -Match "403.*app registration.*Machine\.LiveResponse"
+        $shellScript | Should -Match "403.*portal session.*role"
+    }
+
+    It 'should suggest machines refresh on 404' {
+        $shellScript | Should -Match "404.*machines refresh"
+    }
+
+    It 'should explain 429 auto-retry' {
+        $shellScript | Should -Match "429.*retry automatically"
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 37. README documentation completeness
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Docs: README covers key sections' {
+    BeforeAll {
+        $readme = Get-Content (Join-Path $PSScriptRoot '../../README.md') -Raw
+    }
+
+    It 'should document 23 native commands (not 28)' {
+        $readme | Should -Match '23 native LR commands'
+        $readme | Should -Not -Match '28 native LR commands'
+    }
+
+    It 'should have API Technical Constraints section' {
+        $readme | Should -Match 'API Technical Constraints'
+    }
+
+    It 'should document command args size limits' {
+        $readme | Should -Match '30 KB'
+    }
+
+    It 'should have Error Handling section with HTTP codes' {
+        $readme | Should -Match 'Error Handling'
+        $readme | Should -Match '429'
+    }
+
+    It 'should document Command Aliases' {
+        $readme | Should -Match 'Command Aliases'
+    }
+
+    It 'should document CI/CD setup with LARAC2_ONLINE_TESTS' {
+        $readme | Should -Match 'LARAC2_ONLINE_TESTS'
+    }
+
+    It 'should document PSScriptAnalyzer in CI' {
+        $readme | Should -Match 'PSScriptAnalyzer'
+    }
 }

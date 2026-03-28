@@ -254,11 +254,15 @@ function _Connect {
 
     # Auto-upload executor stubs to MDE Library
     _Out-Info "[Init] Checking library stubs..."
+    $script:StubsReady = $false
     try {
         Initialize-MDELibraryStubs
         _Out-Ok "[Init] Library stubs ready."
+        $script:StubsReady = $true
     } catch {
-        _Out-Warn "[Init] Library stubs check skipped: $_"
+        _Out-Warn "[Init] Library stubs check failed: $_"
+        _Out-Warn "[Init] Arbitrary commands (whoami, dir, etc.) will not work until executor stubs are uploaded."
+        _Out-Warn "[Init] Run 'disconnect' then 'connect' to retry, or upload stubs/executor_b64.ps1 and stubs/executor_b64.sh manually via 'library upload'."
     }
 }
 #endregion
@@ -282,17 +286,34 @@ $script:HelpText = @{
     machines [refresh]        List machines and select one (refresh = force reload)
     connect [name|id]         Connect to a machine (by name substring or ID prefix)
 
-  LIVE RESPONSE - NATIVE COMMANDS
+  LIVE RESPONSE - NATIVE COMMANDS (23 total)
     run <script> [args]       Run a script from the MDE Library
     getfile <path>            Download a file from the remote machine
     putfile <name>            Upload a file from library to remote working dir
     processes                 List running processes
     connections               List network connections
     cd <path>                 Change working directory (internal mode)
+    dir [path]                List directory contents
+    findfile <name>           Search for a file by name
     trace                     Show diagnostic trace
     analyze <path>            Analyze a file on the remote machine
     remediate <path>          Remediate a file on the remote machine
     undo <actionId>           Undo a previous remediation action
+    registry <key>            Query registry keys/values
+    scheduledtasks            List scheduled tasks
+    persistence               Check persistence mechanisms
+    drivers                   List loaded drivers
+    services                  List Windows services
+    startupfolders            List startup folder contents
+    fileinfo <path>           Get detailed file information
+    prefetch                  List prefetch data (Windows)
+    log                       View diagnostic logs
+    jobs / fg                 Background job management (internal mode)
+
+  ALIASES
+    ls -> dir, ps -> processes, download -> getfile,
+    netstat -> connections, process -> processes
+    Type 'help aliases' for details.
 
   ARBITRARY COMMANDS
     <any command>             Execute on remote machine (whoami, ipconfig, etc.)
@@ -321,24 +342,39 @@ $script:HelpText = @{
 
     'commands' = @"
 
-  Native Live Response Commands
-  ─────────────────────────────
+  Native Live Response Commands (23 total)
+  ────────────────────────────────────────
   run <script> [args]     Run a script from the MDE Library on the machine
   getfile <path>          Download a file from the remote machine
   putfile <name>          Upload a file from library to remote working directory
   processes               List running processes on the machine
   connections             List active network connections
   cd <path>               Change the working directory (internal mode only)
+  dir [path]              List directory contents
+  findfile <name>         Search for a file by name across all drives
   trace                   Show diagnostic trace information
   analyze <path>          Submit a file for deep analysis
   remediate <path>        Quarantine/remediate a file
   undo <actionId>         Undo a previous remediation action
-  registry                Query registry keys/values (internal mode)
-  scheduledtasks          List scheduled tasks (internal mode)
-  persistence             Check common persistence locations (internal mode)
+  registry <key>          Query registry keys/values
+  scheduledtasks          List scheduled tasks
+  persistence             Check common persistence locations
+  drivers                 List loaded drivers
+  services                List Windows services
+  startupfolders          List startup folder contents
+  fileinfo <path>         Get detailed file information
+  prefetch                List prefetch data (Windows)
+  log                     View diagnostic logs
+  jobs                    List background jobs (internal mode)
+  fg <jobId>              Foreground a background job (internal mode)
+  status                  Show command status
+  library                 Show library files
+
+  Aliases: ls->dir, ps->processes, download->getfile,
+           netstat->connections, process->processes
 
   All other input is treated as an arbitrary command and executed
-  via the B64 executor stub (whoami, ipconfig, dir, cat, etc.).
+  via the B64 executor stub (whoami, ipconfig, cat, etc.).
 
 "@
 
@@ -545,15 +581,52 @@ $script:HelpText = @{
 
     'trace' = "Usage: trace -etl`nCapture a diagnostic ETW trace on the target machine.`nCollects system diagnostic data for analysis.`n`nBoth modes: Executes as native LR command.`nNote: Can take up to 10 minutes (600s timeout).`n`nExample:`n  trace -etl"
 
-    'remediate' = "Usage: remediate file <path>`nRemediate a detected threat file on the target machine.`nQuarantines the specified file.`n`nBoth modes: Executes as native LR command.`n`nExample:`n  remediate file C:\malware\suspicious.exe"
+    'remediate' = "Usage: remediate file <path>`nRemediate a detected threat file on the target machine.`nQuarantines the specified file.`n`nBoth modes: Executes as native LR command.`n`nExamples:`n  remediate file C:\malware\suspicious.exe`n  remediate file /tmp/malicious.sh"
 
     'undo' = "Usage: undo file <path>`nUndo a previous remediation action.`nRestores a previously quarantined file.`n`nBoth modes: Executes as native LR command.`n`nExample:`n  undo file C:\restored\file.exe"
 
-    'registry' = "Usage: registry HKLM\<path>`nQuery registry keys and values on the target machine.`nRead-only — enumerates subkeys and values.`n`nBoth modes: Executes as native LR command.`n`nExamples:`n  registry HKLM\Software\Microsoft`n  registry HKLM\System\CurrentControlSet\Services"
+    'registry' = "Usage: registry HKLM\<path>`nQuery registry keys and values on the target machine (Windows only).`nRead-only -- enumerates subkeys and values.`n`nBoth modes: Executes as native LR command.`nNote: Windows targets only.`n`nExamples:`n  registry HKLM\Software\Microsoft`n  registry HKLM\System\CurrentControlSet\Services"
 
-    'scheduledtasks' = "Usage: scheduledtasks`nList scheduled tasks on the target machine.`nShows task names, status, triggers, and actions.`n`nBoth modes: Executes as native LR command.`n`nExample:`n  scheduledtasks"
+    'scheduledtasks' = "Usage: scheduledtasks`nList scheduled tasks on the target machine.`nWindows: Shows task names, status, triggers, and actions.`nLinux: Lists cron jobs and systemd timers.`n`nBoth modes: Executes as native LR command.`n`nExample:`n  scheduledtasks"
 
-    'persistence' = "Usage: persistence`nCheck common persistence mechanisms on the target machine.`nScans autorun entries, services, scheduled tasks, and other persistence locations.`n`nBoth modes: Executes as native LR command.`n`nExample:`n  persistence"
+    'persistence' = "Usage: persistence`nCheck common persistence mechanisms on the target machine.`nWindows: Scans autorun entries, services, scheduled tasks, startup folders.`nLinux/macOS: Checks cron, systemd, init scripts, and profile files.`n`nBoth modes: Executes as native LR command.`n`nExample:`n  persistence"
+
+    'dir' = "Usage: dir [path]`nList directory contents on the target machine.`nShows files and subdirectories in the specified or current directory.`n`nBoth modes: Executes as native LR command.`n`nExamples:`n  dir`n  dir C:\Windows\Temp`n  dir /etc"
+
+    'findfile' = "Usage: findfile <filename>`nSearch for a file by name on the target machine.`nSearches across all drives/volumes. Can take several minutes.`nTimeout: 300s (5 minutes).`n`nBoth modes: Executes as native LR command.`n`nExample:`n  findfile suspicious.exe"
+
+    'drivers' = "Usage: drivers`nList loaded drivers on the target machine (Windows).`nShows driver name, path, and status.`n`nBoth modes: Executes as native LR command.`nNote: Windows targets only.`n`nExample:`n  drivers"
+
+    'services' = "Usage: services`nList services on the target machine.`nWindows: Shows service name, display name, status, and start type.`nLinux/macOS: Lists running daemons and services.`n`nBoth modes: Executes as native LR command.`n`nExample:`n  services"
+
+    'startupfolders' = "Usage: startupfolders`nList startup folder contents on the target machine (Windows).`nShows files in common startup locations for all users.`n`nBoth modes: Executes as native LR command.`nNote: Windows targets only.`n`nExample:`n  startupfolders"
+
+    'log' = "Usage: log`nView diagnostic logs on the target machine.`n`nBoth modes: Executes as native LR command.`n`nExample:`n  log"
+
+    'prefetch' = "Usage: prefetch`nList prefetch data on the target machine.`nShows recently executed programs (Windows only).`n`nBoth modes: Executes as native LR command.`n`nExample:`n  prefetch"
+
+    'fileinfo' = "Usage: fileinfo <path>`nGet detailed file information on the target machine.`nShows size, timestamps, attributes, hash, and digital signature.`nFile size limit: 30 GB.`n`nBoth modes: Executes as native LR command.`n`nExamples:`n  fileinfo C:\Windows\System32\cmd.exe`n  fileinfo /usr/bin/bash"
+
+    'jobs' = "Usage: jobs`nList background jobs in the current LR session.`n`nInternal mode only.`n`nExample:`n  jobs"
+
+    'fg' = "Usage: fg <jobId>`nBring a background job to the foreground.`n`nInternal mode only.`n`nExample:`n  fg 1"
+
+    'aliases' = @"
+
+  Command Aliases
+  ───────────────
+  The following aliases are supported:
+
+    ls        -> dir           List directory contents
+    ps        -> processes     List running processes
+    download  -> getfile       Download a file from remote machine
+    process   -> processes     List running processes
+    netstat   -> connections   List network connections
+
+  Aliases are resolved before command execution. Both the alias
+  and the full command name work identically.
+
+"@
 }
 
 function _Show-Help {
@@ -669,6 +742,29 @@ function _Disconnect-Current {
     $script:CurrentMachineName = $null
     $script:CurrentMachineOs   = $null
     $script:CurrentDeviceId    = $null
+}
+#endregion
+
+#region ── Result display helper ────────────────────────────────────────────
+function _Display-Result {
+    param($Result)
+    if ($Result.Output) {
+        _Out-Ok $Result.Output
+    } elseif ($Result.Status -in @('Succeeded','')) {
+        _Out-Info "[Command completed with no output]"
+    }
+    if ($Result.Error) {
+        _Out-Error $Result.Error
+    }
+    if ($Result.Status -and $Result.Status -notin @('Succeeded','')) {
+        if ($Result.Status -match 'Timeout|TimeOut') {
+            _Out-Warn "[Timeout] Command timed out. Try a simpler command or check machine connectivity."
+        } else {
+            _Out-Warn "Status: $($Result.Status)"
+        }
+    }
+    $ec = if ($null -ne $Result.ExitCode) { $Result.ExitCode } else { 0 }
+    if ($ec -ne 0) { _Out-Warn "[Exit code: $ec]" }
 }
 #endregion
 
@@ -830,6 +926,14 @@ function _Dispatch {
                 return
             }
 
+            # Check if stubs are ready for non-native commands
+            $isNative = $verb -in $script:LR_NativeCmds -or ($script:LR_Aliases.ContainsKey($verb))
+            if (-not $isNative -and -not $script:StubsReady) {
+                _Out-Error "Executor stubs not uploaded. Arbitrary commands require B64 stubs."
+                _Out-Info  "Fix: run 'connect' to retry auto-upload, or 'library upload <stub-path>' manually."
+                return
+            }
+
             $mid  = Get-CurrentMachineId
             $name = Get-CurrentMachineName
             $os   = Get-CurrentMachineOs
@@ -838,35 +942,28 @@ function _Dispatch {
                 if ($script:ShellMode -eq 'internal') {
                     $result = Invoke-LRCommandInternal -MachineId $mid -DeviceName $name `
                         -Command $trimmed -OsPlatform $os
-                    if ($result.Output) {
-                        _Out-Ok $result.Output
-                    }
-                    if ($result.Error) {
-                        _Out-Error $result.Error
-                    }
-                    if ($result.Status -and $result.Status -notin @('Succeeded','')) {
-                        _Out-Warn "Status: $($result.Status)"
-                    }
-                    $ec = if ($result.ExitCode) { $result.ExitCode } else { 0 }
-                    if ($ec -ne 0) { _Out-Warn "[Exit code: $ec]" }
+                    _Display-Result $result
                 } else {
                     $results = Invoke-LRCommandOfficial -MachineId $mid -Command @($trimmed) -OsPlatform $os
                     foreach ($r in $results) {
-                        if ($r.Output) {
-                            _Out-Ok $r.Output
-                        }
-                        if ($r.Error) {
-                            _Out-Error $r.Error
-                        }
-                        if ($r.Status -and $r.Status -notin @('Succeeded','')) {
-                            _Out-Warn "Status: $($r.Status)"
-                        }
-                        $ec = if ($r.ExitCode) { $r.ExitCode } else { 0 }
-                        if ($ec -ne 0) { _Out-Warn "[Exit code: $ec]" }
+                        _Display-Result $r
                     }
                 }
             } catch {
-                _Out-Error "$_"
+                $errMsg = "$_"
+                if ($errMsg -match '403|Forbidden') {
+                    if ($script:ShellMode -eq 'official') {
+                        _Out-Error "Permission denied (403). Check your app registration has Machine.LiveResponse permission."
+                    } else {
+                        _Out-Error "Permission denied (403). Your portal session may lack the required role. Try re-authenticating."
+                    }
+                } elseif ($errMsg -match '404|Not Found') {
+                    _Out-Error "Machine not found (404). Run 'machines refresh' to update the list."
+                } elseif ($errMsg -match '429|TooMany') {
+                    _Out-Error "Rate limited (429). The shell will retry automatically on the next command."
+                } else {
+                    _Out-Error $errMsg
+                }
             }
         }
     }
@@ -947,9 +1044,82 @@ if ($Command) {
     }
 }
 
-# PSReadLine: disable history saving for security
+# PSReadLine: disable history saving for security + add tab completion
 if (Get-Module PSReadLine -ErrorAction SilentlyContinue) {
     Set-PSReadLineOption -HistorySaveStyle SaveNothing -ErrorAction SilentlyContinue
+
+    # Tab completion for shell commands, native LR commands, and aliases
+    $script:_ShellVerbs = @(
+        'help','status','mode','disconnect','exit','quit','q',
+        'machines','connect','library','actions'
+    )
+    $script:_NativeVerbs = @(
+        'run','getfile','putfile','processes','connections','cd','dir','findfile',
+        'trace','analyze','remediate','undo','registry','scheduledtasks','persistence',
+        'drivers','services','startupfolders','fileinfo','prefetch','log','jobs','fg',
+        'status','library'
+    )
+    $script:_AliasVerbs = @('ls','ps','download','process','netstat')
+    $script:_AllVerbs = ($script:_ShellVerbs + $script:_NativeVerbs + $script:_AliasVerbs) | Sort-Object -Unique
+
+    # Subcommands for multi-word commands
+    $script:_Subcommands = @{
+        'library' = @('upload','delete','refresh')
+        'actions' = @('all','cancel','list')
+        'machines' = @('refresh')
+        'mode'    = @('official','internal')
+        'help'    = @('commands','aliases') + $script:_AllVerbs
+    }
+
+    Set-PSReadLineKeyHandler -Key Tab -ScriptBlock {
+        param($key, $arg)
+        $line = $null; $cursor = $null
+        [Microsoft.PowerShell.PSConsoleReadLine]::GetBufferState([ref]$line, [ref]$cursor)
+
+        # Extract the text before cursor (after the prompt)
+        $textBeforeCursor = $line.Substring(0, $cursor).TrimStart()
+        $tokens = $textBeforeCursor -split '\s+'
+
+        $completions = @()
+
+        if ($tokens.Count -le 1) {
+            # First word: complete verbs
+            $partial = if ($tokens.Count -eq 1) { $tokens[0] } else { '' }
+            $completions = $script:_AllVerbs | Where-Object { $_ -like "$partial*" }
+        } elseif ($tokens.Count -eq 2) {
+            # Second word: check for subcommands
+            $verb = $tokens[0].ToLower()
+            $partial = $tokens[1]
+            if ($script:_Subcommands.ContainsKey($verb)) {
+                $completions = $script:_Subcommands[$verb] | Where-Object { $_ -like "$partial*" }
+            }
+            # For 'connect' — complete with machine names from cache
+            if ($verb -eq 'connect' -and (Get-Command Get-MDEMachinesCache -ErrorAction SilentlyContinue)) {
+                try {
+                    $cached = Get-MDEMachinesCache
+                    if ($cached) {
+                        $machineNames = $cached | ForEach-Object {
+                            $n = if ($_.computerDnsName) { $_.computerDnsName } elseif ($_.ComputerDnsName) { $_.ComputerDnsName } else { '' }
+                            if ($n) { $n }
+                        }
+                        $completions += $machineNames | Where-Object { $_ -like "$partial*" }
+                    }
+                } catch {}
+            }
+        }
+
+        if ($completions.Count -eq 1) {
+            # Single match: complete it
+            $replacement = $completions[0]
+            $partialLen = if ($tokens.Count -le 1) { $textBeforeCursor.Length } else { $tokens[-1].Length }
+            [Microsoft.PowerShell.PSConsoleReadLine]::Replace($cursor - $partialLen, $partialLen, $replacement)
+        } elseif ($completions.Count -gt 1) {
+            # Multiple matches: show them
+            Write-Host ""
+            Write-Host ($completions -join '  ') -ForegroundColor DarkCyan
+            [Microsoft.PowerShell.PSConsoleReadLine]::InvokePrompt()
+        }
+    }
 }
 
 # Interactive REPL
