@@ -1305,8 +1305,14 @@ function _Int_SetConnectionSettings {
         $script:Int_TenantId = $TenantId
     }
 
-    # Set XSRF expiry (4-min TTL)
-    $script:Int_XsrfExpiry = (Get-Date).AddMinutes(4)
+    # Set XSRF expiry — if XSRF was provided directly (no portal refresh capability),
+    # use session lifetime (~1 hour). Otherwise use 4-min TTL for portal-fetched tokens.
+    if ($PSCmdlet.ParameterSetName -eq 'Manual' -and $Xsrf) {
+        # Direct XSRF: valid for session lifetime, skip portal refresh
+        $script:Int_XsrfExpiry = (Get-Date).AddHours(1)
+    } else {
+        $script:Int_XsrfExpiry = (Get-Date).AddMinutes(4)
+    }
 
     Write-Host "[Auth] MDE Shell connection settings created."
 }

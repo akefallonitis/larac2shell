@@ -919,26 +919,32 @@ function _LR_BuildInternalCommand {
 
     $b64  = _LR_B64Encode -Code $Cmd -Platform $OsPlatform
 
-    # Use command definitions to resolve correct param IDs for 'run'
-    $syntheticCmd = "run $stub -arguments $b64"
+    # Build command using actual param IDs from command definitions
+    # API 'run' command expects: id=<scriptName>, parameters=<args>
+    $runParamIds = @{ script = 'id'; args = 'parameters' }  # defaults
     if ($CommandDefs) {
         try {
-            $parsed = _LR_ParseCommandArgs -RawCommand $syntheticCmd -CommandDefs $CommandDefs
-            if ($parsed -and $parsed.DefinitionId) { return $parsed }
+            $defList = if ($CommandDefs -is [array]) { $CommandDefs } else { @($CommandDefs) }
+            $runDef = $defList | Where-Object { $_.command_definition_id -eq 'run' -or $_.name -eq 'run' } | Select-Object -First 1
+            if ($runDef -and $runDef.params) {
+                $p0 = $runDef.params[0]
+                $p1 = if ($runDef.params.Count -gt 1) { $runDef.params[1] } else { $null }
+                if ($p0.param_id) { $runParamIds.script = $p0.param_id }
+                if ($p1 -and $p1.param_id) { $runParamIds.args = $p1.param_id }
+            }
         } catch {
-            Write-Verbose "[LR] CommandDefs parsing failed for B64 executor, using hardcoded params: $_"
+            Write-Verbose "[LR] Failed to resolve run param IDs from CommandDefs: $_"
         }
     }
 
-    # Fallback: hardcoded param IDs (used when CommandDefs unavailable)
     return @{
         DefinitionId = 'run'
         Params       = @(
-            @{ param_id = 'path';      value = $stub },
-            @{ param_id = 'arguments'; value = $b64  }
+            @{ param_id = $runParamIds.script; value = $stub },
+            @{ param_id = $runParamIds.args;   value = $b64 }
         )
         Flags        = @()
-        RawLine      = $syntheticCmd
+        RawLine      = "run $stub -parameters `"$b64`""
     }
 }
 

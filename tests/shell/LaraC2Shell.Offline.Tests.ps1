@@ -376,9 +376,10 @@ Describe 'Command Building - Internal API (_LR_BuildInternalCommand)' {
     It 'should build "whoami" as B64 executor with DefinitionId=run' {
         $result = _LR_BuildInternalCommand -Cmd 'whoami' -OsPlatform 'Windows' -Cwd 'C:\' -CommandDefs $null
         $result.DefinitionId | Should -BeExactly 'run'
-        $pathParam = $result.Params | Where-Object { $_.param_id -eq 'path' }
-        $pathParam.value | Should -BeExactly 'executor_b64.ps1'
-        $argsParam = $result.Params | Where-Object { $_.param_id -eq 'arguments' }
+        # Default param IDs: 'id' (API standard) — matches real MDE command definitions
+        $scriptParam = $result.Params | Where-Object { $_.param_id -in @('id','path') }
+        $scriptParam.value | Should -BeExactly 'executor_b64.ps1'
+        $argsParam = $result.Params | Where-Object { $_.param_id -in @('parameters','arguments') }
         $argsParam.value | Should -Not -BeNullOrEmpty
     }
 
@@ -395,13 +396,13 @@ Describe 'Command Building - Internal API (_LR_BuildInternalCommand)' {
     It 'should use executor_b64.sh for Linux arbitrary commands' {
         $result = _LR_BuildInternalCommand -Cmd 'cat /etc/hostname' -OsPlatform 'Linux' -Cwd '/' -CommandDefs $null
         $result.DefinitionId | Should -BeExactly 'run'
-        $pathParam = $result.Params | Where-Object { $_.param_id -eq 'path' }
-        $pathParam.value | Should -BeExactly 'executor_b64.sh'
+        $scriptParam = $result.Params | Where-Object { $_.param_id -in @('id','path') }
+        $scriptParam.value | Should -BeExactly 'executor_b64.sh'
     }
 
     It 'should preserve RawLine for B64 executor commands' {
         $result = _LR_BuildInternalCommand -Cmd 'ipconfig /all' -OsPlatform 'Windows' -Cwd 'C:\' -CommandDefs $null
-        $result.RawLine | Should -Match 'run executor_b64\.ps1 -arguments'
+        $result.RawLine | Should -Match 'run executor_b64\.ps1 -parameters'
     }
 }
 
@@ -2093,8 +2094,8 @@ Describe '_LR_BuildInternalCommand: comprehensive verb coverage' {
     It 'should use executor_b64.sh for macOS arbitrary commands' {
         $result = _LR_BuildInternalCommand -Cmd 'sw_vers' -OsPlatform 'macOS' -Cwd '/' -CommandDefs $null
         $result.DefinitionId | Should -BeExactly 'run'
-        $pathParam = $result.Params | Where-Object { $_.param_id -eq 'path' }
-        $pathParam.value | Should -BeExactly 'executor_b64.sh'
+        $scriptParam = $result.Params | Where-Object { $_.param_id -in @('id','path') }
+        $scriptParam.value | Should -BeExactly 'executor_b64.sh'
     }
 
     It 'should preserve RawLine for native commands' {
@@ -3621,8 +3622,8 @@ Describe 'Cross-platform: B64 encoding + command building integration' {
     It 'Internal: arbitrary command includes correct executor for macOS' {
         $result = _LR_BuildInternalCommand -Cmd 'launchctl list' -OsPlatform 'macOS' -Cwd '/' -CommandDefs $null
         $result.DefinitionId | Should -BeExactly 'run'
-        $pathParam = $result.Params | Where-Object { $_.param_id -eq 'path' }
-        $pathParam.value | Should -BeExactly 'executor_b64.sh'
+        $scriptParam = $result.Params | Where-Object { $_.param_id -in @('id','path') }
+        $scriptParam.value | Should -BeExactly 'executor_b64.sh'
     }
 }
 
