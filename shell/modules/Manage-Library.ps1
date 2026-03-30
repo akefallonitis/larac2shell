@@ -199,7 +199,11 @@ function Add-MDELibraryFile {
     )
 
     if (-not (Test-Path $Path)) { throw "File not found: $Path" }
-    $fi = Get-Item $Path
+    $fileInfo = Get-Item $Path -ErrorAction Stop
+    if ($fileInfo.Length -gt 20MB) {
+        throw "File '$($fileInfo.Name)' exceeds 20MB API upload limit ($([math]::Round($fileInfo.Length / 1MB, 1)) MB). Use the Defender portal for files up to 250MB."
+    }
+    $fi = $fileInfo
 
     if ($script:ShellMode -eq 'internal') {
         # Internal API: multipart byte-array upload (rate-limited)

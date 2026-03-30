@@ -10,11 +10,15 @@ Set-StrictMode -Off
 
 #region --- State ---
 $script:LRTimestamps    = [System.Collections.Generic.Queue[datetime]]::new()  # LR command timestamps
-$script:LibTimestamps   = [System.Collections.Generic.Queue[datetime]]::new()  # Library upload timestamps
+$script:LibTimestamps   = [System.Collections.Generic.Queue[datetime]]::new()  # Library upload timestamps (per-minute)
 $script:LRWindow        = 60     # seconds
 $script:LRLimit         = 10     # max LR commands per window
 $script:LibWindow       = 60     # seconds (MS docs: 100/min for official API)
-$script:LibLimit        = 100    # max library uploads per window
+$script:LibLimit        = 100    # max library uploads per minute window
+# Hourly library rate limit (MS docs: 1500 library calls/hour)
+$script:LibHourTimestamps = [System.Collections.Generic.Queue[datetime]]::new()
+$script:LibHourWindow     = 3600    # 1 hour
+$script:LibHourLimit      = 1500
 $script:MaxRetries      = 5
 #endregion
 
@@ -61,7 +65,11 @@ function Invoke-MDERequest {
 
     # Rate-limit gate
     if ($IsLRCommand)     { _Wait-RateLimit -Queue $script:LRTimestamps  -Limit $script:LRLimit  -Window $script:LRWindow  -Label 'LR' }
-    if ($IsLibraryUpload) { _Wait-RateLimit -Queue $script:LibTimestamps -Limit $script:LibLimit -Window $script:LibWindow -Label 'Library' }
+    if ($IsLibraryUpload) {
+        # Dual rate-limit window: per-minute (100/min) AND per-hour (1500/hr, MS docs)
+        _Wait-RateLimit -Queue $script:LibTimestamps     -Limit $script:LibLimit     -Window $script:LibWindow     -Label 'Library/min'
+        _Wait-RateLimit -Queue $script:LibHourTimestamps -Limit $script:LibHourLimit -Window $script:LibHourWindow -Label 'Library/hour'
+    }
 
     $attempt  = 0
     $lastErr  = $null
@@ -88,7 +96,10 @@ function Invoke-MDERequest {
 
             # Record LR/library timestamp on success
             if ($IsLRCommand)     { $script:LRTimestamps.Enqueue([datetime]::UtcNow) }
-            if ($IsLibraryUpload) { $script:LibTimestamps.Enqueue([datetime]::UtcNow) }
+            if ($IsLibraryUpload) {
+                $script:LibTimestamps.Enqueue([datetime]::UtcNow)
+                $script:LibHourTimestamps.Enqueue([datetime]::UtcNow)
+            }
 
             return $result
 

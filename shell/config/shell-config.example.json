@@ -1,5 +1,5 @@
 {
-  "_comment": "MDE Shell config — for official API mode (app registration). NEVER commit with real secrets.",
+  "_comment": "MDE Shell config — supports both Official and Internal API modes. NEVER commit with real secrets.",
 
   "mode": "official",
 
@@ -9,6 +9,16 @@
     "clientId":     "YOUR-CLIENT-ID",
     "clientSecret": "YOUR-CLIENT-SECRET",
     "useDeviceCode": false
+  },
+
+  "internal": {
+    "_comment": "Internal portal API — interactive auth. Leave empty fields blank to skip that method.",
+    "_authPriority": "estsCookie > passkeyPath > credential+TOTP > TAP > sccauth direct",
+    "username":    "",
+    "totpSecret":  "",
+    "estsCookie":  "",
+    "passkeyPath": "",
+    "tenantId":    ""
   },
 
   "defaults": {

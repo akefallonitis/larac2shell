@@ -193,10 +193,12 @@ function Invoke-LRCommandOfficial {
         # Clear the progress line
         Write-Host "`r$(' ' * 80)`r" -NoNewline
 
-        # Fetch output for each command in batch
-        for ($bi = 0; $bi -lt $batch.Count; $bi++) {
-            $out = _LR_FetchOutput -ActionId $actionId -Index $bi -Headers $headers -BaseUrl $baseUrl
+        # Fetch output for each command in batch.
+        # MS docs: "when a live response command fails all subsequent actions won't be executed."
+        # Only fetch outputs for commands that actually ran; mark the rest as Skipped.
+        $batchFailed = ($status -ne 'Succeeded')
 
+        for ($bi = 0; $bi -lt $batch.Count; $bi++) {
             # Derive a human-readable command label
             $cmdLabel = ''
             if ($batch[$bi].params) {
@@ -211,13 +213,41 @@ function Invoke-LRCommandOfficial {
             }
             if (-not $cmdLabel) { $cmdLabel = $batch[$bi].type }
 
-            $results += [PSCustomObject]@{
-                Index    = $cmdIndex
-                Command  = $cmdLabel
-                Output   = $out.Output
-                ExitCode = $out.ExitCode
-                Status   = $status
-                Error    = $out.Error
+            if ($batchFailed -and $bi -gt 0) {
+                # Prior command failed -- subsequent commands were never executed by the API
+                $results += [PSCustomObject]@{
+                    Index     = $cmdIndex
+                    Command   = $cmdLabel
+                    Output    = ''
+                    ExitCode  = -1
+                    Status    = 'Skipped'
+                    Error     = 'Prior command in batch failed — subsequent commands not executed (MS API behavior)'
+                    ErrorType = 'Skipped'
+                }
+            }
+            else {
+                $out = _LR_FetchOutput -ActionId $actionId -Index $bi -Headers $headers -BaseUrl $baseUrl
+
+                # Determine error type categorization
+                $errorType = 'None'
+                if ($status -eq 'Timeout') { $errorType = 'Timeout' }
+                elseif ($out.Error) { $errorType = 'CommandFailed' }
+
+                # Check for Linux/macOS "script not found in library" errors (Fix 2e)
+                # TODO: Implement _LR_LinuxLoaderFallback -- PutFile payload.sh + RunScript lara_loader.sh
+                if ($out.Error -match "wasn't found in the library" -and -not (_LR_IsWindows $OsPlatform)) {
+                    Write-Warning "Library script not found on Linux target. Scripts may take up to 10 minutes to sync. Retry or use 'library upload' followed by 'run <script>'."
+                }
+
+                $results += [PSCustomObject]@{
+                    Index     = $cmdIndex
+                    Command   = $cmdLabel
+                    Output    = $out.Output
+                    ExitCode  = $out.ExitCode
+                    Status    = $status
+                    Error     = $out.Error
+                    ErrorType = $errorType
+                }
             }
             $cmdIndex++
         }
