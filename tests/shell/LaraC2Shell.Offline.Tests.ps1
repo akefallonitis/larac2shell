@@ -1394,3 +1394,53 @@ Describe 'Library: internal mode uploads use rate limiting' {
         $libCode | Should -Match 'LibTimestamps\.Enqueue'
     }
 }
+
+# ═══════════════════════════════════════════════════════════════════
+# 43. XDRInternals pattern: TenantId auto-resolution
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Auth: TenantId auto-resolution from username (XDRInternals pattern)' {
+    It 'should define _Int_ResolveTenantId function' {
+        Get-Command _Int_ResolveTenantId -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+    }
+
+    It 'should return null for invalid username (no @domain)' {
+        $result = _Int_ResolveTenantId -Username 'nodomain'
+        $result | Should -BeNullOrEmpty
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 44. XDRInternals pattern: ESTS SSO fallback to portal cookies
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Auth: ESTS SSO fallback pattern (XDRInternals Connect-XdrAuthArtifactSet)' {
+    BeforeAll {
+        $authCode = Get-Content (Join-Path $PSScriptRoot '../../shell/modules/Auth-Internal.ps1') -Raw
+    }
+
+    It 'should check for SSO insufficient error (50058) in credential flow' {
+        $authCode | Should -Match 'Session information is not sufficient for single-sign-on\|50058'
+    }
+
+    It 'should fall back to sccauth cookie when ESTS SSO fails' {
+        $authCode | Should -Match 'falling back to captured portal cookies'
+    }
+
+    It 'should have fallback in both credential and passkey flows' {
+        # Count occurrences of the fallback pattern
+        $matches = [regex]::Matches($authCode, 'ESTS SSO insufficient, falling back')
+        $matches.Count | Should -BeGreaterOrEqual 2
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 45. XDRInternals pattern: Browser-compatible User-Agent
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Auth: Browser-compatible User-Agent (XDRInternals aligned)' {
+    It 'should use Edge-compatible User-Agent string' {
+        $script:Int_UserAgent | Should -Match 'Edg/'
+    }
+
+    It 'should not use PowerShell default User-Agent' {
+        $script:Int_UserAgent | Should -Not -Match 'PowerShell'
+    }
+}

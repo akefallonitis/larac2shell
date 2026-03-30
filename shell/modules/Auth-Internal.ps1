@@ -33,7 +33,50 @@ $script:Int_Connected    = $false
 $script:Int_AuthMethod   = $null   # 'Credential'|'Ests'|'Passkey'|'Direct'
 $script:Int_ReauthParams = $null   # stored for silent re-auth on sccauth expiry
 $script:Int_BaseUrl      = 'https://security.microsoft.com/apiproxy/mtp/liveResponseApi'
+# Browser-compatible UA to avoid Conditional Access blocks (aligned with XDRInternals Get-XdrDefaultUserAgent)
 $script:Int_UserAgent    = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36 Edg/142.0.0.0'
+#endregion
+
+#region -- Private: Resolve TenantId from username (OpenID discovery) ----------------
+function _Int_ResolveTenantId {
+    <#
+    .SYNOPSIS
+        Auto-resolve Entra tenant ID from a username via OpenID discovery.
+        Pattern from XDRInternals Resolve-XdrTenantIdFromUsername.
+        Falls back gracefully — returns $null if resolution fails.
+    #>
+    param([Parameter(Mandatory)][string]$Username)
+
+    $parts = $Username -split '@', 2
+    if ($parts.Count -lt 2 -or -not $parts[1]) { return $null }
+    $domain = $parts[1]
+
+    # Try user realm discovery to get the authoritative domain
+    $discoveryDomain = $domain
+    try {
+        $realmUri = "https://login.microsoftonline.com/common/userrealm/?user=$([uri]::EscapeDataString($Username))&api-version=2.1"
+        $realm = Invoke-RestMethod -Uri $realmUri -Method Get -Headers @{ 'User-Agent' = $script:Int_UserAgent } -ErrorAction Stop -Verbose:$false
+        if ($realm -and $realm.DomainName) { $discoveryDomain = "$($realm.DomainName)" }
+    } catch {
+        Write-Verbose "[Auth] User realm discovery failed for $Username, using domain from UPN."
+    }
+
+    # Query OpenID configuration for tenant GUID
+    try {
+        $oidcUri = "https://login.microsoftonline.com/$([uri]::EscapeDataString($discoveryDomain))/v2.0/.well-known/openid-configuration"
+        $oidc = Invoke-RestMethod -Uri $oidcUri -Method Get -Headers @{ 'User-Agent' = $script:Int_UserAgent } -ErrorAction Stop -Verbose:$false
+        foreach ($val in @($oidc.issuer, $oidc.authorization_endpoint, $oidc.token_endpoint)) {
+            if ($val -match 'https://login\.microsoftonline\.com/([0-9a-fA-F-]{36})') {
+                Write-Verbose "[Auth] Resolved tenant ID $($Matches[1]) from username $Username"
+                return $Matches[1]
+            }
+        }
+    } catch {
+        Write-Verbose "[Auth] OpenID discovery failed for $discoveryDomain."
+    }
+
+    return $null
+}
 #endregion
 
 #region -- Public: Connect-MDEInternal --------------------------------------------
@@ -101,11 +144,29 @@ function Connect-MDEInternal {
         [string]$TenantId
     )
 
+    # Auto-resolve TenantId from username if not provided (OpenID discovery, XDRInternals pattern)
+    if (-not $TenantId -and $Username) {
+        $resolved = _Int_ResolveTenantId -Username $Username
+        if ($resolved) {
+            $TenantId = $resolved
+            Write-Host "[Auth] Auto-resolved tenant: $TenantId" -ForegroundColor DarkGray
+        }
+    }
+
     switch ($PSCmdlet.ParameterSetName) {
         'Credential' {
             # Prompt for missing credentials interactively
             if (-not $Username) { $Username = Read-Host 'Username (UPN)' }
             if (-not $Password) { $Password = Read-Host 'Password' -AsSecureString }
+
+            # Auto-resolve TenantId if we just got the username from prompt
+            if (-not $TenantId -and $Username) {
+                $resolved = _Int_ResolveTenantId -Username $Username
+                if ($resolved) {
+                    $TenantId = $resolved
+                    Write-Host "[Auth] Auto-resolved tenant: $TenantId" -ForegroundColor DarkGray
+                }
+            }
 
             # Convert SecureString to plain text
             $plainPassword = [System.Net.NetworkCredential]::new('', $Password).Password
@@ -665,7 +726,26 @@ function _Int_ConnectByCredential {
         throw "Credential authentication failed - no ESTS cookie was returned."
     }
 
-    _Int_ConnectByEstsCookie -EstsCookieValue $estsCookie -TenantId $TenantId -UserAgent $UserAgent
+    # Connect via ESTS cookie with portal fallback (XDRInternals Connect-XdrAuthArtifactSet pattern)
+    try {
+        _Int_ConnectByEstsCookie -EstsCookieValue $estsCookie -TenantId $TenantId -UserAgent $UserAgent
+    } catch {
+        if ($_.Exception.Message -match 'Session information is not sufficient for single-sign-on|50058') {
+            # ESTS SSO insufficient — check if we have portal cookies from the auth flow
+            $sccauth = $null
+            foreach ($c in $session.Cookies.GetCookies('https://security.microsoft.com')) {
+                if ($c.Name -eq 'sccauth') { $sccauth = $c.Value; break }
+            }
+            if ($sccauth) {
+                Write-Verbose "[Auth] ESTS SSO insufficient, falling back to captured portal cookies."
+                _Int_SetConnectionSettings -SccAuth $sccauth -TenantId $TenantId
+            } else {
+                throw
+            }
+        } else {
+            throw
+        }
+    }
     #endregion
 }
 #endregion
@@ -912,7 +992,25 @@ function _Int_ConnectByPasskey {
         }
     }
 
-    _Int_ConnectByEstsCookie -EstsCookieValue $estsCookie -TenantId $TenantId -UserAgent $UserAgent
+    # Connect via ESTS cookie with portal fallback (XDRInternals Connect-XdrAuthArtifactSet pattern)
+    try {
+        _Int_ConnectByEstsCookie -EstsCookieValue $estsCookie -TenantId $TenantId -UserAgent $UserAgent
+    } catch {
+        if ($_.Exception.Message -match 'Session information is not sufficient for single-sign-on|50058') {
+            $sccauth = $null
+            foreach ($c in $session.Cookies.GetCookies('https://security.microsoft.com')) {
+                if ($c.Name -eq 'sccauth') { $sccauth = $c.Value; break }
+            }
+            if ($sccauth) {
+                Write-Verbose "[Auth] ESTS SSO insufficient, falling back to captured portal cookies."
+                _Int_SetConnectionSettings -SccAuth $sccauth -TenantId $TenantId
+            } else {
+                throw
+            }
+        } else {
+            throw
+        }
+    }
     #endregion
 }
 #endregion
