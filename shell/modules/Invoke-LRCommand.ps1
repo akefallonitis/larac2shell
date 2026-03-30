@@ -54,6 +54,15 @@ $script:LR_LastAction = $null
 
 #endregion
 
+#region ── Helpers ──────────────────────────────────────────────────────────
+
+function _LR_IsWindows ([string]$OsPlatform) {
+    # API returns 'Windows10', 'Windows11', 'WindowsServer2022', etc.
+    $OsPlatform -like 'Windows*'
+}
+
+#endregion
+
 #region ── Native LR command definitions ─────────────────────────────────────
 
 $script:LR_NativeCmds = @(
@@ -597,7 +606,7 @@ function _LR_EnsureInternalSession {
     $cmdDefs = _LR_FetchCommandDefs -SessionId $sid -BaseUrl $baseUrl
 
     # Set OS-aware initial CWD
-    $initialCwd = if ($OsPlatform -eq 'Windows') { 'C:\' } else { '/' }
+    $initialCwd = if (_LR_IsWindows $OsPlatform) { 'C:\' } else { '/' }
 
     $now = Get-Date
     $entry = @{
@@ -748,7 +757,7 @@ function _LR_BuildCommand {
 
     # Everything else -- B64 executor
     $stub = if ($ScriptName) { $ScriptName }
-            elseif ($OsPlatform -eq 'Windows') { 'executor_b64.ps1' }
+            elseif (_LR_IsWindows $OsPlatform) { 'executor_b64.ps1' }
             else { 'executor_b64.sh' }
     $b64 = _LR_B64Encode -Code $Cmd -Platform $OsPlatform
 
@@ -800,7 +809,7 @@ function _LR_BuildNativeCommand {
         default {
             # All other native commands: wrap via B64 executor (they don't have direct API types)
             $fullCmd = "$Verb $Rest".Trim()
-            $stub = if ($OsPlatform -eq 'Windows') { 'executor_b64.ps1' } else { 'executor_b64.sh' }
+            $stub = if (_LR_IsWindows $OsPlatform) { 'executor_b64.ps1' } else { 'executor_b64.sh' }
             $b64 = _LR_B64Encode -Code $fullCmd -Platform $OsPlatform
             return @{
                 type   = 'RunScript'
@@ -848,9 +857,17 @@ function _LR_BuildInternalCommand {
     }
 
     # Arbitrary command -- run executor_b64.ps1/sh via internal 'run' command
-    $stub = if ($OsPlatform -eq 'Windows') { 'executor_b64.ps1' } else { 'executor_b64.sh' }
+    $stub = if (_LR_IsWindows $OsPlatform) { 'executor_b64.ps1' } else { 'executor_b64.sh' }
     $b64  = _LR_B64Encode -Code $Cmd -Platform $OsPlatform
 
+    # Use command definitions to resolve correct param IDs for 'run'
+    $syntheticCmd = "run $stub -arguments $b64"
+    if ($CommandDefs) {
+        $parsed = _LR_ParseCommandArgs -RawCommand $syntheticCmd -CommandDefs $CommandDefs
+        if ($parsed) { return $parsed }
+    }
+
+    # Fallback: hardcoded param IDs (used when CommandDefs unavailable)
     return @{
         DefinitionId = 'run'
         Params       = @(
@@ -858,7 +875,7 @@ function _LR_BuildInternalCommand {
             @{ param_id = 'arguments'; value = $b64  }
         )
         Flags        = @()
-        RawLine      = "run $stub -arguments $b64"
+        RawLine      = $syntheticCmd
     }
 }
 
@@ -1073,7 +1090,7 @@ function _LR_B64Encode {
         [string]$Platform
     )
 
-    if ($Platform -eq 'Windows') {
+    if (_LR_IsWindows $Platform) {
         return [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($Code))
     }
     else {

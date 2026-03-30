@@ -150,6 +150,7 @@ function Connect-MDEInternal {
         [Parameter(ParameterSetName='Passkey')][string]$KeyVaultClientId,
 
         [Parameter(ParameterSetName='Direct',  Mandatory)][string]$SccAuthCookie,
+        [Parameter(ParameterSetName='Direct')][string]$XsrfToken,
 
         [Parameter(ParameterSetName='Tap', Mandatory)][string]$TapUsername,
         [Parameter(ParameterSetName='Tap', Mandatory)][SecureString]$TapCode,
@@ -246,7 +247,9 @@ function Connect-MDEInternal {
 
         'Direct' {
             Write-Host "[Auth] Connecting via sccauth cookie..." -ForegroundColor Cyan
-            _Int_SetConnectionSettings -SccAuth $SccAuthCookie -TenantId $TenantId
+            $directParams = @{ SccAuth = $SccAuthCookie; TenantId = $TenantId }
+            if ($XsrfToken) { $directParams['Xsrf'] = $XsrfToken }
+            _Int_SetConnectionSettings @directParams
             $script:Int_AuthMethod   = 'Direct'
             $script:Int_ReauthParams = $null
             Write-Host "[Auth] Note: Direct sccauth cookie cannot auto-refresh. Session will expire in ~1 hour." -ForegroundColor Yellow

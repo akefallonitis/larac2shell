@@ -11,7 +11,9 @@
         # ConvertTo-SecureString used for internal auth flows
         'PSAvoidUsingConvertToSecureStringWithPlainText',
         # We use positional parameters in internal helpers for brevity
-        'PSAvoidUsingPositionalParameters'
+        'PSAvoidUsingPositionalParameters',
+        # _Int_ConnectByCredential intentionally accepts Username+Password for Entra credential auth
+        'PSAvoidUsingUsernameAndPasswordParams'
     )
 
     Rules = @{

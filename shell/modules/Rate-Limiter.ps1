@@ -140,7 +140,7 @@ function Invoke-MDERequest {
                 $backoffSec = [math]::Pow(2, $attempt) * 5
                 if ($Headers -and (Get-Command Get-OfficialBaseUrl -ErrorAction SilentlyContinue) -and (Test-OfficialConnected -ErrorAction SilentlyContinue)) {
                     Write-Host "[Rate-Limiter] ActiveRequestAlreadyExists -- cancelling conflicting action..." -ForegroundColor Yellow
-                    _Cancel-ActiveRequests -Headers $Headers -ErrBody $errBody
+                    _Cancel-ActiveRequests -Headers $Headers -ErrBody $errBody -TargetUri $Uri
                 } else {
                     Write-Host "[Rate-Limiter] ActiveRequestAlreadyExists -- waiting for previous command to complete..." -ForegroundColor Yellow
                 }
@@ -198,14 +198,21 @@ function _Wait-RateLimit {
 
 #region --- Private: Cancel active requests ---
 function _Cancel-ActiveRequests {
-    param([hashtable]$Headers, [string]$ErrBody)
+    param(
+        [hashtable]$Headers,
+        [string]$ErrBody,
+        [string]$TargetUri = ''
+    )
+
+    $baseUrl = $null
+    try { $baseUrl = Get-OfficialBaseUrl } catch { return }
 
     # Try to extract action ID from error body
-    if ($ErrBody -match '"id"\s*:\s*"([0-9a-f-]{36})"') {
+    # Format: "active action id: <uuid>" or "id": "<uuid>"
+    if ($ErrBody -match 'action id:\s*([0-9a-f-]{36})' -or $ErrBody -match '"id"\s*:\s*"([0-9a-f-]{36})"') {
         $actionId = $Matches[1]
         try {
-            $cancelUrl = "$(Get-OfficialBaseUrl)/machineactions/$actionId/cancel"
-            Invoke-RestMethod -Uri $cancelUrl -Method POST -Headers $Headers `
+            Invoke-RestMethod -Uri "$baseUrl/machineactions/$actionId/cancel" -Method POST -Headers $Headers `
                 -Body '{"Comment":"cancelled by MDE shell -- ActiveRequestAlreadyExists"}' `
                 -ContentType 'application/json' | Out-Null
             Write-Verbose "[Rate-Limiter] Cancelled action $actionId"
@@ -215,16 +222,15 @@ function _Cancel-ActiveRequests {
         return
     }
 
-    # Fallback: query all InProgress/Pending actions for target machine and cancel
-    # Only attempt this if official auth is available and a machine is selected
+    # Fallback: extract machine ID from the target URI or shell state
     $machineId = $null
-    try { $machineId = Get-CurrentMachineId } catch {}
+    if ($TargetUri -match '/machines/([0-9a-fA-F]+)/') { $machineId = $Matches[1] }
+    if (-not $machineId) { try { $machineId = Get-CurrentMachineId } catch {} }
     if (-not $machineId -or -not $Headers) { return }
 
     try {
-        $baseUrl = Get-OfficialBaseUrl
-        $filter  = "machineId eq '$machineId' and (status eq 'InProgress' or status eq 'Pending')"
-        $acts    = Invoke-RestMethod -Uri "$baseUrl/machineactions?`$filter=$filter" -Headers $Headers
+        $filter = "machineId eq '$machineId' and (status eq 'InProgress' or status eq 'Pending')"
+        $acts   = Invoke-RestMethod -Uri "$baseUrl/machineactions?`$filter=$filter" -Headers $Headers
         foreach ($act in $acts.value) {
             try {
                 Invoke-RestMethod -Uri "$baseUrl/machineactions/$($act.id)/cancel" `
