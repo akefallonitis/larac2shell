@@ -295,6 +295,40 @@ Batching is used internally by stress tests and non-interactive scripts.
 Note: If a command in a batch fails, all subsequent commands in that batch are skipped
 by the API.
 
+### Multi-Machine Execution
+
+The `multi` command runs a single command across multiple machines at once:
+
+```
+[API blackhat]> multi whoami
+[Multi] Running 'whoami' on 4 machine(s)...
+
+MachineName      Status    TimeMs Output
+-----------      ------    ------ ------
+blackhat         Succeeded   4200 nt authority\system
+webserver-01     Succeeded   3800 root
+file-server      Succeeded   5100 nt authority\system
+ws2              Succeeded   4600 nt authority\system
+```
+
+Filter by name pattern or limit the number of targets:
+
+```
+[API blackhat]> multi -filter ws* hostname
+[Multi] Running 'hostname' on 2 machine(s)...
+
+[API blackhat]> multi -top 3 id
+[Multi] Running 'id' on 3 machine(s)...
+```
+
+For scripting, pipe machines directly to `Invoke-LRCommandMultiMachine`:
+
+```powershell
+Get-MDEMachines | Where-Object healthStatus -eq 'Active' |
+    Select-Object -First 5 |
+    Invoke-LRCommandMultiMachine -Command 'whoami'
+```
+
 ---
 
 ## Library Management

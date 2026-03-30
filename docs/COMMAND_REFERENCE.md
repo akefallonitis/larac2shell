@@ -31,6 +31,7 @@ These commands are handled by the REPL dispatcher and do not execute on the remo
 | `actions` | List InProgress/Pending actions for the current machine. | `actions` |
 | `actions all` | List all recent actions across all statuses. | `actions all` |
 | `actions cancel <id>` | Cancel an action by full or partial GUID (prefix match). | `actions cancel abc123` |
+| `multi <command>` | Run a command on multiple machines simultaneously. Supports `-top N` and `-filter <pattern>` options. | `multi whoami`, `multi -top 3 hostname` |
 | `exit` / `quit` / `q` | Exit the shell. Disconnects the internal session first. | `exit` |
 
 ---
@@ -149,7 +150,7 @@ How the shell decides what to do with your input:
 User Input
     |
     v
-1. Shell command? (help, machines, library, actions, mode, status, config,
+1. Shell command? (help, machines, library, actions, multi, mode, status, config,
    connect, disconnect, exit/quit/q)
    --> YES: Handled by the REPL dispatcher. No remote execution.
    --> NO: Continue...
@@ -197,6 +198,35 @@ This is handled internally by `Invoke-LRCommandOfficial`:
 
 ---
 
+## Multi-Machine Execution
+
+Run a single command across multiple machines simultaneously.
+
+| Command | Description | Example |
+|---------|-------------|---------|
+| `multi <command>` | Run on all active machines | `multi whoami` |
+| `multi -top N <command>` | Run on first N active | `multi -top 3 hostname` |
+| `multi -filter <pattern> <command>` | Run on matching machines | `multi -filter ws* processes` |
+
+The `multi` command filters enrolled machines by `healthStatus -eq 'Active'`, then pipes
+them to `Invoke-LRCommandMultiMachine`. Results are displayed as a table with MachineName,
+Status, TimeMs, and a truncated Output preview.
+
+**Internal API**: Uses persistent sessions per machine (2-5s per machine).
+**Official API**: Creates separate runliveresponse actions (15-30s per machine).
+
+**Limit**: Internal API allows up to 10 concurrent sessions per user.
+
+### Programmatic (non-interactive)
+
+```powershell
+Get-MDEMachines | Where-Object healthStatus -eq 'Active' |
+    Select-Object -First 5 |
+    Invoke-LRCommandMultiMachine -Command 'whoami'
+```
+
+---
+
 ## Tab Completion
 
 The shell registers PSReadLine tab completion for:
@@ -207,6 +237,7 @@ The shell registers PSReadLine tab completion for:
   - `actions`: `all`, `cancel`, `list`
   - `machines`: `refresh`
   - `mode`: `official`, `internal`
+  - `multi`: `-top`, `-filter`
   - `help`: All commands plus `commands` and `aliases`
 - **`connect` subcommand**: Machine names from the cached machine list
 

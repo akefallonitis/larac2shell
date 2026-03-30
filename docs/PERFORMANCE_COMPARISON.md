@@ -157,8 +157,46 @@
 | Multi-command batch | **Official** | 5 commands per API call |
 | Rapid sequential commands | **Internal** | No ActiveRequest conflicts |
 | Cross-machine parallel | Either | Both support multiple machines |
+| Multi-machine sweep | **Internal** | 2-5s per machine vs 15-30s official |
 | CI/CD pipeline | **Official** | App registration, no interactive auth |
 | Near real-time response | **Internal** | 1s poll, persistent session |
+
+---
+
+## Multi-Machine Execution
+
+The `multi` command enables running a single command across multiple machines simultaneously.
+This is powered by `Invoke-LRCommandMultiMachine`, which iterates over a set of machine
+objects and executes the command on each one.
+
+### Expected Per-Machine Timing
+
+| Mode | Per-Machine Latency | Notes |
+|------|-------------------|-------|
+| Internal API | 2-5s | Persistent session reuse, 1s poll |
+| Official API | 15-30s | New action per machine, 2s poll |
+
+### Comparison with XDRInternals
+
+| Feature | LaraC2 Shell | XDRInternals |
+|---------|-------------|--------------|
+| Multi-machine from REPL | `multi whoami` | No built-in multi-machine |
+| Name-pattern filter | `multi -filter ws* cmd` | Manual pipeline |
+| Top-N limiter | `multi -top 3 cmd` | Manual pipeline |
+| Pipeline support | `Get-MDEMachines \| Invoke-LRCommandMultiMachine` | `Get-MDEMachines \| ForEach-Object { ... }` |
+| Result table | Built-in (MachineName, Status, TimeMs, Output) | Manual formatting |
+| Both API modes | Official + Internal | Internal only |
+| Rate limit handling | Transparent (429 backoff, ActiveRequest retry) | Manual |
+
+### Practical Limits
+
+- **Internal API**: 10 concurrent LR sessions per user (portal enforced).
+  The shell executes sequentially, so this limit applies when multiple shell
+  instances run in parallel, not within a single `multi` invocation.
+- **Official API**: 10 LR commands/minute rate limit. For large fleets,
+  the rate limiter automatically sleeps between machines.
+- **Fleet size**: Tested with up to 5 machines. For larger fleets, consider
+  using the programmatic pipeline with `-ThrottleLimit` or parallel runspaces.
 
 ---
 

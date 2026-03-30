@@ -638,6 +638,8 @@ $script:HelpText = @{
 
 "@
 
+    'multi' = "Usage: multi [options] <command>`nExecute a command on multiple machines simultaneously.`n`nOptions:`n  -top N        Run on first N active machines`n  -filter <pat> Run on machines matching name pattern`n  (no option)   Run on ALL active machines`n`nExamples:`n  multi whoami`n  multi -top 3 hostname`n  multi -filter ws* processes`n  multi -filter *linux* id`n`nResults show MachineName, Status, Time, and Output preview.`nInternal API: Uses persistent sessions (2-5s per machine).`nOfficial API: Creates separate actions (15-30s per machine).`nLimit: 10 concurrent sessions per user (Internal API)."
+
     'config' = @"
 
   config
@@ -955,6 +957,43 @@ function _Dispatch {
             return
         }
 
+        #── Multi-machine execution ───────────────────────────────────
+        'multi' {
+            if (-not (Test-OfficialConnected) -and -not (Test-InternalConnected)) {
+                _Out-Error "Not connected. Run 'connect' first."
+                return
+            }
+            if (-not $rest) {
+                _Out-Error "Usage: multi <command>  or  multi -filter <pattern> <command>"
+                _Out-Info "  multi whoami              Run on all active machines"
+                _Out-Info "  multi -top 3 whoami       Run on first 3 active"
+                _Out-Info "  multi -filter ws* whoami  Run on machines matching pattern"
+                return
+            }
+            # Parse options
+            $multiArgs = $rest
+            $topN = 0
+            $filterPattern = ''
+            if ($multiArgs -match '^-top\s+(\d+)\s+(.+)$') {
+                $topN = [int]$Matches[1]
+                $multiArgs = $Matches[2]
+            }
+            elseif ($multiArgs -match '^-filter\s+(\S+)\s+(.+)$') {
+                $filterPattern = $Matches[1]
+                $multiArgs = $Matches[2]
+            }
+            $targets = Get-MDEMachines | Where-Object { $_.healthStatus -eq 'Active' }
+            if ($filterPattern) { $targets = $targets | Where-Object { $_.computerDnsName -like $filterPattern } }
+            if ($topN -gt 0) { $targets = $targets | Select-Object -First $topN }
+            if (-not $targets -or $targets.Count -eq 0) {
+                _Out-Error "No active machines found matching criteria."
+                return
+            }
+            _Out-Info "[Multi] Running '$multiArgs' on $($targets.Count) machine(s)..."
+            $targets | Invoke-LRCommandMultiMachine -Command $multiArgs | Format-Table MachineName, Status, TimeMs, @{L='Output';E={if($_.Output){$_.Output.Trim().Substring(0,[Math]::Min(60,$_.Output.Trim().Length))}}} -AutoSize
+            return
+        }
+
         #── Config check ──────────────────────────────────────────────
         'config' {
             try {
@@ -1105,7 +1144,7 @@ if (Get-Module PSReadLine -ErrorAction SilentlyContinue) {
     # Tab completion for shell commands, native LR commands, and aliases
     $script:_ShellVerbs = @(
         'help','status','mode','config','disconnect','exit','quit','q',
-        'machines','connect','library','actions'
+        'machines','connect','library','actions','multi'
     )
     $script:_NativeVerbs = @(
         'run','getfile','putfile','processes','connections','cd','dir','findfile',
@@ -1122,6 +1161,7 @@ if (Get-Module PSReadLine -ErrorAction SilentlyContinue) {
         'actions' = @('all','cancel','list')
         'machines' = @('refresh')
         'mode'    = @('official','internal')
+        'multi'   = @('-top','-filter')
         'help'    = @('commands','aliases','config') + $script:_AllVerbs
     }
 
