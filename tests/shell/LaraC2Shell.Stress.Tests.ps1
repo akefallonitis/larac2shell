@@ -177,7 +177,7 @@ function Get-SmartConflictCommands {
     <#
     .SYNOPSIS Returns rapid sequential commands to trigger ActiveRequest conflict.
     .DESCRIPTION Sends commands with zero delay to exercise the smart conflict
-                 resolution path: our actions (comment contains "MDE Shell" or "LaraC2")
+                 resolution path: our actions (comment contains "LaraC2 Shell" or "LaraC2")
                  are waited on; external actions are cancelled.
     .PARAMETER OsPlatform 'Windows', 'Linux', or 'macOS'.
     #>
@@ -220,7 +220,7 @@ function Invoke-SmartConflictTest {
     .SYNOPSIS Execute rapid sequential commands on same machine to trigger ActiveRequest.
     .DESCRIPTION Sends 4 commands with zero delay. If ActiveRequestAlreadyExists occurs,
                  the Rate-Limiter smart conflict resolution should handle it:
-                 - Our actions (MDE Shell/LaraC2 comment): wait for completion
+                 - Our actions (LaraC2 Shell/LaraC2 comment): wait for completion
                  - External actions: cancel and retry
                  Records timing and conflict metrics.
     .PARAMETER TestMode 'official' or 'internal'.

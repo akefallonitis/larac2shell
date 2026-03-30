@@ -3924,8 +3924,8 @@ Describe 'Smart Conflict Resolution' {
         $script:rlCode | Should -Match 'requestorComment'
     }
 
-    It 'should check for "MDE Shell" in requestorComment' {
-        $script:rlCode | Should -Match 'MDE Shell'
+    It 'should check for "LaraC2 Shell" in requestorComment' {
+        $script:rlCode | Should -Match 'LaraC2 Shell'
     }
 
     It 'should check for "LaraC2" in requestorComment' {

@@ -239,9 +239,9 @@ function _Cancel-ActiveRequests {
     if ($ErrBody -match 'action id:\s*([0-9a-f-]{36})' -or $ErrBody -match '"id"\s*:\s*"([0-9a-f-]{36})"') {
         $actionId = $Matches[1]
         try {
-            # Check if this is OUR action (comment = "MDE Shell") — if so, don't cancel it, let it finish
+            # Check if this is OUR action (comment = "LaraC2 Shell") — if so, don't cancel it, let it finish
             $actionDetail = Invoke-RestMethod -Uri "$baseUrl/machineactions/$actionId" -Headers $Headers
-            if ($actionDetail.requestorComment -match 'MDE Shell|LaraC2') {
+            if ($actionDetail.requestorComment -match 'LaraC2 Shell|LaraC2') {
                 Write-Verbose "[Rate-Limiter] Conflicting action $actionId is ours — waiting for it to complete"
                 return  # don't cancel our own action, just let the backoff wait
             }

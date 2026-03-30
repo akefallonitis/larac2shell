@@ -1,5 +1,5 @@
 {
-  "_comment": "MDE Shell config — supports both Official and Internal API modes. NEVER commit with real secrets.",
+  "_comment": "LaraC2 Shell config — supports both Official and Internal API modes. NEVER commit with real secrets.",
 
   "mode": "official",
 

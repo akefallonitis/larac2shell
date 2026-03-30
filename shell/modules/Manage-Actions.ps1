@@ -163,7 +163,7 @@ function Stop-MDEAction {
     param(
         [Parameter(Mandatory)][string]$ActionId,
         [string]$MachineId,
-        [string]$Comment = 'Cancelled via MDE Shell'
+        [string]$Comment = 'Cancelled via LaraC2 Shell'
     )
 
     if ($script:ShellMode -eq 'internal') {

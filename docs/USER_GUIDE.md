@@ -307,8 +307,8 @@ The MDE Library stores scripts that can be executed on target machines via the `
 [API blackhat]> library
   File Name                     SHA256 (short)  Params  Description
   ----------------------------  --------------  ------  --------------------------
-  executor_b64.ps1              339535CCDBF0    Yes     MDE Shell: Windows PS B64 executor
-  executor_b64.sh               A1B2C3D4E5F6    Yes     MDE Shell: Linux/macOS bash B64 executor
+  executor_b64.ps1              339535CCDBF0    Yes     LaraC2 Shell: Windows PS B64 executor
+  executor_b64.sh               A1B2C3D4E5F6    Yes     LaraC2 Shell: Linux/macOS bash B64 executor
 ```
 
 ### Upload a File
@@ -357,7 +357,7 @@ Actions represent command executions in the MDE API.
 [API blackhat]> actions
   ID (short)  Type             Status       Created              Comment
   ----------  ---------------  -----------  -------------------  -----------------
-  a1b2c3d4    LiveResponse     InProgress   2026-03-30 14:30     MDE Shell
+  a1b2c3d4    LiveResponse     InProgress   2026-03-30 14:30     LaraC2 Shell
 ```
 
 ### List All Actions

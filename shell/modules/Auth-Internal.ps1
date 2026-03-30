@@ -1314,7 +1314,7 @@ function _Int_SetConnectionSettings {
         $script:Int_XsrfExpiry = (Get-Date).AddMinutes(4)
     }
 
-    Write-Host "[Auth] MDE Shell connection settings created."
+    Write-Host "[Auth] LaraC2 Shell connection settings created."
 }
 #endregion
 

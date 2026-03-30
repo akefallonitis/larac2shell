@@ -119,7 +119,7 @@ function Invoke-LRCommandOfficial {
     .PARAMETER PollIntervalSeconds
         How often to poll for completion. -1 = use config/default (2s).
     .PARAMETER Comment
-        API comment field. Default: 'MDE Shell'.
+        API comment field. Default: 'LaraC2 Shell'.
 
     .OUTPUTS
         Array of result objects: @{ Index; Command; Output; ExitCode; Status; Error }
@@ -139,7 +139,7 @@ function Invoke-LRCommandOfficial {
         [string]$ScriptName,
         [int]$TimeoutSeconds       = -1,
         [int]$PollIntervalSeconds  = -1,
-        [string]$Comment           = 'MDE Shell'
+        [string]$Comment           = 'LaraC2 Shell'
     )
 
     # Apply config-driven or hardcoded defaults when not explicitly passed

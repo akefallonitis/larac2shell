@@ -192,7 +192,7 @@ function Add-MDELibraryFile {
     #>
     param(
         [Parameter(Mandatory)][string]$Path,
-        [string]$Description         = 'MDE Shell upload',
+        [string]$Description         = 'LaraC2 Shell upload',
         [bool]$HasParameters         = $true,
         [bool]$OverrideIfExists      = $false,
         [string]$ParametersDescription = ''
@@ -537,8 +537,8 @@ function Initialize-MDELibraryStubs {
     $dir = [System.IO.Path]::GetFullPath($dir)
 
     $required = @(
-        @{ Name='executor_b64.ps1'; Params=$true;  Desc='MDE Shell: Windows PS B64 executor' },
-        @{ Name='executor_b64.sh';  Params=$true;  Desc='MDE Shell: Linux/macOS bash B64 executor' }
+        @{ Name='executor_b64.ps1'; Params=$true;  Desc='LaraC2 Shell: Windows PS B64 executor' },
+        @{ Name='executor_b64.sh';  Params=$true;  Desc='LaraC2 Shell: Linux/macOS bash B64 executor' }
     )
 
     Write-Host "[Library] Checking stubs..." -ForegroundColor DarkGray
