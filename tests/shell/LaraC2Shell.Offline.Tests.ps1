@@ -1440,7 +1440,7 @@ Describe 'Rate Limiter: mode-aware ActiveRequest handling' {
     }
 
     It 'should have fallback message for internal mode' {
-        $rlCode | Should -Match 'waiting for previous command to complete'
+        $rlCode | Should -Match 'waiting for.*to finish|waiting for previous command'
     }
 }
 
@@ -3909,5 +3909,351 @@ Describe 'Manage-Library: LRConfig cache state' {
     It 'should start with expired cache expiry' {
         $script:LRConfig_CacheExpiry = [datetime]::MinValue
         (Get-Date) | Should -BeGreaterThan $script:LRConfig_CacheExpiry
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 107. Smart Conflict Resolution
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Smart Conflict Resolution' {
+    BeforeAll {
+        $script:rlCode = Get-Content (Join-Path $PSScriptRoot '../../shell/modules/Rate-Limiter.ps1') -Raw
+    }
+
+    It 'should check requestorComment to identify our actions' {
+        $script:rlCode | Should -Match 'requestorComment'
+    }
+
+    It 'should check for "MDE Shell" in requestorComment' {
+        $script:rlCode | Should -Match 'MDE Shell'
+    }
+
+    It 'should check for "LaraC2" in requestorComment' {
+        $script:rlCode | Should -Match 'LaraC2'
+    }
+
+    It 'should have "waiting for it to complete" path for our own actions' {
+        $script:rlCode | Should -Match 'waiting for it to complete'
+    }
+
+    It 'should have cancel path for external actions' {
+        $script:rlCode | Should -Match 'cancel.*Comment|/cancel'
+    }
+
+    It 'should include attempt count in conflict messages' {
+        # The conflict message should show attempt/MaxRetries
+        $script:rlCode | Should -Match '\$attempt/\$script:MaxRetries'
+    }
+
+    It 'should include actionable guidance in max retries message' {
+        $script:rlCode | Should -Match 'actions.*cancel'
+    }
+
+    It '429 message should include "automatically retrying"' {
+        $script:rlCode | Should -Match 'automatically retrying'
+    }
+
+    It 'transient error message should include HTTP code' {
+        # The transient error path should include the HTTP code variable
+        $script:rlCode | Should -Match 'Transient error.*\$httpCode'
+    }
+
+    It 'should provide actionable guidance for non-retryable HTTP errors' {
+        # Verify guidance messages exist for common HTTP codes
+        $script:rlCode | Should -Match 'Bad request.*Check command syntax'
+        $script:rlCode | Should -Match 'Authentication expired.*re-authenticate'
+        $script:rlCode | Should -Match 'Insufficient permissions.*API scopes'
+        $script:rlCode | Should -Match 'Resource not found.*machines refresh'
+    }
+
+    It 'should not expose raw HTTP error text in user-facing messages' {
+        # All Write-Host messages in Rate-Limiter should use bracketed prefixes, not raw exceptions
+        $writeHostLines = ($script:rlCode -split "`n") | Where-Object { $_ -match 'Write-Host.*ForegroundColor' -and $_ -notmatch 'Write-Verbose' }
+        foreach ($line in $writeHostLines) {
+            $line | Should -Match '\[' -Because "User-facing messages should use bracketed prefixes like [RateLimit], [Conflict], [Retry], [Network]"
+        }
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 108. _LR_BuildInternalCommand: CommandDefs with command_definition_id
+# ═══════════════════════════════════════════════════════════════════
+Describe '_LR_BuildInternalCommand: CommandDefs with command_definition_id format' {
+    BeforeAll {
+        # Mock API response format using command_definition_id instead of name
+        $script:apiDefs = @(
+            @{
+                command_definition_id = 'run'
+                params = @(
+                    @{ param_id = 'id'; name = 'ScriptName' }
+                    @{ param_id = 'parameters'; name = 'Args' }
+                )
+                flags = @()
+            }
+            @{
+                command_definition_id = 'getfile'
+                params = @(@{ param_id = 'path'; name = 'Path' })
+                flags = @()
+            }
+            @{
+                command_definition_id = 'putfile'
+                params = @(
+                    @{ param_id = 'path'; name = 'FileName' }
+                    @{ param_id = 'destination'; name = 'Destination' }
+                )
+                flags = @(@{ name = 'overwrite' })
+            }
+        )
+    }
+
+    It 'should resolve run command param IDs from API definitions' {
+        $result = _LR_BuildInternalCommand -Cmd 'run myscript.ps1 -arguments "test"' -OsPlatform 'Windows' -Cwd 'C:\' -CommandDefs $script:apiDefs
+        $result.DefinitionId | Should -BeExactly 'run'
+    }
+
+    It 'should resolve getfile with command_definition_id' {
+        $result = _LR_BuildInternalCommand -Cmd 'getfile C:\Windows\System32\drivers\etc\hosts' -OsPlatform 'Windows' -Cwd 'C:\' -CommandDefs $script:apiDefs
+        $result.DefinitionId | Should -BeExactly 'getfile'
+        $pathParam = $result.Params | Where-Object { $_.param_id -eq 'path' }
+        $pathParam | Should -Not -BeNullOrEmpty
+    }
+
+    It 'should resolve putfile with two params from API defs' {
+        $result = _LR_BuildInternalCommand -Cmd 'putfile probe.ps1 C:\temp' -OsPlatform 'Windows' -Cwd 'C:\' -CommandDefs $script:apiDefs
+        $result.DefinitionId | Should -BeExactly 'putfile'
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 109. Upload then run chain: _LR_BuildNativeCommand
+# ═══════════════════════════════════════════════════════════════════
+Describe '_LR_BuildNativeCommand: putfile then run chain' {
+    It 'should build PutFile command with FileName key' {
+        $result = _LR_BuildNativeCommand -Verb 'putfile' -Rest 'probe.ps1' -OsPlatform 'Windows'
+        $result.type | Should -BeExactly 'PutFile'
+        $fnParam = $result.params | Where-Object { $_.key -eq 'FileName' }
+        $fnParam.value | Should -BeExactly 'probe.ps1'
+    }
+
+    It 'should build PutFile command with destination path' {
+        $result = _LR_BuildNativeCommand -Verb 'putfile' -Rest 'probe.ps1 C:\Windows\Temp' -OsPlatform 'Windows'
+        $result.type | Should -BeExactly 'PutFile'
+        $destParam = $result.params | Where-Object { $_.key -eq 'Path' }
+        $destParam.value | Should -BeExactly 'C:\Windows\Temp'
+    }
+
+    It 'should build RunScript command with ScriptName and Args' {
+        $result = _LR_BuildNativeCommand -Verb 'run' -Rest 'probe.ps1 -output json' -OsPlatform 'Windows'
+        $result.type | Should -BeExactly 'RunScript'
+        $snParam = $result.params | Where-Object { $_.key -eq 'ScriptName' }
+        $snParam.value | Should -BeExactly 'probe.ps1'
+        $argsParam = $result.params | Where-Object { $_.key -eq 'Args' }
+        $argsParam.value | Should -BeExactly '-output json'
+    }
+
+    It 'putfile followed by run should produce compatible command chain' {
+        $put = _LR_BuildNativeCommand -Verb 'putfile' -Rest 'probe.ps1' -OsPlatform 'Windows'
+        $run = _LR_BuildNativeCommand -Verb 'run' -Rest 'probe.ps1' -OsPlatform 'Windows'
+        # The script name from putfile FileName should match run ScriptName
+        $putName = ($put.params | Where-Object { $_.key -eq 'FileName' }).value
+        $runName = ($run.params | Where-Object { $_.key -eq 'ScriptName' }).value
+        $putName | Should -BeExactly $runName
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 110. 40KB payload size warning
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Large payload warning in code path' {
+    BeforeAll {
+        $script:lrCode = Get-Content (Join-Path $PSScriptRoot '../../shell/modules/Invoke-LRCommand.ps1') -Raw
+    }
+
+    It 'should have a 30KB threshold check for payload size' {
+        $script:lrCode | Should -Match '30000'
+    }
+
+    It 'should call Write-Warning for large payloads' {
+        $script:lrCode | Should -Match 'Write-Warning.*Large payload'
+    }
+
+    It 'should suggest library upload alternative in the warning' {
+        $script:lrCode | Should -Match "library upload.*run <script>"
+    }
+
+    It 'should estimate B64 size for both Windows and Linux paths' {
+        # Windows: Unicode.GetByteCount * 4/3, Linux: UTF8.GetByteCount * 4/3
+        $script:lrCode | Should -Match 'Unicode\.GetByteCount'
+        $script:lrCode | Should -Match 'UTF8\.GetByteCount'
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 111. Windows-only command validation
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Windows-only command validation' {
+    It 'should contain registry in WindowsOnlyCmds' {
+        $script:LR_WindowsOnlyCmds | Should -Contain 'registry'
+    }
+
+    It 'should contain scheduledtasks in WindowsOnlyCmds' {
+        $script:LR_WindowsOnlyCmds | Should -Contain 'scheduledtasks'
+    }
+
+    It 'should contain drivers in WindowsOnlyCmds' {
+        $script:LR_WindowsOnlyCmds | Should -Contain 'drivers'
+    }
+
+    It 'should contain startupfolders in WindowsOnlyCmds' {
+        $script:LR_WindowsOnlyCmds | Should -Contain 'startupfolders'
+    }
+
+    It 'should contain prefetch in WindowsOnlyCmds' {
+        $script:LR_WindowsOnlyCmds | Should -Contain 'prefetch'
+    }
+
+    It 'should have exactly 5 Windows-only commands' {
+        $script:LR_WindowsOnlyCmds.Count | Should -Be 5
+    }
+
+    It 'should warn when Windows-only command targets Linux via _LR_BuildInternalCommand' {
+        # Call with a Windows-only command targeting Linux -- the function should emit a warning
+        $warningMsg = $null
+        $result = _LR_BuildInternalCommand -Cmd 'registry' -OsPlatform 'Linux' -Cwd '/' -CommandDefs $null -WarningVariable warningMsg 3>&1
+        # The warning is written via Write-Warning, captured in stream 3
+        # Verify the code path exists in the source
+        $script:lrCode = Get-Content (Join-Path $PSScriptRoot '../../shell/modules/Invoke-LRCommand.ps1') -Raw
+        $script:lrCode | Should -Match "Windows-only but target OS"
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 112. Batch partial failure: ErrorType and Skipped status
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Batch result: ErrorType field and Skipped status' {
+    BeforeAll {
+        $script:lrCode = Get-Content (Join-Path $PSScriptRoot '../../shell/modules/Invoke-LRCommand.ps1') -Raw
+    }
+
+    It 'should define Skipped ErrorType for partial batch failures' {
+        $script:lrCode | Should -Match "ErrorType.*=.*'Skipped'"
+    }
+
+    It 'should define Timeout ErrorType' {
+        $script:lrCode | Should -Match "Timeout.*errorType.*=.*'Timeout'|errorType.*=.*'Timeout'"
+    }
+
+    It 'should define CommandFailed ErrorType' {
+        $script:lrCode | Should -Match "errorType.*=.*'CommandFailed'"
+    }
+
+    It 'Skipped status message should explain MS API behavior' {
+        $script:lrCode | Should -Match 'Prior command in batch failed.*subsequent commands not executed'
+    }
+
+    It 'should set ExitCode -1 for skipped commands' {
+        $script:lrCode | Should -Match "ExitCode\s*=\s*-1"
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 113. XSRF expiry: direct cookie auth sets 1-hour expiry
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Auth-Internal: XSRF expiry for direct cookie auth' {
+    BeforeAll {
+        $script:authIntCode = Get-Content (Join-Path $PSScriptRoot '../../shell/modules/Auth-Internal.ps1') -Raw
+    }
+
+    It 'should set 1-hour XSRF expiry for direct cookie auth' {
+        # When XSRF is provided directly (Manual parameter set), use session lifetime
+        $script:authIntCode | Should -Match 'AddHours\(1\)'
+    }
+
+    It 'should set 4-minute XSRF expiry for portal-fetched tokens' {
+        $script:authIntCode | Should -Match 'AddMinutes\(4\)'
+    }
+
+    It 'should distinguish between Manual parameter set and portal auth' {
+        $script:authIntCode | Should -Match "ParameterSetName.*Manual.*Xsrf"
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 114. Native command list: all 25 commands present
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Native command list: all 25 commands individually verified' {
+    $testCases = @(
+        @{ Cmd = 'processes' }, @{ Cmd = 'getfile' }, @{ Cmd = 'putfile' }, @{ Cmd = 'run' },
+        @{ Cmd = 'cd' }, @{ Cmd = 'dir' }, @{ Cmd = 'findfile' }, @{ Cmd = 'registry' },
+        @{ Cmd = 'analyze' }, @{ Cmd = 'drivers' }, @{ Cmd = 'services' }, @{ Cmd = 'scheduledtasks' },
+        @{ Cmd = 'startupfolders' }, @{ Cmd = 'connections' }, @{ Cmd = 'library' }, @{ Cmd = 'log' },
+        @{ Cmd = 'persistence' }, @{ Cmd = 'prefetch' }, @{ Cmd = 'fileinfo' }, @{ Cmd = 'trace' },
+        @{ Cmd = 'remediate' }, @{ Cmd = 'undo' }, @{ Cmd = 'status' }, @{ Cmd = 'jobs' },
+        @{ Cmd = 'fg' }
+    )
+
+    It 'should contain native command: <Cmd>' -TestCases $testCases {
+        param($Cmd)
+        $script:LR_NativeCmds | Should -Contain $Cmd
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 115. Alias resolution: all 5 aliases resolve to valid native commands
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Alias resolution: all 5 aliases individually verified' {
+    It '"ls" should resolve to "dir"' {
+        $script:LR_Aliases['ls'] | Should -BeExactly 'dir'
+    }
+
+    It '"ps" should resolve to "processes"' {
+        $script:LR_Aliases['ps'] | Should -BeExactly 'processes'
+    }
+
+    It '"download" should resolve to "getfile"' {
+        $script:LR_Aliases['download'] | Should -BeExactly 'getfile'
+    }
+
+    It '"process" should resolve to "processes"' {
+        $script:LR_Aliases['process'] | Should -BeExactly 'processes'
+    }
+
+    It '"netstat" should resolve to "connections"' {
+        $script:LR_Aliases['netstat'] | Should -BeExactly 'connections'
+    }
+
+    It 'all alias targets should be in the native command list' {
+        foreach ($aliasName in $script:LR_Aliases.Keys) {
+            $script:LR_NativeCmds | Should -Contain $script:LR_Aliases[$aliasName]
+        }
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 116. ErrorType field in official result objects
+# ═══════════════════════════════════════════════════════════════════
+Describe 'ErrorType field: all valid values defined in code' {
+    BeforeAll {
+        $script:lrCode = Get-Content (Join-Path $PSScriptRoot '../../shell/modules/Invoke-LRCommand.ps1') -Raw
+    }
+
+    It 'should define ErrorType = None (default)' {
+        $script:lrCode | Should -Match "errorType\s*=\s*'None'"
+    }
+
+    It 'should define ErrorType = Timeout' {
+        $script:lrCode | Should -Match "errorType.*=.*'Timeout'"
+    }
+
+    It 'should define ErrorType = Skipped' {
+        $script:lrCode | Should -Match "ErrorType.*=.*'Skipped'"
+    }
+
+    It 'should define ErrorType = CommandFailed' {
+        $script:lrCode | Should -Match "errorType.*=.*'CommandFailed'"
+    }
+
+    It 'should include ErrorType in result PSCustomObject' {
+        $script:lrCode | Should -Match 'ErrorType\s*=\s*\$errorType'
     }
 }

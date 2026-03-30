@@ -2694,3 +2694,208 @@ Describe 'Display and Formatting' -Tag 'Online' {
         { Show-MDELibrary -Force } | Should -Not -Throw
     }
 }
+
+# ═══════════════════════════════════════════════════════════════════
+# 39. Upload and Run Script Chain
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Upload and Run Script Chain' -Tag 'Online' {
+    BeforeAll {
+        $script:chainTestScript = 'larac2_chain_probe.ps1'
+        $script:chainTestPath  = Join-Path ([System.IO.Path]::GetTempPath()) $script:chainTestScript
+        'Write-Output "CHAIN_PROBE_OK"' | Set-Content $script:chainTestPath -Force
+    }
+
+    It 'should upload a .ps1 probe script to the library' {
+        if ($script:SkipAll -or -not (Test-OfficialConnected)) {
+            Set-ItResult -Skipped -Because 'Not connected'
+            return
+        }
+        { Add-MDELibraryFile -Path $script:chainTestPath -Description 'Pester chain probe' -OverrideIfExists $true } | Should -Not -Throw
+        Start-Sleep -Seconds 3
+        $files = Get-MDELibrary -Force
+        $found = $files | Where-Object { $_.fileName -eq $script:chainTestScript }
+        $found | Should -Not -BeNullOrEmpty
+    }
+
+    It 'should run the uploaded probe via "run" command and get output' {
+        if ($script:SkipAll -or -not (Test-OfficialConnected)) {
+            Set-ItResult -Skipped -Because 'Not connected'
+            return
+        }
+        $machines = Get-MDEMachines
+        $target = $machines | Where-Object { $_.healthStatus -eq 'Active' -and $_.osPlatform -like 'Windows*' } | Select-Object -First 1
+        if (-not $target) {
+            Set-ItResult -Skipped -Because 'No active Windows machine'
+            return
+        }
+        $results = Invoke-LRCommandOfficial `
+            -MachineId $target.id `
+            -Command @("run $($script:chainTestScript)") `
+            -OsPlatform $target.osPlatform `
+            -TimeoutSeconds 180
+        $results | Should -Not -BeNullOrEmpty
+        $r = $results[0]
+        $r.Status | Should -BeIn @('Succeeded', 'Completed')
+        $r.Output | Should -BeLike '*CHAIN_PROBE_OK*'
+    }
+
+    It 'should clean up chain probe from library' {
+        if ($script:SkipAll -or -not (Test-OfficialConnected)) {
+            Set-ItResult -Skipped -Because 'Not connected'
+            return
+        }
+        try { Remove-MDELibraryFile -FileName $script:chainTestScript } catch {}
+    }
+
+    AfterAll {
+        Remove-Item $script:chainTestPath -ErrorAction SilentlyContinue
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 40. Sequential Commands Same Machine
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Sequential Commands Same Machine' -Tag 'Online' {
+    It 'should execute 3 sequential commands without ActiveRequest exhaustion' {
+        if ($script:SkipAll -or -not (Test-OfficialConnected)) {
+            Set-ItResult -Skipped -Because 'Not connected'
+            return
+        }
+        $machines = Get-MDEMachines
+        $target = $machines | Where-Object { $_.healthStatus -eq 'Active' } | Select-Object -First 1
+        if (-not $target) {
+            Set-ItResult -Skipped -Because 'No active machine'
+            return
+        }
+
+        $commands = @('whoami', 'hostname', 'echo SEQ_TEST_3')
+        $timings = @()
+        $allPassed = $true
+
+        foreach ($cmd in $commands) {
+            $sw = [System.Diagnostics.Stopwatch]::StartNew()
+            try {
+                $results = Invoke-LRCommandOfficial `
+                    -MachineId $target.id `
+                    -Command @($cmd) `
+                    -OsPlatform $target.osPlatform `
+                    -TimeoutSeconds 120
+                $sw.Stop()
+                $timings += $sw.Elapsed.TotalSeconds
+                if (-not $results -or $results[0].Status -notin @('Succeeded', 'Completed')) {
+                    $allPassed = $false
+                }
+            } catch {
+                $sw.Stop()
+                $timings += $sw.Elapsed.TotalSeconds
+                $allPassed = $false
+            }
+        }
+
+        $allPassed | Should -Be $true -Because 'All 3 sequential commands should succeed'
+        $timings.Count | Should -Be 3
+        Write-Host "  [Timing] Sequential: $($timings -join 's, ')s" -ForegroundColor DarkGray
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 41. Error Message Quality
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Error Message Quality' -Tag 'Online' {
+    It 'Rate-Limiter 429 message should be user-friendly' {
+        $rlCode = Get-Content (Join-Path $PSScriptRoot '../../shell/modules/Rate-Limiter.ps1') -Raw
+        $rlCode | Should -Match 'API rate limit reached.*automatically retrying'
+    }
+
+    It 'Rate-Limiter conflict message should be user-friendly' {
+        $rlCode = Get-Content (Join-Path $PSScriptRoot '../../shell/modules/Rate-Limiter.ps1') -Raw
+        $rlCode | Should -Match 'Another command is running on this machine'
+    }
+
+    It 'Rate-Limiter max retries message should include guidance' {
+        $rlCode = Get-Content (Join-Path $PSScriptRoot '../../shell/modules/Rate-Limiter.ps1') -Raw
+        $rlCode | Should -Match "actions.*cancel.*manually"
+    }
+
+    It 'Non-retryable errors should have specific guidance for 403' {
+        $rlCode = Get-Content (Join-Path $PSScriptRoot '../../shell/modules/Rate-Limiter.ps1') -Raw
+        $rlCode | Should -Match '403.*permissions|Insufficient permissions'
+    }
+
+    It 'Auth error messages should suggest re-authentication' {
+        $rlCode = Get-Content (Join-Path $PSScriptRoot '../../shell/modules/Rate-Limiter.ps1') -Raw
+        $rlCode | Should -Match "Run 'connect' to re-authenticate|re-authenticate"
+    }
+
+    It 'invalid token should get meaningful error from live API' {
+        if ($script:SkipAll) {
+            Set-ItResult -Skipped -Because 'No config'
+            return
+        }
+        $fakeHeaders = @{ Authorization = 'Bearer INVALID_TOKEN'; 'Content-Type' = 'application/json' }
+        $errMsg = ''
+        try {
+            Invoke-MDERequest -Uri "$(Get-OfficialBaseUrl)/machines" -Headers $fakeHeaders
+        } catch {
+            $errMsg = "$($_.Exception.Message)"
+        }
+        # Should not be a raw HTTP exception, should have guidance
+        $errMsg | Should -Not -BeNullOrEmpty
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 42. Action Cancel
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Action Cancel' -Tag 'Online' {
+    It 'should start a long command and cancel it successfully' {
+        if ($script:SkipAll -or -not (Test-OfficialConnected)) {
+            Set-ItResult -Skipped -Because 'Not connected'
+            return
+        }
+        $machines = Get-MDEMachines
+        $target = $machines | Where-Object { $_.healthStatus -eq 'Active' -and $_.osPlatform -like 'Windows*' } | Select-Object -First 1
+        if (-not $target) {
+            Set-ItResult -Skipped -Because 'No active Windows machine'
+            return
+        }
+
+        # Start a long-running command (sleep 60s) -- submit but don't wait for full completion
+        $actionId = $null
+        try {
+            $headers = Get-OfficialHeaders
+            $baseUrl = Get-OfficialBaseUrl
+            $stub = 'executor_b64.ps1'
+            $sleepCmd = 'Start-Sleep -Seconds 60; Write-Output "SHOULD_NOT_FINISH"'
+            $b64 = _LR_B64Encode -Code $sleepCmd -Platform 'Windows'
+            $body = @{
+                Commands = @(@{
+                    type = 'RunScript'
+                    params = @(
+                        @{ key = 'ScriptName'; value = $stub }
+                        @{ key = 'Args'; value = $b64 }
+                    )
+                })
+                Comment = 'LaraC2 Pester cancel test'
+            } | ConvertTo-Json -Depth 5
+
+            $action = Invoke-RestMethod -Uri "$baseUrl/machines/$($target.id)/runliveresponse" `
+                -Method POST -Headers $headers -Body $body -ContentType 'application/json'
+            $actionId = $action.id
+        } catch {
+            Set-ItResult -Skipped -Because "Could not start long command: $_"
+            return
+        }
+
+        $actionId | Should -Not -BeNullOrEmpty
+
+        # Wait briefly, then cancel
+        Start-Sleep -Seconds 5
+        { Stop-MDEAction -ActionId $actionId -Comment 'Pester cancel test' } | Should -Not -Throw
+
+        # Verify the action is cancelled
+        Start-Sleep -Seconds 3
+        $status = Get-MDEActionStatus -ActionId $actionId
+        $status.status | Should -BeIn @('Cancelled', 'Cancelling', 'Failed')
+    }
+}

@@ -138,7 +138,7 @@ function Invoke-MDERequest {
                     $ra = [int]$_.Exception.Response.Headers['Retry-After']
                     if ($ra -gt 0) { $retryAfter = $ra }
                 } catch {}
-                Write-Host "[RateLimit] Server throttled (429), retrying in ${retryAfter}s..." -ForegroundColor Yellow
+                Write-Host "[RateLimit] API rate limit reached — automatically retrying in ${retryAfter}s (attempt $attempt/$script:MaxRetries)..." -ForegroundColor Yellow
                 Start-Sleep -Seconds $retryAfter
                 continue
             }
@@ -147,12 +147,12 @@ function Invoke-MDERequest {
             if ($errBody -match 'ActiveRequestAlreadyExists') {
                 $backoffSec = [math]::Pow(2, $attempt) * 5
                 if ($Headers -and (Get-Command Get-OfficialBaseUrl -ErrorAction SilentlyContinue) -and (Test-OfficialConnected -ErrorAction SilentlyContinue)) {
-                    Write-Host "[Rate-Limiter] ActiveRequestAlreadyExists -- cancelling conflicting action..." -ForegroundColor Yellow
+                    Write-Host "[Conflict] Another command is running on this machine — cancelling and retrying (attempt $attempt/$script:MaxRetries)..." -ForegroundColor Yellow
                     _Cancel-ActiveRequests -Headers $Headers -ErrBody $errBody -TargetUri $Uri
                 } else {
-                    Write-Host "[Rate-Limiter] ActiveRequestAlreadyExists -- waiting for previous command to complete..." -ForegroundColor Yellow
+                    Write-Host "[Conflict] Another command is running on this machine — waiting for it to finish (attempt $attempt/$script:MaxRetries)..." -ForegroundColor Yellow
                 }
-                Write-Host "[RateLimit] Backing off ${backoffSec}s before retry..." -ForegroundColor Yellow
+                Write-Host "[Retry] Waiting ${backoffSec}s before next attempt..." -ForegroundColor Yellow
                 Start-Sleep -Seconds $backoffSec
                 continue
             }
@@ -160,7 +160,7 @@ function Invoke-MDERequest {
             # 503 / 502 / connection errors -- transient, backoff
             if ($httpCode -in @(502, 503, 504) -or $_.Exception.Message -match 'timeout|connection') {
                 $backoff = [math]::Min([math]::Pow(2, $attempt) * 3, 60)
-                Write-Verbose "[Rate-Limiter] Transient error -- backoff ${backoff}s"
+                Write-Host "[Network] Transient error ($httpCode) — retrying in ${backoff}s (attempt $attempt/$script:MaxRetries)..." -ForegroundColor Yellow
                 Start-Sleep -Seconds $backoff
                 continue
             }
@@ -182,7 +182,14 @@ function Invoke-MDERequest {
         }
     }
 
-    throw "Max retries ($script:MaxRetries) exceeded. Last error: $($lastErr.Exception.Message)"
+    # Provide specific guidance based on what caused the retries
+    $retryMsg = "Max retries ($script:MaxRetries) exceeded."
+    if ($lastErr.Exception.Message -match 'ActiveRequest|400') {
+        $retryMsg += " Another action on this machine wouldn't clear. Try: 'actions' to check pending actions, then 'actions cancel <id>' to cancel manually."
+    } else {
+        $retryMsg += " Last error: $($lastErr.Exception.Message)"
+    }
+    throw $retryMsg
 }
 #endregion
 
@@ -232,12 +239,19 @@ function _Cancel-ActiveRequests {
     if ($ErrBody -match 'action id:\s*([0-9a-f-]{36})' -or $ErrBody -match '"id"\s*:\s*"([0-9a-f-]{36})"') {
         $actionId = $Matches[1]
         try {
+            # Check if this is OUR action (comment = "MDE Shell") — if so, don't cancel it, let it finish
+            $actionDetail = Invoke-RestMethod -Uri "$baseUrl/machineactions/$actionId" -Headers $Headers
+            if ($actionDetail.requestorComment -match 'MDE Shell|LaraC2') {
+                Write-Verbose "[Rate-Limiter] Conflicting action $actionId is ours — waiting for it to complete"
+                return  # don't cancel our own action, just let the backoff wait
+            }
+            # Not ours — cancel it
             Invoke-RestMethod -Uri "$baseUrl/machineactions/$actionId/cancel" -Method POST -Headers $Headers `
-                -Body '{"Comment":"cancelled by MDE shell -- ActiveRequestAlreadyExists"}' `
+                -Body '{"Comment":"cancelled by LaraC2 shell -- ActiveRequestAlreadyExists"}' `
                 -ContentType 'application/json' | Out-Null
-            Write-Verbose "[Rate-Limiter] Cancelled action $actionId"
+            Write-Verbose "[Rate-Limiter] Cancelled external action $actionId"
         } catch {
-            Write-Verbose "[Rate-Limiter] Cancel failed: $_"
+            Write-Verbose "[Rate-Limiter] Cancel check failed: $_"
         }
         return
     }

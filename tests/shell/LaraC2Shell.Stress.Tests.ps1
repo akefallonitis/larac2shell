@@ -100,7 +100,7 @@ function Get-TestCommands {
     #>
     param([string]$OsPlatform = 'Windows')
 
-    $isWindows = ($OsPlatform -eq 'Windows')
+    $isWinTarget = ($OsPlatform -like 'Windows*')
 
     return @(
         @{
@@ -112,7 +112,7 @@ function Get-TestCommands {
         @{
             Name     = 'MultiLineOutput'
             Label    = 'Process list (output handling)'
-            Command  = if ($isWindows) { 'Get-Process | Select-Object -First 5 | Format-Table' } else { 'ps aux | head -5' }
+            Command  = if ($isWinTarget) { 'Get-Process | Select-Object -First 5 | Format-Table' } else { 'ps aux | head -5' }
             IsNative = $false
         },
         @{
@@ -130,7 +130,7 @@ function Get-TestCommands {
         @{
             Name     = 'FileSystem'
             Label    = 'Directory listing (FS access)'
-            Command  = if ($isWindows) { 'dir C:\Windows\System32 | Select-Object -First 3' } else { 'ls /etc | head -3' }
+            Command  = if ($isWinTarget) { 'dir C:\Windows\System32 | Select-Object -First 3' } else { 'ls /etc | head -3' }
             IsNative = $false
         }
     )
@@ -143,13 +143,13 @@ function Get-EdgeCaseCommands {
     #>
     param([string]$OsPlatform = 'Windows')
 
-    $isWindows = ($OsPlatform -eq 'Windows')
+    $isWinTarget = ($OsPlatform -like 'Windows*')
 
     return @(
         @{
             Name     = 'LargeOutput'
             Label    = 'Large output (100 items)'
-            Command  = if ($isWindows) { 'Get-ChildItem C:\Windows\System32 -Depth 1 | Select-Object -First 100 | Format-Table Name,Length' } else { 'find /etc -maxdepth 2 -type f 2>/dev/null | head -100' }
+            Command  = if ($isWinTarget) { 'Get-ChildItem C:\Windows\System32 -Depth 1 | Select-Object -First 100 | Format-Table Name,Length' } else { 'find /etc -maxdepth 2 -type f 2>/dev/null | head -100' }
             IsNative = $false
         },
         @{
@@ -171,6 +171,164 @@ function Get-EdgeCaseCommands {
             IsNative = $false
         }
     )
+}
+
+function Get-SmartConflictCommands {
+    <#
+    .SYNOPSIS Returns rapid sequential commands to trigger ActiveRequest conflict.
+    .DESCRIPTION Sends commands with zero delay to exercise the smart conflict
+                 resolution path: our actions (comment contains "MDE Shell" or "LaraC2")
+                 are waited on; external actions are cancelled.
+    .PARAMETER OsPlatform 'Windows', 'Linux', or 'macOS'.
+    #>
+    param([string]$OsPlatform = 'Windows')
+
+    $isWinTarget = ($OsPlatform -like 'Windows*')
+
+    return @(
+        @{
+            Name     = 'ConflictTrigger1'
+            Label    = 'Smart conflict 1/4 (rapid, no delay)'
+            Command  = 'whoami'
+            IsNative = $false
+        },
+        @{
+            Name     = 'ConflictTrigger2'
+            Label    = 'Smart conflict 2/4 (rapid, no delay)'
+            Command  = 'hostname'
+            IsNative = $false
+        },
+        @{
+            Name     = 'ConflictTrigger3'
+            Label    = 'Smart conflict 3/4 (rapid, no delay)'
+            Command  = 'echo CONFLICT_TEST_3'
+            IsNative = $false
+        },
+        @{
+            Name     = 'ConflictTrigger4'
+            Label    = 'Smart conflict 4/4 (rapid, no delay)'
+            Command  = if ($isWinTarget) { '$env:COMPUTERNAME' } else { 'uname -n' }
+            IsNative = $false
+        }
+    )
+}
+#endregion
+
+#region -- Smart conflict and cross-machine test runners -------------------------
+function Invoke-SmartConflictTest {
+    <#
+    .SYNOPSIS Execute rapid sequential commands on same machine to trigger ActiveRequest.
+    .DESCRIPTION Sends 4 commands with zero delay. If ActiveRequestAlreadyExists occurs,
+                 the Rate-Limiter smart conflict resolution should handle it:
+                 - Our actions (MDE Shell/LaraC2 comment): wait for completion
+                 - External actions: cancel and retry
+                 Records timing and conflict metrics.
+    .PARAMETER TestMode 'official' or 'internal'.
+    .PARAMETER MachineId Target machine GUID.
+    .PARAMETER DeviceName Machine display name.
+    .PARAMETER OsPlatform OS platform string.
+    #>
+    param(
+        [string]$TestMode,
+        [string]$MachineId,
+        [string]$DeviceName,
+        [string]$OsPlatform
+    )
+
+    Write-Host ""
+    Write-Host "  --- Smart Conflict Resolution ---" -ForegroundColor Magenta
+
+    $conflictCmds = Get-SmartConflictCommands -OsPlatform $OsPlatform
+    $conflictResults = [System.Collections.Generic.List[object]]::new()
+    $conflictNum = 0
+
+    foreach ($cc in $conflictCmds) {
+        $conflictNum++
+        # Zero delay between commands to maximize conflict probability
+        $rec = Invoke-StressCommand -TestMode $TestMode -MachineId $MachineId `
+            -DeviceName $DeviceName -OsPlatform $OsPlatform -TestDef $cc `
+            -RoundNum 0 -CmdNum $conflictNum
+
+        $conflictResults.Add($rec)
+    }
+
+    # Report conflict metrics
+    $conflictHits = @($conflictResults | Where-Object { $_.Error -match 'ActiveRequest|conflict' }).Count
+    $conflictPassed = @($conflictResults | Where-Object { $_.Success -eq $true }).Count
+    Write-Host ""
+    Write-Host "  Smart Conflict Results:" -ForegroundColor Cyan
+    Write-Host "    Commands sent   : $($conflictResults.Count)" -ForegroundColor DarkGray
+    Write-Host "    Passed          : $conflictPassed" -ForegroundColor $(if ($conflictPassed -eq $conflictResults.Count) { 'Green' } else { 'Yellow' })
+    Write-Host "    Conflict hits   : $conflictHits" -ForegroundColor $(if ($conflictHits -gt 0) { 'Yellow' } else { 'Green' })
+
+    # Timing comparison table
+    Write-Host ""
+    Write-Host "    Timing Breakdown:" -ForegroundColor Cyan
+    foreach ($r in $conflictResults) {
+        $status = if ($r.Success) { 'PASS' } else { 'FAIL' }
+        $statusColor = if ($r.Success) { 'Green' } else { 'Red' }
+        Write-Host "      $($r.Name.PadRight(20)) $($status.PadRight(5)) $($r.DurationSec)s" -ForegroundColor $statusColor
+    }
+
+    return $conflictResults
+}
+
+function Invoke-CrossMachineTest {
+    <#
+    .SYNOPSIS Alternates commands between two machines to verify separate action tracks.
+    .DESCRIPTION Sends alternating commands to two different machines, verifying that
+                 ActiveRequestAlreadyExists on one machine does not block the other.
+    .PARAMETER TestMode 'official' or 'internal'.
+    .PARAMETER Machine1Id First machine GUID.
+    .PARAMETER Machine1Name First machine name.
+    .PARAMETER Machine2Id Second machine GUID.
+    .PARAMETER Machine2Name Second machine name.
+    .PARAMETER OsPlatform OS platform string.
+    #>
+    param(
+        [string]$TestMode,
+        [string]$Machine1Id,
+        [string]$Machine1Name,
+        [string]$Machine2Id,
+        [string]$Machine2Name,
+        [string]$OsPlatform
+    )
+
+    Write-Host ""
+    Write-Host "  --- Cross-Machine Alternation ---" -ForegroundColor Magenta
+    Write-Host "    Machine A: $Machine1Name" -ForegroundColor DarkGray
+    Write-Host "    Machine B: $Machine2Name" -ForegroundColor DarkGray
+
+    $crossResults = [System.Collections.Generic.List[object]]::new()
+    $commands = @('whoami', 'hostname', 'echo CROSS_TEST')
+
+    for ($i = 0; $i -lt $commands.Count; $i++) {
+        # Alternate machines: even = Machine1, odd = Machine2
+        $mid  = if ($i % 2 -eq 0) { $Machine1Id }   else { $Machine2Id }
+        $mname = if ($i % 2 -eq 0) { $Machine1Name } else { $Machine2Name }
+
+        $td = @{
+            Name     = "Cross_$($i + 1)"
+            Label    = "Cross-machine $($i + 1)/3 on $mname"
+            Command  = $commands[$i]
+            IsNative = $false
+        }
+
+        $rec = Invoke-StressCommand -TestMode $TestMode -MachineId $mid `
+            -DeviceName $mname -OsPlatform $OsPlatform -TestDef $td `
+            -RoundNum 0 -CmdNum ($i + 1)
+
+        $crossResults.Add($rec)
+    }
+
+    # Summary
+    $crossPassed = @($crossResults | Where-Object { $_.Success -eq $true }).Count
+    Write-Host ""
+    Write-Host "  Cross-Machine Results:" -ForegroundColor Cyan
+    Write-Host "    Commands sent   : $($crossResults.Count)" -ForegroundColor DarkGray
+    Write-Host "    Passed          : $crossPassed / $($crossResults.Count)" -ForegroundColor $(if ($crossPassed -eq $crossResults.Count) { 'Green' } else { 'Yellow' })
+
+    return $crossResults
 }
 #endregion
 
@@ -503,6 +661,39 @@ function Invoke-StressSuite {
                 -RoundNum 0 -CmdNum $edgeNum
 
             $allResults.Add($rec)
+        }
+    }
+
+    #-- Smart conflict resolution test (rapid sequential on same machine) --
+    if (-not $SkipEdgeCases) {
+        $conflictResults = Invoke-SmartConflictTest -TestMode $TestMode -MachineId $machId `
+            -DeviceName $machName -OsPlatform $machOs
+        foreach ($cr in $conflictResults) {
+            $allResults.Add($cr)
+        }
+
+        #-- Cross-machine alternation (if a second machine is available) --
+        try {
+            $allMachines = Get-MDEMachines
+            $otherMachine = $allMachines | Where-Object {
+                $_.id -ne $machId -and $_.healthStatus -match 'Active|Online'
+            } | Select-Object -First 1
+
+            if ($otherMachine) {
+                $machine2Id   = $otherMachine.id
+                $machine2Name = if ($otherMachine.computerDnsName) { $otherMachine.computerDnsName } else { $otherMachine.id }
+                $crossResults = Invoke-CrossMachineTest -TestMode $TestMode `
+                    -Machine1Id $machId -Machine1Name $machName `
+                    -Machine2Id $machine2Id -Machine2Name $machine2Name `
+                    -OsPlatform $machOs
+                foreach ($xr in $crossResults) {
+                    $allResults.Add($xr)
+                }
+            } else {
+                Write-Host "  [Skip] Cross-machine test: only 1 active machine available" -ForegroundColor DarkGray
+            }
+        } catch {
+            Write-Host "  [Skip] Cross-machine test: $($_.Exception.Message)" -ForegroundColor Yellow
         }
     }
 
