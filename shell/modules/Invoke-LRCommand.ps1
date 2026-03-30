@@ -878,7 +878,7 @@ function _LR_ParseCommandArgs {
     )
 
     # Tokenize respecting single and double quotes
-    $rawTokens = _LR_Tokenize -Input $RawCommand
+    $rawTokens = _LR_Tokenize -CommandLine $RawCommand
     if ($rawTokens.Count -eq 0) {
         return @{ DefinitionId = ''; Params = @(); Flags = @(); RawLine = $RawCommand }
     }
@@ -1018,7 +1018,7 @@ function _LR_Tokenize {
         Tokenize a command string respecting single and double quotes.
         Returns an array of token strings with quotes stripped.
     #>
-    param([string]$Input)
+    param([string]$CommandLine)
 
     $tokens = @()
     $current = [System.Text.StringBuilder]::new()
@@ -1026,8 +1026,8 @@ function _LR_Tokenize {
     $inDouble = $false
     $i = 0
 
-    while ($i -lt $Input.Length) {
-        $c = $Input[$i]
+    while ($i -lt $CommandLine.Length) {
+        $c = $CommandLine[$i]
 
         if ($c -eq "'" -and -not $inDouble) {
             $inSingle = -not $inSingle
@@ -1054,7 +1054,7 @@ function _LR_Tokenize {
         $tokens += $current.ToString()
     }
 
-    return $tokens
+    return , $tokens  # comma operator forces array return (prevents single-element unwrapping)
 }
 
 #endregion
