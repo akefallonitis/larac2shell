@@ -533,6 +533,117 @@ function Disconnect-LRSession {
 
 #endregion
 
+#region ── Public: Invoke-LRCommandMultiMachine (non-interactive) ──────────
+
+function Invoke-LRCommandMultiMachine {
+    <#
+    .SYNOPSIS
+        Execute a command on multiple machines (non-interactive, pipeline-enabled).
+        Inspired by XDRInternals Connect-XdrEndpointDeviceLiveResponse -NonInteractive.
+
+    .DESCRIPTION
+        Accepts machine objects via pipeline (from Get-MDEMachines) and executes the
+        same command on each. Creates separate sessions per machine (Internal API) or
+        separate actions per machine (Official API). Results include MachineName for
+        identification.
+
+    .PARAMETER Machine
+        Machine object(s) from Get-MDEMachines. Supports pipeline input.
+    .PARAMETER Command
+        Command to execute on each machine.
+    .PARAMETER TimeoutSeconds
+        Per-command timeout. Default: 120s.
+
+    .EXAMPLE
+        # Run whoami on all active Windows machines
+        Get-MDEMachines | Where-Object { $_.healthStatus -eq 'Active' -and $_.osPlatform -like 'Windows*' } |
+            Select-Object -First 3 |
+            Invoke-LRCommandMultiMachine -Command 'whoami'
+
+    .EXAMPLE
+        # Non-interactive: store results
+        $results = Get-MDEMachines | Where-Object healthStatus -eq 'Active' |
+            Invoke-LRCommandMultiMachine -Command 'hostname'
+        $results | Format-Table MachineName, Status, Output
+
+    .OUTPUTS
+        Array of @{ MachineName; MachineId; OsPlatform; Status; Output; Error; TimeMs }
+    #>
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory, ValueFromPipeline)]
+        [object]$Machine,
+
+        [Parameter(Mandatory)]
+        [string]$Command,
+
+        [int]$TimeoutSeconds = 120
+    )
+
+    begin {
+        $allResults = @()
+        $machineCount = 0
+    }
+
+    process {
+        $machineName = if ($Machine.computerDnsName) { $Machine.computerDnsName } else { $Machine.id }
+        $machineId   = $Machine.id
+        $osPlatform  = if ($Machine.osPlatform) { $Machine.osPlatform } else { 'Windows' }
+
+        $machineCount++
+        Write-Host "[Multi] [$machineCount] Executing on $machineName ($osPlatform)..." -ForegroundColor Cyan
+        $sw = [System.Diagnostics.Stopwatch]::StartNew()
+
+        try {
+            if ($script:ShellMode -eq 'internal') {
+                $r = Invoke-LRCommandInternal -MachineId $machineId -Command $Command `
+                    -OsPlatform $osPlatform -TimeoutSeconds $TimeoutSeconds
+            } else {
+                $r = Invoke-LRCommandOfficial -MachineId $machineId -Command @($Command) `
+                    -OsPlatform $osPlatform -TimeoutSeconds $TimeoutSeconds
+                # Official returns array; take first result
+                if ($r -is [array]) { $r = $r[0] }
+            }
+            $sw.Stop()
+
+            $result = [PSCustomObject]@{
+                MachineName = $machineName
+                MachineId   = $machineId
+                OsPlatform  = $osPlatform
+                Status      = $r.Status
+                Output      = $r.Output
+                Error       = $r.Error
+                TimeMs      = $sw.ElapsedMilliseconds
+            }
+        } catch {
+            $sw.Stop()
+            $result = [PSCustomObject]@{
+                MachineName = $machineName
+                MachineId   = $machineId
+                OsPlatform  = $osPlatform
+                Status      = 'Error'
+                Output      = $null
+                Error       = "$_"
+                TimeMs      = $sw.ElapsedMilliseconds
+            }
+        }
+
+        $statusColor = if ($result.Status -eq 'Succeeded') { 'Green' } else { 'Red' }
+        Write-Host "[Multi] ${machineName}: $($result.Status) ($($result.TimeMs)ms)" -ForegroundColor $statusColor
+        $allResults += $result
+        $result  # Output to pipeline
+    }
+
+    end {
+        if ($allResults.Count -gt 1) {
+            Write-Host ""
+            Write-Host "[Multi] Summary: $($allResults.Count) machines, $(@($allResults | Where-Object Status -eq 'Succeeded').Count) succeeded" -ForegroundColor Cyan
+        }
+    }
+}
+
+#endregion
+
 #region ── Public: Get-LRCurrentDir ─────────────────────────────────────────
 
 function Get-LRCurrentDir {
