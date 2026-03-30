@@ -7,7 +7,7 @@
 | Platform | PowerShell Core 7.0+ (Windows, Linux, macOS) |
 | API modes | Internal (portal, near-realtime) and Official (public, stateless) |
 | Execution | Arbitrary commands + 23 native LR commands |
-| Auth | Six authentication methods across both modes |
+| Auth | Seven authentication methods across both modes |
 | License | MIT + authorized-use restriction |
 
 LaraC2 Shell connects to MDE Live Response through two independent API paths -- the internal portal API (persistent sessions, ~1s latency) and the official public API (per-command, 2s polling). It auto-uploads executor stubs, handles rate limiting transparently, and provides a full REPL with machine management, library management, and a built-in help system.
@@ -125,6 +125,7 @@ Config files are **only needed for official API mode** (app registration). Inter
 | Internal | Credentials + TOTP | Interactive prompt | Username + password + TOTP code (no browser, auto-refreshes) |
 | Internal | Software passkey | `-PasskeyPath` param | FIDO2/WebAuthn JSON key file (auto-refreshes) |
 | Internal | ESTS cookie | Interactive prompt | From browser DevTools (~1hr, no auto-refresh) |
+| Internal | Temporary Access Pass | Interactive prompt | One-time admin-issued code (no auto-refresh) |
 | Internal | sccauth cookie | (advanced) | Direct portal auth token (~1hr, no auto-refresh) |
 
 Internal mode is always interactive -- credentials are prompted at runtime, never stored in config files. The full Entra auth chain (credential submission, MFA verification, cookie exchange) runs without a browser.
@@ -141,6 +142,7 @@ Internal mode is always interactive -- credentials are prompted at runtime, neve
 | `help commands` | List all native LR commands with descriptions |
 | `mode [official\|internal]` | Show or switch API mode |
 | `status` | Show connection status, auth state, machine info |
+| `config` | Show Live Response configuration (internal mode) |
 | `disconnect` | Disconnect current LR session (internal mode) |
 | `exit` / `quit` / `q` | Exit the shell |
 
@@ -204,6 +206,7 @@ Any input that does not match a built-in command is treated as an arbitrary comm
 | `library refresh` | Force-refresh the library list from API |
 | `library upload <path>` | Upload a local file to the library |
 | `library delete <name>` | Delete a file from the library by name |
+| `library download <name>` | Download a file's content from the library |
 
 ### Action Management
 

@@ -168,8 +168,9 @@ function _Connect {
             Write-Host "    1  Credentials + MFA   (username + password, TOTP/push/SMS)" -ForegroundColor White
             Write-Host "    2  Software passkey    (FIDO2/WebAuthn JSON key file)" -ForegroundColor White
             Write-Host "    3  ESTS cookie         (from browser DevTools, expires ~1hr)" -ForegroundColor White
+            Write-Host "    4  Temporary Access Pass  (one-time admin-issued code)" -ForegroundColor White
             Write-Host ""
-            $authChoice = Read-Host "  Auth method (1/2/3)"
+            $authChoice = Read-Host "  Auth method (1/2/3/4)"
 
             $p = @{}
 
@@ -182,6 +183,17 @@ function _Connect {
                 '3' {
                     $cookie = Read-Host "  ESTSAUTHPERSISTENT cookie value"
                     $p['EstsCookie'] = $cookie
+                    Connect-MDEInternal @p
+                }
+                '4' {
+                    $tapUser = Read-Host "  Username (UPN)"
+                    if (-not $TenantId) {
+                        $resolved = _Int_ResolveTenantId -Username $tapUser
+                        if ($resolved) { $p['TenantId'] = $resolved }
+                    }
+                    $tapCode = Read-Host "  Temporary Access Pass" -AsSecureString
+                    $p['TapUsername'] = $tapUser
+                    $p['TapCode'] = $tapCode
                     Connect-MDEInternal @p
                 }
                 default {
@@ -231,6 +243,20 @@ function _Connect {
         if ($d.commandTimeoutSeconds -gt 0){ $script:LR_CommandTimeout       = [int]$d.commandTimeoutSeconds }
     }
 
+    # Pre-flight: check LR configuration (internal mode only)
+    if ($script:ShellMode -eq 'internal') {
+        try {
+            $lrConfig = Get-MDELiveResponseConfig
+            if ($lrConfig -and $lrConfig.AllowUnsignedScripts -eq $false) {
+                _Out-Warn "[Init] Unsigned script execution is DISABLED in this tenant."
+                _Out-Warn "[Init] Custom scripts (including executor stubs) may be blocked."
+                _Out-Warn "[Init] Ask your MDE admin to enable: Settings > Endpoints > Advanced Features > Live Response unsigned script execution"
+            }
+        } catch {
+            Write-Verbose "[Init] LR config check failed: $_"
+        }
+    }
+
     # Auto-upload executor stubs to MDE Library
     _Out-Info "[Init] Checking library stubs..."
     $script:StubsReady = $false
@@ -258,6 +284,7 @@ $script:HelpText = @{
     help commands             List all native LR commands with descriptions
     mode [official|internal]  Show or switch API mode
     status                    Show connection status, auth, machine info
+    config                    Show Live Response configuration (internal mode)
     disconnect                Disconnect current LR session (internal mode)
     exit / quit / q           Exit the shell
 
@@ -303,6 +330,7 @@ $script:HelpText = @{
     library refresh           Force-refresh library file list
     library upload <path>     Upload a local file to the MDE Library
     library delete <name>     Delete a file from the MDE Library
+    library download <name>   Download a file's content from the library
 
   ACTIONS
     actions                   List pending/in-progress actions for current machine
@@ -347,6 +375,7 @@ $script:HelpText = @{
   jobs                    List background jobs (internal mode)
   fg <jobId>              Foreground a background job (internal mode)
   status                  Show command status
+  config                  Show Live Response configuration
   library                 Show library files
 
   Aliases: ls->dir, ps->processes, download->getfile,
@@ -427,15 +456,17 @@ $script:HelpText = @{
   Manage the MDE Live Response script library.
 
   Subcommands:
-    library                List all files in the library
-    library refresh        Force-refresh the library list from API
-    library upload <path>  Upload a local file to the library
-    library delete <name>  Delete a file from the library by name
+    library                  List all files in the library
+    library refresh          Force-refresh the library list from API
+    library upload <path>    Upload a local file to the library
+    library delete <name>    Delete a file from the library by name
+    library download <name>  Download a file's content from the library
 
   Examples:
-    library                      List library contents
+    library                         List library contents
     library upload ./myscript.ps1   Upload a script
     library delete old_script.ps1   Remove a script
+    library download myscript.ps1   Download a script's content
 
   Note: executor_b64.ps1 and executor_b64.sh are auto-uploaded on connect.
 
@@ -604,6 +635,25 @@ $script:HelpText = @{
 
   Aliases are resolved before command execution. Both the alias
   and the full command name work identically.
+
+"@
+
+    'config' = @"
+
+  config
+  ──────
+  Show the Live Response configuration for the current tenant.
+  Displays whether unsigned script execution is allowed and
+  whether Live Response is enabled.
+
+  This command queries the MDE API for the current LR settings.
+  Useful for verifying that custom scripts (including executor
+  stubs) will be accepted before running commands.
+
+  Both modes: Works in internal and official API modes.
+
+  Example:
+    config
 
 "@
 }
@@ -865,6 +915,13 @@ function _Dispatch {
                         _Out-Ok "[Library] Deleted: $rest"
                     } catch { _Out-Error "$_" }
                 }
+                'download' {
+                    if (-not $rest) { _Out-Error "Usage: library download <filename>"; return }
+                    try {
+                        $content = Get-MDELibraryFileContent -FileName $rest
+                        if ($content) { _Out-Ok $content } else { _Out-Info "[Library] No content returned." }
+                    } catch { _Out-Error "$_" }
+                }
                 'refresh' {
                     Show-MDELibrary -Force
                 }
@@ -895,6 +952,24 @@ function _Dispatch {
                     Show-MDEActions
                 }
             }
+            return
+        }
+
+        #── Config check ──────────────────────────────────────────────
+        'config' {
+            try {
+                $cfg = Get-MDELiveResponseConfig -Force
+                if ($cfg) {
+                    Write-Host ""
+                    _Out-Divider
+                    Write-Host "  Live Response Configuration" -ForegroundColor Cyan
+                    _Out-Divider
+                    Write-Host "  Unsigned scripts : $(if ($cfg.AllowUnsignedScripts) { 'Allowed' } else { 'BLOCKED' })" -ForegroundColor $(if ($cfg.AllowUnsignedScripts) { 'Green' } else { 'Red' })
+                    Write-Host "  LR enabled       : $($cfg.IsEnabled)" -ForegroundColor White
+                    _Out-Divider
+                    Write-Host ""
+                }
+            } catch { _Out-Error "$_" }
             return
         }
 
@@ -1029,7 +1104,7 @@ if (Get-Module PSReadLine -ErrorAction SilentlyContinue) {
 
     # Tab completion for shell commands, native LR commands, and aliases
     $script:_ShellVerbs = @(
-        'help','status','mode','disconnect','exit','quit','q',
+        'help','status','mode','config','disconnect','exit','quit','q',
         'machines','connect','library','actions'
     )
     $script:_NativeVerbs = @(
@@ -1043,11 +1118,11 @@ if (Get-Module PSReadLine -ErrorAction SilentlyContinue) {
 
     # Subcommands for multi-word commands
     $script:_Subcommands = @{
-        'library' = @('upload','delete','refresh')
+        'library' = @('upload','delete','download','refresh')
         'actions' = @('all','cancel','list')
         'machines' = @('refresh')
         'mode'    = @('official','internal')
-        'help'    = @('commands','aliases') + $script:_AllVerbs
+        'help'    = @('commands','aliases','config') + $script:_AllVerbs
     }
 
     Set-PSReadLineKeyHandler -Key Tab -ScriptBlock {

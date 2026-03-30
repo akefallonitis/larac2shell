@@ -15,6 +15,7 @@
       Credentials+TOTP  -> _Int_ConnectByCredential -> ESTSAUTH -> _Int_ConnectByEstsCookie -> session
       ESTS cookie       -> _Int_ConnectByEstsCookie -> session
       Software passkey  -> _Int_ConnectByPasskey -> ESTSAUTH -> _Int_ConnectByEstsCookie -> session
+      Temporary Access Pass -> _Int_ConnectByTap -> ESTSAUTH -> _Int_ConnectByEstsCookie -> session
       sccauth direct    -> _Int_SetConnectionSettings -> session
 
     Crypto helpers required from Auth-Crypto.ps1 (loaded before this file):
@@ -30,7 +31,7 @@ $script:Int_Headers      = @{}     # X-XSRF-TOKEN, x-tid, tenant-id
 $script:Int_TenantId     = $null
 $script:Int_XsrfExpiry   = [datetime]::MinValue  # 4-min TTL
 $script:Int_Connected    = $false
-$script:Int_AuthMethod   = $null   # 'Credential'|'Ests'|'Passkey'|'Direct'
+$script:Int_AuthMethod   = $null   # 'Credential'|'Ests'|'Passkey'|'Direct'|'Tap'
 $script:Int_ReauthParams = $null   # stored for silent re-auth on sccauth expiry
 $script:Int_BaseUrl      = 'https://security.microsoft.com/apiproxy/mtp/liveResponseApi'
 # Browser-compatible UA to avoid Conditional Access blocks (aligned with XDRInternals Get-XdrDefaultUserAgent)
@@ -105,6 +106,10 @@ function Connect-MDEInternal {
         User-assigned managed identity client ID for Key Vault (passkey mode only).
     .PARAMETER SccAuthCookie
         Direct sccauth cookie value (fastest path if already obtained).
+    .PARAMETER TapUsername
+        UPN for Temporary Access Pass authentication (break-glass / onboarding).
+    .PARAMETER TapCode
+        SecureString containing the TAP code issued by an admin.
     .PARAMETER TenantId
         Optional. Auto-fetched from portal if not provided.
 
@@ -123,6 +128,11 @@ function Connect-MDEInternal {
     .EXAMPLE
         # Software passkey
         Connect-MDEInternal -PasskeyPath './keys/passkey.json'
+
+    .EXAMPLE
+        # Temporary Access Pass (break-glass / onboarding)
+        $tap = Read-Host 'TAP Code' -AsSecureString
+        Connect-MDEInternal -TapUsername admin@contoso.com -TapCode $tap
     #>
     [CmdletBinding(DefaultParameterSetName='Credential')]
     param(
@@ -140,6 +150,9 @@ function Connect-MDEInternal {
         [Parameter(ParameterSetName='Passkey')][string]$KeyVaultClientId,
 
         [Parameter(ParameterSetName='Direct',  Mandatory)][string]$SccAuthCookie,
+
+        [Parameter(ParameterSetName='Tap', Mandatory)][string]$TapUsername,
+        [Parameter(ParameterSetName='Tap', Mandatory)][SecureString]$TapCode,
 
         [string]$TenantId
     )
@@ -237,6 +250,28 @@ function Connect-MDEInternal {
             $script:Int_AuthMethod   = 'Direct'
             $script:Int_ReauthParams = $null
             Write-Host "[Auth] Note: Direct sccauth cookie cannot auto-refresh. Session will expire in ~1 hour." -ForegroundColor Yellow
+        }
+
+        'Tap' {
+            # Auto-resolve TenantId from TAP username if not provided
+            if (-not $TenantId) {
+                $resolved = _Int_ResolveTenantId -Username $TapUsername
+                if ($resolved) {
+                    $TenantId = $resolved
+                    Write-Host "[Auth] Auto-resolved tenant: $TenantId" -ForegroundColor DarkGray
+                }
+            }
+            if (-not $TenantId) {
+                throw "TenantId is required for TAP authentication. Provide -TenantId or use a UPN with a resolvable domain."
+            }
+
+            Write-Host "[Auth] Authenticating with Temporary Access Pass..." -ForegroundColor Cyan
+            _Int_ConnectByTap -Username $TapUsername -TemporaryAccessPass $TapCode -TenantId $TenantId
+
+            $script:Int_AuthMethod   = 'Tap'
+            $script:Int_ReauthParams = $null   # TAP is one-time use, cannot re-auth
+            Write-Host "[Auth] Note: TAP is a one-time credential. Session cannot auto-refresh on expiry." -ForegroundColor Yellow
+            Write-Host "[Auth] To continue after session expires, use a different auth method." -ForegroundColor Yellow
         }
     }
 
@@ -1012,6 +1047,173 @@ function _Int_ConnectByPasskey {
         }
     }
     #endregion
+}
+#endregion
+
+#region -- Private: _Int_ConnectByTap ---------------------------------------------
+function _Int_ConnectByTap {
+    <#
+    .SYNOPSIS
+        Performs Temporary Access Pass authentication against Entra ID.
+        TAP is a time-limited, one-use passcode issued by admins for break-glass or onboarding.
+        Ported from XDRInternals Invoke-XdrTemporaryAccessPassAuthentication.
+    #>
+    param(
+        [Parameter(Mandatory)][string]$Username,
+        [Parameter(Mandatory)][SecureString]$TemporaryAccessPass,
+        [Parameter(Mandatory)][string]$TenantId,
+        [string]$UserAgent
+    )
+
+    if (-not $UserAgent) { $UserAgent = $script:Int_UserAgent }
+
+    # TAP uses mysignins client ID
+    $clientId = '19db86c3-b2b9-44cc-b339-36da233a3be2'
+    $redirectUri = 'https://mysignins.microsoft.com'
+
+    $session = New-Object Microsoft.PowerShell.Commands.WebRequestSession
+    $session.UserAgent = $UserAgent
+
+    # PKCE code verifier/challenge
+    $verifierBytes = [byte[]]::new(32)
+    [System.Security.Cryptography.RandomNumberGenerator]::Fill($verifierBytes)
+    $codeVerifier = _Int_ToBase64Url -Bytes $verifierBytes
+    $challengeBytes = [System.Security.Cryptography.SHA256]::HashData([System.Text.Encoding]::ASCII.GetBytes($codeVerifier))
+    $codeChallenge = _Int_ToBase64Url -Bytes $challengeBytes
+
+    $scope = "$clientId/.default openid profile offline_access"
+    $authUrl = "https://login.microsoftonline.com/$TenantId/oauth2/v2.0/authorize?" +
+        "client_id=$([uri]::EscapeDataString($clientId))" +
+        "&redirect_uri=$([uri]::EscapeDataString($redirectUri))" +
+        "&scope=$([uri]::EscapeDataString($scope))" +
+        "&response_type=code&response_mode=fragment&prompt=login" +
+        "&login_hint=$([uri]::EscapeDataString($Username))" +
+        "&code_challenge=$([uri]::EscapeDataString($codeChallenge))&code_challenge_method=S256&state=test"
+
+    Write-Verbose "[Auth] Initiating TAP authentication for $Username in tenant $TenantId"
+    $loginPage = Invoke-WebRequest -Uri $authUrl -Method Get -UseBasicParsing -MaximumRedirection 10 -WebSession $session -Verbose:$false
+
+    # Extract login page config
+    $config = $null
+    if ($loginPage.Content -match '\{(.*)\}') {
+        try { $config = $Matches[0] | ConvertFrom-Json } catch {}
+    }
+    if (-not $config) {
+        throw 'Unexpected response from Entra TAP authentication endpoint.'
+    }
+
+    # Submit TAP credential
+    $plainTap = [System.Net.NetworkCredential]::new('', $TemporaryAccessPass).Password
+    try {
+        $loginBody = @{
+            login         = $Username
+            loginfmt      = $Username
+            accesspass    = $plainTap
+            ps            = '56'
+            canary        = "$($config.canary)"
+            ctx           = "$($config.sCtx)"
+            flowToken     = "$($config.sFT)"
+            hpgrequestid = if ($config.sessionId) { "$($config.sessionId)" } else { "$($config.correlationId)" }
+        }
+    } finally {
+        $plainTap = $null
+    }
+
+    $postUrl = if ($config.urlPost) { $config.urlPost } else { "https://login.microsoftonline.com/common/login" }
+
+    # Follow redirects until we get an ESTS cookie (max 15 hops)
+    $currentUrl = $postUrl
+    $currentBody = ($loginBody.GetEnumerator() | ForEach-Object { "$($_.Key)=$([uri]::EscapeDataString($_.Value))" }) -join '&'
+    $currentMethod = 'POST'
+
+    for ($step = 0; $step -lt 15; $step++) {
+        try {
+            $reqParams = @{
+                Uri = $currentUrl; Method = $currentMethod; WebSession = $session
+                UseBasicParsing = $true; MaximumRedirection = 0; Verbose = $false
+            }
+            if ($currentMethod -eq 'POST' -and $currentBody) {
+                $reqParams['Body'] = $currentBody
+                $reqParams['ContentType'] = 'application/x-www-form-urlencoded'
+            }
+            $response = Invoke-WebRequest @reqParams -SkipHttpErrorCheck
+
+            # Check for HTML form auto-submit (redirect via form POST)
+            if ($response.StatusCode -eq 200 -and $response.Content -match '<form[^>]+action="([^"]+)"') {
+                $formAction = $Matches[1]
+                # Extract hidden input fields
+                $formFields = @{}
+                $inputMatches = [regex]::Matches($response.Content, '<input[^>]+name="([^"]+)"[^>]+value="([^"]*)"')
+                foreach ($m in $inputMatches) { $formFields[$m.Groups[1].Value] = $m.Groups[2].Value }
+                $currentUrl = if ($formAction -match '^https?://') { $formAction } else {
+                    $baseUri = [uri]$currentUrl
+                    "$($baseUri.Scheme)://$($baseUri.Host)$formAction"
+                }
+                $currentBody = ($formFields.GetEnumerator() | ForEach-Object { "$($_.Key)=$([uri]::EscapeDataString($_.Value))" }) -join '&'
+                $currentMethod = 'POST'
+                continue
+            }
+
+            # Check for JSON error
+            if ($response.Content -match '\{(.*)\}') {
+                try {
+                    $state = $Matches[0] | ConvertFrom-Json
+                    if ($state.sErrorCode) {
+                        throw "TAP authentication failed ($($state.sErrorCode)): $($state.sErrTxt)"
+                    }
+                } catch {
+                    if ($_.Exception.Message -match 'TAP authentication failed') { throw }
+                }
+            }
+            break
+
+        } catch [Microsoft.PowerShell.Commands.HttpResponseException] {
+            $statusCode = [int]$_.Exception.Response.StatusCode
+            if ($statusCode -lt 300 -or $statusCode -ge 400) { throw }
+
+            $location = $null
+            try { $location = "$($_.Exception.Response.Headers.Location)" } catch {}
+            if (-not $location) { throw 'TAP authentication redirected without Location header.' }
+
+            # Resolve relative URLs
+            if ($location -notmatch '^https?://') {
+                $baseUri = [uri]$currentUrl
+                $location = "$($baseUri.Scheme)://$($baseUri.Host)$location"
+            }
+
+            # Check if redirect contains auth code (final step)
+            if ($location -match '[#?&]code=') { break }
+            if ($location -match 'error=') { throw "TAP authentication failed: $location" }
+
+            $currentUrl = $location
+            $currentMethod = 'GET'
+            $currentBody = $null
+        }
+    }
+
+    # Extract ESTS cookie
+    $estsCookie = _Int_ExtractEstsCookie -Session $session
+    if (-not $estsCookie) {
+        throw 'TAP authentication completed but no ESTS cookie was captured.'
+    }
+
+    Write-Verbose "[Auth] TAP authentication successful, obtained ESTS cookie"
+
+    # Connect via ESTS cookie with portal fallback
+    try {
+        _Int_ConnectByEstsCookie -EstsCookieValue $estsCookie -TenantId $TenantId -UserAgent $UserAgent
+    } catch {
+        if ($_.Exception.Message -match 'Session information is not sufficient for single-sign-on|50058') {
+            $sccauth = $null
+            foreach ($c in $session.Cookies.GetCookies('https://security.microsoft.com')) {
+                if ($c.Name -eq 'sccauth') { $sccauth = $c.Value; break }
+            }
+            if ($sccauth) {
+                Write-Verbose "[Auth] ESTS SSO insufficient, falling back to captured portal cookies."
+                _Int_SetConnectionSettings -SccAuth $sccauth -TenantId $TenantId
+            } else { throw }
+        } else { throw }
+    }
 }
 #endregion
 

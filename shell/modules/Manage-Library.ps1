@@ -324,6 +324,200 @@ function Remove-MDELibraryFile {
 }
 #endregion
 
+#region -- Public: Get-MDELibraryFileContent --------------------------------------
+function Get-MDELibraryFileContent {
+    <#
+    .SYNOPSIS Download a file from the MDE Library (internal mode) or return metadata (official mode).
+    .PARAMETER FileName  Exact library file name.
+    .PARAMETER OutputPath  Optional local path to save the downloaded file. If omitted, returns content.
+    #>
+    param(
+        [Parameter(Mandatory)][string]$FileName,
+        [string]$OutputPath
+    )
+
+    if ($script:ShellMode -eq 'internal') {
+        # Internal API: download file content directly
+        try {
+            $p = Get-InternalRequestParams
+            $encodedName = [uri]::EscapeDataString($FileName)
+            $url = "https://security.microsoft.com/apiproxy/mtp/liveResponseApi/library/download_file?file_name=$encodedName&useV3Api=true"
+            $resp = Invoke-WebRequest -Uri $url -Method GET -WebSession $p.WebSession -Headers $p.Headers
+
+            if (-not $resp -or $resp.StatusCode -ne 200) {
+                throw "Unexpected response (HTTP $($resp.StatusCode))."
+            }
+
+            $rawBytes = $resp.Content
+            $contentStr = $null
+
+            # Check if response is a string (might be base64-encoded)
+            if ($rawBytes -is [string]) {
+                # Try to decode as base64
+                try {
+                    $decoded = [System.Convert]::FromBase64String($rawBytes.Trim())
+                    $rawBytes = $decoded
+                } catch {
+                    # Not base64, treat the string as-is
+                    $contentStr = $rawBytes
+                }
+            }
+
+            # If we have bytes, detect binary vs text
+            if ($null -eq $contentStr -and $rawBytes -is [byte[]]) {
+                # Simple binary detection: check for null bytes in first 8KB
+                $checkLen = [math]::Min(8192, $rawBytes.Length)
+                $isBinary = $false
+                for ($i = 0; $i -lt $checkLen; $i++) {
+                    if ($rawBytes[$i] -eq 0) {
+                        $isBinary = $true
+                        break
+                    }
+                }
+
+                if ($OutputPath) {
+                    # Save to file (works for both binary and text)
+                    $fullPath = [System.IO.Path]::GetFullPath($OutputPath)
+                    [System.IO.File]::WriteAllBytes($fullPath, $rawBytes)
+                    Write-Host "[Library] Downloaded: $FileName -> $fullPath ($($rawBytes.Length) bytes)" -ForegroundColor Green
+                    return $fullPath
+                }
+
+                if ($isBinary) {
+                    Write-Host "[Library] $FileName is binary ($($rawBytes.Length) bytes). Use -OutputPath to save to file." -ForegroundColor Yellow
+                    return [PSCustomObject]@{
+                        FileName = $FileName
+                        IsBinary = $true
+                        Size     = $rawBytes.Length
+                        Bytes    = $rawBytes
+                    }
+                }
+
+                # Text content -- decode as UTF-8
+                $contentStr = [System.Text.Encoding]::UTF8.GetString($rawBytes)
+            }
+
+            # If OutputPath provided and we have text content
+            if ($OutputPath -and $contentStr) {
+                $fullPath = [System.IO.Path]::GetFullPath($OutputPath)
+                [System.IO.File]::WriteAllText($fullPath, $contentStr, [System.Text.Encoding]::UTF8)
+                Write-Host "[Library] Downloaded: $FileName -> $fullPath" -ForegroundColor Green
+                return $fullPath
+            }
+
+            # Return text content directly
+            return $contentStr
+        } catch {
+            $httpCode = 0
+            try { $httpCode = [int]$_.Exception.Response.StatusCode } catch {}
+            if ($httpCode -eq 404) {
+                throw "File not found in library: $FileName"
+            } elseif ($httpCode -eq 401 -or $httpCode -eq 403) {
+                throw "Authentication error downloading '$FileName'. Try reconnecting: $($_.Exception.Message)"
+            }
+            throw "Failed to download '$FileName' (internal): $($_.Exception.Message)"
+        }
+    } else {
+        # Official API: no direct download endpoint
+        try {
+            $files = Get-MDELibrary
+            $match = $files | Where-Object { $_.fileName -eq $FileName } | Select-Object -First 1
+            if (-not $match) {
+                throw "File not found in library: $FileName"
+            }
+            Write-Host "[Library] File content download not available via official API." -ForegroundColor Yellow
+            Write-Host "[Library] Use internal mode or re-download from your local copy." -ForegroundColor Yellow
+            return [PSCustomObject]@{
+                FileName      = $match.fileName
+                SHA256        = $match.sha256
+                HasParameters = $match.hasParameters
+                Description   = $match.description
+                Message       = 'File content download not available via official API. Use internal mode or re-download from your local copy.'
+            }
+        } catch {
+            throw "Failed to look up '$FileName' (official): $($_.Exception.Message)"
+        }
+    }
+}
+#endregion
+
+#region -- Public: Get-MDELiveResponseConfig --------------------------------------
+$script:LRConfig_Cache       = $null
+$script:LRConfig_CacheExpiry = [datetime]::MinValue
+
+function Get-MDELiveResponseConfig {
+    <#
+    .SYNOPSIS Check MDE Live Response configuration (internal mode only).
+    .PARAMETER Force Bypass cache.
+    .DESCRIPTION
+        Returns LR properties: IsEnabled, AllowUnsignedScripts, SessionTimeout, and raw response.
+        Cached for 30 minutes unless -Force is specified.
+    #>
+    param([switch]$Force)
+
+    if ($script:ShellMode -ne 'internal') {
+        Write-Host "[LRConfig] LR configuration check is only available in internal mode." -ForegroundColor Yellow
+        return [PSCustomObject]@{
+            IsEnabled              = $null
+            AllowUnsignedScripts   = $null
+            SessionTimeout         = $null
+            Message                = 'LR configuration check is only available in internal mode.'
+            Raw                    = $null
+        }
+    }
+
+    # Check cache
+    if (-not $Force -and $script:LRConfig_Cache -and (Get-Date) -lt $script:LRConfig_CacheExpiry) {
+        return $script:LRConfig_Cache
+    }
+
+    try {
+        $p   = Get-InternalRequestParams
+        $url = 'https://security.microsoft.com/apiproxy/mtp/liveResponseApi/get_properties?useV2Api=true&useV3Api=true'
+        $raw = Invoke-RestMethod -Uri $url -Method GET -WebSession $p.WebSession -Headers $p.Headers
+
+        # Extract known fields with safe null handling
+        $isEnabled = $null
+        if ($null -ne $raw) {
+            if ($null -ne $raw.is_enabled) { $isEnabled = [bool]$raw.is_enabled }
+            elseif ($null -ne $raw.IsEnabled) { $isEnabled = [bool]$raw.IsEnabled }
+        }
+
+        $allowUnsigned = $null
+        if ($null -ne $raw) {
+            if ($null -ne $raw.allow_unsigned_scripts) { $allowUnsigned = [bool]$raw.allow_unsigned_scripts }
+            elseif ($null -ne $raw.AllowUnsignedScripts) { $allowUnsigned = [bool]$raw.AllowUnsignedScripts }
+            elseif ($null -ne $raw.allow_custom_scripts) { $allowUnsigned = [bool]$raw.allow_custom_scripts }
+        }
+
+        $sessionTimeout = $null
+        if ($null -ne $raw) {
+            if ($null -ne $raw.session_timeout) { $sessionTimeout = $raw.session_timeout }
+            elseif ($null -ne $raw.SessionTimeout) { $sessionTimeout = $raw.SessionTimeout }
+            elseif ($null -ne $raw.session_timeout_minutes) { $sessionTimeout = $raw.session_timeout_minutes }
+        }
+
+        $result = [PSCustomObject]@{
+            IsEnabled            = $isEnabled
+            AllowUnsignedScripts = $allowUnsigned
+            SessionTimeout       = $sessionTimeout
+            Raw                  = $raw
+        }
+
+        $script:LRConfig_Cache       = $result
+        $script:LRConfig_CacheExpiry = (Get-Date).AddMinutes(30)
+        return $result
+    } catch {
+        $httpCode = 0
+        try { $httpCode = [int]$_.Exception.Response.StatusCode } catch {}
+        if ($httpCode -eq 401 -or $httpCode -eq 403) {
+            throw "Authentication error checking LR config. Try reconnecting: $($_.Exception.Message)"
+        }
+        throw "Failed to check LR configuration: $($_.Exception.Message)"
+    }
+}
+#endregion
+
 #region -- Public: Initialize-MDELibraryStubs -------------------------------------
 function Initialize-MDELibraryStubs {
     <#

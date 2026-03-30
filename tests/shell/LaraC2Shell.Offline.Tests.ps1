@@ -1444,3 +1444,139 @@ Describe 'Auth: Browser-compatible User-Agent (XDRInternals aligned)' {
         $script:Int_UserAgent | Should -Not -Match 'PowerShell'
     }
 }
+
+# ═══════════════════════════════════════════════════════════════════
+# 46. Library download function exists
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Library: Get-MDELibraryFileContent function' {
+    It 'should define Get-MDELibraryFileContent' {
+        Get-Command Get-MDELibraryFileContent -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+    }
+
+    It 'should have FileName parameter' {
+        $cmd = Get-Command Get-MDELibraryFileContent
+        $cmd.Parameters.ContainsKey('FileName') | Should -Be $true
+    }
+
+    It 'should have OutputPath parameter' {
+        $cmd = Get-Command Get-MDELibraryFileContent
+        $cmd.Parameters.ContainsKey('OutputPath') | Should -Be $true
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 47. LR config check function exists
+# ═══════════════════════════════════════════════════════════════════
+Describe 'LRConfig: Get-MDELiveResponseConfig function' {
+    It 'should define Get-MDELiveResponseConfig' {
+        Get-Command Get-MDELiveResponseConfig -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
+    }
+
+    It 'should have Force parameter' {
+        $cmd = Get-Command Get-MDELiveResponseConfig
+        $cmd.Parameters.ContainsKey('Force') | Should -Be $true
+    }
+
+    It 'should return message in official mode' {
+        $script:ShellMode = 'official'
+        $result = Get-MDELiveResponseConfig
+        $result.Message | Should -Match 'only available in internal mode'
+        $script:ShellMode = 'official'  # restore
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 48. TAP auth parameter set exists
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Auth: TAP (Temporary Access Pass) support' {
+    BeforeAll {
+        $authCode = Get-Content (Join-Path $PSScriptRoot '../../shell/modules/Auth-Internal.ps1') -Raw
+    }
+
+    It 'should define _Int_ConnectByTap function' {
+        $authCode | Should -Match 'function _Int_ConnectByTap'
+    }
+
+    It 'should have Tap parameter set in Connect-MDEInternal' {
+        $authCode | Should -Match "ParameterSetName='Tap'"
+    }
+
+    It 'should accept TapUsername parameter' {
+        $authCode | Should -Match 'TapUsername'
+    }
+
+    It 'should accept TapCode parameter (SecureString)' {
+        $authCode | Should -Match 'TapCode'
+    }
+
+    It 'should warn that TAP is one-time use' {
+        $authCode | Should -Match 'one-time|cannot auto-refresh|TAP.*expire'
+    }
+
+    It 'should use PKCE code challenge for TAP auth' {
+        $authCode | Should -Match 'code_challenge'
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 49. Shell help covers new features
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Help: new features documented' {
+    BeforeAll {
+        $shellScript = Get-Content (Join-Path $PSScriptRoot '../../shell/Invoke-MDEShell.ps1') -Raw
+    }
+
+    It 'should have help for library download' {
+        $shellScript | Should -Match 'library download'
+    }
+
+    It 'should have help for config command' {
+        $shellScript | Should -Match "'config'"
+    }
+
+    It 'should have TAP in interactive auth picker' {
+        $shellScript | Should -Match 'Temporary Access Pass'
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 50. Tab completion includes new commands
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Tab completion: includes new commands' {
+    BeforeAll {
+        $shellScript = Get-Content (Join-Path $PSScriptRoot '../../shell/Invoke-MDEShell.ps1') -Raw
+    }
+
+    It 'should include config in shell verbs' {
+        $shellScript | Should -Match "'config'"
+    }
+
+    It 'should include download in library subcommands' {
+        $shellScript | Should -Match "'download'"
+    }
+}
+
+# ═══════════════════════════════════════════════════════════════════
+# 51. README documents new features
+# ═══════════════════════════════════════════════════════════════════
+Describe 'Docs: README covers new features' {
+    BeforeAll {
+        $readme = Get-Content (Join-Path $PSScriptRoot '../../README.md') -Raw
+    }
+
+    It 'should document library download command' {
+        $readme | Should -Match 'library download'
+    }
+
+    It 'should document config command' {
+        $readme | Should -Match '`config`'
+    }
+
+    It 'should document TAP auth method' {
+        $readme | Should -Match 'Temporary Access Pass'
+    }
+
+    It 'should list 7 auth methods (not 6)' {
+        $readme | Should -Match 'Seven authentication methods'
+    }
+}

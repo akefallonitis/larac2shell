@@ -23,7 +23,7 @@ Self-contained authentication for both internal (portal) and official (public) A
 - **Base URL**: `security.microsoft.com/apiproxy/mtp/liveResponseApi/`
 - Persistent session per machine (30-min inactivity timeout, auto-reconnect)
 - Near-realtime ~1s poll interval
-- Auth: ESTS cookie, software passkey, or username+password+TOTP (self-contained)
+- Auth: ESTS cookie, software passkey, username+password+TOTP, or Temporary Access Pass (self-contained)
 - Session auto-reauths on sccauth expiry when TOTP/passkey is stored
 
 ### Official Mode
@@ -76,7 +76,7 @@ The shell auto-detects target OS and selects the correct executor and encoding.
 
 ### Auth Architecture
 
-Auth-Internal.ps1 + Auth-Crypto.ps1 handle all portal authentication (ESTS cookie, credential+TOTP, FIDO2 passkey). Once auth tokens are obtained, the shell makes portal API calls directly.
+Auth-Internal.ps1 + Auth-Crypto.ps1 handle all portal authentication (ESTS cookie, credential+TOTP, FIDO2 passkey, Temporary Access Pass). Once auth tokens are obtained, the shell makes portal API calls directly.
 
 For official mode, standard OAuth2 flows are used (client credentials or device code) and the shell calls the public MDE API directly.
 
@@ -110,6 +110,7 @@ Connect-MDEInternal (username + password + TOTP)
 Alternative entry points:
 - `_Int_ConnectByEstsCookie` -- skip credential step, provide ESTS cookie directly
 - Software passkey -- Auth-Crypto.ps1 handles FIDO2/WebAuthn passkey signing
+- Temporary Access Pass -- one-time admin-issued code, no MFA required
 - sccauth cookie -- direct injection, bypass all Entra auth
 
 ---
@@ -247,6 +248,6 @@ pwsh -File tests/shell/LaraC2Shell.Stress.Tests.ps1 -Mode official -Rounds 5
 }
 ```
 
-Internal auth priority: estsCookie > passkeyPath > credential+TOTP.
+Internal auth priority: estsCookie > passkeyPath > credential+TOTP > TAP.
 
 All internal mode authentication is self-contained. No external modules are required.
