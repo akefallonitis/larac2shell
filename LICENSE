@@ -22,7 +22,7 @@ SOFTWARE.
 
 ---
 
-ADDITIONAL RESTRICTION — AUTHORIZED USE ONLY
+ADDITIONAL RESTRICTION -- AUTHORIZED USE ONLY
 
 Notwithstanding the above MIT license grant, use of this Software for any
 offensive, unauthorized, or illegal purpose is expressly prohibited. This
@@ -30,3 +30,19 @@ Software is provided solely for authorized security research, penetration
 testing with written permission, and responsible vulnerability disclosure.
 Any use that violates applicable law or exceeds the scope of explicit written
 authorization is outside the license grant and is prohibited.
+
+---
+
+PORTIONS DERIVED FROM XDRInternals
+
+Portions of this software, specifically the internal MDE portal authentication
+flows in Auth-Internal.ps1 and Auth-Crypto.ps1, are derived from or inspired
+by XDRInternals by Fabian Bader and Nathan McNulty
+(https://github.com/MSCloudInternals/XDRInternals).
+
+XDRInternals is licensed under the MIT License. The ported authentication
+patterns (ESTS cookie exchange, credential+TOTP chain, software passkey
+FIDO2/WebAuthn signing, session management, and XSRF token rotation) retain
+the original MIT license grant.
+
+Copyright (c) Fabian Bader, Nathan McNulty -- XDRInternals contributors
