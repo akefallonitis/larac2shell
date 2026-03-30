@@ -81,6 +81,9 @@ $script:LR_Aliases = @{
     'netstat'  = 'connections'
 }
 
+# Windows-only native commands (warn when sent to non-Windows targets)
+$script:LR_WindowsOnlyCmds = @('registry', 'scheduledtasks', 'drivers', 'startupfolders', 'prefetch')
+
 # Per-command timeout overrides (seconds) for internal API
 $script:LR_CmdTimeouts = @{
     'analyze'  = 600    # 10 min
@@ -780,6 +783,11 @@ function _LR_BuildCommand {
         $verb = $script:LR_Aliases[$verb]
     }
 
+    # OS-specific validation
+    if ($verb -in $script:LR_WindowsOnlyCmds -and -not (_LR_IsWindows $OsPlatform)) {
+        Write-Warning "[Command] '$verb' is Windows-only but target OS is $OsPlatform. Command may fail."
+    }
+
     # Native LR commands -- map to proper API type/params
     if ($verb -in $script:LR_NativeCmds) {
         return _LR_BuildNativeCommand -Verb $verb -Rest $rest -OsPlatform $OsPlatform
@@ -789,6 +797,17 @@ function _LR_BuildCommand {
     $stub = if ($ScriptName) { $ScriptName }
             elseif (_LR_IsWindows $OsPlatform) { 'executor_b64.ps1' }
             else { 'executor_b64.sh' }
+
+    # Pre-flight size check (MS API: ~30KB reliable, ~40KB+ rejected after B64 expansion)
+    $rawBytes = if (_LR_IsWindows $OsPlatform) { [Text.Encoding]::Unicode.GetByteCount($Cmd) * 4 / 3 }
+                else { [Text.Encoding]::UTF8.GetByteCount($Cmd) * 4 / 3 }
+    if ($rawBytes -gt 40000) {
+        Write-Warning "[Command] Payload too large (~$([math]::Round($rawBytes/1024))KB after B64). API will reject commands >~40KB. Consider splitting or using a library script."
+    }
+    elseif ($rawBytes -gt 30000) {
+        Write-Warning "[Command] Large payload (~$([math]::Round($rawBytes/1024))KB after B64). May timeout — 30KB is the reliable limit."
+    }
+
     $b64 = _LR_B64Encode -Code $Cmd -Platform $OsPlatform
 
     return @{
@@ -879,6 +898,11 @@ function _LR_BuildInternalCommand {
         $verb = $script:LR_Aliases[$verb]
     }
 
+    # OS-specific validation
+    if ($verb -in $script:LR_WindowsOnlyCmds -and -not (_LR_IsWindows $OsPlatform)) {
+        Write-Warning "[Command] '$verb' is Windows-only but target OS is $OsPlatform. Command may fail."
+    }
+
     # Check if this is a native LR command
     if ($verb -in $script:LR_NativeCmds) {
         # Parse using command definitions if available
@@ -888,6 +912,17 @@ function _LR_BuildInternalCommand {
 
     # Arbitrary command -- run executor_b64.ps1/sh via internal 'run' command
     $stub = if (_LR_IsWindows $OsPlatform) { 'executor_b64.ps1' } else { 'executor_b64.sh' }
+
+    # Pre-flight size check (MS API: ~30KB reliable, ~40KB+ rejected after B64 expansion)
+    $rawBytes = if (_LR_IsWindows $OsPlatform) { [Text.Encoding]::Unicode.GetByteCount($Cmd) * 4 / 3 }
+                else { [Text.Encoding]::UTF8.GetByteCount($Cmd) * 4 / 3 }
+    if ($rawBytes -gt 40000) {
+        Write-Warning "[Command] Payload too large (~$([math]::Round($rawBytes/1024))KB after B64). API will reject commands >~40KB. Consider splitting or using a library script."
+    }
+    elseif ($rawBytes -gt 30000) {
+        Write-Warning "[Command] Large payload (~$([math]::Round($rawBytes/1024))KB after B64). May timeout — 30KB is the reliable limit."
+    }
+
     $b64  = _LR_B64Encode -Code $Cmd -Platform $OsPlatform
 
     # Use command definitions to resolve correct param IDs for 'run'
