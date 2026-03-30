@@ -272,6 +272,9 @@ Auth-Internal.ps1 handles XSRF token rotation (5-minute refresh) and sccauth exp
 | Concurrent sessions (tenant) | 25 max |
 | Concurrent sessions (user) | 10 max |
 | Session queue wait | Up to 2 hours if machine unavailable |
+| Library rate limit (hourly) | 1500 uploads/hour |
+| Batch failure cascade | Remaining commands skipped on first failure |
+| Script sync delay | Up to 10 minutes after library upload |
 
 ### Error Handling (Transparent)
 
@@ -374,6 +377,20 @@ The CI pipeline runs three jobs in sequence: **lint** -> **offline tests** -> **
 1. Go to repo Settings -> Variables -> Actions -> add `LARAC2_ONLINE_TESTS` = `true`
 2. Go to repo Settings -> Secrets -> Actions -> add `LARAC2_CONFIG` with full JSON config (client credentials)
 3. Online tests use **client credentials only** (app registration). Device code, ESTS cookie, and passkey require interactive auth and are excluded from CI via `-ExcludeTag Internal`.
+
+---
+
+## Troubleshooting
+
+| Error | Cause | Resolution |
+|-------|-------|------------|
+| `ActiveRequestAlreadyExists` | Another Live Response command is already running on the target machine | The shell auto-cancels the conflicting action and retries with exponential backoff. No user action needed. |
+| HTTP 429 (Too Many Requests) | API rate limit exceeded (10 commands/min or 100 library uploads/min) | The shell automatically waits for the `Retry-After` period (default 35s) and retries. No user action needed. |
+| "script not found" on Linux/macOS | Library script has not yet synced to the endpoint after upload | Library sync can take up to 10 minutes. Wait and retry, or re-upload the script with `library upload`. |
+| HTTP 400 on large command | Base64-encoded payload exceeds the ~30 KB args size limit | Reduce the command size, or write the payload to a file and execute it via `run`. |
+| HTTP 401 (Unauthorized) | Bearer token or sccauth cookie has expired | The shell auto-refreshes tokens when possible (client credentials, TOTP, passkey). For non-refreshable methods (ESTS cookie, device code), re-authenticate. |
+| HTTP 403 (Forbidden) | Insufficient app permissions or user role | Verify the app registration has `Machine.LiveResponse` and `Library.Manage` permissions. For internal mode, verify the user has the Security Operator role. |
+| "Machine not found" (404) | Machine ID or name does not match any enrolled device | Run `machines refresh` to reload the machine list. Verify the machine is onboarded to MDE. |
 
 ---
 

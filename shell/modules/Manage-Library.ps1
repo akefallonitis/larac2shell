@@ -200,8 +200,10 @@ function Add-MDELibraryFile {
 
     if (-not (Test-Path $Path)) { throw "File not found: $Path" }
     $fileInfo = Get-Item $Path -ErrorAction Stop
+    # Pre-flight size warning (MS docs: 20MB API limit, may change)
+    # We warn but don't block — let the API be the authority on rejection
     if ($fileInfo.Length -gt 20MB) {
-        throw "File '$($fileInfo.Name)' exceeds 20MB API upload limit ($([math]::Round($fileInfo.Length / 1MB, 1)) MB). Use the Defender portal for files up to 250MB."
+        Write-Warning "[Library] File '$($fileInfo.Name)' is $([math]::Round($fileInfo.Length / 1MB, 1)) MB — exceeds documented 20MB API limit. Upload may fail. Use Defender portal for files up to 250MB."
     }
     $fi = $fileInfo
 

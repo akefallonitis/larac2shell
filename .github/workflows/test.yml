@@ -51,6 +51,7 @@ jobs:
 
       - name: Run offline tests
         shell: pwsh
+        # TODO: Add code coverage with -Configuration (CodeCoverage.Enabled, JaCoCo output)
         run: Invoke-Pester -Path ./tests/shell/LaraC2Shell.Offline.Tests.ps1 -Output Detailed -CI
 
   online-tests:
@@ -82,3 +83,7 @@ jobs:
         if: always()
         shell: pwsh
         run: Remove-Item ./shell/config/shell-config.json -Force -ErrorAction SilentlyContinue
+
+  # Stress tests are not run in CI -- they require an active MDE tenant with
+  # responsive machines and can take 10+ minutes depending on round count.
+  # Run manually: pwsh -File tests/shell/LaraC2Shell.Stress.Tests.ps1 -Mode official -Rounds 3

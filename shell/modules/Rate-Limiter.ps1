@@ -63,13 +63,10 @@ function Invoke-MDERequest {
         [hashtable]$Form
     )
 
-    # Rate-limit gate
-    if ($IsLRCommand)     { _Wait-RateLimit -Queue $script:LRTimestamps  -Limit $script:LRLimit  -Window $script:LRWindow  -Label 'LR' }
-    if ($IsLibraryUpload) {
-        # Dual rate-limit window: per-minute (100/min) AND per-hour (1500/hr, MS docs)
-        _Wait-RateLimit -Queue $script:LibTimestamps     -Limit $script:LibLimit     -Window $script:LibWindow     -Label 'Library/min'
-        _Wait-RateLimit -Queue $script:LibHourTimestamps -Limit $script:LibHourLimit -Window $script:LibHourWindow -Label 'Library/hour'
-    }
+    # Rate-limit tracking (observability — actual enforcement is via 429 handler below)
+    # We don't proactively block because MS can change limits dynamically.
+    # The 429 handler reads the real Retry-After header and waits accordingly.
+    # Timestamps are kept for stress test metrics and diagnostics.
 
     $attempt  = 0
     $lastErr  = $null
@@ -168,7 +165,19 @@ function Invoke-MDERequest {
                 continue
             }
 
-            # Non-retryable
+            # Non-retryable — provide actionable guidance based on API response
+            $guidance = switch ($httpCode) {
+                400 { "Bad request. Check command syntax and arguments." }
+                401 { "Authentication expired or invalid. Run 'connect' to re-authenticate." }
+                403 { "Insufficient permissions. Verify API scopes (Machine.LiveResponse, Library.Manage)." }
+                404 { "Resource not found. Run 'machines refresh' if targeting a machine." }
+                409 { "Conflict — resource already exists. Use -OverrideIfExists for library uploads." }
+                413 { "Payload too large. Reduce command size or use 'library upload' + 'run <script>'." }
+                default { $null }
+            }
+            if ($guidance) {
+                throw "$($lastErr.Exception.Message) — $guidance"
+            }
             throw
         }
     }

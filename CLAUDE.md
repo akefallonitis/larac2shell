@@ -54,8 +54,8 @@ Self-contained authentication for both internal (portal) and official (public) A
 | `stubs/executor_b64.sh` | Linux/macOS bash B64 executor (auto-uploaded on connect) |
 | `scripts/analyze_results.ps1` | Post-run gap analysis + regression detection |
 | `scripts/update_docs.ps1` | Auto-update docs with test evidence |
-| `tests/shell/LaraC2Shell.Offline.Tests.ps1` | Pester unit tests (~106 tests, no tenant needed) |
-| `tests/shell/LaraC2Shell.Online.Tests.ps1` | Pester integration tests (~18 tests, MDE tenant required) |
+| `tests/shell/LaraC2Shell.Offline.Tests.ps1` | Pester unit tests (580+ tests, no tenant needed) |
+| `tests/shell/LaraC2Shell.Online.Tests.ps1` | Pester integration tests (150+ tests, MDE tenant required) |
 | `tests/shell/LaraC2Shell.Stress.Tests.ps1` | Stress/throughput tests (parametrized driver script) |
 | `research/` | Archived security research (F45-F79, MSRC reference) |
 | `research/harness/` | Legacy test harnesses (ultimate_stress, debug_b64) |
@@ -173,8 +173,8 @@ The shell detects target OS from the machine object's `osPlatform` field and sel
 
 | File | Purpose |
 |------|---------|
-| `tests/shell/LaraC2Shell.Offline.Tests.ps1` | Pester unit tests (~106 tests): module loading, B64 encoding, command building, alias resolution, tokenizer, rate limiter, auth crypto, error paths |
-| `tests/shell/LaraC2Shell.Online.Tests.ps1` | Pester integration tests (~18 tests): auth, machines, library, commands, actions, batching |
+| `tests/shell/LaraC2Shell.Offline.Tests.ps1` | Pester unit tests (580+ tests): module loading, B64 encoding, command building, alias resolution, tokenizer, rate limiter, auth crypto, session management, config parsing, help system, tab completion, error paths |
+| `tests/shell/LaraC2Shell.Online.Tests.ps1` | Pester integration tests (150+ tests): auth, machines, library, commands, actions, batching, cross-OS execution |
 | `tests/shell/LaraC2Shell.Stress.Tests.ps1` | Stress/throughput driver: configurable rounds, latency stats, pass/fail rates |
 | `scripts/analyze_results.ps1` | Gap analysis + regression check against prior results |
 | `scripts/update_docs.ps1` | Auto-update documentation with latest test evidence |
@@ -216,7 +216,10 @@ pwsh -File tests/shell/LaraC2Shell.Stress.Tests.ps1 -Mode official -Rounds 5
 - **Args limits**: 30KB reliable, 35KB timeout, 40KB+ rejected
 - **Multi-command**: Up to 5 RunScript commands in one API call
 - **Race window**: NOT viable -- `ActiveRequestAlreadyExists` enforces sequential execution
-- **Rate limits**: 10 LR commands/min, 100 library uploads/min
+- **Rate limits**: 10 LR commands/min, 100 library uploads/min, 1500 library uploads/hour
+- **Library upload size**: 20 MB max per file
+- **Batch failure cascade**: If any command in a multi-command batch fails, remaining commands are not executed
+- **Script sync delay**: Library scripts may take up to 10 minutes to propagate to endpoints after upload
 - **Preferred executor**: `executor_b64.ps1` -- auto-uploaded by shell on connect and by Section 0 of harness
 
 ---

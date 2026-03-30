@@ -798,14 +798,11 @@ function _LR_BuildCommand {
             elseif (_LR_IsWindows $OsPlatform) { 'executor_b64.ps1' }
             else { 'executor_b64.sh' }
 
-    # Pre-flight size check (MS API: ~30KB reliable, ~40KB+ rejected after B64 expansion)
+    # Size estimation for user awareness (not enforcement — API decides)
     $rawBytes = if (_LR_IsWindows $OsPlatform) { [Text.Encoding]::Unicode.GetByteCount($Cmd) * 4 / 3 }
                 else { [Text.Encoding]::UTF8.GetByteCount($Cmd) * 4 / 3 }
-    if ($rawBytes -gt 40000) {
-        Write-Warning "[Command] Payload too large (~$([math]::Round($rawBytes/1024))KB after B64). API will reject commands >~40KB. Consider splitting or using a library script."
-    }
-    elseif ($rawBytes -gt 30000) {
-        Write-Warning "[Command] Large payload (~$([math]::Round($rawBytes/1024))KB after B64). May timeout — 30KB is the reliable limit."
+    if ($rawBytes -gt 30000) {
+        Write-Warning "[Command] Large payload (~$([math]::Round($rawBytes/1024))KB after B64). If rejected, consider splitting or using 'library upload' + 'run <script>'."
     }
 
     $b64 = _LR_B64Encode -Code $Cmd -Platform $OsPlatform
@@ -913,14 +910,11 @@ function _LR_BuildInternalCommand {
     # Arbitrary command -- run executor_b64.ps1/sh via internal 'run' command
     $stub = if (_LR_IsWindows $OsPlatform) { 'executor_b64.ps1' } else { 'executor_b64.sh' }
 
-    # Pre-flight size check (MS API: ~30KB reliable, ~40KB+ rejected after B64 expansion)
+    # Size estimation for user awareness (not enforcement — API decides)
     $rawBytes = if (_LR_IsWindows $OsPlatform) { [Text.Encoding]::Unicode.GetByteCount($Cmd) * 4 / 3 }
                 else { [Text.Encoding]::UTF8.GetByteCount($Cmd) * 4 / 3 }
-    if ($rawBytes -gt 40000) {
-        Write-Warning "[Command] Payload too large (~$([math]::Round($rawBytes/1024))KB after B64). API will reject commands >~40KB. Consider splitting or using a library script."
-    }
-    elseif ($rawBytes -gt 30000) {
-        Write-Warning "[Command] Large payload (~$([math]::Round($rawBytes/1024))KB after B64). May timeout — 30KB is the reliable limit."
+    if ($rawBytes -gt 30000) {
+        Write-Warning "[Command] Large payload (~$([math]::Round($rawBytes/1024))KB after B64). If rejected, consider splitting or using 'library upload' + 'run <script>'."
     }
 
     $b64  = _LR_B64Encode -Code $Cmd -Platform $OsPlatform
@@ -928,8 +922,12 @@ function _LR_BuildInternalCommand {
     # Use command definitions to resolve correct param IDs for 'run'
     $syntheticCmd = "run $stub -arguments $b64"
     if ($CommandDefs) {
-        $parsed = _LR_ParseCommandArgs -RawCommand $syntheticCmd -CommandDefs $CommandDefs
-        if ($parsed) { return $parsed }
+        try {
+            $parsed = _LR_ParseCommandArgs -RawCommand $syntheticCmd -CommandDefs $CommandDefs
+            if ($parsed -and $parsed.DefinitionId) { return $parsed }
+        } catch {
+            Write-Verbose "[LR] CommandDefs parsing failed for B64 executor, using hardcoded params: $_"
+        }
     }
 
     # Fallback: hardcoded param IDs (used when CommandDefs unavailable)
@@ -981,10 +979,11 @@ function _LR_ParseCommandArgs {
     if ($CommandDefs) {
         $defList = if ($CommandDefs -is [array]) { $CommandDefs } else { @($CommandDefs) }
         foreach ($d in $defList) {
+            if (-not $d) { continue }
             $defName = $null
             if ($d.name) { $defName = $d.name }
             elseif ($d.command_definition_id) { $defName = $d.command_definition_id }
-            if ($defName -and $defName.ToLower() -eq $verb) {
+            if ($defName -and ($defName.ToLower() -eq $verb)) {
                 $cmdDef = $d
                 break
             }
