@@ -424,24 +424,63 @@ function Get-MDELibraryFileContent {
             throw "Failed to download '$FileName' (internal): $($_.Exception.Message)"
         }
     } else {
-        # Official API: no direct download endpoint
+        # Official API: use getfile via Live Response to download from endpoint's library cache
+        # Library files sync to: C:\ProgramData\Microsoft\Windows Defender Advanced Threat Protection\Downloads\
+        # Linux: /var/opt/microsoft/mdatp/response/   macOS: /Library/Application Support/Microsoft/Defender/response/
         try {
+            # Verify file exists in library first
             $files = Get-MDELibrary
             $match = $files | Where-Object { $_.fileName -eq $FileName } | Select-Object -First 1
             if (-not $match) {
                 throw "File not found in library: $FileName"
             }
-            Write-Host "[Library] File content download not available via official API." -ForegroundColor Yellow
-            Write-Host "[Library] Use internal mode or re-download from your local copy." -ForegroundColor Yellow
-            return [PSCustomObject]@{
-                FileName      = $match.fileName
-                SHA256        = $match.sha256
-                HasParameters = $match.hasParameters
-                Description   = $match.description
-                Message       = 'File content download not available via official API. Use internal mode or re-download from your local copy.'
+
+            # Need a connected machine to download via getfile
+            $machineId = $null
+            $osPlatform = 'Windows'
+            try { $machineId = Get-CurrentMachineId; $osPlatform = Get-CurrentMachineOs } catch {}
+            if (-not $machineId) {
+                Write-Host "[Library] No machine selected. Returning metadata only." -ForegroundColor Yellow
+                Write-Host "[Library] Select a machine first, then 'library download $FileName' to fetch content via getfile." -ForegroundColor Yellow
+                return [PSCustomObject]@{
+                    FileName      = $match.fileName
+                    SHA256        = $match.sha256
+                    HasParameters = $match.hasParameters
+                    Description   = $match.description
+                }
+            }
+
+            # Build getfile path based on target OS
+            $remotePath = if ($osPlatform -like 'Windows*') {
+                "C:\ProgramData\Microsoft\Windows Defender Advanced Threat Protection\Downloads\$FileName"
+            } elseif ($osPlatform -match 'macOS|Mac') {
+                "/Library/Application Support/Microsoft/Defender/response/$FileName"
+            } else {
+                "/var/opt/microsoft/mdatp/response/$FileName"
+            }
+
+            Write-Host "[Library] Downloading '$FileName' via getfile from $($osPlatform) endpoint..." -ForegroundColor Cyan
+            $results = Invoke-LRCommandOfficial -MachineId $machineId `
+                -NativeCommands @(@{ type = 'GetFile'; params = @(@{ key = 'Path'; value = $remotePath }) }) `
+                -OsPlatform $osPlatform -TimeoutSeconds 300
+
+            if ($results -and $results[0].Status -eq 'Succeeded' -and $results[0].Output) {
+                if ($OutputPath) {
+                    $results[0].Output | Set-Content -Path $OutputPath -Encoding UTF8
+                    Write-Host "[Library] Downloaded: $FileName -> $OutputPath" -ForegroundColor Green
+                    return $OutputPath
+                }
+                return $results[0].Output
+            } else {
+                $status = if ($results) { $results[0].Status } else { 'No result' }
+                Write-Host "[Library] getfile returned: $status. File may not be synced to endpoint yet." -ForegroundColor Yellow
+                return [PSCustomObject]@{
+                    FileName = $match.fileName; SHA256 = $match.sha256
+                    Status = $status; Message = 'File not found on endpoint. Library sync may take up to 10 minutes.'
+                }
             }
         } catch {
-            throw "Failed to look up '$FileName' (official): $($_.Exception.Message)"
+            throw "Failed to download '$FileName' (official): $($_.Exception.Message)"
         }
     }
 }
