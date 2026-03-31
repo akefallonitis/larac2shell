@@ -8,7 +8,7 @@
 | API modes | Internal (portal, near-realtime) and Official (public, stateless) |
 | Execution | Arbitrary commands + 25 native LR commands |
 | Auth | Seven authentication methods across both modes |
-| License | MIT + authorized-use restriction |
+| License | MIT |
 
 LaraC2 Shell connects to MDE Live Response through two independent API paths -- the internal portal API (persistent sessions, ~1s latency) and the official public API (per-command, 2s polling). It auto-uploads executor stubs, handles rate limiting transparently, and provides a full REPL with machine management, library management, and a built-in help system.
 
@@ -393,12 +393,6 @@ The CI pipeline runs three jobs in sequence: **lint** -> **offline tests** -> **
 
 ---
 
-## Security Research
-
-Security research findings (F45-F79) related to MDE Live Response have been responsibly disclosed to the Microsoft Security Response Center (MSRC) in accordance with coordinated vulnerability disclosure policy.
-
----
-
 ## Requirements
 
 | Requirement | Detail |
@@ -414,8 +408,20 @@ All authentication is self-contained -- no external modules are required. Intern
 
 ## Authorization
 
-**Authorized use only.** See [DISCLAIMER.md](DISCLAIMER.md) and [LICENSE](LICENSE) for full terms.
+See [LICENSE](LICENSE) for terms.
 
-This software is provided solely for authorized security research, penetration testing with written permission, and responsible vulnerability disclosure. Any use that violates applicable law or exceeds the scope of explicit written authorization is prohibited.
+---
 
-Author: Alex Kefallonitis -- https://www.linkedin.com/in/alex-kefallonitis-3a8739a7/
+## References & Credits
+
+LaraC2 Shell builds on the work of several projects and researchers:
+
+| Resource | Author | Description |
+|----------|--------|-------------|
+| [XDRInternals](https://github.com/MSCloudInternals/XDRInternals) | Fabian Bader, Nathan McNulty | Internal portal authentication flows (ESTS, passkey, TOTP, TAP) |
+| [Running Arbitrary Commands](https://jon.glass/blog/Running-Arbitrary-Commands/) | Jon Glass | Live Response command execution techniques |
+| [Troubleshoot Live Response](https://jeffreyappel.nl/how-to-troubleshoot-live-response-in-defender-for-endpoint/) | Jeffrey Appel | LR architecture, WpnService, session diagnostics |
+| [MDE Internals 0x05](https://medium.com/falconforce/microsoft-defender-for-endpoint-internals-0x05-telemetry-for-sensitive-actions-1b90439f5c25) | Olaf Hartong (FalconForce) | MDE telemetry for sensitive actions, detection engineering |
+| [DefenderHarvester](https://github.com/olafhartong/DefenderHarvester) | Olaf Hartong | MDE telemetry export concepts (tool deprecated, concepts valid) |
+| [Run Live Response API](https://learn.microsoft.com/en-us/defender-endpoint/api/run-live-response) | Microsoft | Official API documentation |
+| [Library Methods API](https://learn.microsoft.com/en-us/defender-endpoint/live-response-library-methods) | Microsoft | Library management API documentation |

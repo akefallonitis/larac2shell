@@ -1,17 +1,8 @@
-﻿# LaraC2-InteractiveShell -- AI Assistant Context
+﻿# LaraC2 Shell Architecture
 
-## Authorization and Disclosure
+## Overview
 
-- **Author**: Alex Kefallonitis -- https://www.linkedin.com/in/alex-kefallonitis-3a8739a7/
-- **Authorized use only** -- see DISCLAIMER.md and LICENSE.
-- Security research findings (F45-F79) reported to MSRC.
-- **NOT in scope**: LSASS, credentials, WMI/sched-task persistence, C2, lateral movement.
-
----
-
-## Current Focus: LaraC2 Shell (Production-Ready)
-
-Production-ready interactive and non-interactive shell for MDE Live Response.
+Interactive and non-interactive shell for MDE Live Response.
 Self-contained authentication for both internal (portal) and official (public) API modes. Internal mode auth flows are based on XDRInternals by Fabian Bader & Nathan McNulty (https://github.com/MSCloudInternals/XDRInternals).
 
 ---
