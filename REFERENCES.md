@@ -17,6 +17,37 @@
 - [Live Response Overview](https://learn.microsoft.com/en-us/defender-endpoint/live-response) — Supported commands, permissions, prerequisites
 - [Advanced Hunting Schema](https://learn.microsoft.com/en-us/defender-endpoint/advanced-hunting-schema-reference) — DeviceProcessEvents, DeviceFileEvents, DeviceRegistryEvents
 
+## Live Response Technical Internals
+
+Key technical details from the referenced research:
+
+**Execution Pipeline** (Jon Glass, Jeffrey Appel):
+- LR does NOT execute commands directly — it spawns `powershell.exe` via `SenseIR.exe`
+- Process chain: `services.exe → MsSense.exe → SenseIR.exe → powershell.exe`
+- PowerShell invoked with: `-ExecutionPolicy Bypass -NoProfile -NonInteractive`
+- Scripts staged to: `C:\ProgramData\Microsoft\...\Downloads\PSScript_{GUID}.ps1`
+- Transcripts written to: `C:\ProgramData\Microsoft\...\Temp\PSScriptOutputs\PSScript_Transcript_{GUID}.txt`
+- Each script receives SHA256 hash validation before execution
+- Jon Glass's original approach: `cmd.exe /c $args` to bypass LR command restrictions
+- LaraC2 approach: B64-encoded PowerShell/bash via executor stub (more flexible, cross-platform)
+
+**Session Architecture** (Jeffrey Appel):
+- WpnService (Windows Push Notifications) required for cloud connectivity
+- Required URLs: `*.wns.windows.com`, `login.microsoftonline.com`, `login.live.com`
+- SenseIR Operational event log: `Application and Services Logs → SenseIR → Operational`
+- API download links expire within 30 minutes
+- Offline machines queue requests up to 3 days
+- Library script sync: up to 10 minutes for propagation to endpoints
+
+**Telemetry Gap** (Olaf Hartong / FalconForce):
+- LR session telemetry is NOT available via public APIs or standard Advanced Hunting
+- DefenderHarvester extracted this via internal service APIs (now blocked by MS API proxy)
+- XDRInternals provides the portal auth chain to access the same internal endpoints
+- `Get-XdrEndpointConfigurationAuthenticatedTelemetry` — authenticated telemetry configuration access
+- The portal sees everything — the public API sees almost nothing about LR sessions
+
+---
+
 ## Detection Opportunities
 
 Live Response sessions generate telemetry that can be used for detection engineering and audit purposes.
