@@ -247,7 +247,7 @@ or prepares for stateless execution (official mode).
 
 ### Native LR Commands (No Wrapper)
 
-The 23 native commands are sent directly to the API using their proper command definitions.
+The 25 native commands are sent directly to the API using their proper command definitions.
 Only `getfile`, `putfile`, and `run` have dedicated API types in official mode; other
 native commands still use the B64 executor in official mode.
 

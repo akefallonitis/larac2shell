@@ -12,7 +12,7 @@ These commands are handled by the REPL dispatcher and do not execute on the remo
 | Command | Description | Example |
 |---------|-------------|---------|
 | `help [topic]` | Show help. Without arguments: full command reference. With a topic: per-command help. | `help`, `help getfile`, `help commands`, `help aliases` |
-| `help commands` | List all 23 native LR commands with descriptions. | `help commands` |
+| `help commands` | List all 25 native LR commands with descriptions. | `help commands` |
 | `help aliases` | Show all command aliases. | `help aliases` |
 | `mode` | Display the current API mode (official or internal). | `mode` |
 | `mode official` | Switch to Official API mode and re-authenticate. | `mode official` |
@@ -36,7 +36,7 @@ These commands are handled by the REPL dispatcher and do not execute on the remo
 
 ---
 
-## Native LR Commands (23)
+## Native LR Commands (25)
 
 These commands are recognized by the shell as native Live Response operations. In official
 mode, `getfile`, `putfile`, and `run` are sent as their native API types (`GetFile`,
