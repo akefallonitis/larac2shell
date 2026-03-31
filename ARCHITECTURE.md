@@ -4,7 +4,7 @@
 
 - **Author**: Alex Kefallonitis -- https://www.linkedin.com/in/alex-kefallonitis-3a8739a7/
 - **Authorized use only** -- see DISCLAIMER.md and LICENSE.
-- Security research findings (F45-F79) archived in `research/` for MSRC reference only.
+- Security research findings (F45-F79) reported to MSRC.
 - **NOT in scope**: LSASS, credentials, WMI/sched-task persistence, C2, lateral movement.
 
 ---
@@ -57,8 +57,6 @@ Self-contained authentication for both internal (portal) and official (public) A
 | `tests/shell/LaraC2Shell.Offline.Tests.ps1` | Pester unit tests (580+ tests, no tenant needed) |
 | `tests/shell/LaraC2Shell.Online.Tests.ps1` | Pester integration tests (150+ tests, MDE tenant required) |
 | `tests/shell/LaraC2Shell.Stress.Tests.ps1` | Stress/throughput tests (parametrized driver script) |
-| `research/` | Archived security research (F45-F79, MSRC reference) |
-| `research/harness/` | Legacy test harnesses (ultimate_stress, debug_b64) |
 | `PSScriptAnalyzerSettings.psd1` | PSScriptAnalyzer linter configuration |
 
 ---
@@ -203,10 +201,6 @@ pwsh -File tests/shell/LaraC2Shell.Stress.Tests.ps1 -Mode official -Rounds 5
    - Internal API tests excluded via -ExcludeTag Internal
 ```
 
-### Test Loop (Research Iterations)
-5. Expand ultimate_stress.ps1 with new tests
-6. Commit -> repeat
-```
 
 ---
 

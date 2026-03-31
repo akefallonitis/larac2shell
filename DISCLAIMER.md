@@ -25,13 +25,13 @@ An interactive, cross-platform shell for Microsoft Defender for Endpoint (MDE) L
 
 - **Two API modes**: Internal portal API (near-realtime) and Official public API (stateless batching)
 - **Seven authentication methods**: Client credentials, device code, credentials+TOTP, software passkey, ESTS cookie, Temporary Access Pass, direct sccauth
-- **23 native LR commands** plus arbitrary command execution via B64 executor stubs
+- **25 native LR commands** plus arbitrary command execution via B64 executor stubs
 - **Transparent rate limiting**, session management, and error handling
 - Internal authentication flows based on [XDRInternals](https://github.com/MSCloudInternals/XDRInternals) by Fabian Bader & Nathan McNulty
 
-### Archived Security Research (research/ directory)
+### Security Research Findings
 
-Archived findings (F45-F79) related to MDE Live Response sandbox analysis, preserved for MSRC reference only. These include:
+Findings (F45-F79) related to MDE Live Response sandbox analysis have been reported to MSRC. These include:
 
 - Direct command execution via API parameter injection
 - PowerShell sandbox bypass analysis (AMSI, CLM, Authenticode, ExecutionPolicy)
@@ -68,7 +68,7 @@ Users **must**:
 | F45-F79: Sandbox bypass + API surface (30+ findings) | Microsoft MSRC | Submitted -- in review |
 | MSRC 103330: Transcript persistence | Microsoft MSRC | Closed -- "Won't Fix" (March 2025) |
 
-All findings in `research/` have been or are being reported to Microsoft MSRC prior to any public disclosure.
+All findings have been or are being reported to Microsoft MSRC prior to any public disclosure.
 
 ---
 

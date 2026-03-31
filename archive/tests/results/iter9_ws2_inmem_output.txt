@@ -1,8 +1,0 @@
-﻿  Action: c1089752-f5e9-4ea5-8dbe-7dddc89af760
-  Waiting... 60s
-  Waiting... 120s
-  Waiting... 180s
-  Waiting... 240s
-  Waiting... 300s
-  TIMEOUT at 300s
-TIMEOUT

@@ -6,7 +6,7 @@
 |---------|--------|
 | Platform | PowerShell Core 7.0+ (Windows, Linux, macOS) |
 | API modes | Internal (portal, near-realtime) and Official (public, stateless) |
-| Execution | Arbitrary commands + 23 native LR commands |
+| Execution | Arbitrary commands + 25 native LR commands |
 | Auth | Seven authentication methods across both modes |
 | License | MIT + authorized-use restriction |
 
@@ -18,7 +18,7 @@ LaraC2 Shell connects to MDE Live Response through two independent API paths -- 
 
 - Two API modes (internal + official) with transparent authentication chaining
 - Interactive and non-interactive (single command) modes
-- 23 native LR commands plus arbitrary command execution via B64 executor
+- 25 native LR commands plus arbitrary command execution via B64 executor
 - Cross-OS targeting: Windows, Linux, and macOS endpoints (auto-selects executor and encoding)
 - Transparent rate limiting (10 commands/min, 429 backoff, ActiveRequest cancel+retry)
 - Auto-upload of executor stubs to the MDE Library on connect
@@ -144,6 +144,7 @@ Internal mode is always interactive -- credentials are prompted at runtime, neve
 | `status` | Show connection status, auth state, machine info |
 | `config` | Show Live Response configuration (internal mode) |
 | `disconnect` | Disconnect current LR session (internal mode) |
+| `multi [options] <cmd>` | Run command on multiple machines (`-top N`, `-filter pattern`) |
 | `exit` / `quit` / `q` | Exit the shell |
 
 ### Machine Management
@@ -153,7 +154,7 @@ Internal mode is always interactive -- credentials are prompted at runtime, neve
 | `machines [refresh]` | List machines and select one (refresh = force reload) |
 | `connect [name\|id]` | Connect to a machine by name substring or ID prefix |
 
-### Native Live Response Commands (23 total)
+### Native Live Response Commands (25 total)
 
 | Command | Description |
 |---------|-------------|
@@ -180,6 +181,8 @@ Internal mode is always interactive -- credentials are prompted at runtime, neve
 | `log` | View diagnostic logs |
 | `jobs` | List background jobs (internal mode) |
 | `fg <jobId>` | Foreground a background job (internal mode) |
+| `library` | Manage library files (list, upload, download, delete) |
+| `status` | Show session status and diagnostics |
 
 ### Command Aliases
 
@@ -206,7 +209,7 @@ Any input that does not match a built-in command is treated as an arbitrary comm
 | `library refresh` | Force-refresh the library list from API |
 | `library upload <path>` | Upload a local file to the library |
 | `library delete <name>` | Delete a file from the library by name |
-| `library download <name>` | Download a file's content from the library |
+| `library download <name>` | Download a file's content from the library (Internal API only) |
 
 ### Action Management
 
@@ -318,10 +321,6 @@ scripts/
 
 tests/
   shell/                        Pester tests (offline, online, stress)
-
-research/                       Archived security research (F45-F79, MSRC reference)
-  harness/                      Legacy test harnesses (ultimate_stress, debug_b64, etc.)
-  results/                      Legacy test result JSON files
 ```
 
 ---
@@ -396,9 +395,7 @@ The CI pipeline runs three jobs in sequence: **lint** -> **offline tests** -> **
 
 ## Security Research
 
-This repository includes archived security research findings (F45-F79) related to MDE Live Response, located in the `research/` directory. All findings have been responsibly disclosed to the Microsoft Security Response Center (MSRC) in accordance with coordinated vulnerability disclosure policy.
-
-The shell itself is the production tool. The research artifacts are preserved for MSRC reference only and are not required for normal shell operation.
+Security research findings (F45-F79) related to MDE Live Response have been responsibly disclosed to the Microsoft Security Response Center (MSRC) in accordance with coordinated vulnerability disclosure policy.
 
 ---
 

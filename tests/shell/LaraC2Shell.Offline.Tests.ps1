@@ -1344,9 +1344,8 @@ Describe 'Docs: README covers key sections' {
         $readme = Get-Content (Join-Path $PSScriptRoot '../../README.md') -Raw
     }
 
-    It 'should document 23 native commands (not 28)' {
-        $readme | Should -Match '23 native LR commands'
-        $readme | Should -Not -Match '28 native LR commands'
+    It 'should document 25 native commands' {
+        $readme | Should -Match '25 native LR commands'
     }
 
     It 'should have API Technical Constraints section' {
