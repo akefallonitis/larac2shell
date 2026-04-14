@@ -46,7 +46,7 @@ Both APIs share a per-machine action queue. You cannot run Internal and Official
 | `shell/config/shell-config.example.json` | Config template |
 | `stubs/executor_b64.ps1` | Windows PS B64 executor (6 lines, auto-uploaded on connect) |
 | `stubs/executor_b64.sh` | Linux/macOS bash B64 executor (6 lines, auto-uploaded on connect) |
-| `tests/shell/LaraC2Shell.Offline.Tests.ps1` | 736 Pester unit tests (no tenant needed) |
+| `tests/shell/LaraC2Shell.Offline.Tests.ps1` | 712 Pester unit tests (no tenant needed) |
 | `tests/shell/LaraC2Shell.Online.Tests.ps1` | Integration tests (Official API, MDE tenant required) |
 | `tests/shell/LaraC2Shell.Internal.Tests.ps1` | 251 integration tests (Internal API, portal cookies required) |
 | `tests/shell/LaraC2Shell.Stress.Tests.ps1` | Stress/throughput driver (configurable rounds, scenarios, modes) |
@@ -157,7 +157,7 @@ Handled transparently in `Rate-Limiter.ps1`. All callers use `Invoke-MDERequest`
 | Library uploads/min | 100 | Sliding window queue |
 | Library uploads/hour | 1500 | Hourly counter |
 | HTTP 429 | Retry-After header (default 35s) | Sleep + retry (up to 5 retries) |
-| ActiveRequestAlreadyExists | 1 per machine | Cancel external action + exponential backoff (up to 12 retries) |
+| ActiveRequestAlreadyExists | 1 per machine | Official mode: cancel external action (skip if ours). Internal mode: wait. Fixed backoff 10s then 15s, up to 12 retries. |
 | 502/503/504 | Transient | Exponential backoff up to 60s (up to 5 retries) |
 | 401 | Token expired | Auto-refresh + retry (2s delay) |
 
@@ -254,7 +254,7 @@ Config is **only required for Official API** (client credentials). Internal API 
 
 ### Config Loading Priority
 
-- CLI parameter `-Mode` overrides config `mode`
+- CLI parameter `-Mode` selects API mode at launch; if omitted, the unified auth menu is shown and the mode is derived from the auth choice
 - CLI parameter `-Machine` overrides config `defaults.defaultMachine`
 - Environment variable `LARAC2_CONFIG` can point to the config file for test scripts
 
@@ -262,16 +262,14 @@ Config is **only required for Official API** (client credentials). Internal API 
 
 ## Testing
 
-### Test Results (2026-04-03)
+### Suites
 
-| Suite | Tests | Pass | Rate | Duration |
-|-------|-------|------|------|----------|
-| Offline (Pester Mock) | 736 | 736 | **100%** | 4.5 min |
-| Internal Pester (live portal) | 251 | 251 | **100%** | 28 min |
-| Stress Internal (Windows 11 target) | 26 | 23 | **88%** | 3 min |
-| Stress Official (Windows 10 target) | 26 | 25 | **96%** | 13 min |
-| Stress CrossOS Internal (Win+Lin+Mac) | 36 | 36 | **100%** | 4.5 min |
-| Stress CrossOS Official (Win+Lin+Mac) | 36 | 30 | **83%** | 29 min |
+| Suite | Purpose | Requires tenant |
+|-------|---------|-----------------|
+| Offline (Pester Mock) | Unit tests for module loading, B64 encoding, alias resolution, tokenizer, rate limiter, auth crypto, session lifecycle | No |
+| Online Official (Pester) | Integration tests against Official API (client credentials / device code) | Yes |
+| Online Internal (Pester) | Integration tests against Internal portal API (sccauth / XSRF cookies) | Yes |
+| Stress | Configurable throughput / reliability driver (single-mode, cross-OS, both-mode) | Yes |
 
 ### Running Tests
 
@@ -296,24 +294,3 @@ pwsh -File tests/shell/LaraC2Shell.Stress.Tests.ps1 -Mode official -Rounds 5
 4. Internal tests: run locally only (sccauth cookies are short-lived)
 5. Stress tests: manual trigger via workflow_dispatch
 ```
-
----
-
-## Framework Bugs Found & Fixed
-
-| # | Bug | Found Via | Fix |
-|---|-----|-----------|-----|
-| 1 | OS comparison wrong | Online test | Fixed -- correct executor selection |
-| 2 | Cancel regex mismatch | Online test | Fixed -- 5-min waste per conflict eliminated |
-| 3 | Cancel no machine ID | Online test | Fixed -- fallback now triggers |
-| 4 | No XsrfToken param | Internal test | Fixed -- direct auth reliable |
-| 5 | Hardcoded B64 param_ids | Internal test | Fixed -- dynamic from command definitions |
-| 6 | Hardcoded rate limits | Audit | Fixed -- uses server Retry-After |
-| 7 | No API error guidance | Audit | Fixed -- context-aware messages |
-| 8 | XSRF 4-min expiry | Internal test | Fixed -- transparent refresh |
-| 9 | B64 real param_ids | Internal test | Fixed -- API uses id/parameters |
-| 10 | Cancel own actions | Design review | Fixed -- distinguish own vs external |
-| 11 | Reauth kills session on transient 401 | Internal test | Fixed -- XSRF refresh before kill |
-| 12 | ActiveRequest MaxRetries too low (5) | Online test | Fixed -- extended to 12 retries |
-| 13 | Shared per-machine action queue | Stress test | Known limitation -- documented |
-| 14 | Stress test auth ignoring env vars | Stress test | Fixed -- env vars checked first |

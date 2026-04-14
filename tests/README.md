@@ -1,24 +1,13 @@
 # LaraC2 Shell Test Suite
 
-## Test Results (2026-04-03)
+## Suites
 
-| Suite | Tests | Pass | Rate | Duration |
-|-------|-------|------|------|----------|
-| Offline (Pester Mock) | 736 | 736 | **100%** | 4.5 min |
-| Internal Pester (live portal) | 251 | 251 | **100%** | 28 min |
-| Stress Internal (myhost Win11) | 26 | 23 | **88%** | 3 min |
-| Stress Official (targethost Win10) | 26 | 25 | **96%** | 13 min |
-| Stress CrossOS Internal (Win+Lin+Mac) | 36 | 36 | **100%** | 4.5 min |
-| Stress CrossOS Official (Win+Lin+Mac) | 36 | 30 | **83%** | 29 min |
-
-## Test Files
-
-| File | Type | Count | Requirements |
-|------|------|-------|-------------|
-| `shell/LaraC2Shell.Offline.Tests.ps1` | Unit tests (Pester Mock) | 736 | None (no tenant needed) |
-| `shell/LaraC2Shell.Online.Tests.ps1` | Integration (Official API) | Variable | MDE tenant + shell-config.json |
+| File | Type | `It` blocks | Requirements |
+|------|------|-------------|-------------|
+| `shell/LaraC2Shell.Offline.Tests.ps1` | Unit tests (Pester Mock) | 712 | None (no tenant needed) |
+| `shell/LaraC2Shell.Online.Tests.ps1` | Integration (Official API) | 301 | MDE tenant + shell-config.json |
 | `shell/LaraC2Shell.Internal.Tests.ps1` | Integration (Internal API) | 251 | MDE tenant + sccauth/XSRF cookies |
-| `shell/LaraC2Shell.Stress.Tests.ps1` | Stress/perf (configurable) | Variable | MDE tenant + active machines |
+| `shell/LaraC2Shell.Stress.Tests.ps1` | Stress/perf driver (configurable) | Variable | MDE tenant + active machines |
 
 ## Running Tests
 
@@ -30,7 +19,7 @@ Install-Module -Name Pester -MinimumVersion 5.0.0 -Force -Scope CurrentUser
 
 ### Offline (no credentials needed)
 
-736 unit tests covering module loading, B64 encoding, command building, alias resolution, tokenizer, rate limiter, auth crypto, session management, error paths, and all auth flows via Pester Mock.
+Unit tests covering module loading, B64 encoding, command building, alias resolution, tokenizer, rate limiter, auth crypto, session management, error paths, and all auth flows via Pester Mock.
 
 ```powershell
 Invoke-Pester ./tests/shell/LaraC2Shell.Offline.Tests.ps1 -Output Detailed
@@ -47,7 +36,7 @@ Invoke-Pester ./tests/shell/LaraC2Shell.Online.Tests.ps1 -ExcludeTag Internal -O
 
 ### Online Internal API
 
-251 integration tests covering sccauth auth, session lifecycle, all native commands, B64 execution, cross-OS targeting.
+Integration tests covering sccauth auth, session lifecycle, all native commands, B64 execution, cross-OS targeting.
 
 ```powershell
 # Option 1: env vars (recommended -- no secrets on disk)
@@ -92,7 +81,7 @@ The `internal` section in the config is for test automation only. The interactiv
 ## CI/CD Pipeline
 
 1. **PSScriptAnalyzer lint** -- shell modules + test files (errors fail the build)
-2. **Offline tests** on Ubuntu + Windows + macOS (every push/PR, 736 tests)
+2. **Offline tests** on Ubuntu + Windows + macOS (every push/PR, 712 `It` blocks)
 3. **Online Official tests** on Ubuntu (gated by `LARAC2_ONLINE_TESTS` variable + `LARAC2_CONFIG` secret)
 4. **Internal tests** -- run locally only (sccauth cookies are short-lived)
 5. **Stress tests** -- manual trigger via workflow_dispatch
