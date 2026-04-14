@@ -46,7 +46,7 @@ Both APIs share a per-machine action queue. You cannot run Internal and Official
 | `shell/config/shell-config.example.json` | Config template |
 | `stubs/executor_b64.ps1` | Windows PS B64 executor (6 lines, auto-uploaded on connect) |
 | `stubs/executor_b64.sh` | Linux/macOS bash B64 executor (6 lines, auto-uploaded on connect) |
-| `tests/shell/LaraC2Shell.Offline.Tests.ps1` | 736 Pester unit tests (no tenant needed) |
+| `tests/shell/LaraC2Shell.Offline.Tests.ps1` | 712 Pester unit tests (no tenant needed) |
 | `tests/shell/LaraC2Shell.Online.Tests.ps1` | Integration tests (Official API, MDE tenant required) |
 | `tests/shell/LaraC2Shell.Internal.Tests.ps1` | 251 integration tests (Internal API, portal cookies required) |
 | `tests/shell/LaraC2Shell.Stress.Tests.ps1` | Stress/throughput driver (configurable rounds, scenarios, modes) |

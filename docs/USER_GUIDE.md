@@ -17,7 +17,7 @@ Step-by-step guide to configuring, connecting, and operating the MDE Live Respon
 
 ```powershell
 # 1. Copy the example config
-cp shell/config/shell-config.example.json shell/config/shell-config.json
+Copy-Item shell/config/shell-config.example.json shell/config/shell-config.json
 
 # 2. Edit with your tenantId, clientId, clientSecret
 

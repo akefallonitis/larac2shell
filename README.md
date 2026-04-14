@@ -27,6 +27,8 @@ LaraC2 Shell connects to MDE Live Response through two independent API paths -- 
 | [Performance](docs/PERFORMANCE_COMPARISON.md) | Internal vs Official latency, throughput, limits |
 | [Architecture](ARCHITECTURE.md) | Internals, auth chains, endpoints, file layout |
 | [Contributing](.github/CONTRIBUTING.md) | How to contribute, test, submit PRs |
+| [Security Policy](SECURITY.md) | How to report a vulnerability privately |
+| [References](REFERENCES.md) | Prior art, related research, credits |
 | [Disclaimer](DISCLAIMER.md) | Authorization, credits |
 
 ---
@@ -62,7 +64,7 @@ LaraC2 Shell connects to MDE Live Response through two independent API paths -- 
 
 ```powershell
 # Copy the example config and fill in tenantId, clientId, clientSecret
-cp shell/config/shell-config.example.json shell/config/shell-config.json
+Copy-Item shell/config/shell-config.example.json shell/config/shell-config.json
 
 # Interactive shell
 pwsh -File shell/Invoke-MDEShell.ps1 -Mode official -Config shell/config/shell-config.json
@@ -334,7 +336,7 @@ Linux and macOS endpoints are fully supported via both API modes.
 
 ## Testing
 
-The test suite includes 1,100+ tests across offline, integration, and stress suites.
+The test suite includes 712 offline unit tests, 301 Official-API integration tests, 251 Internal-API integration tests, plus a configurable stress-test driver.
 
 ### Prerequisites
 
