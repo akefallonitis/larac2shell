@@ -1,5 +1,10 @@
 # LaraC2 Shell -- MDE Live Response Interactive Shell
 
+[![CI](https://github.com/akefallonitis/larac2shell/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/akefallonitis/larac2shell/actions/workflows/test.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![PowerShell 7+](https://img.shields.io/badge/PowerShell-7%2B-blue.svg)](https://github.com/PowerShell/PowerShell)
+[![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)](#)
+
 **Cross-platform interactive shell for Microsoft Defender for Endpoint Live Response.**
 
 | Feature | Detail |

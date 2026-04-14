@@ -15,11 +15,15 @@ Thank you for your interest in contributing. This document provides guidelines f
 ## Development Setup
 
 ```powershell
-# Prerequisites: PowerShell Core 7.0+, Pester 5.x
-Install-Module -Name Pester -MinimumVersion 5.0 -Scope CurrentUser
+# Prerequisites: PowerShell Core 7.0+, Pester 5.x, PSScriptAnalyzer
+Install-Module -Name Pester              -MinimumVersion 5.0 -Scope CurrentUser
+Install-Module -Name PSScriptAnalyzer    -Scope CurrentUser
 
 # Run offline tests (no MDE tenant needed)
 pwsh -NoProfile -Command "Invoke-Pester -Path tests/shell/LaraC2Shell.Offline.Tests.ps1 -Output Detailed"
+
+# Run the same lint CI runs
+pwsh -NoProfile -Command "Invoke-ScriptAnalyzer -Path ./shell -Recurse -Settings ./.config/PSScriptAnalyzerSettings.psd1"
 ```
 
 ## Code Style
@@ -32,7 +36,7 @@ pwsh -NoProfile -Command "Invoke-Pester -Path tests/shell/LaraC2Shell.Offline.Te
 
 ## Testing
 
-- **All PRs must pass offline tests** (736 tests, no credentials needed)
+- **All PRs must pass offline tests** (712+ tests, no credentials needed) and the PSScriptAnalyzer lint job
 - Add tests for new features or bug fixes
 - Test files go in `tests/shell/` following the existing naming convention
 - Online tests require an MDE tenant and are run separately
@@ -48,7 +52,7 @@ pwsh -NoProfile -Command "Invoke-Pester -Path tests/shell/LaraC2Shell.Offline.Te
 
 - Use GitHub Issues with the provided templates
 - Include: PowerShell version, OS, error messages, steps to reproduce
-- For security vulnerabilities, contact the maintainer directly (do not open a public issue)
+- For security vulnerabilities, follow [SECURITY.md](../SECURITY.md) -- do not open a public issue
 
 ## License
 
