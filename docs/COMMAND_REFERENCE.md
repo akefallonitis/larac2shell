@@ -24,7 +24,7 @@ These commands are handled by the REPL dispatcher and do not execute on the remo
 | `library refresh` | Force-refresh the library file list from API. | `library refresh` |
 | `library upload <path>` | Upload a local file to the MDE Library. | `library upload ./myscript.ps1` |
 | `library delete <name>` | Delete a file from the MDE Library by exact name. | `library delete old_script.ps1` |
-| `library download <name>` | Download a file's content from the library (internal mode only). | `library download myscript.ps1` |
+| `library download <name>` | Download a file's content. Internal mode: direct. Official mode: issues `getfile` against the endpoint's library cache; requires a machine selected; endpoint sync may take up to 10 minutes. | `library download myscript.ps1` |
 | `actions` | List InProgress/Pending actions for the current machine. | `actions` |
 | `actions all` | List all recent actions across all statuses. | `actions all` |
 | `actions cancel <id>` | Cancel an action by full or partial GUID (prefix match). | `actions cancel abc123` |
@@ -51,8 +51,8 @@ These commands are recognized as native Live Response operations. In internal mo
 | `findfile <name>` | Search for a file by name across all drives/volumes. Timeout: 1800s. | All | Both | `findfile suspicious.exe` |
 | `trace` | Capture a diagnostic ETW trace. Timeout: 600s. | All | Both | `trace -etl` |
 | `analyze <path>` | Submit a file for deep analysis by MDE. Timeout: 600s. | All | Both | `analyze C:\Users\Public\suspicious.exe` |
-| `remediate <path>` | Quarantine/remediate a file on the remote machine. | All | Both | `remediate file C:\malware\suspicious.exe` |
-| `undo <actionId>` | Undo a previous remediation action. | All | Both | `undo file C:\restored\file.exe` |
+| `remediate file <path>` | Quarantine/remediate a file on the remote machine. The literal `file` token is required. | All | Both | `remediate file C:\malware\suspicious.exe` |
+| `undo file <path>` | Undo a previous remediation. The literal `file` token is required. | All | Both | `undo file C:\restored\file.exe` |
 | `registry <key>` | Query registry keys and values (read-only). | Windows | Both | `registry HKLM\Software\Microsoft` |
 | `scheduledtasks` | List scheduled tasks. | Windows | Both | `scheduledtasks` |
 | `persistence` | Check common persistence mechanisms. | All | Both | `persistence` |

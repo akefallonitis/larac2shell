@@ -101,7 +101,7 @@ Internal mode is always interactive -- credentials are prompted, never stored in
 |-------|---------|-------------|
 | `pollIntervalOfficial` | 2 | Seconds between status polls (official mode) |
 | `pollIntervalInternal` | 1 | Seconds between status polls (internal mode) |
-| `commandTimeoutSeconds` | 300 | Client-side timeout (server default is 1800s) |
+| `commandTimeoutSeconds` | 0 | Client-side timeout ceiling. `0` or unset means the server decides (up to 1800s). The example config ships with `300`. Per-command overrides (`findfile`, `analyze`, `trace`, `getfile`) are applied independently of this value. |
 | `defaultMachine` | (empty) | Auto-select this machine on startup (name substring or ID prefix) |
 
 ### Config Loading Priority
@@ -304,13 +304,15 @@ Files over 20MB will produce a warning (documented API limit).
 [API myhost]> library delete old_script.ps1
 ```
 
-### Download a File (Internal Mode Only)
+### Download a File
 
 ```
 [INT myhost]> library download executor_b64.ps1
 ```
 
-In official mode, the API does not support direct file content download.
+**Internal mode**: Direct download from the library API.
+
+**Official mode**: The public API has no direct library-content endpoint, so the shell issues a `getfile` against the endpoint's local library cache path (Windows: `C:\ProgramData\Microsoft\Windows Defender Advanced Threat Protection\Downloads\`, Linux: `/var/opt/microsoft/mdatp/response/`, macOS: `/Library/Application Support/Microsoft/Defender/response/`). Requires a machine to be selected, and the file must already be synced to that endpoint — library sync can take up to 10 minutes after upload.
 
 ### Force Refresh
 

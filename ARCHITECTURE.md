@@ -157,7 +157,7 @@ Handled transparently in `Rate-Limiter.ps1`. All callers use `Invoke-MDERequest`
 | Library uploads/min | 100 | Sliding window queue |
 | Library uploads/hour | 1500 | Hourly counter |
 | HTTP 429 | Retry-After header (default 35s) | Sleep + retry (up to 5 retries) |
-| ActiveRequestAlreadyExists | 1 per machine | Cancel external action + exponential backoff (up to 12 retries) |
+| ActiveRequestAlreadyExists | 1 per machine | Official mode: cancel external action (skip if ours). Internal mode: wait. Fixed backoff 10s then 15s, up to 12 retries. |
 | 502/503/504 | Transient | Exponential backoff up to 60s (up to 5 retries) |
 | 401 | Token expired | Auto-refresh + retry (2s delay) |
 

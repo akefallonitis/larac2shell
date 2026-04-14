@@ -144,15 +144,17 @@ The shell presents a unified 7-method auth menu on startup. Mode (internal/offic
 
 | # | Mode | Method | How | Auto-Refresh |
 |---|------|--------|-----|--------------|
-| 1 | Internal | Credentials + TOTP | Interactive prompt | Yes (silent) |
+| 1 | Internal | Credentials + TOTP | Interactive prompt | Yes (silent) -- only when a TOTP secret was supplied. With push/SMS MFA the session cannot auto-refresh. |
 | 2 | Internal | Software passkey | `-PasskeyPath` param or prompt | Yes (silent) |
 | 3 | Internal | ESTS cookie | Interactive prompt | No (~24hr) |
 | 4 | Internal | Temporary Access Pass | Interactive prompt | No (one-time) |
-| 5 | Internal | Direct sccauth + XSRF | Interactive prompt | No (~1hr) |
+| 5 | Internal | Direct sccauth + XSRF | Interactive prompt | No (~1hr) -- XSRF auto-refresh does not apply; the shell does not auto-refresh cookies supplied directly. |
 | 6 | Official | Device code | Browser login | No (~1hr) |
 | 7 | Official | Client credentials | Config file | Yes (silent) |
 
-The `connect` command re-authenticates when the session expires, using the same method that was originally selected.
+The `connect` command re-authenticates when the session expires, using the same method that was originally selected. Methods without auto-refresh prompt interactively again.
+
+**In-memory credential handling**: for method 1, the supplied password and TOTP secret are retained in-memory (as plain strings, inside `$script:Int_ReauthParams`) for the lifetime of the shell process so silent re-auth can run unattended. The string objects live in the PowerShell runspace; they are not serialized to disk or passed on the command line. If that exposure is not acceptable for your threat model, use method 2 (passkey/HSM) or method 7 (client credentials) instead.
 
 ---
 
@@ -237,7 +239,7 @@ Any input that does not match a built-in command is treated as an arbitrary comm
 | `library refresh` | Force-refresh the library list from API |
 | `library upload <path>` | Upload a local file to the library |
 | `library delete <name>` | Delete a file from the library by name |
-| `library download <name>` | Download a file's content from the library (Internal API only) |
+| `library download <name>` | Download a file's content from the library (Internal API: direct; Official API: via `getfile` from the endpoint's library cache once a machine is selected -- sync may take up to 10 min) |
 
 ### Action Management
 
@@ -287,7 +289,7 @@ Official API and Internal API share a per-machine action queue. They cannot run 
 | Library uploads per minute | 100 | Sliding window queue |
 | Library uploads per hour | 1500 | Hourly counter |
 | HTTP 429 Too Many Requests | -- | Sleep for Retry-After header (default 35s) |
-| ActiveRequestAlreadyExists | -- | Cancel conflicting action + exponential backoff (12 retries) |
+| ActiveRequestAlreadyExists | -- | Cancel conflicting action + fixed backoff (10s, then 15s up to 12 retries) |
 | Bearer token expiry (official) | ~1 hour | Auto-refresh before expiry |
 | sccauth expiry (internal) | ~1 hour | Silent re-auth if credentials stored |
 | LR session inactivity | 30 minutes | Auto-reconnect |
@@ -387,7 +389,7 @@ pwsh -File tests/shell/LaraC2Shell.Stress.Tests.ps1 -Config config.json -Mode bo
 
 | Error | Cause | Resolution |
 |-------|-------|------------|
-| `ActiveRequestAlreadyExists` | Another LR command is running on the target | Auto-handled: cancel + exponential backoff (12 retries). No user action needed. |
+| `ActiveRequestAlreadyExists` | Another LR command is running on the target | Auto-handled (official mode): cancel conflicting action + fixed 10s/15s backoff up to 12 retries. Internal mode: wait-only. No user action needed. |
 | HTTP 429 | Rate limit exceeded (10 cmds/min) | Auto-handled: sleeps for Retry-After period and retries. |
 | "script not found" on Linux/macOS | .sh stub not synced to endpoint | Upload via Internal API or Defender portal UI. Official API uploads do not sync .sh files. |
 | "ambiguous redirect" on Linux/macOS | .sh stub has CRLF line endings | Re-save with LF line endings and re-upload. |

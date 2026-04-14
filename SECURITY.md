@@ -35,6 +35,15 @@ Out of scope:
 
 Only the latest commit on `main` is supported. This is a single-branch project distributed via `git clone`; there are no tagged releases at this time.
 
+## Credential handling notes
+
+These are not vulnerabilities — they are documented design trade-offs. Operators should review them before choosing an auth method.
+
+- **Internal auth method 1 (Credentials + TOTP)** retains the supplied username, password, and TOTP secret in-memory (inside `$script:Int_ReauthParams`) for the lifetime of the shell process. This is required for silent re-auth when the portal `sccauth` cookie expires (~1 hr). The values are never written to disk or passed on the command line, but they are resident in the PowerShell runspace. For stronger isolation, prefer method 2 (passkey / Azure Key Vault HSM) or method 7 (client credentials with a config-file secret).
+- **Config files** containing `clientSecret` should have their filesystem permissions restricted. The shell does not enforce or check this.
+- **PSReadLine history** is disabled (`HistorySaveStyle = SaveNothing`) while the shell is running, so commands typed at the `[API ...]>` prompt are not persisted to the history file. History from *other* PowerShell sessions is unaffected.
+- **No secrets on CLI**: the shell never accepts secrets via command-line arguments. Secrets come from config files or interactive prompts only.
+
 ## Acknowledgements
 
 Security researchers who report valid issues will be credited in release notes unless they request otherwise.

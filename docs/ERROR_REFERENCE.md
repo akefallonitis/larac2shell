@@ -10,15 +10,15 @@ These errors originate from the MDE API and are handled by the rate limiter (`Ra
 
 | Code | Error | Cause | Fix |
 |------|-------|-------|-----|
-| 400 | Bad Request | Invalid command syntax, wrong argument types, case-sensitive command names (e.g., `runscript` instead of `RunScript`), payload exceeding API limits, or `ActiveRequestAlreadyExists` (another LR action running on the machine). | For syntax: check command. For ActiveRequest: shell auto-handles with cancel + exponential backoff (12 retries). |
+| 400 | Bad Request | Invalid command syntax, wrong argument types, case-sensitive command names (e.g., `runscript` instead of `RunScript`), payload exceeding API limits, or `ActiveRequestAlreadyExists` (another LR action running on the machine). | For syntax: check command. For ActiveRequest: shell auto-handles — official mode cancels the conflicting action (unless it's ours), internal mode waits. Fixed backoff (10s, then 15s) up to 12 retries. |
 | 401 | Unauthorized | Bearer token expired (official) or sccauth cookie expired (internal). | Shell auto-refreshes for client credentials, credential+TOTP, and passkey. For other methods, run `connect` to re-authenticate. |
 | 403 | Forbidden | Insufficient API permissions or portal role. Device group not configured for Live Response. | **Official**: Verify app registration has `Machine.LiveResponse` and `Library.Manage` scopes. **Internal**: Verify Security Operator role. Check device group remediation level. |
 | 404 | Not Found | Machine ID no longer valid, library file missing, or action ID not found. | Run `machines refresh` to reload. For library: `library refresh`. |
 | 409 | Conflict | Library file already exists with the same name. | Delete the old file first with `library delete <name>`. Shell auto-overrides when uploading stubs. |
 | 413 | Payload Too Large | Command payload exceeds API size limit (~30KB reliable, 40KB+ rejected). | Upload as library script: `library upload ./script.ps1` then `run script.ps1`. |
-| 429 | Too Many Requests | Rate limit exceeded (10 LR commands/min or 100 library uploads/min). | Shell handles automatically: sleeps for `Retry-After` header value (default 35s) and retries. No user action needed. |
-| 502 | Bad Gateway | Transient server error. | Shell retries with exponential backoff. If persistent, wait a few minutes. |
-| 503 | Service Unavailable | MDE API temporarily unavailable. | Shell retries with exponential backoff (up to 60s). |
+| 429 | Too Many Requests | Rate limit exceeded (10 LR commands/min or 100 library uploads/min). | Shell handles automatically: sleeps for `Retry-After` header value (default 35s) and retries up to 5 times. No user action needed. |
+| 502 | Bad Gateway | Transient server error. | Shell retries with exponential backoff (`2^attempt * 3s`, capped at 60s, up to 5 retries). If persistent, wait a few minutes. |
+| 503 | Service Unavailable | MDE API temporarily unavailable. | Shell retries with exponential backoff (capped at 60s, up to 5 retries). |
 | 504 | Gateway Timeout | Upstream timeout. | Shell retries automatically. If persistent, check MDE service health. |
 
 ---
@@ -101,10 +101,11 @@ These appear as yellow warnings during execution. The rate limiter (`Rate-Limite
 
 | Message | Trigger | Behavior |
 |---------|---------|----------|
-| `[RateLimit] Server throttled (429), retrying in <N>s...` | HTTP 429 response. | Sleeps for Retry-After (default 35s), retries up to 5 times. |
-| `[Rate-Limiter] ActiveRequestAlreadyExists -- cancelling conflicting action...` | Another LR action running (official). | Cancels conflicting action, exponential backoff, up to 12 retries. |
-| `[Rate-Limiter] ActiveRequestAlreadyExists -- waiting for previous command...` | Another LR action in progress. | Exponential backoff + retry. |
-| `[RateLimit] Backing off <N>s before retry...` | After ActiveRequest detected. | 10s, 20s, 40s, 80s, 160s across retries. |
+| `[RateLimit] API rate limit reached — automatically retrying in <N>s (attempt X/5)...` | HTTP 429 response. | Sleeps for Retry-After (default 35s), retries up to 5 times. |
+| `[Conflict] Another command is running on this machine — checking ownership (attempt X/12)...` | `ActiveRequestAlreadyExists` in official mode. | If the conflicting action is another tool's: cancel it. If it's ours (comment contains "LaraC2"): let it finish. |
+| `[Conflict] Another command is running on this machine — waiting for it to finish (attempt X/12)...` | `ActiveRequestAlreadyExists` in internal mode (no cancel capability). | Wait-only. |
+| `[Retry] Waiting <N>s before next attempt...` | After ActiveRequest handling. | Fixed schedule: 10s on first retry, then 15s for subsequent retries (NOT exponential). |
+| `[Network] Transient error (<code>) — retrying in <N>s (attempt X/5)...` | 502/503/504 or connection timeout. | Exponential backoff `2^attempt * 3s`, capped at 60s, up to 5 retries. |
 | `Max retries (5) exceeded.` | All retry attempts failed for non-ActiveRequest errors. | Check machine connectivity, API status, auth state. |
 | `Max retries (12) exceeded.` | ActiveRequest persisted. | Check `actions` and `actions cancel <id>`. |
 
