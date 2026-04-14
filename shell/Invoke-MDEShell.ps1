@@ -358,7 +358,7 @@ $script:HelpText = @{
 
     'commands' = @"
 
-  Native Live Response Commands (23 total)
+  Native Live Response Commands (25 total)
   ────────────────────────────────────────
   run <script> [args]     Run a script from the MDE Library on the machine
   getfile <path>          Download a file from the remote machine
@@ -384,8 +384,7 @@ $script:HelpText = @{
   jobs                    List background jobs (internal mode)
   fg <jobId>              Foreground a background job (internal mode)
   status                  Show command status
-  config                  Show Live Response configuration
-  library                 Show library files
+  library                 Show library files (see also: library upload/delete/download)
 
   Aliases: ls->dir, ps->processes, download->getfile,
            netstat->connections, process->processes
