@@ -1,0 +1,19 @@
+{
+  "_comment": "LaraC2 Shell config. Only needed for Official API (client credentials) and optional defaults. Internal API auth is fully interactive via shell menus — no config needed.",
+
+  "official": {
+    "_comment": "App registration for Official API (api.securitycenter.microsoft.com). Required: tenantId, clientId, clientSecret. Set useDeviceCode: true for browser-based login instead.",
+    "tenantId":     "YOUR-TENANT-ID",
+    "clientId":     "YOUR-CLIENT-ID",
+    "clientSecret": "YOUR-CLIENT-SECRET",
+    "useDeviceCode": false
+  },
+
+  "defaults": {
+    "_comment": "Optional runtime defaults. All have sensible built-in values if omitted.",
+    "pollIntervalOfficial": 2,
+    "pollIntervalInternal": 1,
+    "commandTimeoutSeconds": 300,
+    "defaultMachine": ""
+  }
+}
