@@ -12,6 +12,18 @@
 
 LaraC2 Shell connects to MDE Live Response through two independent API paths -- the internal portal API (persistent sessions, ~2-5s latency) and the official public API (per-command, ~20-60s latency). It auto-uploads executor stubs, handles rate limiting transparently, and provides a full REPL with machine management, library management, and a built-in help system.
 
+## Documentation
+
+| Doc | Purpose |
+|-----|---------|
+| [User Guide](docs/USER_GUIDE.md) | Step-by-step setup, auth, and operation |
+| [Command Reference](docs/COMMAND_REFERENCE.md) | All commands, routing, batching, tab completion |
+| [Error Reference](docs/ERROR_REFERENCE.md) | HTTP codes, shell errors, auth errors, fixes |
+| [Performance](docs/PERFORMANCE_COMPARISON.md) | Internal vs Official latency, throughput, limits |
+| [Architecture](ARCHITECTURE.md) | Internals, auth chains, endpoints, file layout |
+| [Contributing](.github/CONTRIBUTING.md) | How to contribute, test, submit PRs |
+| [Disclaimer](DISCLAIMER.md) | Authorization, credits |
+
 ---
 
 ## Features

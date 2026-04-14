@@ -59,8 +59,6 @@ The config file is JSON format. Copy `shell/config/shell-config.example.json` to
 
 ```json
 {
-  "mode": "official",
-
   "official": {
     "tenantId":     "YOUR-TENANT-ID",
     "clientId":     "YOUR-CLIENT-ID",
@@ -108,7 +106,7 @@ Internal mode is always interactive -- credentials are prompted, never stored in
 
 ### Config Loading Priority
 
-- CLI parameter `-Mode` overrides config `mode`
+- CLI parameter `-Mode` selects API mode at launch; if omitted, the unified auth menu is shown and the mode is derived from the auth choice
 - CLI parameter `-Machine` overrides config `defaults.defaultMachine`
 - Environment variable `LARAC2_CONFIG` can point to the config file for test scripts
 

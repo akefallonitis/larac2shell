@@ -64,6 +64,8 @@ These commands are recognized as native Live Response operations. In internal mo
 | `log` | View diagnostic logs. | All | Both | `log` |
 | `jobs` | List background jobs in the current LR session. | All | Internal | `jobs` |
 | `fg <jobId>` | Bring a background job to the foreground. | All | Internal | `fg 1` |
+| `library` | Manage library files (list, upload, download, delete). See Shell Commands for subcommands. | All | Both | `library`, `library upload ./script.ps1` |
+| `status` | Show session status and diagnostics. | All | Both | `status` |
 
 ### Windows-Only Commands
 

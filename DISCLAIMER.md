@@ -15,4 +15,4 @@ This tool is provided as-is for use by authorized security professionals and sys
 
 Internal authentication flows are based on [XDRInternals](https://github.com/MSCloudInternals/XDRInternals) by Fabian Bader & Nathan McNulty.
 
-*Last updated: 2026-03-31*
+*Last updated: 2026-04-14*
