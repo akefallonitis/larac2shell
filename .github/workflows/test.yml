@@ -1,0 +1,192 @@
+name: LaraC2 Shell Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      run_online:
+        description: 'Run online tests (requires LARAC2_CONFIG secret)'
+        type: boolean
+        default: false
+      run_stress:
+        description: 'Run stress tests (official mode, 3 rounds)'
+        type: boolean
+        default: false
+      stress_rounds:
+        description: 'Stress test rounds'
+        type: number
+        default: 3
+
+jobs:
+  lint:
+    name: PSScriptAnalyzer Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install PSScriptAnalyzer
+        shell: pwsh
+        run: Install-Module -Name PSScriptAnalyzer -Force -Scope CurrentUser -SkipPublisherCheck
+
+      - name: Lint shell modules
+        shell: pwsh
+        run: |
+          $results = Invoke-ScriptAnalyzer -Path ./shell -Recurse -Settings ./.config/PSScriptAnalyzerSettings.psd1
+          if ($results) {
+              $results | Format-Table -Property Severity, RuleName, ScriptName, Line, Message -AutoSize
+              $errors = $results | Where-Object Severity -eq 'Error'
+              if ($errors) {
+                  Write-Error "PSScriptAnalyzer found $($errors.Count) error(s)"
+                  exit 1
+              }
+              Write-Warning "PSScriptAnalyzer found $($results.Count) warning(s)"
+          } else {
+              Write-Host "PSScriptAnalyzer: no issues found" -ForegroundColor Green
+          }
+
+      - name: Lint test files
+        shell: pwsh
+        run: |
+          $results = Invoke-ScriptAnalyzer -Path ./tests -Recurse -Settings ./.config/PSScriptAnalyzerSettings.psd1 `
+              -ExcludeRule @('PSUseDeclaredVarsMoreThanAssignments', 'PSAvoidUsingEmptyCatchBlock')
+          if ($results) {
+              $results | Format-Table -Property Severity, RuleName, ScriptName, Line, Message -AutoSize
+              $errors = $results | Where-Object Severity -eq 'Error'
+              if ($errors) {
+                  Write-Error "PSScriptAnalyzer found $($errors.Count) error(s) in tests"
+                  exit 1
+              }
+          } else {
+              Write-Host "PSScriptAnalyzer (tests): no issues found" -ForegroundColor Green
+          }
+
+  offline-tests:
+    name: Offline Tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    needs: lint
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Pester
+        shell: pwsh
+        run: Install-Module -Name Pester -MinimumVersion 5.0.0 -Force -Scope CurrentUser -SkipPublisherCheck
+
+      - name: Run offline tests
+        shell: pwsh
+        run: |
+          $config = New-PesterConfiguration
+          $config.Run.Path = './tests/shell/LaraC2Shell.Offline.Tests.ps1'
+          $config.Output.Verbosity = 'Detailed'
+          $config.Run.Exit = $true
+          $config.TestResult.Enabled = $true
+          $config.TestResult.OutputFormat = 'JUnitXml'
+          $config.TestResult.OutputPath = './tests/results/offline-${{ matrix.os }}.xml'
+          Invoke-Pester -Configuration $config
+
+      - name: Upload test results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results-offline-${{ matrix.os }}
+          path: ./tests/results/offline-${{ matrix.os }}.xml
+
+  online-tests-official:
+    name: Online Tests (Official API)
+    runs-on: ubuntu-latest
+    needs: offline-tests
+    if: vars.LARAC2_ONLINE_TESTS == 'true' || inputs.run_online == true
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Pester
+        shell: pwsh
+        run: Install-Module -Name Pester -MinimumVersion 5.0.0 -Force -Scope CurrentUser -SkipPublisherCheck
+
+      - name: Write config
+        shell: pwsh
+        env:
+          CONFIG_JSON: ${{ secrets.LARAC2_CONFIG }}
+        run: |
+          $env:CONFIG_JSON | Set-Content -Path ./shell/config/shell-config.json -Encoding UTF8
+
+      - name: Run online tests (official API)
+        shell: pwsh
+        env:
+          LARAC2_CONFIG: ./shell/config/shell-config.json
+        run: |
+          $config = New-PesterConfiguration
+          $config.Run.Path = './tests/shell/LaraC2Shell.Online.Tests.ps1'
+          $config.Filter.ExcludeTag = @('Internal')
+          $config.Output.Verbosity = 'Detailed'
+          $config.Run.Exit = $true
+          $config.TestResult.Enabled = $true
+          $config.TestResult.OutputFormat = 'JUnitXml'
+          $config.TestResult.OutputPath = './tests/results/online-official.xml'
+          Invoke-Pester -Configuration $config
+
+      - name: Upload test results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results-online-official
+          path: ./tests/results/online-official.xml
+
+      - name: Clean up
+        if: always()
+        shell: pwsh
+        run: Remove-Item ./shell/config/shell-config.json -Force -ErrorAction SilentlyContinue
+
+  # Internal API tests require browser-session cookies (sccauth, XSRF-TOKEN)
+  # which are short-lived (~1hr) and cannot be stored as CI secrets.
+  # Run locally: $env:LARAC2_SCCAUTH='...'; $env:LARAC2_XSRF='...'
+  #   Invoke-Pester ./tests/shell/LaraC2Shell.Internal.Tests.ps1 -Output Detailed
+
+  stress-tests:
+    name: Stress Tests (${{ inputs.stress_rounds || 3 }} rounds)
+    runs-on: ubuntu-latest
+    needs: offline-tests
+    if: inputs.run_stress == true
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Write config
+        shell: pwsh
+        env:
+          CONFIG_JSON: ${{ secrets.LARAC2_CONFIG }}
+        run: |
+          $env:CONFIG_JSON | Set-Content -Path ./shell/config/shell-config.json -Encoding UTF8
+
+      - name: Run stress tests
+        shell: pwsh
+        run: |
+          pwsh -File tests/shell/LaraC2Shell.Stress.Tests.ps1 `
+            -Config ./shell/config/shell-config.json `
+            -Mode official `
+            -Rounds ${{ inputs.stress_rounds || 3 }} `
+            -Scenario standard
+
+      - name: Upload stress results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stress-results
+          path: ./tests/results/stress_*.json
+
+      - name: Clean up
+        if: always()
+        shell: pwsh
+        run: Remove-Item ./shell/config/shell-config.json -Force -ErrorAction SilentlyContinue
+
+  # Manual stress test reference:
+  #   Standard:    pwsh tests/shell/LaraC2Shell.Stress.Tests.ps1 -Config config.json -Mode both -Rounds 5
+  #   Full:        pwsh tests/shell/LaraC2Shell.Stress.Tests.ps1 -Config config.json -Mode both -Rounds 10 -Scenario full
+  #   Real-time:   pwsh tests/shell/LaraC2Shell.Stress.Tests.ps1 -Config config.json -Mode internal -Scenario realtime
+  #   Head-to-head: pwsh tests/shell/LaraC2Shell.Stress.Tests.ps1 -Config config.json -Mode both -Scenario headtohead
