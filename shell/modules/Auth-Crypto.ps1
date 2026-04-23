@@ -50,12 +50,19 @@ function _Int_ComputeTotp {
         $hmac.Dispose()
     }
 
-    # Dynamic truncation
+    # Dynamic truncation (RFC 4226 §5.3)
+    # All four bytes MUST be masked to 0xFF and explicitly cast to [int] before
+    # shifting. Without -band 0xFF on bytes [offset+1..3], PowerShell byte->int
+    # promotion in the -bor chain can produce wrong codes when any of those
+    # bytes has the MSB set (values 0x80-0xFF). This bug manifests intermittently
+    # depending on HMAC output — Entra rejects the resulting codes as
+    # OathCodeIncorrect even when the seed is correct.
     $offset = $hash[$hash.Length - 1] -band 0x0F
-    $code = (($hash[$offset] -band 0x7F) -shl 24) -bor
-             ($hash[$offset + 1] -shl 16) -bor
-             ($hash[$offset + 2] -shl 8) -bor
-              $hash[$offset + 3]
+    $code =
+        (([int]$hash[$offset    ] -band 0x7F) -shl 24) -bor `
+        (([int]$hash[$offset + 1] -band 0xFF) -shl 16) -bor `
+        (([int]$hash[$offset + 2] -band 0xFF) -shl  8) -bor `
+         ([int]$hash[$offset + 3] -band 0xFF)
 
     return ($code % [Math]::Pow(10, $Digits)).ToString().PadLeft($Digits, '0')
 }

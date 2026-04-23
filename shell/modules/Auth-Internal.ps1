@@ -687,29 +687,58 @@ function _Int_ConnectByCredential {
         }
 
         # EndAuth â€” submit verification code (for OTP and SMS methods)
+        # For PhoneAppOTP with a stored TotpSecret, we retry once on
+        # PhoneAppOtpAuthFailedDuplicateCodeEntered by waiting for the next 30s
+        # TOTP window and computing a fresh code. This handles two common cases:
+        # (1) caller invokes auth twice in rapid succession (tests, scripts);
+        # (2) the same code was submitted by a parallel tool run.
         if ($selectedMethod -ne 'PhoneAppNotification') {
             if (-not $verificationCode) {
                 throw "No verification code provided for MFA method $selectedMethod."
             }
 
-            $endBody = @{
-                AuthMethodId       = $selectedMethod
-                Method             = "EndAuth"
-                SessionId          = $beginAuth.SessionId
-                FlowToken          = $beginAuth.FlowToken
-                Ctx                = $beginAuth.Ctx
-                AdditionalAuthData = $verificationCode
-                PollCount          = 1
-            } | ConvertTo-Json
+            $endAuth = $null
+            $attempt = 0
+            $maxAttempts = if ($selectedMethod -eq 'PhoneAppOTP' -and $TotpSecret) { 2 } else { 1 }
 
-            Write-Verbose "Calling SAS/EndAuth with verification code..."
-            $endAuth = Invoke-RestMethod -Method Post `
-                -Uri "https://login.microsoftonline.com/common/SAS/EndAuth" `
-                -Body $endBody -ContentType "application/json" `
-                -WebSession $session -Verbose:$false
+            while ($attempt -lt $maxAttempts) {
+                $attempt++
 
-            if ($endAuth.ResultValue -ne 'AuthenticationSucceeded') {
+                $endBody = @{
+                    AuthMethodId       = $selectedMethod
+                    Method             = "EndAuth"
+                    SessionId          = $beginAuth.SessionId
+                    FlowToken          = $beginAuth.FlowToken
+                    Ctx                = $beginAuth.Ctx
+                    AdditionalAuthData = $verificationCode
+                    PollCount          = $attempt
+                } | ConvertTo-Json
+
+                Write-Verbose "Calling SAS/EndAuth (attempt $attempt) with verification code..."
+                $endAuth = Invoke-RestMethod -Method Post `
+                    -Uri "https://login.microsoftonline.com/common/SAS/EndAuth" `
+                    -Body $endBody -ContentType "application/json" `
+                    -WebSession $session -Verbose:$false
+
+                # Accept both legacy AuthenticationSucceeded and newer 'Success' values.
+                if ($endAuth.ResultValue -in @('AuthenticationSucceeded', 'Success') -or $endAuth.Success -eq $true) {
+                    break
+                }
+
                 $errDetail = if ($endAuth.Message) { $endAuth.Message } else { $endAuth.ResultValue }
+
+                # Retry once on DuplicateCodeEntered with a fresh TOTP window.
+                if ($selectedMethod -eq 'PhoneAppOTP' -and $TotpSecret -and $errDetail -match 'DuplicateCodeEntered' -and $attempt -lt $maxAttempts) {
+                    $now    = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
+                    $waitTo = [math]::Floor($now / 30) * 30 + 31
+                    $wait   = [math]::Max(1, $waitTo - $now)
+                    Write-Verbose "MFA duplicate-code rejected, waiting ${wait}s for next TOTP window"
+                    Start-Sleep -Seconds $wait
+                    $verificationCode = _Int_ComputeTotp -Secret $TotpSecret
+                    Write-Verbose "Fresh TOTP code: $verificationCode"
+                    continue
+                }
+
                 throw "MFA verification failed: $errDetail"
             }
 
@@ -718,6 +747,8 @@ function _Int_ConnectByCredential {
         }
 
         # ProcessAuth â€” finalize MFA and continue the login flow
+        # ContentType MUST be explicit: without it, PS 7.4+ serialises hashtable
+        # bodies as JSON which this endpoint rejects with AADSTS9000410 "Malformed JSON".
         $processBody = @{
             type      = 22
             FlowToken = $beginAuth.FlowToken
@@ -729,6 +760,7 @@ function _Int_ConnectByCredential {
         $processResponse = Invoke-WebRequest -UseBasicParsing -Method Post `
             -Uri "https://login.microsoftonline.com/common/SAS/ProcessAuth" `
             -Body $processBody `
+            -ContentType 'application/x-www-form-urlencoded' `
             -WebSession $session -MaximumRedirection 0 -SkipHttpErrorCheck -Verbose:$false
 
         if ($processResponse.Content -match '{(.*)}') {
