@@ -918,14 +918,11 @@ Describe 'Auth-Crypto: _Int_ComputeTotp' {
 }
 
 Describe 'Auth-Internal: Invoke-InternalReauth recovery path' {
-    It 'silent reauth: on 401, ReauthParams present → retries via _Int_ConnectByCredential' {
-        InModuleScope shell -ModuleName shell {} 2>$null  # no-op if module not loaded; keeps test runnable
+    It 'AST: Invoke-InternalReauth is defined and branches on auth method + calls each Connect helper' {
         # We assert the function EXISTS + is structurally wired. Full live recovery
-        # is proven by the xdrlograider Live 401-recovery test.
-        Get-Command Invoke-InternalReauth -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
-
-        # AST: verifies the function branches on $script:Int_AuthMethod and calls the
-        # right Connect helper.
+        # is proven by the xdrlograider Live 401-recovery integration test.
+        # AST-only so this passes on Linux/macOS/Windows CI uniformly — no module
+        # import required, no live HTTP.
         $authFile = Join-Path $PSScriptRoot '..' '..' 'shell' 'modules' 'Auth-Internal.ps1'
         $source = Get-Content $authFile -Raw
         $source | Should -Match 'function\s+Invoke-InternalReauth'
