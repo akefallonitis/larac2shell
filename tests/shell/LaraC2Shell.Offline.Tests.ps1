@@ -4880,6 +4880,70 @@ Describe '_Int_ConnectByCredential: credential authentication flow' {
         { _Int_ConnectByCredential -Username 'user@test.com' -Password 'pass123' } | Should -Throw
         Should -InvokeVerifiable
     }
+
+    # ---- Regressions for 2026-04 fixes (ProcessAuth ContentType + retry + Success accept) ----
+    It 'AST: ProcessAuth call explicitly sets ContentType=application/x-www-form-urlencoded (AADSTS9000410 regression)' {
+        # Parse Auth-Internal.ps1 and look for the Invoke-WebRequest call targeting
+        # /common/SAS/ProcessAuth. The ContentType parameter MUST be present with
+        # 'application/x-www-form-urlencoded' — without it, PS 7.4+ serialises
+        # hashtable bodies as JSON and Entra rejects with AADSTS9000410.
+        $authFile = Join-Path $PSScriptRoot '..' '..' 'shell' 'modules' 'Auth-Internal.ps1'
+        $source = Get-Content $authFile -Raw
+        $processAuthMatches = [regex]::Matches(
+            $source,
+            'Invoke-WebRequest[^}]*?SAS/ProcessAuth[\s\S]*?(?=\}|\r?\n\r?\n)',
+            [System.Text.RegularExpressions.RegexOptions]::Singleline
+        )
+        $processAuthMatches.Count | Should -BeGreaterThan 0 -Because 'ProcessAuth POST must exist in Auth-Internal.ps1'
+
+        $hasContentType = $false
+        foreach ($m in $processAuthMatches) {
+            if ($m.Value -match 'ContentType\s+[''"]application/x-www-form-urlencoded[''"]') {
+                $hasContentType = $true
+                break
+            }
+        }
+        $hasContentType | Should -BeTrue -Because 'ProcessAuth must set Content-Type=x-www-form-urlencoded to avoid AADSTS9000410'
+    }
+
+    It 'AST: EndAuth accepts both AuthenticationSucceeded and Success as success values' {
+        # Newer Entra tenants return ResultValue=Success instead of AuthenticationSucceeded.
+        # The code must accept both.
+        $authFile = Join-Path $PSScriptRoot '..' '..' 'shell' 'modules' 'Auth-Internal.ps1'
+        $source = Get-Content $authFile -Raw
+        # Look for both strings appearing near an -in or -eq check
+        $acceptsBoth = $source -match "in\s+@\(['""]AuthenticationSucceeded['""],\s*['""]Success['""]"
+        $acceptsBoth | Should -BeTrue -Because 'EndAuth success check must accept both ResultValue variants'
+    }
+
+    It 'AST: EndAuth retries on PhoneAppOtpAuthFailedDuplicateCodeEntered when TotpSecret available' {
+        $authFile = Join-Path $PSScriptRoot '..' '..' 'shell' 'modules' 'Auth-Internal.ps1'
+        $source = Get-Content $authFile -Raw
+
+        # Retry logic markers: match DuplicateCodeEntered + has a retry loop with fresh TOTP
+        $source | Should -Match 'DuplicateCodeEntered'          -Because 'Retry trigger must reference the Entra error string'
+        $source | Should -Match '_Int_ComputeTotp.*-Secret'      -Because 'Retry must recompute TOTP for fresh window'
+        $source | Should -Match 'Start-Sleep\s+-Seconds\s+\$wait' -Because 'Retry must sleep until next TOTP window'
+    }
+}
+
+Describe '_Int_ComputeTotp: cross-verification with xdrlograider' {
+    # Both implementations must produce identical codes for the same seed + time
+    # window. If they diverge, one has a bug — the xdrlograider Get-TotpCode is
+    # the reference (live-proven against Entra). This test catches drift early.
+    It 'produces the same code as the xdrlograider Get-TotpCode reference' {
+        $xdrlrGetTotp = Join-Path $PSScriptRoot '..' '..' '..' 'xdrlograider' 'src' 'Modules' 'Xdr.Portal.Auth' 'Private' 'Get-TotpCode.ps1'
+        if (-not (Test-Path $xdrlrGetTotp)) {
+            Set-ItResult -Skipped -Because "xdrlograider reference not checked out at $xdrlrGetTotp (OK if running in isolation)"
+            return
+        }
+
+        . $xdrlrGetTotp
+        $seed = 'JBSWY3DPEHPK3PXP'  # test vector, not real
+        $ours   = _Int_ComputeTotp -Secret $seed
+        $theirs = Get-TotpCode -Base32Secret $seed
+        $ours | Should -BeExactly $theirs -Because 'Both TOTP implementations must agree for the same seed + wall clock'
+    }
 }
 
 # ═══════════════════════════════════════════════════════════════════
