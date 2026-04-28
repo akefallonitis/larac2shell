@@ -518,9 +518,12 @@ function _Int_ConnectByCredential {
 
     if (-not $sessionInfo.urlPost) {
         if ($sessionInfo.sErrorCode) {
-            throw "Authentication failed with error $($sessionInfo.sErrorCode): $($sessionInfo.sErrTxt)"
+            # Cross-applied from xdrlograider iter-13.9 (C3): include UPN context
+            # so operators can triage from MDE_Heartbeat_CL.Notes / App Insights
+            # without correlating which sign-in attempt failed.
+            throw "Authentication failed for UPN='$Username' with error AADSTS$($sessionInfo.sErrorCode): $($sessionInfo.sErrTxt)"
         }
-        throw "Unexpected response: no urlPost in login page configuration."
+        throw "Unexpected response for UPN='$Username': no urlPost in login page configuration."
     }
     Write-Verbose "Login page loaded (pgid: $($sessionInfo.pgid))"
     #endregion
@@ -561,7 +564,8 @@ function _Int_ConnectByCredential {
         }
         $msg = $errorMessages[$authState.sErrorCode]
         if (-not $msg) { $msg = $authState.sErrTxt }
-        throw "Authentication failed ($($authState.sErrorCode)): $msg"
+        # Cross-applied from xdrlograider iter-13.9 (C3): include UPN context.
+        throw "Authentication failed for UPN='$Username' (AADSTS$($authState.sErrorCode)): $msg"
     }
 
     Write-Verbose "Credential submission succeeded (pgid: $($authState.pgid))"
@@ -1458,6 +1462,21 @@ function _Int_HandleInterrupts {
     $loopCount = 0
     $lastPageId = $null
     $authFailed = $false
+
+    # Cross-applied from xdrlograider iter-13.9 (O1): when we exit the while
+    # loop because the pgid is NOT in our $interruptHandlers map, capture the
+    # pgid + sErrorCode + content snippet to a Write-Warning for diagnostics.
+    # Live evidence (xdrlograider 2026-04-27): Entra introduces new interrupt
+    # types over time (e.g. AADSTS399218 user-confirmation surface) that our
+    # handler map doesn't yet cover. Without this warning, the auth chain
+    # silently fails downstream with no actionable trail in App Insights.
+    if ($debug -and $debug.pgid -and ($debug.pgid -notin $interruptHandlers.Keys)) {
+        $sErrorCode = if ($debug.PSObject.Properties['sErrorCode']) { $debug.sErrorCode } else { '' }
+        $sErrTxt    = if ($debug.PSObject.Properties['sErrTxt'])    { $debug.sErrTxt }    else { '' }
+        $contentLen = if ($respFinalize -and $respFinalize.Content) { $respFinalize.Content.Length } else { 0 }
+        Write-Warning ("Auth-Internal: UNKNOWN pgid '$($debug.pgid)' for UPN='$Username' (sErrorCode='$sErrorCode' sErrTxt='$sErrTxt' contentLen=$contentLen). " +
+                       "Auth chain cannot proceed past this interrupt page. If this recurs, capture the HTML response and add a handler in `$interruptHandlers map.")
+    }
 
     while ($debug -and $debug.pgid -in $interruptHandlers.Keys) {
         $currentPageId = $debug.pgid
